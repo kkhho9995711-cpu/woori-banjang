@@ -4652,6 +4652,110 @@ body.wbm-lock{overflow:hidden}
 }
 
 </style>
+<style>
+/* ============================================================
+   🛡️ 2026-12-14 · 1순위(상) 수정 CSS
+   금지·위험 작업 경고 / 진행 안심 바 / 사후 안심 센터 / 영수증 / 결제 잠금
+   ============================================================ */
+.guard-card{
+  margin:10px 0 4px;padding:13px 14px;border-radius:14px;
+  background:rgba(176,64,48,.08);border:1.5px solid rgba(176,64,48,.45);
+}
+.guard-card[hidden]{display:none}
+.guard-k{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  color:#8E2F21;background:rgba(176,64,48,.14);border-radius:6px;padding:2px 7px;margin-bottom:7px}
+.guard-t{display:block;font-size:14px;font-weight:800;line-height:1.45;color:#7A2718;word-break:keep-all}
+.guard-d{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:#6B3A2C;word-break:keep-all}
+.guard-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.guard-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;
+  border-radius:11px;border:1.5px solid rgba(176,64,48,.5);background:#fff;color:#8E2F21;
+  font-size:12.5px;font-weight:800;text-decoration:none}
+.guard-btn.solid{background:#8E2F21;border-color:#8E2F21;color:#fff}
+.guard-btn.master{border-color:rgba(44,107,84,.45);color:#1F5140}
+@media (prefers-color-scheme: dark){
+  .guard-card{background:rgba(214,120,100,.12);border-color:rgba(226,140,120,.5)}
+  .guard-k{color:#F2C9BF;background:rgba(226,140,120,.18)}
+  .guard-t{color:#F6D8D0}.guard-d{color:#E8C6BC}
+  .guard-btn{background:transparent;color:#F0B9AC;border-color:rgba(226,140,120,.55)}
+  .guard-btn.solid{background:#B2402F;color:#fff}.guard-btn.master{color:#A8D6C2;border-color:rgba(120,190,160,.5)}
+}
+
+/* 진행 안심 바 — 접수 ● 배정 ○ 이동 ○ 도착 ○ 완료 */
+.safe-bar{display:flex;align-items:center;gap:6px;margin:8px 0 2px;flex-wrap:nowrap;overflow:hidden}
+.safe-bar .sb-st{flex:1;min-width:0;text-align:center;font-size:10px;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.safe-bar .sb-st i{display:block;height:5px;border-radius:99px;background:var(--line);margin-bottom:5px}
+.safe-bar .sb-st.on{color:var(--green);font-weight:800}
+.safe-bar .sb-st.on i{background:var(--green)}
+.safe-note{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.safe-note.warn{color:#8A6A24}
+
+/* 결제 전 잠금 · 고정 결제 버튼 */
+.pay-now{background:#B2402F !important;border-color:#B2402F !important;color:#fff !important;font-weight:800}
+.my-paybar{display:flex;align-items:center;gap:8px;margin:9px 0 2px;padding:10px 11px;border-radius:12px;
+  background:rgba(176,64,48,.08);border:1.5px solid rgba(176,64,48,.4)}
+.my-paybar b{font-size:12.5px;color:#8E2F21;font-weight:800;line-height:1.4}
+.my-paybar span{font-size:11px;color:#7A4A3C;line-height:1.45}
+.my-paybar .pn-btn{margin-left:auto;flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:11px;border:0;
+  background:#B2402F;color:#fff;font-size:12.5px;font-weight:800}
+@media (prefers-color-scheme: dark){
+  .my-paybar{background:rgba(214,120,100,.12);border-color:rgba(226,140,120,.5)}
+  .my-paybar b{color:#F2C9BF}.my-paybar span{color:#E8C6BC}
+}
+.m-lock{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 11px;border-radius:10px;
+  font-size:11.5px;font-weight:800;color:#8A6A24;background:rgba(198,161,91,.16);border:1px solid rgba(198,161,91,.5)}
+
+/* 사후 안심 센터 · 영수증 */
+.safe-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 10px}
+.safe-grid button, .safe-grid a{min-height:56px;border-radius:13px;border:1.5px solid var(--line);background:var(--card,#fff);
+  font-size:13px;font-weight:800;color:var(--ink,#1F5140);display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;
+  text-decoration:none}
+.safe-grid button.act, .safe-grid a.act{border-color:rgba(176,64,48,.45);color:#8E2F21}
+.safe-grid button.tel, .safe-grid a.tel{border-color:rgba(44,107,84,.45);color:#1F5140}
+.safe-fine{margin:2px 0 10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.safe-now{margin:2px 0 10px;padding:9px 11px;border-radius:11px;background:var(--green-soft);
+  font-size:12px;font-weight:800;color:var(--green);line-height:1.45}
+.safe-area{width:100%;min-height:74px;border-radius:12px;border:1.5px solid var(--line);
+  padding:10px 11px;font-size:13px;line-height:1.5;background:var(--card,#fff);color:inherit;resize:vertical}
+.safe-acts{display:flex;gap:8px;margin-top:10px}
+.safe-acts .sheet-btn{flex:1}
+.rc-rows{display:flex;flex-direction:column;gap:0;margin:6px 0 4px}
+.rc-rows>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.45}
+.rc-rows>div:last-child{border-bottom:0}
+.rc-rows span{color:var(--muted);flex:0 0 auto}
+.rc-rows b{font-weight:800;text-align:right;word-break:keep-all}
+.rc-no{display:flex;align-items:center;gap:7px;justify-content:space-between;padding:10px 12px;border-radius:11px;
+  background:rgba(44,107,84,.1);border:1px solid rgba(44,107,84,.3);margin:2px 0 10px}
+.rc-no span{font-size:11px;color:var(--muted);font-weight:700}
+.rc-no b{font-size:13.5px;letter-spacing:.04em;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--green)}
+.rc-no button{min-height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(44,107,84,.35);background:transparent;
+  color:var(--green);font-size:11.5px;font-weight:800}
+.r-no{margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--green)}
+.hold{max-width:520px;margin:14px auto;padding:15px 15px 13px;border-radius:15px;
+  background:rgba(176,64,48,.08);border:1.5px solid rgba(176,64,48,.45)}
+.hold-k{display:inline-block;font-size:10.5px;font-weight:800;color:#8E2F21;background:rgba(176,64,48,.14);
+  border-radius:6px;padding:2px 7px;margin-bottom:8px}
+.hold h4{margin:0 0 7px;font-size:15.5px;font-weight:800;color:#7A2718;line-height:1.4}
+.hold p{margin:0 0 9px;font-size:12px;line-height:1.55;color:#6B3A2C}
+.hold .hold-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.hold .hold-btns a,.hold .hold-btns button{min-height:44px;padding:0 14px;border-radius:11px;font-size:12.5px;
+  font-weight:800;border:1.5px solid rgba(176,64,48,.5);background:#fff;color:#8E2F21;display:inline-flex;
+  align-items:center;justify-content:center;text-decoration:none}
+.hold .hold-btns .solid{background:#B2402F;color:#fff;border-color:#B2402F}
+.mym-flag.hold{color:#8E2F21;background:rgba(176,64,48,.14);border-color:rgba(176,64,48,.4)}
+.inp.bad{border-color:#B2402F !important;background:rgba(176,64,48,.06)}
+.mym-tools{display:flex;gap:6px;margin:9px 0 2px;flex-wrap:wrap}
+.mym-tools button,.mym-tools a{flex:1;min-width:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;
+  gap:4px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:transparent;
+  color:var(--ink,#1F5140);font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.mym-tools button:first-child{border-color:rgba(198,161,91,.55);color:#7A5A20}
+@media (prefers-color-scheme: dark){ .mym-tools button:first-child{color:#E0C489} }
+.ibx-claim{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(198,161,91,.14);
+  font-size:11.5px;line-height:1.45;color:#7A5A20}
+.ibx-pay{margin:6px 0 2px}
+.ibx-pay button{min-height:36px;padding:0 11px;border-radius:9px;border:1.5px solid rgba(44,107,84,.45);
+  background:rgba(44,107,84,.08);color:#1F5140;font-size:11.5px;font-weight:800}
+.ibx-pay button.done{border-color:rgba(44,107,84,.3);background:transparent;color:var(--muted)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -4739,6 +4843,7 @@ body.wbm-lock{overflow:hidden}
             <p class="ch-line">✨ 지금 <b>6,000원 초간단</b> · <b>9,900원</b> 생활 미션 바로 맡길 수 있어요!</p>
           </div>
           <div id="sheetMissions" class="sheet-missions"></div>
+          <p class="safe-note" id="safeLast" hidden></p>
           <div id="myMissions"></div>
         </div>
       </div>
@@ -4944,7 +5049,7 @@ body.wbm-lock{overflow:hidden}
       <!-- 📍 어디로 갈까요? — 주소 입력 · 지도 핀 · 만날 위치를 한 블록에 모았습니다.
            (예전의 '어느 동네인가요?' 6개 칩 질문은 이 블록 안으로 통합 — 주소/핀에서 동네가 자동으로 정해집니다) -->
       <div class="field addr-field" id="zoneField">
-        <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 만날 곳)</span></div>
+        <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 만날 곳 · 필수)</span></div>
         <div class="addr-row">
           <input id="addrInput" class="inp" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
                  placeholder="예: 와부읍 덕소로 97, ○○빌라, △△아파트" aria-labelledby="zoneLabel">
@@ -4995,9 +5100,11 @@ body.wbm-lock{overflow:hidden}
       <div class="step" id="step3">
         <div class="sec-head"><span class="sec-no">④</span><h3>연락처 &amp; 반장님 부르기</h3></div>
 
-      <div class="field">
-        <label for="phone" class="sub-label">연락처 <span class="hint">(선택)</span></label>
-        <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000">
+      <div class="field" id="phoneField">
+        <label for="phone" class="sub-label">연락처 <span class="hint">(필수 · 반장님이 방문 전에 전화드려요)</span></label>
+        <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required aria-describedby="phoneHint" aria-invalid="false">
+        <p class="pick-hint" id="phoneHint">📞 010·02 등 전화번호 9~11자리 · 전화를 못 받으시면 보호자 번호도 괜찮아요. 번호가 없으면 접수되지 않아요.</p>
+        <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
         <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
       </div>
 
@@ -5132,6 +5239,7 @@ body.wbm-lock{overflow:hidden}
           <span><b>고위험 작업(외창·고소·전기배선) 제외</b>, <b>20만 원 이상 고가품 사전 안내</b>, <b>취소·환불 기준</b>(작업 시작 전 100% 전액 환불, 작업 착수 후 30분 단위 실사용 공제)을 확인하고 동의합니다</span>
         </label>
         <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정 전문 보기</button>
+        <div class="guard-card" id="guardWarn" role="alert" hidden></div>
         <button type="button" class="btn-call" id="submit">반장님 부르기</button>
       </div>
 
@@ -5635,6 +5743,10 @@ body.wbm-lock{overflow:hidden}
           <div class="ibx-gh"><span>🪪 반장 지원서</span><b id="ibxLeaderN">0</b></div>
           <div id="ibxLeaders"></div>
         </div>
+        <div class="ibx-g">
+          <div class="ibx-gh"><span>🛡️ 사후 안심 센터 신고</span><b id="ibxClaimN">0</b></div>
+          <div id="ibxClaims"></div>
+        </div>
       </section>
 
       <div class="pat" aria-hidden="true">대표자 확인 · 반장 등록 승인</div>
@@ -6123,6 +6235,74 @@ body.wbm-lock{overflow:hidden}
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="cancelSheet">돌아가기</button>
       <button type="button" class="sheet-btn danger" id="cnlGo">취소 확정하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 🛡️ 사후 안심 센터 (환불 · 파손·배상 · 지연·노쇼 · 전화/카톡) ---------- -->
+<div class="sheet-wrap" id="safeSheet" hidden>
+  <div class="sheet-bd" data-close="safeSheet"></div>
+  <div class="sheet safe-sheet" role="dialog" aria-modal="true" aria-labelledby="safeTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="safeTitle">🛡️ 사후 안심 센터</h3>
+    <p class="sheet-sub">환불·파손·지연·노쇼처럼 일이 잘못됐을 때 여기서 바로 알려 주세요. 접수번호가 자동으로 함께 전달돼요.</p>
+    <div class="safe-now" id="safeNow">—</div>
+    <div class="safe-grid" role="group" aria-label="안심 센터 신고 종류">
+      <button type="button" class="act" data-claimkind="refund">💸 환불 요청</button>
+      <button type="button" class="act" data-claimkind="damage">🔨 파손·배상 신고</button>
+      <button type="button" class="act" data-claimkind="delay">⏰ 지연·노쇼 신고</button>
+      <a class="tel" href="tel:01079325711">📞 전화 상담</a>
+    </div>
+    <p class="safe-fine">취소·환불 기준 — <b>작업 시작 전 100% 전액 환불</b> · <b>착수 후 30분 단위 실사용 공제</b>. 남겨 주시면 운영 시간 안에 순서대로 연락드려요.</p>
+    <textarea class="safe-area" id="safeText" maxlength="300" placeholder="어떤 일이 있었는지 한두 줄로 적어 주세요 (예: 작업 중 식탁 유리에 금이 갔어요)" aria-label="신고 내용"></textarea>
+    <div class="safe-acts">
+      <a class="sheet-btn" href="tel:01079325711">📞 010-7932-5711</a>
+      <a class="sheet-btn" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn" data-close="safeSheet">닫기</button>
+      <button type="button" class="sheet-btn solid" id="safeGo">신고 접수하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 🧾 고객 영수증 · 정산 내역 ---------- -->
+<div class="sheet-wrap" id="receiptSheet" hidden>
+  <div class="sheet-bd" data-close="receiptSheet"></div>
+  <div class="sheet rc-sheet" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="rcTitle">🧾 영수증 · 정산 내역</h3>
+    <p class="sheet-sub" id="rcTask">—</p>
+    <div class="rc-no"><span>접수번호</span><b id="rcNo">—</b><button type="button" id="rcCopy">복사</button></div>
+    <div class="rc-rows" id="rcRows"></div>
+    <p class="safe-fine">작업 시작 전 취소는 <b>100% 전액 환불</b>, 작업 착수 후에는 <b>30분 단위 실사용 금액</b>만 공제하고 환불합니다. 환불은 카드·간편결제 3~5영업일, 계좌이체 3영업일 안에 처리돼요.</p>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn solid" data-close="receiptSheet">확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 🏦 결제 진행 (PG 연동 전 · 계좌이체 + 담당자 확인) ---------- -->
+<div class="sheet-wrap" id="paySheet" hidden>
+  <div class="sheet-bd" data-close="paySheet"></div>
+  <div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="payTitle">💳 결제하고 반장님 부르기</h3>
+    <p class="sheet-sub" id="payTask">—</p>
+    <div class="rc-rows">
+      <div><span>결제 금액</span><b id="payAmt">0원</b></div>
+      <div><span>결제 방법</span><b>계좌이체 · 담당자 확인</b></div>
+      <div><span>진행 상태</span><b id="payStateTxt">결제 전</b></div>
+    </div>
+    <p class="safe-fine">지금은 카드 결제(PG) 연동 전이라 <b>계좌이체만</b> 받아요. 담당자가 입금을 확인하면 <b>반장님께 주문이 전달</b>되고, 그전에는 누구도 배정·진행할 수 없어요.</p>
+    <p class="safe-fine" id="payGuide">🏦 입금 계좌는 담당자가 전화·문자로 안내드려요. 아래에 입금자명을 적고 <b>입금 확인 요청</b>을 눌러 주세요.</p>
+    <input class="inp" id="payDep" type="text" maxlength="20" autocomplete="off" placeholder="입금자명 (예: 홍길동)" aria-label="입금자명">
+    <div class="safe-acts">
+      <a class="sheet-btn" href="tel:01079325711">📞 전화로 계좌 안내 받기</a>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn" data-close="paySheet">나중에 할게요</button>
+      <button type="button" class="sheet-btn solid" id="payGo">입금 확인 요청</button>
     </div>
   </div>
 </div>
@@ -7899,7 +8079,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   /* ---------------- 백엔드(SQLite) 연결 ----------------
      페이지의 모든 호출은 상대 경로 api/... 로만 보냅니다.
      서버가 없으면(공유 링크·오프라인) 기기 저장(localStorage)만으로 동작합니다. */
-  var SRV = { ok:false, tried:false, admin:false, orders:[], adminOrders:[], leaders:[], reviews:[], masters:[], mastersAdmin:[] };
+  var SRV = { ok:false, tried:false, admin:false, orders:[], adminOrders:[], leaders:[], reviews:[], masters:[], mastersAdmin:[], claims:[] };
   var SRV_ORDER = ['모집 중', '배정 완료', '이동 중', '작업 중', '확인 대기', 'confirmed', '취소됨'];
   var SRV_LEADER = ['접수', '승인', '반려'];
   var SRV_LABEL = { '모집 중':'모집 중', '배정 완료':'배정 완료', '이동 중':'이동 중', '작업 중':'작업 중', '확인 대기':'확인 대기', 'confirmed':'✅ 확인 완료', '취소됨':'취소됨' };
@@ -7913,6 +8093,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     /* 공개 응답(GET api/load·api/state)은 비식별 요약 주문만 담습니다.
        대표자 전용 목록(leaders·reviews)은 여기서 건드리지 않습니다. */
     SRV.orders = Array.isArray(d.orders) ? d.orders : [];
+    SRV_IDX = null;
     /* 공개 응답의 마스터는 승인·게시된 업체만 담깁니다(pending 신청서는 들어오지 않음). */
     SRV.masters = Array.isArray(d.masters) ? d.masters : [];
     SRV.ok = true;
@@ -7929,6 +8110,8 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     SRV.reviews = Array.isArray(d.reviews) ? d.reviews : [];
     /* 대표자 전용 마스터 목록 — 대기 신청서·비공개 메모가 여기에만 들어옵니다. */
     SRV.mastersAdmin = Array.isArray(d.masters) ? d.masters : [];
+    /* 🛡️ 사후 안심 센터 신고 — 대표자만 받습니다. */
+    SRV.claims = Array.isArray(d.claims) ? d.claims : [];
     return true;
   }
 
@@ -7980,6 +8163,23 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
         if(cRate && Number(o.cancelRate || 0) !== cRate){ patch = patch || {}; patch.cancelRate = cRate; }
         if(Number(o.cancelAmount || 0) !== cAmt){ patch = patch || {}; patch.cancelAmount = cAmt; }
       }
+      /* 다른 기기에서 진행된 단계(배정·이동·도착·완수·고객 확인)를 이 기기 카드에도 맞춥니다.
+         앞으로만 진행합니다(수락 직후 응답을 기다리는 동안 뒤로 되돌리지 않음). */
+      var srvSt = SRV_TO_ST[row.status] || '';
+      if(srvSt && srvSt !== 'cancelled'){
+        var curSt = get('wb.status.' + row.id, null);
+        var si = ST_ORDER.indexOf(srvSt), ci = ST_ORDER.indexOf(curSt);
+        if(si >= 0 && (ci < 0 ? si > 0 : si > ci)){
+          set('wb.status.' + row.id, srvSt);
+          changed = true;
+          if(srvSt !== 'new'){ patch = patch || {}; }
+        }
+      }
+      /* 담당자가 입금을 확인해 '결제 완료(done)'로 바꾼 것도 이 기기에 바로 반영합니다. */
+      if(row.pay_status && payOf(row.id).status !== row.pay_status){
+        setPay(row.id, { status: row.pay_status });
+        changed = true;
+      }
       if(!patch) return;
       for(var k in patch){ if(patch.hasOwnProperty(k)) o[k] = patch[k]; }
       var copy = {};
@@ -8013,16 +8213,27 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   }
 
   var srvBusy = false;
+  var SRV_SIG = '';
+  function feedSig(){
+    return SRvOrders().map(function(r){
+      return [r.id, r.status, r.pay_status, r.leader || '', r.boost_won || 0, r.extra_minutes || 0].join(':');
+    }).join('|');
+  }
   function refreshServer(quiet){
     /* 공개 웹 빌드: 서버가 없으므로 동기화를 부르지 않습니다. */
     if(window.WBW_OFFLINE) return null;
     if(srvBusy) return null;
     srvBusy = true;
-    return srvGet('state').then(function(d){
+    return srvGet('feed').then(function(d){
       srvBusy = false;
       if(!srvIngest(d)) throw new Error('bad payload');
       paintServer(true);
-      if(syncExtras()) renderMyMissions();
+      var sig = feedSig(), changed = (sig !== SRV_SIG);
+      SRV_SIG = sig;
+      if(syncExtras()){ renderMyMissions(); changed = true; }
+      /* 📡 서버 피드가 바뀌었을 때만 다시 그립니다 — 다른 폰의 반장·대표자가 바꾼
+         배정·진행·결제 상태가 이 화면 카드에 그대로 반영됩니다(P-22). */
+      if(changed) renderFeed();
       renderInbox();
       /* 순서는 탭 진입(setMode)에서 한 번만 섞고, 새로고침은 그 순서를 유지합니다. */
       renderMasters();
@@ -8040,8 +8251,15 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     });
   }
 
-  /* ---------------- 🔒 운영 탭 · 대표자 전용 잠금 ----------------
-     운영 탭을 열 때마다 api/admin/state 를 부릅니다. 앱이 붙이는 X-User-Role 이
+  /* 📡 10초마다 서버 피드를 다시 읽습니다 — 다른 폰의 반장이 수락·출발·도착·완수해도,
+     대표자가 입금을 확인해도 이 화면이 따라갑니다(P-22 상태 동기화). */
+  setInterval(function(){
+    if(document.hidden) return;
+    if(typeof WBW !== 'undefined' && WBW && WBW.offline) return;   /* 공개 웹에는 백엔드가 없습니다 */
+    refreshServer(true).then(function(ok){ if(ok) renderMyMissions(); });
+  }, 10000);
+
+  /* ---------------- 🔒 운영 탭 · 대표자 전용 잠금 ----------------     운영 탭을 열 때마다 api/admin/state 를 부릅니다. 앱이 붙이는 X-User-Role 이
      owner 가 아니면 백엔드가 403 을 주고, 그때는 잠금 카드만 보입니다.
      (접수함·구글 시트·CSV·개인정보 DOM을 만들지 않습니다.) */
   function paintAdminLock(locked, why){
@@ -8097,6 +8315,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       var hit = false;
       for(var i = 0; i < SRV.orders.length; i++){ if(SRV.orders[i].id === row.id){ SRV.orders[i] = row; hit = true; } }
       if(!hit) SRV.orders.unshift(row);
+      SRV_IDX = null;
     }
     if(SRV.admin){ loadAdmin(true, true); return; }
     renderInbox();
@@ -8175,6 +8394,11 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       meet_point: o.meetPoint || '',
       meet_note: o.meetNote || '',
       started_at: o.workAt ? new Date(Number(o.workAt)).toISOString() : '',
+      /* 💳 결제 상태 — 'none'(결제 전) / 'waiting'(입금 확인 요청) / 'done'(담당자 확인 완료) */
+      pay_status: (function(){
+        var p = payOf(id);
+        return (p.status === 'done' || p.status === 'waiting') ? p.status : 'none';
+      })(),
       created_at: o.ts ? new Date(Number(o.ts)).toISOString() : ''
     };
   }
@@ -8199,26 +8423,77 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   function pushOrderStatus(id){
     var o = orderOf(id);
-    if(!o) return;
     var L = leaderOf();
-    var who = o.leader || (L && L.status === 'approved' ? String(L.name || '') : '');
-    srvOrderStatus(id, ST_TO_SRV[statusOf(id)] || '모집 중', who, function(row){
-      if(row){ SRV.ok = true; afterChange(row); }
+    var row = srvRow(id);
+    var who = (o && o.leader) || (row && row.leader) ||
+              (L && L.status === 'approved' ? String(L.name || '') : '') ||
+              String((profileOf() || {}).name || '') || '동네 반장';
+    srvOrderStatus(id, ST_TO_SRV[statusOf(id)] || '모집 중', who, function(res){
+      if(res){ SRV.ok = true; afterChange(res); }
     });
   }
 
-  function postOrder(id, o){
-    /* 공개 웹 빌드: 접수는 구글 폼으로 바로 보냅니다(응답 시트에 한 줄씩 쌓임). */
-    if(window.WBW && window.WBW.sendOrder){ window.WBW.sendOrder(id, o); return; }
+  function postOrder(id, o, cb){
+    /* 공개 웹 빌드: 접수는 구글 폼으로 바로 보냅니다(응답 시트에 한 줄씩 쌓임).
+       전송 결과(ok)를 반드시 돌려줘야 화면이 '접수 완료'와 '접수 보류'를 구분합니다. */
+    if(window.WBW && window.WBW.sendOrder){ window.WBW.sendOrder(id, o, cb); return; }
     var payload = orderPayload(id, o);
-    if(!payload) return;
+    if(!payload){ if(cb) cb(false, null); return; }
     srvPost('orders', payload).then(function(res){
       if(res && res.ok){
         SRV.ok = true;
         paintServer(true);
         afterChange(res.order || null);
+        if(cb) cb(true, res);
+        return;
       }
-    }).catch(function(){});
+      if(cb) cb(false, res);
+    }).catch(function(){ if(cb) cb(false, null); });
+  }
+
+  /* ⚠️ 접수 보류 — 서버에 닿기 전에는 '접수 완료·영수증'을 보여 주지 않습니다.
+     적어 둔 내용은 기기에 남아 있고, 다시 보내기 / 전화로 확정할 수 있어요. */
+  function orderHoldHTML(o){
+    return '<div class="hold" data-hold="' + esc(o.id) + '">' +
+      '<span class="hold-k">접수 보류 · 아직 전달되지 않았어요</span>' +
+      '<h4>서버에 연결하지 못했어요</h4>' +
+      '<p>적어 주신 내용은 이 기기에 저장돼 있어요. <b>다시 보내기</b>를 누르거나, 급하시면 <b>010-7932-5711</b> 로 전화 주시면 바로 접수해 드려요.</p>' +
+      '<div class="rc-rows">' +
+        '<div><span>접수번호(보류)</span><b>' + esc(orderNo(o.id)) + '</b></div>' +
+        '<div><span>분야</span><b>' + esc(o.cat || '기타') + '</b></div>' +
+        '<div><span>일시</span><b>' + esc(o.slot || '—') + '</b></div>' +
+      '</div>' +
+      '<div class="hold-btns">' +
+        '<button type="button" class="solid" data-holdretry="' + esc(o.id) + '">🔄 다시 보내기</button>' +
+        '<a href="tel:01079325711">📞 010-7932-5711 전화</a>' +
+        '<a href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡</a>' +
+      '</div></div>';
+  }
+  function holdOrder(id){
+    var o = orderOf(id);
+    if(!o) return;
+    setOrderField(id, { hold: true });
+    receiptId = id;
+    var box = $('#receiptSlot');
+    if(box) box.innerHTML = orderHoldHTML(o);
+  }
+  function retryHold(id, btn){
+    var o = orderOf(id);
+    if(!o){ toast('주문 정보를 찾지 못했어요'); return; }
+    if(btn){ btn.disabled = true; btn.textContent = '보내는 중…'; }
+    postOrder(id, o, function(ok){
+      if(ok){
+        setOrderField(id, { hold: false });
+        var fresh = orderOf(id);
+        if(fresh) renderReceipt(fresh);
+        renderFeed();
+        renderMyMissions();
+        toast('접수 완료 · ' + orderNo(id) + ' · 결제(입금) 확인 뒤에 반장님께 전달돼요');
+        return;
+      }
+      if(btn){ btn.disabled = false; btn.textContent = '🔄 다시 보내기'; }
+      toast('아직 서버에 닿지 않아요 · 전화 010-7932-5711 로 확정해 주세요');
+    });
   }
 
   function postLeaderApplication(){
@@ -8332,6 +8607,13 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(o.survey) bits.push('📝 ' + esc(o.survey));
     if(o.note) bits.push('💬 <q>' + esc(String(o.note).slice(0, 70)) + '</q>');
     if(o.leader) bits.push('🙋 배정 <b>' + esc(o.leader) + '</b>');
+    /* 💳 결제 상태 — 확인 전에는 반장 피드에 올라가지 않습니다(대표자가 확인). */
+    var ps = (o.pay_status || 'none');
+    var payHtmlRow = '<p class="ibx-li">💳 결제 <b>' +
+      (ps === 'done' ? '확인 완료 · 반장 피드 게시 중' : (ps === 'waiting' ? '입금 확인 요청 · 확인 대기' : '결제 전 · 반장 피드 잠김')) +
+      '</b></p>' +
+      (ps === 'done' ? '' :
+        '<div class="ibx-pay"><button type="button" data-paydone="' + esc(o.id) + '">✅ 결제(입금) 확인 처리</button></div>');
     var chips = canceled ? '' : SRV_ORDER.filter(function(s){ return s !== '취소됨'; }).map(function(s){
       return '<button type="button" class="ibx-chip' + (s === st ? ' on' : '') + '" data-ost="' + esc(s) + '" data-oid="' + esc(o.id) + '">' +
         esc(SRV_LABEL[s] || s) + '</button>';
@@ -8352,6 +8634,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
         (minText((baseMinOf({ dur: o.duration || o.dur }) || 0) + xm) || ('+' + xm + '분')) +
         ' / 총 ' + won(basePrice + xp + bp) + '원</p>' : '') +
       (bp ? '<p class="ibx-ext">⏳ 금액 올리기 +' + won(bp) + '원 · 총 ' + won(basePrice + xp + bp) + '원</p>' : '') +
+      payHtmlRow +
       (canceled ? cancelAdminHTML(o) : '') +
       (chips ? '<div class="ibx-chips">' + chips + '</div>' : '') +
       (canceled
@@ -8363,8 +8646,21 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     '</div>';
   }
 
-  function inboxLeaderHTML(L){
-    var st = L.status || '접수';
+  var CLAIM_LABEL_ADM = { refund: '환불 요청', damage: '파손·배상', delay: '지연·노쇼', call: '전화 상담' };
+  function claimHTML(c){
+    return '<div class="ibx-card fresh" data-card="' + esc(c.id) + '">' +
+      '<div class="ibx-top">' +
+        '<span class="ibx-badge">' + esc(CLAIM_LABEL_ADM[c.kind] || '신고') + '</span>' +
+        '<span class="ibx-time">' + esc(srvStamp(c.created_at)) + '</span>' +
+      '</div>' +
+      '<span class="ibx-t">' + esc(String(c.text || '').slice(0, 90)) + '</span>' +
+      '<p class="ibx-li">📄 ' + (c.order_id ? esc(orderNo(c.order_id)) : '접수번호 없음') +
+        (c.phone ? ' · ☎ ' + esc(fmtPhone(c.phone)) : '') + '</p>' +
+      '<p class="ibx-claim">🛡️ 고객에게 연락해 처리해 주세요 · 접수번호 ' + esc(orderNo(c.id)) + '</p>' +
+    '</div>';
+  }
+
+  function inboxLeaderHTML(L){    var st = L.status || '접수';
     var files = {}, agree = {};
     try{ files = JSON.parse(L.files || '{}') || {}; }catch(e){ files = {}; }
     try{ agree = JSON.parse(L.agree || '{}') || {}; }catch(e){ agree = {}; }
@@ -8395,13 +8691,14 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   }
 
   function renderInbox(){
-    var oBox = $('#ibxOrders'), rBox = $('#ibxLeaders');
+    var oBox = $('#ibxOrders'), rBox = $('#ibxLeaders'), cBox = $('#ibxClaims');
     if(!oBox || !rBox) return;
 
     /* 대표자 확인 전에는 아무것도 그리지 않습니다(잠금 카드만). */
     if(!SRV.admin){
       oBox.innerHTML = ''; rBox.innerHTML = '';
-      ['#ibxOrderN', '#ibxLeaderN'].forEach(function(sel){
+      if(cBox) cBox.innerHTML = '';
+      ['#ibxOrderN', '#ibxLeaderN', '#ibxClaimN'].forEach(function(sel){
         var n = $(sel); if(n) n.textContent = '0';
       });
       return;
@@ -8421,9 +8718,15 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       ? SRV.leaders.map(inboxLeaderHTML).join('')
       : '<div class="ibx-empty">아직 반장 지원서가 없어요.<br>미션 도전하기 화면의 ‘반장 등록 신청’으로 접수됩니다.</div>';
 
-    var n1 = $('#ibxOrderN'), n3 = $('#ibxLeaderN');
+    var n1 = $('#ibxOrderN'), n3 = $('#ibxLeaderN'), n5 = $('#ibxClaimN');
     if(n1) n1.textContent = orders.length;
     if(n3) n3.textContent = SRV.leaders.length;
+    if(cBox){
+      cBox.innerHTML = SRV.claims.length
+        ? SRV.claims.map(claimHTML).join('')
+        : '<div class="ibx-empty">아직 사후 신고가 없어요.<br>고객이 카드의 🛡️ 사후 안심 센터에서 환불·파손·지연을 남기면 여기에 쌓입니다.</div>';
+    }
+    if(n5) n5.textContent = SRV.claims.length;
 
     var dot = $('#ibxDot');
     if(dot && !SRV.tried) paintServer(false);
@@ -8541,6 +8844,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
         });
         return;
       }
+      if((b = t.closest('[data-paydone]'))){ confirmPayDone(b.getAttribute('data-paydone'), b); return; }
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
       if(t.closest('#inboxRefresh')){ toast('접수함을 다시 불러오는 중…'); loadAdmin(); return; }
@@ -9045,14 +9349,16 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     }, function(){});
   }
 
+  /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
+     (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
   /* 공개 웹 빌드: 손님에게 가짜 미션을 보여 주지 않습니다. */
   var SEED = window.WBW_OFFLINE ? [] : [
-    { id:'sample-ddeokso', area:'덕소 두산위브',   task:'거실 유리창·창틀 청소 1시간', price:22000, sample:true },
-    { id:'sample-dosim',   area:'도심역 한양수자인', task:'선반 1개 설치',              price:25000, sample:true }
   ];
 
   var STEPS = ['수락', '이동 중', '도착', '완수', '확인'];
   var STORDER = { 'new':0, 'accepted':1, 'moving':2, 'arrived':3, 'done':4, 'confirmed':5, 'cancelled':5 };
+  /* 진행 순서 — 서버 상태를 기기 카드에 맞출 때 '앞으로만' 진행하는 데 씁니다. */
+  var ST_ORDER = ['new', 'accepted', 'moving', 'arrived', 'done', 'confirmed', 'cancelled'];
   var FLAGS = { 'new':'접수', 'accepted':'수락함', 'moving':'이동 중', 'arrived':'현장 도착', 'done':'고객 확인 대기', 'confirmed':'확인 완료', 'cancelled':'취소됨' };
 
   var curCat = null, curSub = null, curAns = {}, curDur = '30', customPrice = null, photos = [], photoUrls = [];
@@ -10753,6 +11059,82 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     return p;
   }
 
+  /* ================= 💳 결제 진행 — PG 연동 전 '계좌이체 + 담당자 확인' =================
+     · 고객: 입금자명을 적고 '입금 확인 요청' → 서버 pay_status='waiting'
+     · 담당자(대표자): 운영 탭에서 '결제 확인' → 'done' → 이때 반장 피드에 열립니다
+     · 돈이 확인되기 전에는 수락·도착·완수·정산이 모두 잠깁니다(서버 409). */
+  function srvPay(id, status, done){
+    var path = 'orders/' + encodeURIComponent(id) + '/pay';
+    function ok(res){ SRV.ok = true; paintServer(true); if(res.order) afterChange(res.order); if(done) done(true, res); }
+    srvPost(path, { status: status }).then(function(res){
+      if(res && res.ok){ ok(res); return; }
+      if(res && res.error && res.error.indexOf('찾을 수 없') >= 0){
+        var o = orderOf(id);
+        if(o){
+          srvPost('orders', orderPayload(id, o)).then(function(r2){
+            if(!(r2 && r2.ok)){ if(done) done(false, res); return; }
+            srvPost(path, { status: status }).then(function(r3){
+              if(r3 && r3.ok){ ok(r3); } else if(done) done(false, r3);
+            }, function(){ if(done) done(false, null); });
+          }, function(){ if(done) done(false, null); });
+          return;
+        }
+      }
+      if(done) done(false, res);
+    }, function(){ if(done) done(false, null); });
+  }
+
+  function startPayWaiting(id){
+    var o = orderOf(id);
+    if(!o) return;
+    var dep = readDepositor();
+    if(dep) setPay(id, { depositor: dep });
+    var st = payOf(id).status;
+    if(st === 'done'){ toast('이미 결제 확인이 끝난 주문이에요'); return; }
+    if(st === 'waiting'){ toast('이미 입금 확인을 요청했어요 · 담당자가 확인 중이에요'); return; }
+    setPay(id, { method: 'transfer', status: 'waiting' });
+    renderMyMissions(); renderFeed();
+    if(receiptId === id) renderReceiptById(id);
+    if(paySheetId === id){ applySheetPay(id); closeSheets(); paySheetId = null; }
+    toast('🏦 입금 확인 요청을 보냈어요 · 담당자 확인 뒤에 반장님께 전달됩니다');
+    srvPay(id, 'waiting', function(good){
+      if(good) return;
+      setPay(id, { status: 'none' });
+      renderMyMissions(); renderFeed();
+      if(receiptId === id) renderReceiptById(id);
+      if(paySheetId === id) applySheetPay(id);
+      toast('입금 확인 요청을 보내지 못했어요 · 잠시 후 다시 시도하거나 010-7932-5711 로 전화 주세요');
+    });
+  }
+
+  var paySheetId = null;
+  function applySheetPay(id){
+    var st = payOf(id).status;
+    var el = $('#payStateTxt'), go = $('#payGo'), guide = $('#payGuide');
+    if(el) el.textContent = st === 'done' ? '결제 확인 완료 · 반장님께 전달됨'
+      : (st === 'waiting' ? '입금 확인 중 · 담당자 확인 대기' : '결제 전 · 아직 반장님께 전달되지 않음');
+    if(go){
+      go.disabled = (st === 'done' || st === 'waiting');
+      go.textContent = st === 'done' ? '결제 확인 완료' : (st === 'waiting' ? '담당자 확인 중' : '입금 확인 요청');
+    }
+    if(guide) guide.hidden = (st !== 'none');
+    var dep = $('#payDep');
+    if(dep) dep.disabled = (st !== 'none');
+  }
+  function openPaySheet(id){
+    var o = orderOf(id);
+    if(!o){ toast('주문 정보를 찾지 못했어요 · 📋 미션 진행중에서 다시 열어 주세요'); return; }
+    paySheetId = id;
+    var t = $('#payTask');
+    if(t) t.textContent = String(o.task || '') + (o.slot ? ' · ' + o.slot : '');
+    var a = $('#payAmt');
+    if(a) a.textContent = won(netOf(o)) + '원';
+    var dep = $('#payDep');
+    if(dep) dep.value = payOf(id).depositor || '';
+    applySheetPay(id);
+    openSheet('paySheet');
+  }
+
   function payBadgeHTML(id){
     var p = payOf(id);
     if(p.status === 'done') return '<span class="m-pay done">💳 선결제 완료</span>';
@@ -10760,32 +11142,30 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     return '<span class="m-pay">결제 전</span>';
   }
 
-  function payBodyHTML(p, amt){
-    if(!p.method){
-      return '<p class="pay-empty">결제 수단을 고르면 다음 단계가 나와요.</p>';
+  function payBodyHTML(p, amt, o){
+    if(p.status === 'done'){
+      return '<div class="pay-done">✅ 결제 확인 완료 · ' + won(amt) + '원' +
+        '<span>담당자가 입금을 확인해 반장님께 주문이 전달됐어요.</span></div>';
     }
-    if(p.method === 'card'){
-      if(p.status === 'done'){
-        return '<div class="pay-done">✅ 테스트 결제 완료 · ' + won(amt) + '원' +
-          '<span>실제 결제는 PG 연동 후 이뤄집니다.</span></div>';
-      }
-      return '<p class="pay-note">PG 연동 예정 · 테스트 버튼을 누르면 결제 완료 상태로 바뀌어요.</p>' +
-        '<button type="button" class="pay-act" data-act="payCard">결제 링크 열기 (테스트)</button>';
+    if(p.status === 'waiting'){
+      return '<div class="pay-done wait">🏦 입금 확인 요청을 보냈어요' +
+        '<span>담당자가 확인하면 결제 완료로 바뀌고 반장님께 전달됩니다 · 보통 10분 이내</span></div>' +
+        '<a class="pay-act" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="' + AI_TEL_HREF + '">📞 확인이 늦으면 전화하기 (010-7932-5711)</a>';
     }
-    var waiting = (p.status === 'waiting');
+    /* PG 연동 전 — 카드 결제 버튼은 고객에게 보여 주지 않습니다. */
     return '<div class="acct">' +
-        '<div class="acct-row"><span>입금 계좌</span><b>입금 계좌 [추후 등록]</b></div>' +
+        '<div class="acct-row"><span>결제 방법</span><b>계좌이체 · 담당자 확인</b></div>' +
         '<div class="acct-row"><span>보낼 금액</span><b>' + won(amt) + '원</b></div>' +
+        '<div class="acct-row"><span>입금 계좌</span><b>담당자가 전화·문자로 안내</b></div>' +
       '</div>' +
       '<input class="acct-inp" id="depName" type="text" autocomplete="off" value="' + esc(p.depositor) + '" placeholder="입금자명을 적어 주세요" aria-label="입금자명">' +
+      '<p class="pay-note">입금자명·금액을 적어 보내면 담당자가 바로 확인할 수 있어요. <b>확인 전에는 반장님께 주문이 전달되지 않아요.</b></p>' +
       '<div class="pay-copy">' +
         '<button type="button" data-copy="name">입금자명 복사</button>' +
         '<button type="button" data-copy="amount">금액 복사</button>' +
       '</div>' +
-      '<p class="copy-tip">복사가 안 되면 위 값을 길게 눌러 선택해 주세요.</p>' +
-      (waiting
-        ? '<div class="pay-done wait">🏦 입금 확인 요청을 보냈어요<span>반장님이 입금을 확인하면 결제 완료로 바뀝니다.</span></div>'
-        : '<button type="button" class="pay-act" data-act="payTransfer">입금 확인 요청</button>');
+      '<button type="button" class="pay-act" data-act="payTransfer">입금 확인 요청</button>' +
+      '<a class="pay-act" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="' + AI_TEL_HREF + '">📞 전화로 계좌·금액 안내 받기 (010-7932-5711)</a>';
   }
 
   function payHTML(o){
@@ -10794,19 +11174,16 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var p = payOf(o.id);
     var amt = netOf(o);
     var state = p.status === 'done'
-      ? '<span class="pay-state done">💳 결제 완료</span>'
+      ? '<span class="pay-state done">💳 결제 확인 완료</span>'
       : p.status === 'waiting'
-        ? '<span class="pay-state wait">🏦 입금 확인 대기</span>'
-        : '<span class="pay-state">결제 방법을 골라 주세요</span>';
+        ? '<span class="pay-state wait">🏦 입금 확인 중</span>'
+        : '<span class="pay-state">결제 전 · 담당자 확인 대기</span>';
     return '<div class="pay" data-id="' + esc(o.id) + '">' +
       '<div class="pay-head"><span class="pay-step">결제</span>' + state + '</div>' +
       '<div class="pay-full"><span>전액 선결제</span><b>' + won(amt) + '원</b><small>주문 금액 전체</small></div>' +
       '<p class="pay-cancel">작업 시작 전 취소 <b>100% 전액 환불</b>(출발·도착 후 포함) · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
-      '<div class="pay-row meth">' +
-        '<button type="button" class="pay-meth' + (p.method === 'card' ? ' on' : '') + '" data-meth="card"><span>💳 카드 / 간편결제</span><em>PG 연동 예정</em></button>' +
-        '<button type="button" class="pay-meth' + (p.method === 'transfer' ? ' on' : '') + '" data-meth="transfer"><span>🏦 계좌이체</span><small>무통장 입금</small></button>' +
-      '</div>' +
-      '<div class="pay-body">' + payBodyHTML(p, amt) + '</div>' +
+      '<p class="pay-cancel">현재는 <b>계좌이체 + 담당자 확인</b>만 받아요. 카드·간편결제는 PG 연동 준비 중입니다.</p>' +
+      '<div class="pay-body">' + payBodyHTML(p, amt, o) + '</div>' +
       '</div>';
   }
 
@@ -10866,12 +11243,16 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   $('#receiptSlot').addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest || !receiptId) return;
+    var rcBtn = t.closest('[data-rcopy]');
+    if(rcBtn){ copyText(orderNo(receiptId)); return; }
+    var hb = t.closest('[data-holdretry]');
+    if(hb){ retryHold(hb.getAttribute('data-holdretry'), hb); return; }
     var host = t.closest('.pay');
     if(!host) return;
 
     var methBtn = t.closest('[data-meth]');
     if(methBtn){
-      setPay(receiptId, { method: methBtn.getAttribute('data-meth'), status: 'none' });
+      setPay(receiptId, { method: methBtn.getAttribute('data-meth') });
       renderReceiptById(receiptId);
       return;
     }
@@ -10879,15 +11260,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(actBtn){
       var act = actBtn.getAttribute('data-act');
       if(act === 'payCard'){
-        setPay(receiptId, { status: 'done' });
-        renderReceiptById(receiptId);
-        toast('테스트 결제 완료 · 📋 미션 진행중에서 진행 상황을 볼 수 있어요');
+        toast('카드 결제는 PG 연동 준비 중이에요 · 지금은 계좌이체로 도와드려요');
       } else if(act === 'payTransfer'){
-        var dep = readDepositor();
-        if(dep) setPay(receiptId, { depositor: dep });
-        setPay(receiptId, { status: 'waiting' });
-        renderReceiptById(receiptId);
-        toast('입금 확인 요청을 보냈어요 · 확인되면 결제 완료로 바뀝니다');
+        startPayWaiting(receiptId);
       }
       return;
     }
@@ -11888,23 +12263,107 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   /* ---------------- missions ---------------- */
   function statusOf(id){
-    var s = get('wb.status.' + id, 'new');
-    return STORDER.hasOwnProperty(s) ? s : 'new';
+    var s = get('wb.status.' + id, null);
+    if(s && STORDER.hasOwnProperty(s)) return s;
+    /* 다른 기기에서 만든 주문(서버 피드)은 서버 상태를 그대로 따릅니다. */
+    var row = srvRow(id);
+    if(row && SRV_TO_ST[row.status]) return SRV_TO_ST[row.status];
+    return 'new';
+  }
+
+  var SRV_IDX = null;
+  function srvIndex(){
+    if(SRV_IDX) return SRV_IDX;
+    var m = {};
+    SRvOrders().forEach(function(r){ if(r && r.id) m[r.id] = r; });
+    SRV_IDX = m;
+    return m;
+  }
+  function srvRow(id){
+    if(!id) return null;
+    var m = srvIndex();
+    return m.hasOwnProperty(id) ? m[id] : null;
+  }
+  function SRvOrders(){ return (SRV && SRV.orders) ? SRV.orders : []; }
+
+  /* 💳 이 주문이 '담당자 확인까지 끝난 결제'인지 — 반장 배차·진행의 전제 조건 */
+  function payStatusOf(id, m){
+    var p = payOf(id);
+    if(p.status === 'done') return 'done';
+    if(p.status === 'waiting') return 'waiting';
+    var row = srvRow(id);
+    if(row && row.pay_status) return row.pay_status;
+    return 'none';
+  }
+  function payDone(m){
+    var id = (m && m.id) || '';
+    if(!id) return false;
+    return payStatusOf(id, m) === 'done';
+  }
+
+  /* 접수번호 — 화면에 보이는 번호(WB-…). 내부 id는 그대로 두어 서버·폼과 맞춥니다. */
+  function orderNo(id){
+    var s = String(id || '').replace(/^o/i, '').replace(/[^0-9a-z]/gi, '').toUpperCase();
+    return s ? 'WB-' + s : 'WB-';
+  }
+
+  /* 서버(다른 기기) 주문 → 미션 카드 모양. 전화·상세 주소는 공개 피드에 없고,
+     수락 뒤 공유 보드에서만 열립니다. */
+  function srvMission(r){
+    return {
+      id: r.id,
+      area: r.area || '와부읍 인근',
+      task: r.title || '요청',
+      cat: r.category || '',
+      price: Number(r.price || 0),
+      coupon: Number(r.coupon || 0),
+      dur: r.duration || '',
+      slot: [r.date, r.time].filter(Boolean).join(' '),
+      dateKey: r.date || '',
+      time: r.time || '',
+      meetPoint: r.meet_point || '',
+      equipment: r.equipment || '',
+      equipmentNote: r.equipment_note || '',
+      boost: Number(r.boost_won || 0),
+      boostCount: Number(r.boost_count || 0),
+      extraMin: Number(r.extra_minutes || 0),
+      extraPrice: Number(r.extra_price || 0),
+      leader: r.leader || '',
+      payStatus: r.pay_status || 'none',
+      startedAt: r.started_at ? (Date.parse(String(r.started_at)) || 0) : 0,
+      ts: Date.parse(String(r.created_at || '')) || 0,
+      srv: true
+    };
   }
 
   function missionList(){
-    var out = [];
+    var out = [], seen = {};
     var ids = get('wb.orders', []);
     if(Array.isArray(ids)){
       ids.forEach(function(id){
         var o = get('wb.order.' + id, null);
-        if(o && o.task){ o.id = id; o.mine = true; out.push(o); }
+        if(!o || !o.task) return;
+        o.id = id; o.mine = true;
+        /* 💳 결제 확인 전 주문은 반장 피드에 올리지 않습니다(돈이 들어오기 전 수락·진행 금지). */
+        if(!payDone(o)) return;
+        out.push(o);
+        seen[id] = 1;
       });
     }
     SEED.forEach(function(m){
       var c = {};
       for(var k in m){ c[k] = m[k]; }
       out.push(c);
+      seen[c.id] = 1;
+    });
+    /* 📡 다른 폰에서 접수한 주문 — 서버 피드(결제 확인 완료·모집 중)를 그대로 읽습니다. */
+    SRvOrders().forEach(function(r){
+      if(!r || !r.id || seen[r.id]) return;
+      if(r.pay_status !== 'done') return;
+      var st = SRV_TO_ST[r.status] || 'new';
+      if(st === 'cancelled') return;
+      out.push(srvMission(r));
+      seen[r.id] = 1;
     });
     return out;
   }
@@ -12121,6 +12580,12 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   function stepMission(id, act){
     var cur = statusOf(id);
     var now = Date.now();
+    /* 💳 결제 확인 전에는 수락·출발·도착·완수를 막습니다(서버도 같은 기준으로 409). */
+    if((act === 'accept' || act === 'start' || act === 'arrive' || act === 'finish') && !payDone({ id: id })){
+      toast('아직 결제 확인 전인 주문이에요 · 고객이 결제(입금)를 마치고 담당자가 확인하면 반장님께 전달돼요');
+      renderFeed();
+      return;
+    }
     if(act === 'accept' && cur === 'new'){
       setOrderField(id, { acceptedAt: now });
       set('wb.status.' + id, 'accepted');
@@ -12326,28 +12791,167 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     renderFeed();
     paintRefer();
     updateCta();
-    toast('샘플 미션 2건으로 초기화했어요');
+    toast('기기 저장을 비웠어요 · 서버 접수 내역은 그대로 있어요');
   });
+
+  /* ================= 🚫 금지·위험 작업 차단 (P-01) =================
+     사업 원칙(법적 안전)에 따라 아래 일은 검색·기타 입력·상세 메모 어디에 적어도
+     접수를 잠그고, 전화 상담 또는 마스터 반장(전문 업체)으로 안내합니다.
+     · 어린이·어르신은 경고문을 읽지 않으므로 '누를 수 없게' 막는 것이 기준입니다. */
+  var GUARD_RULES = [
+    { k: '의료·투약',
+      t: '주사·수액·약·처방 같은 의료 행위는 자격이 필요해요',
+      d: '약 타기·투약·주사는 반장님이 대신할 수 없어요. 병원·약국에 문의하시거나 보호자·간호사에게 부탁해 주세요.',
+      keys: ['주사', '수액', '링거', '투약', '투여', '처방해', '약지어', '약을지어', '약좀', '약대신타', '대신타서', '대신타드', '약타서', '알약', '혈압약', '당뇨약', '인슐린', '진통제', '항생제'] },
+    { k: '차량 탑승·이송',
+      t: '차로 태워 드리거나 대리운전하는 일은 할 수 없어요',
+      d: '반장님은 운전·차량 이송을 하지 않아요. 택시·병원 이송 서비스나 가족에게 부탁해 주세요.',
+      keys: ['태워', '차로모', '차량이송', '대리운전', '운전해', '택시불러', '카풀', '승용차로'] },
+    { k: '고소·외벽 작업',
+      t: '사다리·외벽·지붕 같은 고소 작업은 맡을 수 없어요',
+      d: '추락 위험이 큰 작업이에요. 외벽·지붕·바깥창은 전문 업체에 맡겨 주세요.',
+      keys: ['사다리', '외벽', '고소작업', '지붕', '옥상', '외창', '창밖', '베란다밖', '2층창'] },
+    { k: '전기·가스 설비',
+      t: '전기배선·가스 설비 공사는 자격이 필요해요',
+      d: '콘센트·차단기·가스레인지 설치는 마스터 반장(정식 업체) 또는 전문 기사에게 맡겨 주세요.',
+      keys: ['배선', '콘센트', '차단기', '분전반', '전기공사', '누전', '가스레인지', '가스공사', '가스배관', '가스관', '보일러배관', '전기배선'] },
+    { k: '송금·금융 대행',
+      t: '송금·계좌이체·비밀번호 대행은 절대 안 돼요',
+      d: '돈을 보내거나 비밀번호·인증번호를 알려 주는 일은 사기·횡령 위험이 있어 받지 않아요. 직접 하시고 어려우면 은행·가족에게 도움을 청해 주세요.',
+      keys: ['송금', '계좌이체', '이체해', '돈보내', '비밀번호', '비번', '인증번호', '카드번호', 'otp', '공인인증서', '현금인출'] },
+    { k: '20kg 초과 운반',
+      t: '20kg이 넘는 짐은 혼자 옮길 수 없어요',
+      d: '무거운 짐·가구·냉장고는 2인 작업 또는 이사·운반 전문 업체에 맡겨 주세요.',
+      keys: ['20kg', '25kg', '30kg', '40kg', '50kg', '무거운짐', '무거운가구', '냉장고옮', '장롱옮', '피아노옮'] },
+    { k: '자택 조리 배달',
+      t: '집에서 만든 음식을 배달하는 일은 할 수 없어요',
+      d: '식품위생법상 조리·판매는 허가가 필요해요. 반찬은 고객님 댁 주방에서 함께 만드는 방식만 가능합니다.',
+      keys: ['집에서만든', '조리해서배달', '만들어서배달', '직접조리배달', '손수만든배달', '반찬배달', '김치배달'] }
+  ];
+
+  function guardCheck(text){
+    var raw = String(text == null ? '' : text);
+    var n = aiNorm(raw);
+    if(!n) return null;
+    for(var i = 0; i < GUARD_RULES.length; i++){
+      var r = GUARD_RULES[i];
+      for(var j = 0; j < r.keys.length; j++){
+        var k = aiNorm(r.keys[j]);
+        if(k && n.indexOf(k) >= 0) return r;
+      }
+    }
+    /* '30kg 짐'처럼 숫자+단위로 적힌 경우 — 20kg 이상은 막습니다. */
+    var m = raw.match(/(\d{1,3})\s*(kg|킬로|키로)/i);
+    if(m && Number(m[1]) >= 20) return GUARD_RULES[5];
+    return null;
+  }
+
+  function guardHTML(r){
+    return '<span class="guard-k">🚫 반장님이 할 수 없는 일</span>' +
+      '<b class="guard-t">' + esc(r.t) + '</b>' +
+      '<span class="guard-d">' + esc(r.d) + '</span>' +
+      '<div class="guard-btns">' +
+        '<a class="guard-btn solid" href="' + AI_TEL_HREF + '">📞 전화로 상담</a>' +
+        (r.k === '전기·가스 설비'
+          ? '<button type="button" class="guard-btn master" data-guardmaster="1">🏆 마스터 반장 찾기</button>' : '') +
+        '<button type="button" class="guard-btn" data-guardreset="1">다른 일 맡기기</button>' +
+      '</div>';
+  }
+
+  function showGuardWarn(r){
+    var box = $('#guardWarn');
+    if(!box) return;
+    if(!r){ box.hidden = true; box.innerHTML = ''; box.removeAttribute('data-kind'); return; }
+    if(box.getAttribute('data-kind') === r.k) return;
+    box.hidden = false;
+    box.setAttribute('data-kind', r.k);
+    box.innerHTML = guardHTML(r);
+    var mb = box.querySelector('[data-guardmaster]');
+    if(mb) mb.addEventListener('click', function(){ clearGuardWarn(); aiOpenMaster('공구·설비'); });
+    var rb = box.querySelector('[data-guardreset]');
+    if(rb) rb.addEventListener('click', function(){
+      setEtcTask('');
+      var mm = $('#memo'); if(mm) mm.value = '';
+      var dd = $('#detail'); if(dd) dd.value = '';
+      clearGuardWarn();
+      submitLock(false);
+      toast('다른 일을 적어 주세요 · 못 하는 일은 반장님이 아니라 전문가에게 연결해 드려요');
+    });
+  }
+  function clearGuardWarn(){ showGuardWarn(null); }
+
+  /* 접수 버튼 잠금 — 금지 작업이 감지되면 누를 수 없게 합니다. */
+  var SUBMIT_TXT = '반장님 부르기';
+  function submitLock(off){
+    var b = $('#submit');
+    if(!b) return;
+    b.disabled = !!off;
+    b.textContent = off ? '🚫 이 일은 반장님이 맡을 수 없어요' : SUBMIT_TXT;
+  }
+
+  /* 검색·기타 입력·상세 메모 세 곳을 같은 기준으로 검사합니다. */
+  function guardWatch(text){
+    var r = guardCheck(text);
+    showGuardWarn(r);
+    submitLock(!!r);
+    return r;
+  }
+
+  /* 사후 문제(파손·환불·클레임·A/S·불만)는 새 주문이 아니라 ‘사후 안심 센터’로 보냅니다. */
+  var CLAIM_KEYS = ['파손', '깨져', '깨졌', '망가', '환불', '클레임', '불만', '배상', '분쟁', '노쇼', '안왔', '안와', 'a/s', 'as문의'];
+  function isClaimQuery(text){
+    var low = String(text == null ? '' : text).toLowerCase();
+    var n = aiNorm(low);
+    for(var i = 0; i < CLAIM_KEYS.length; i++){
+      var k = CLAIM_KEYS[i];
+      if(k.indexOf('/') >= 0 || /[a-z\/]/.test(k)){
+        if(low.indexOf(k) >= 0) return true;
+        continue;
+      }
+      if(n.indexOf(aiNorm(k)) >= 0) return true;
+    }
+    return false;
+  }
+
+  /* 📞 연락처 검증 — 한국 전화번호 9~11자리(010·02·070 등 허용). */
+  function phoneOk(v){
+    var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    if(d.length === 12 && d.slice(0, 2) === '82') d = '0' + d.slice(2);
+    if(d.length < 9 || d.length > 11) return false;
+    if(d.charAt(0) !== '0') return false;
+    return true;
+  }
+  function phoneErr(on){
+    var e = $('#phoneErr'), i = $('#phone'), f = $('#phoneField');
+    if(e) e.hidden = !on;
+    if(i){ i.setAttribute('aria-invalid', on ? 'true' : 'false'); i.classList.toggle('bad', !!on); }
+    if(f) f.classList.toggle('bad', !!on);
+  }
 
   /* ---------------- submit ---------------- */
   function receiptHTML(o){
-    return '<div class="receipt">' +
+    var p = payOf(o.id);
+    return '<div class="receipt" data-rid="' + esc(o.id) + '">' +
       '<div class="r-top">' +
-        '<span class="r-badge">접수 완료</span>' +
+        '<span class="r-badge">' + (p.status === 'done' ? '접수 · 결제 확인' : '접수 완료') + '</span>' +
         '<span class="r-time">방금</span>' +
       '</div>' +
+      '<div class="rc-no"><span>접수번호</span><b>' + esc(orderNo(o.id)) + '</b>' +
+        '<button type="button" data-rcopy>복사</button></div>' +
       '<div class="r-body"><b>' + esc(o.area) + '</b> · ' + esc(o.task) + '<br>' +
         '<span>📅 ' + esc(o.slot) + (o.dur ? ' · ' + esc(o.dur) : '') + (o.photos ? ' · 사진 ' + o.photos + '장' : '') + '</span>' +
-        (o.addr ? '<br><span>📍 ' + esc(o.addr) + (o.meetLabel ? ' · 🤝 ' + esc(o.meetLabel) : '') +
+        (o.addr ? '<span><br>📍 ' + esc(o.addr) + (o.meetLabel ? ' · 🤝 ' + esc(o.meetLabel) : '') +
           (o.meetNote ? ' · ' + esc(o.meetNote) : '') + '</span>' : '') +
         (o.pref && o.pref !== 'any' ? '<br><span>🙋 희망 반장: ' + esc(prefLabel(o.pref)) + '</span>' : '') +
         (o.recur === 'weekly' ? '<br><span>🔄 매주 정기 희망' + (o.recurDays ? ' · 매주 ' + esc(o.recurDays) : '') + ' · 결제는 매회 시작 전 1회씩</span>' : '') +
         (o.equipment ? '<br><span>🧰 준비물: ' + esc(o.equipment) + (o.equipmentNote ? ' · ' + esc(o.equipmentNote) : '') + '</span>' : '') +
+        (o.phone ? '<br><span>☎ ' + esc(fmtPhone(o.phone)) + '</span>' : '') +
         '</div>' +
       (Number(o.coupon || 0) > 0
         ? '<div class="r-coupon">🎟 추천 쿠폰 −' + won(o.coupon) + '원 · 추천인 ' + esc(o.referrer || '지인') + ' (15,000원 이상)</div>'
         : '') +
       payHTML(o) +
+      '<p class="pick-hint">결제(입금) 확인 전에는 반장님께 주문이 전달되지 않아요. 영수증·정산 내역은 📋 미션 진행중 카드의 <b>🧾 영수증</b>에서 언제든 볼 수 있어요.</p>' +
       '<button type="button" class="r-my" data-go="my">📋 미션 진행중에서 진행 상황 보기 →</button>' +
       '<button type="button" id="goLeader">미션 도전하기에서 확인하기 →</button>' +
       '</div>';
@@ -12397,10 +13001,19 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       if(hitRows.length){
         ADDR.lat = hitRows[0].lat; ADDR.lng = hitRows[0].lng;
         selZone = hitRows[0].zone || zoneNear(hitRows[0].lat, hitRows[0].lng);
+        paintZone();
       }
     }
+    /* 📍 주소·동네는 필수 — '와부읍 인근'으로 슬쩍 통과시키지 않습니다(P-07).
+       주소가 6개 권역과 맞지 않으면 동네 칩이나 지도 핀으로 직접 정해야 접수됩니다. */
+    if(!selZone && typeof ADDR.lat !== 'number'){
+      toast('주소를 찾지 못했어요 · 동네를 직접 고르거나 🗺️ 지도에서 위치를 찍어 주세요');
+      var zf = $('#zoneFold');
+      if(zf) zf.open = true;
+      try{ $('#zoneField').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      return;
+    }
     area = areaText() || area;
-    if(!area) area = '와부읍 인근';
     if(recurrence === 'weekly' && !recurDays.length){
       toast('🔄 매주 정기 희망 · 희망 요일을 1~2개 골라 주세요');
       try{ $('#recWeek').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
@@ -12414,6 +13027,29 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(!$('#agree').checked){
       toast('안전 안내에 동의해야 접수할 수 있어요');
       try{ $('#agreeRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      return;
+    }
+    /* 📞 연락처는 필수입니다 — 반장님이 전화할 수 없는 주문은 받지 않아요(P-08). */
+    if(!phoneOk($('#phone').value)){
+      phoneErr(true);
+      toast('연락처(전화번호)를 정확히 적어 주세요 · 예: 010-1234-5678');
+      try{ $('#phoneField').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      var pe = $('#phone');
+      if(pe && pe.focus) pe.focus();
+      return;
+    }
+    phoneErr(false);
+    /* 🚫 금지·위험 작업 — 접수 직전 마지막 잠금(P-01) */
+    var gNow = guardCheck([
+      etcTask, curSubCustom, quickTitle,
+      ($('#memo') ? String($('#memo').value || '') : ''),
+      ($('#detail') ? String($('#detail').value || '') : ''),
+      ($('#eqMemo') ? String($('#eqMemo').value || '') : '')
+    ].join(' '));
+    if(gNow){
+      guardWatch([etcTask, curSubCustom, quickTitle, $('#memo').value, $('#detail').value].join(' '));
+      toast('이 일은 반장님이 도와드릴 수 없어요 · 안내를 확인해 주세요');
+      try{ $('#guardWarn').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
     var detail = ($('#detail').value || '').trim();
@@ -12487,16 +13123,33 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(!Array.isArray(ids)) ids = [];
     ids.unshift(id);
     set('wb.orders', ids);
-    postOrder(id, order);
 
-    renderFeed();
-    renderReceipt(order);
-
-    toast(isMicro
-      ? '⚡ 10분 미만 초간단 6,000원 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
-      : (isEtc
-        ? '✏️ 직접 요청 미션 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
-        : '반장님께 미션이 도착했어요!' + (cou ? ' (추천 쿠폰 ' + won(cou) + '원 적용)' : '') + ' 결제 후 📋 미션 진행중에서 확인하세요'));
+    /* 📮 전송 결과를 기다린 뒤에만 ‘접수’ 화면을 보여 줍니다.
+       오프라인이거나 서버에 닿지 않으면 ‘접수 완료’를 띄우지 않고 ‘접수 보류’로 안내합니다(P-37). */
+    var online = !(typeof navigator !== 'undefined' && navigator.onLine === false);
+    var sBtn = $('#submit');
+    if(sBtn){ sBtn.disabled = true; sBtn.textContent = '접수 중…'; }
+    function afterSubmit(good){
+      if(sBtn){ sBtn.disabled = false; sBtn.textContent = '반장님 부르기'; }
+      if(good){
+        setOrderField(id, { hold: false });
+        renderReceipt(order);
+        renderFeed();
+        toast(isMicro
+          ? '⚡ 10분 미만 초간단 6,000원 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
+          : (isEtc
+            ? '✏️ 직접 요청 미션 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
+            : '접수 완료 · ' + orderNo(id) + ' · 결제(입금) 확인 뒤에 반장님께 전달돼요' +
+              (cou ? ' (추천 쿠폰 ' + won(cou) + '원 적용)' : '')));
+        return;
+      }
+      holdOrder(id);
+      renderFeed();
+      renderMyMissions();
+      toast('⚠️ 접수 보류 · 서버에 닿지 않았어요 · 전화 010-7932-5711 로 확정해 주세요');
+    }
+    if(!online){ afterSubmit(false); }
+    else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
 
     /* 폼 초기화 */
     curCat = null; curSub = null; curAns = {}; curDur = '30'; customPrice = null;
@@ -12526,6 +13179,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     paintRefer();
     renderMyMissions();
     updateCta();
+    clearGuardWarn();
+    submitLock(false);
+    phoneErr(false);
     /* 접수가 끝나면 신청 화면은 깔끔하게 접고, 바로 위 영수증을 보게 합니다. */
     if(!isWide()) closeReq();
 
@@ -12785,7 +13441,8 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(btn) btn.textContent = who ? '추천인 변경' : '추천인 입력';
   }
 
-  var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'cancelSheet'];
+  var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'cancelSheet',
+    'safeSheet', 'receiptSheet', 'paySheet'];
   function openSheet(id){
     SHEETS.forEach(function(k){
       var el = document.getElementById(k);
@@ -12881,6 +13538,161 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   (function bindCancelSheet(){
     var go = $('#cnlGo');
     if(go) go.addEventListener('click', doCancel);
+  })();
+
+  /* 💳 결제 시트 — 입금자명 + 입금 확인 요청 */
+  (function bindPaySheet(){
+    var go = $('#payGo');
+    if(go) go.addEventListener('click', function(){
+      if(!paySheetId) return;
+      startPayWaiting(paySheetId);
+    });
+    var dep = $('#payDep');
+    if(dep) dep.addEventListener('change', function(){
+      if(paySheetId && String(dep.value || '').trim()) setPay(paySheetId, { depositor: String(dep.value).trim() });
+    });
+    $$('#paySheet [data-close]').forEach(function(el){
+      el.addEventListener('click', function(){ paySheetId = null; });
+    });
+  })();
+
+  /* 🚫 금지 작업 실시간 감시 — 기타·직접 요청 작업 내용 / 상세 메모 / 세부 작업 3곳
+     (설문·기타 화면은 다시 그려지므로 문서 단위로 받습니다) */
+  (function bindGuardWatch(){
+    var WATCH = ['etcTask', 'memo', 'detail', 'subCustom'];
+    function readAll(){
+      var et = $('#etcTask'), sc = $('#subCustom');
+      return [(et ? String(et.value || '') : etcTask),
+        (sc ? String(sc.value || '') : curSubCustom), quickTitle,
+        ($('#memo') ? String($('#memo').value || '') : ''),
+        ($('#detail') ? String($('#detail').value || '') : '')].join(' ');
+    }
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t || !t.id) return;
+      if(WATCH.indexOf(t.id) >= 0){ guardWatch(readAll()); return; }
+      if(t.id === 'phone'){
+        var d = String(t.value || '').replace(/[^0-9]/g, '');
+        if(d.length >= 9 && phoneOk(t.value)) phoneErr(false);
+      }
+    }, true);
+    document.addEventListener('change', function(e){
+      var t = e.target;
+      if(t && t.id === 'phone' && String(t.value || '').trim() && !phoneOk(t.value)) phoneErr(true);
+    }, true);
+  })();
+
+  /* ---------------- 🛡️ 사후 안심 센터 (환불·파손·지연·노쇼·상담) ---------------- */
+  var claimId = null, claimKind = '', claimBusy = false;
+  var CLAIM_LABEL = { refund: '환불 요청', damage: '파손·배상 신고', delay: '지연·노쇼 신고', call: '전화 상담' };
+
+  function openSafeSheet(id){
+    claimId = id || '';
+    claimKind = '';
+    var o = claimId ? orderOf(claimId) : null;
+    var now = $('#safeNow');
+    if(now){
+      now.textContent = o
+        ? ('📄 ' + orderNo(o.id) + ' · ' + String(o.task || '').slice(0, 40) +
+           ' · ' + (MY_NB_FLAGS[statusOf(o.id)] || '접수'))
+        : '📄 미션을 고르지 않았어요 · 접수번호를 몰라도 신고할 수 있어요 (전화·카톡이 빠릅니다)';
+    }
+    $$('#safeSheet [data-claimkind]').forEach(function(b){
+      b.classList.toggle('act', true);
+      b.setAttribute('aria-pressed', 'false');
+    });
+    var ta = $('#safeText');
+    if(ta) ta.value = '';
+    var go = $('#safeGo');
+    if(go){ go.disabled = false; go.textContent = '신고 접수하기'; }
+    openSheet('safeSheet');
+  }
+
+  function submitClaim(){
+    if(claimBusy) return;
+    var kind = claimKind || 'refund';
+    var ta = $('#safeText');
+    var text = ta ? String(ta.value || '').trim().slice(0, 300) : '';
+    if(!text){ toast('어떤 일이 있었는지 한 줄로 적어 주세요 · 급하면 010-7932-5711 로 전화 주세요'); if(ta && ta.focus) ta.focus(); return; }
+    var go = $('#safeGo');
+    claimBusy = true;
+    if(go){ go.disabled = true; go.textContent = '접수 중…'; }
+    srvPost('claims', { order_id: claimId || '', kind: kind, text: text }).then(function(res){
+      claimBusy = false;
+      if(res && res.ok){
+        SRV.ok = true; paintServer(true);
+        var no = res.claim_no || orderNo((res.claim || {}).id || '');
+        closeSheets();
+        toast('🛡️ ' + CLAIM_LABEL[kind] + ' 접수 · ' + no + ' · 오늘 안에 연락드려요');
+        renderSafetyNote(no);
+        return;
+      }
+      if(go){ go.disabled = false; go.textContent = '신고 접수하기'; }
+      toast((res && res.error) || '신고를 접수하지 못했어요 · 전화 010-7932-5711 로 알려 주세요');
+    }, function(){
+      claimBusy = false;
+      if(go){ go.disabled = false; go.textContent = '신고 접수하기'; }
+      toast('서버에 연결하지 못했어요 · 전화 010-7932-5711 로 알려 주시면 바로 접수해 드려요');
+    });
+  }
+
+  function renderSafetyNote(no){
+    var box = $('#safeLast');
+    if(box){ box.hidden = false; box.textContent = '🛡️ 마지막 신고 접수번호 ' + no + ' · 오늘 안에 연락드려요'; }
+  }
+
+  (function bindSafeSheet(){
+    $$('#safeSheet [data-claimkind]').forEach(function(b){
+      b.addEventListener('click', function(){
+        claimKind = b.getAttribute('data-claimkind') || 'refund';
+        $$('#safeSheet [data-claimkind]').forEach(function(x){
+          var on = (x === b);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          x.style.outline = on ? '3px solid rgba(176,64,48,.5)' : '';
+        });
+        var ta = $('#safeText');
+        if(ta && ta.focus) ta.focus();
+      });
+    });
+    var go = $('#safeGo');
+    if(go) go.addEventListener('click', submitClaim);
+  })();
+
+  /* ---------------- 🧾 고객 영수증 · 정산 내역 ---------------- */
+  var rcId = null;
+  function openReceiptSheet(id){
+    var o = orderOf(id);
+    if(!o){ toast('주문 정보를 찾지 못했어요'); return; }
+    rcId = id;
+    var st = statusOf(id);
+    var p = payOf(id);
+    var set = settleOf(o);
+    var t = $('#rcTask');
+    if(t) t.textContent = String(o.task || '') + (o.slot ? ' · ' + o.slot : '');
+    var no = $('#rcNo');
+    if(no) no.textContent = orderNo(id);
+    var paid = paidOf(o);
+    var rows = [
+      ['분야', o.cat || '—'],
+      ['진행 상태', MY_NB_FLAGS[st] || '접수'],
+      ['결제 금액', won(set.net) + '원' + (set.coupon ? ' (쿠폰 −' + won(set.coupon) + '원)' : '')],
+      ['결제 상태', p.status === 'done' ? '결제 확인 완료' : (p.status === 'waiting' ? '입금 확인 중' : '결제 전')],
+      ['결제 방법', '계좌이체 · 담당자 확인'],
+      ['취소·환불', st === 'cancelled'
+        ? (won(o.cancelAmount || 0) + '원 환불 예정 (' + (o.cancelRate || 0) + '%)')
+        : '작업 시작 전 100% 환불 · 착수 후 30분 단위 공제'],
+      ['정산 기준', '반장 정산은 확인 완료 즉시 처리 · 고객 부담 없음'],
+      ['결제 금액 합계', won(paid) + '원']
+    ];
+    var box = $('#rcRows');
+    if(box) box.innerHTML = rows.map(function(r){
+      return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+    }).join('');
+    openSheet('receiptSheet');
+  }
+  (function bindReceiptSheet(){
+    var cp = $('#rcCopy');
+    if(cp) cp.addEventListener('click', function(){ if(rcId) copyText(orderNo(rcId)); });
   })();
 
   function paintReward(){
@@ -13741,6 +14553,23 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var go = $('#cnlGo');
     cnlBusy = true;
     if(go){ go.disabled = true; go.textContent = '취소 처리 중…'; }
+    /* 🌐 공개 웹(백엔드 없음) — 서버 요청 대신 기기 상태를 정리하고
+       ‘운영자 취소 접수(전화·카톡)’로 안내합니다(P-35). */
+    if(window.WBW && window.WBW.requestCancel){
+      window.WBW.requestCancel(id, o, function(){
+        var rate = rule.rate, amt = refundOf(o, rule.rate);
+        set('wb.status.' + id, 'cancelled');
+        setOrderField(id, {
+          cancelAt: Date.now(), cancelRate: rate, cancelAmount: amt,
+          cancelReason: reason + (memo ? ' · ' + memo : '')
+        });
+        cnlBusy = false; cnlId = null;
+        closeSheets();
+        renderFeed();
+        renderMyMissions();
+      });
+      return;
+    }
     function unlock(){ cnlBusy = false; if(go){ go.disabled = false; go.textContent = '취소 확정하기'; } }
     function fail(msg, sync){
       unlock();
@@ -14038,6 +14867,29 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   /* 내 주문 카드 — 기본은 요약(제목 · 금액 · 상태 · 핵심 버튼 1개)만 보이고,
      '상세 보기 ▾'를 눌러야 준비물 · 정기 요일 · 타이머 · 후기 · 취소/금액 올리기가 펼쳐집니다. */
+  /* 진행 안심 바 — 접수 → 배정 → 이동 → 도착 → 완료 (지금 단계 강조) */
+  function safeBarHTML(o, st){
+    if(st === 'cancelled') return '';
+    var steps = ['접수', '배정', '이동', '도착', '완료'];
+    var idx = { 'new': 0, 'accepted': 1, 'moving': 2, 'arrived': 3, 'done': 4, 'confirmed': 4 }[st];
+    if(idx == null) idx = 0;
+    var h = '<div class="safe-bar" role="img" aria-label="진행 단계: ' + steps.slice(0, idx + 1).join(', ') + '">' + steps.map(function(s, i){
+      return '<span class="sb-st' + (i <= idx ? ' on' : '') + '"><i></i>' + s + '</span>';
+    }).join('') + '</div>';
+    var note = '';
+    if(st === 'new'){
+      var wait = Math.max(0, Math.round((Date.now() - Number(o.ts || 0)) / 60000));
+      note = (payStatusOf(o.id) !== 'done')
+        ? '결제(입금) 확인 뒤에 반장님께 전달돼요 · 보통 10분 이내 확인'
+        : ('보통 10~30분 안에 배정돼요' + (wait > 0 ? ' · ' + wait + '분 지났어요' : ''));
+    } else if(st === 'accepted') note = '반장님이 수락했어요 · 출발하면 도착 예정 시간이 표시돼요';
+    else if(st === 'moving') note = '반장님이 이동 중이에요' + (o.eta ? ' · 약 ' + o.eta + '분' : '');
+    else if(st === 'arrived') note = '반장님이 도착했어요 · 작업 전에 확인해 주세요';
+    else if(st === 'done') note = '작업이 끝났어요 · 확인하고 후기를 남겨 주세요';
+    else if(st === 'confirmed') note = '확인 완료 · 영수증은 🧾 영수증에서 언제든 볼 수 있어요';
+    return h + (note ? '<p class="safe-note' + (st === 'new' && payStatusOf(o.id) !== 'done' ? ' warn' : '') + '">' + note + '</p>' : '');
+  }
+
   function custCardHTML(o){
     var st = statusOf(o.id);
     var set = settleOf(o);
@@ -14054,17 +14906,19 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var open = myOpen.hasOwnProperty(o.id) ? !!myOpen[o.id] : boardOn;
 
     /* ---- 요약: 배지 · 제목 · 배정 반장 능력치 ---- */
+    var flagTxt = (o.hold && st === 'new') ? '접수 보류' : (MY_NB_FLAGS[st] || FLAGS[st] || '접수');
     var head = '<div class="mym-top"><span class="mym-mine">내 요청</span><span class="mym-area">' + esc(o.area || '와부읍') + '</span>' +
       manner +
-      '<span class="mym-flag' + flagCls + '">' + (MY_NB_FLAGS[st] || FLAGS[st] || '접수') + '</span></div>' +
+      '<span class="mym-flag' + flagCls + '">' + flagTxt + '</span></div>' +
       '<h3 class="mym-title">' + esc(o.task) + '</h3>' +
       leaderStatHTML(o.leader) +
-      (o.pref && o.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(o.pref)) + '</div>' : '');
+      (o.pref && o.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(o.pref)) + '</div>' : '') +
+      safeBarHTML(o, st);
 
     /* ---- 핵심 버튼 1개 + 상세 보기 ---- */
     var primary = '';
     if(st === 'new'){
-      primary = '<button type="button" class="mym-main" data-myboost="' + esc(o.id) + '">⏩ 금액 올리기</button>';
+      primary = payDone(o) ? '<button type="button" class="mym-main" data-myboost="' + esc(o.id) + '">⏩ 금액 올리기</button>' : '';
     } else if(st === 'done'){
       primary = '<button type="button" class="mym-main" data-myreview="' + esc(o.id) + '">⭐ 후기 쓰기</button>';
     } else if(st !== 'confirmed' && st !== 'cancelled'){
@@ -14084,8 +14938,29 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       '<span class="mym-acts">' + primary + toggle + '</span>' +
       '</div>';
 
+    /* 💳 결제 전 고정 안내 + 결제 버튼(P-17) — 접혀 있어도 항상 보입니다. */
+    var paySt = payStatusOf(o.id);
+    var payBar = '';
+    if(st !== 'cancelled' && paySt !== 'done'){
+      payBar = '<div class="my-paybar">' +
+        '<div><b>' + (paySt === 'waiting' ? '🏦 입금 확인 중 · 담당자 확인 대기' : '💳 결제 전 · 아직 반장님께 전달되지 않았어요') + '</b><br>' +
+          '<span>' + (paySt === 'waiting'
+            ? '담당자가 입금을 확인하면 반장님께 전달돼요 (보통 10분 이내)'
+            : '계좌이체로 결제하고 입금 확인을 요청해 주세요 · 확인 뒤에 배정됩니다') + '</span></div>' +
+        '<button type="button" class="pn-btn" data-paygo="' + esc(o.id) + '">' +
+          (paySt === 'waiting' ? '확인 중' : '💳 ' + won(set.net) + '원 결제') + '</button>' +
+        '</div>';
+    }
+
+    /* 🛡️ 사후 안심 센터 · 🧾 영수증 · 📞 전화 — 모든 상태에서 늘 같은 자리에 */
+    var tools = '<div class="mym-tools">' +
+      '<button type="button" data-safeopen="' + esc(o.id) + '">🛡️ 사후 안심 센터</button>' +
+      '<button type="button" data-rcopen="' + esc(o.id) + '">🧾 영수증</button>' +
+      '<a href="tel:01079325711">📞 전화</a></div>';
+
     /* ---- 상세: 접혀 있을 때는 그리지 않고, 펼칠 때 아래에서 채웁니다 ---- */
     var bits = [];
+    bits.push('📄 ' + orderNo(o.id));
     if(o.slot) bits.push('📅 ' + esc(o.slot));
     if(o.dur) bits.push('⏱ ' + esc(o.dur) + (extOfOrder(o).min ? ' <b>(' + extLabelOf(extOfOrder(o).min) + ' 연장)</b>' : ''));
     if(o.survey) bits.push(esc(o.survey));
@@ -14101,7 +14976,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
     if(st === 'cancelled'){
       return '<div class="mymcard cnl-card' + (open ? ' open' : '') + '" data-mid="' + esc(o.id) + '">' + head +
-        summary +
+        summary + tools +
         '<div class="mym-more" data-mymmore="' + esc(o.id) + '"' + (open ? '' : ' hidden') + '>' + detail + cancelDoneHTML(o) + '</div>' +
         '</div>';
     }
@@ -14149,7 +15024,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       body = detail + shareBoardHTML(o) + custTimeline(o) + workBlockHTML(o) + move + pay + boost + ext + tail + cnl;
     }
     return '<div class="mymcard' + (live ? ' live' : '') + hotCls + (open ? ' open' : '') + '" data-mid="' + esc(o.id) + '">' +
-      head + summary +
+      head + summary + payBar + tools +
       '<div class="mym-more" data-mymmore="' + esc(o.id) + '"' + (open ? '' : ' hidden') + '>' +
         body +
       '</div>' +
@@ -14285,10 +15160,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     act.forEach(function(o){
       if(myNbState(statusOf(o.id)) === 'open') counts.open++; else counts.run++;
     });
-    NB_DEMO.forEach(function(m){
-      if(!demoChipMatch(m)) return;
-      if(m.st === 'open') counts.open++; else counts.run++;
-    });
+    /* 예시 카드는 건수에 세지 않습니다(P-23) — 실제 내 요청만 셈합니다. */
     counts.all = counts.open + counts.run;
 
     var myRows = [], demoRows = [];
@@ -14316,7 +15188,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var HEAD_TXT = { all:'진행 중인 미션', open:'모집 중인 미션', run:'진행 중인 미션', mine:'내 요청' };
     var h = '<div class="mm-top"><button type="button" class="my-go ghost" data-go="customer">＋ 새 미션 주기</button></div>';
     h += '<div class="sec-head"><span class="sec-no">01</span><h3>' + HEAD_TXT[mmFilter] +
-      '<em class="my-cnt">' + (myRows.length + demoRows.length) + '건</em></h3></div>';
+      '<em class="my-cnt">' + myRows.length + '건</em></h3></div>';
 
     h += '<div class="mm-lead">' +
       '<span class="mm-lead-t">🔎 지금 와부읍에서 이런 미션들이 오가고 있어요</span>' +
@@ -14416,6 +15288,12 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   $('#myMissions').addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
+    var payGo = t.closest('[data-paygo]');
+    if(payGo){ openPaySheet(payGo.getAttribute('data-paygo')); return; }
+    var safeOpen = t.closest('[data-safeopen]');
+    if(safeOpen){ openSafeSheet(safeOpen.getAttribute('data-safeopen')); return; }
+    var rcOpen = t.closest('[data-rcopen]');
+    if(rcOpen){ openReceiptSheet(rcOpen.getAttribute('data-rcopen')); return; }
     var mOpenBtn = t.closest('[data-myopen]');
     if(mOpenBtn){ toggleMyOpen(mOpenBtn.getAttribute('data-myopen')); return; }
     /* 요약줄의 핵심 버튼 — 상세를 펼치면서 그 동작으로 바로 이동합니다. */
@@ -15750,6 +16628,33 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     });
   }
 
+  function aiGuardCard(q, r){
+    return aiCardShell('🚫 AI 도우미 · 맡을 수 없는 일',
+      '이 일은 반장님이 도와드릴 수 없어요',
+      '<p class="ai-d">' + esc(r.t) + '</p>' +
+      '<p class="ai-d">' + esc(r.d) + '</p>' +
+      '<div class="ai-alts">' +
+        '<a class="ai-alt" href="' + AI_TEL_HREF + '">📞 전화로 상담 (' + AI_TEL_TXT + ')</a>' +
+        (r.k === '전기·가스 설비' ? aiAltBtn('master', '공구·설비', '🏆 마스터 반장(전문 업체) 찾기') : '') +
+        aiAltBtn('cat', 'repair', '🔧 간단한 수리로 맡기기') +
+      '</div>',
+      '접수·결제 버튼이 잠깁니다 · 상담 10:00~21:00', true);
+  }
+
+  function aiClaimCard(q){
+    var last = myOrders()[0];
+    return aiCardShell('🛡️ AI 도우미 · 사후 안심 센터',
+      '사고·환불은 새 주문이 아니라 <b>사후 안심 센터</b>로 접수해요',
+      '<p class="ai-d">파손·배상, 환불, 지연·노쇼, A/S·불만은 접수번호와 함께 안심 센터에 남겨 주세요. 운영자가 확인해 연락드리고, 기록이 그대로 남습니다.</p>' +
+      '<button type="button" class="ai-go" data-aigo="safe" data-aicat="' + esc(last ? last.id : '') + '">🛡️ 사후 안심 센터 열기 →</button>' +
+      '<div class="ai-alts">' +
+        '<a class="ai-alt" href="' + AI_TEL_HREF + '">📞 010-7932-5711 전화</a>' +
+        '<a class="ai-alt" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>' +
+        aiAltBtn('my', '', '📋 내 미션 보기') +
+      '</div>',
+      '취소·환불 기준 — 작업 시작 전 100% 전액 환불 · 착수 후 30분 단위 실사용 공제', false);
+  }
+
   function aiRender(q){
     var box = $('#aiResult'), x = $('#aiClear');
     if(!box) return;
@@ -15765,6 +16670,24 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       return;
     }
     var e = aiFind(txt), html;
+    /* 🚫 금지·위험 작업 — 어떤 추천보다 먼저 차단합니다(접수 버튼도 잠김). */
+    var gq = guardCheck(txt);
+    if(gq){
+      showGuardWarn(gq);
+      submitLock(true);
+      AI_NONE_Q = '';
+      box.innerHTML = aiGuardCard(txt.trim(), gq);
+      aiPaintChips(txt, '');
+      return;
+    }
+    if(!gq){ showGuardWarn(null); submitLock(false); }
+    /* 🛡️ 파손·환불·클레임·A/S·불만 — 새 주문이 아니라 사후 안심 센터로 */
+    if(isClaimQuery(txt) && !(e && e.kind === 'cat' && /수리/.test(String((CATS[e.cat] || {}).name || '')))){
+      AI_NONE_Q = '';
+      box.innerHTML = aiClaimCard(txt.trim());
+      aiPaintChips(txt, e ? e.id : '');
+      return;
+    }
     var pro = aiIsPro(txt);
     /* 기타·직접 요청으로 안내하는 항목(반려견 산책·화분 물주기 등)은 친 그대로 작업 내용에 채웁니다. */
     AI_NONE_Q = (e && e.kind === 'cat' && e.cat === 'etc') ? txt.trim() : (e ? '' : txt.trim());
@@ -15911,6 +16834,11 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(kind === 'my'){
       goMy();
       toast('📋 내 미션에서 진행 상황을 확인하세요');
+      return;
+    }
+    if(kind === 'safe'){
+      goMy();
+      openSafeSheet(cat || (myOrders()[0] || {}).id || '');
     }
   }
 
@@ -15943,6 +16871,8 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
         ev.preventDefault();
         clearTimeout(timer);
         aiRender(inp.value);
+        /* 🚫 금지 작업이면 엔터로도 넘어가지 않습니다. */
+        if(guardCheck(inp.value)){ return; }
         /* 엔터는 기다리지 않고 추천한 곳으로 바로 이동합니다. */
         var e2 = aiFind(inp.value);
         if(e2 && ['cat','micro','master','leader','my'].indexOf(e2.kind) >= 0){
@@ -16458,7 +17388,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     modal({
       icon: '✅',
       title: '접수가 완료되었습니다!',
-      text: '담당자가 확인 후 <b>' + CONTACT.phone + '</b> 번호로 곧 연락드리겠습니다.',
+      text: '담당자가 확인 후 <b>' + CONTACT.phone + '</b> 번호로 곧 연락드리겠습니다.<br>담당자 확인 전에는 반장님께 전달되지 않아요.',
       rows: summaryRows(id, o),
       note: '운영 시간 ' + CONTACT.hours + ' · 밤 9시 30분 이후 접수는 다음 날 오전 10시부터 순서대로 연락드립니다.<br>급하시면 아래 카카오톡으로도 말씀해 주세요.',
       actions: [
@@ -16501,24 +17431,84 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     });
   }
 
-  /* 앱의 postOrder()가 부릅니다 */
-  function sendOrder(id, o){
-    if (!o) return;
-    if (sending) return;
+  /* 앱의 postOrder()가 부릅니다 — 결과(ok)를 반드시 돌려줘야 ‘접수/보류’가 갈립니다. */
+  function sendOrder(id, o, cb){
+    function done(ok){ if (cb) cb(!!ok); }
+    if (!o){ done(false); return; }
+    if (sending){ done(false); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false){
+      showFail(id, o);
+      done(false);
+      return;
+    }
     var phone = fmtPhone(o.phone);
     if (digits(phone).length < 9){
+      /* 전화번호가 없으면 전송하지 않습니다(유령 주문 금지). */
       modal({
         icon: '📞', warn: true,
         title: '전화번호를 확인해 주세요',
         text: '담당자가 연락드릴 휴대폰 번호가 필요합니다.<br>신청서의 <b>연락처</b>를 다시 적어 주세요.',
         actions: [{ label: '확인', kind: 'primary', fn: closeModal }]
       });
+      done(false);
       return;
     }
     var body = formBody(id, o);
     lastSubmit = { id: id, body: body, o: o, at: Date.now() };
     sendPayload(id, o, body, function(ok){
       if (ok) showDone(id, o); else showFail(id, o);
+      done(ok);
+    });
+  }
+
+  /* ---------- 9-b. 웹 취소 — 서버가 없으므로 ‘운영자 취소 접수’로 안내 ---------- */
+  function cancelRequestText(id, o){
+    var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
+    var L = [];
+    L.push('[취소 요청]');
+    L.push('접수번호: ' + id);
+    if (o.task) L.push('요청: ' + o.task);
+    if (o.slot) L.push('일시: ' + o.slot);
+    if (amt > 0) L.push('금액: ' + won(amt) + '원');
+    L.push('사유: 작업 시작 전 100% 환불 요청');
+    return L.join('\n');
+  }
+
+  function copyText(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok){ toast('취소 요청 문구를 복사했어요 · 카톡에 붙여넣기 하세요'); return; }
+    } catch(e){}
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+
+  function requestCancel(id, o, applyLocal){
+    if (applyLocal) applyLocal();
+    var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
+    modal({
+      icon: '📞', warn: true,
+      title: '취소는 전화·카톡으로 접수해 주세요',
+      text: '이 화면은 결제 전 안내 화면이라 취소를 바로 처리할 수 없어요.<br>아래 번호로 <b>접수번호</b>를 알려 주시면 <b>작업 시작 전 100% 전액 환불</b>로 바로 도와드려요.',
+      rows: [
+        ['접수번호', escapeHTML(id)],
+        ['금액', (amt > 0 ? won(amt) + '원' : '—')],
+        ['환불 기준', '작업 시작 전 100% · 착수 후 30분 단위 공제']
+      ],
+      note: '통화가 어려우면 카카오톡으로 접수번호와 사유를 보내 주세요. 운영 시간 ' + CONTACT.hours,
+      actions: [
+        { label: '📞 ' + CONTACT.phone + ' 전화하기', kind: 'primary', href: CONTACT.tel },
+        { label: '💬 카카오톡으로 취소 접수', kind: 'kakao', href: CONTACT.kakao },
+        { label: '취소 요청 문구 복사', fn: function(){ copyText(cancelRequestText(id, o)); } }
+      ]
     });
   }
 
@@ -16594,13 +17584,14 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       '<div class="pay-head"><span class="pay-step">결제</span><span class="pay-state">예약 확정 후 안내</span></div>' +
       '<div class="pay-full"><span>전액 선결제</span><b>' + won(Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0))) + '원</b><small>주문 금액 전체</small></div>' +
       '<p class="pay-cancel">작업 시작 전 취소 <b>100% 전액 환불</b>(출발·도착 후 포함) · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
-      '<p class="pay-note">담당자가 내용을 확인하고 <b>' + CONTACT.phone + '</b> 로 연락드린 뒤, 일정과 금액을 확정하고 결제 방법을 문자로 안내드립니다.</p>' +
+      '<p class="pay-note">담당자가 내용을 확인하고 <b>' + CONTACT.phone + '</b> 로 연락드린 뒤, 일정과 금액을 확정하고 결제 방법을 문자로 안내드립니다. <b>결제 확인 전에는 반장님께 전달되지 않아요.</b></p>' +
       '</div>';
   }
 
   window.WBW = {
     offline: true,
     sendOrder: sendOrder,
+    requestCancel: requestCancel,
     leaderSubmit: leaderSubmit,
     payNoteHTML: payNoteHTML,
     toast: toast,
