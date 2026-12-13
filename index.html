@@ -4606,7 +4606,7 @@ body.wbm-lock{overflow:hidden}
 .socar-stage .wbm-foot{left:10px;top:104px;bottom:auto;gap:5px}
 /* 지도 맨 아래 — 모바일은 반열림 시트(620px × 40% = 248px)가 지도 아래를 덮으므로 그 위에 놓습니다 */
 .socar-stage .wbm-credit{left:12px;right:auto;top:auto;bottom:8px}
-@media (max-width:999px){ .socar-stage .wbm-credit{bottom:252px} }
+@media (max-width:999px){ .socar-stage .wbm-credit{bottom:var(--wbm-credit-bottom,252px)} }
 .socar-stage .wbm-btn{width:36px;height:36px;border-radius:10px;font-size:18px}
 .socar-stage .wbm-scale{height:24px}
 /* 지도 엔진이 어떤 이유로 그리지 못했을 때 — 빈 판 대신 안내와 '다시 그리기' 버튼 */
@@ -12122,6 +12122,20 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   var SHEET_TY = 0;
   var SHEET_DRAG = null;
   function sheetEl(){ return document.getElementById('wbSheet'); }
+  /* 🗺 출처(© OSM) — 지도 맨 아래가 시트에 가리지 않도록, 시트 위쪽에 붙입니다.
+     화면 높이·시트 위치가 달라져도 늘 겹치지 않게 실제 좌표로 맞춥니다. */
+  function syncMapCredit(){
+    var st = document.getElementById('zmapStage');
+    if(!st) return;
+    if(sheetWide()){ st.style.removeProperty('--wbm-credit-bottom'); return; }
+    var sh = sheetEl(); if(!sh) return;
+    var r = st.getBoundingClientRect(), q = sh.getBoundingClientRect();
+    if(!r.height || !q.height) return;
+    var bottom = Math.round(r.bottom - q.top) + 5;
+    if(!isFinite(bottom) || bottom < 8) bottom = 8;
+    st.style.setProperty('--wbm-credit-bottom', bottom + 'px');
+  }
+  window.WBSyncMapCredit = syncMapCredit;
   function sheetWide(){ return isWide(); }
   function sheetPeek(){
     var s = sheetEl(); if(!s) return 116;
@@ -12163,6 +12177,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       clearTimeout(sheetApply._t);
       sheetApply._t = setTimeout(function(){ s.classList.remove('anim'); }, 340);
     }
+    syncMapCredit();
     var grip = s.querySelector('.wb-sheet-grip');
     if(grip) grip.setAttribute('aria-expanded', ty < sheetMaxTy() - 6 ? 'true' : 'false');
     var f = document.getElementById('shFold');
@@ -17644,12 +17659,16 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   bootStep('cta', function(){ updateCta(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
-  [0, 350, 1200, 2600].forEach(function(ms){ setTimeout(function(){ mapHeal('boot'); }, ms); });
+  [0, 350, 1200, 2600].forEach(function(ms){ setTimeout(function(){
+    mapHeal('boot');
+    if(window.WBSyncMapCredit) window.WBSyncMapCredit();
+  }, ms); });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) mapHeal('visible'); });
   window.addEventListener('orientationchange', function(){ setTimeout(function(){ mapHeal('rotate'); }, 400); });
 
   window.addEventListener('resize', function(){
     setMode(curMode, true);
+    if(window.WBSyncMapCredit) window.WBSyncMapCredit();
   });
 
   /* 탭 복귀·화면 복귀 시 최신 접수함 다시 불러오기 */
