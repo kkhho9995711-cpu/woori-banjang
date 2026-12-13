@@ -3489,6 +3489,25 @@ body{ font-size:16px; line-height:1.62; }
 }
 .mq-btn.ok{ background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg); }
 .mq-btn:active{ transform:scale(.98); }
+/* 🏪 상세 페이지 입력침 — 등록 폼 구역 나누기 · 수정 중 표시 */
+.ms-sub-h{
+  display:block; margin:16px 0 9px; padding-top:12px; border-top:1px dashed var(--line);
+  font-size:13px; font-weight:900; color:var(--green); letter-spacing:-.02em; word-break:keep-all;
+}
+.ms-sub-h span{ display:block; margin-top:2px; font-size:11px; font-weight:700; color:var(--muted); }
+.ms-mono{ font-family:'JetBrains Mono','Pretendard',monospace; font-size:12px; }
+.ms-edit-on{
+  margin:0 0 11px; padding:9px 11px; border-radius:11px;
+  background:var(--green-soft); border:1px solid rgba(44,107,84,.32);
+  font-size:11.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all;
+}
+.ms-edit-on[hidden]{ display:none; }
+.ms-edit-on b{ color:var(--green); }
+.ms-edit-x{
+  margin-left:4px; padding:2px 7px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:var(--paper); color:var(--muted);
+  font-size:10.5px; font-weight:800;
+}
 .mq-empty{ padding:16px 14px; border-radius:14px; border:1px dashed var(--line); background:var(--paper); text-align:center; }
 .mq-empty b{ display:block; font-size:13.5px; color:var(--ink); }
 .mq-empty span{ display:block; margin-top:3px; font-size:12px; color:var(--muted); }
@@ -4140,16 +4159,165 @@ body{ font-size:16px; line-height:1.62; }
 .bc-more-body{margin-top:8px}
 
 /* 🏆 마스터 반장 카드 요약 + 상세 */
-.ms-acts{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ms-acts{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:6px;margin-top:9px}
+.ms-card .ms-acts .ms-call{margin-left:0;flex:0 0 auto;white-space:nowrap;min-width:0}
 .ms-open{
+  flex:1 1 auto; min-width:0; text-align:center; white-space:normal; line-height:1.25;
   border:1px solid var(--line);background:var(--paper-2);cursor:pointer;
-  border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:900;color:var(--ink-2);
+  border-radius:10px;padding:9px 10px;min-height:42px;font-size:12px;font-weight:900;color:var(--ink-2);
 }
-.ms-open .tg-ar{font-size:9px;color:var(--muted);transition:transform .18s;display:inline-block}
-.ms-card.open .ms-open .tg-ar{transform:rotate(180deg)}
-.ms-card .ms-acts .ms-call{margin-left:auto}
+.ms-open-s{display:block;margin-top:1px;font-size:10px;font-weight:800;color:var(--muted)}
+.ms-open:active{transform:scale(.985)}
+.ms-open:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ms-more{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
 .ms-more[hidden]{display:none}
+
+/* ---------- 🏪 마스터 반장 매장 상세 페이지 ---------- */
+body.msd-lock{overflow:hidden}
+.msd-wrap .sheet.msd{
+  display:flex;flex-direction:column;max-height:92vh;min-height:0;min-width:0;
+  padding:10px 16px 0;overflow:hidden;
+}
+.msd-head{display:flex;align-items:flex-start;gap:8px;flex:0 0 auto;padding-bottom:8px}
+.msd-headin{flex:1 1 auto;min-width:0}
+.msd-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.msd-name{
+  margin:0;font-family:var(--font-display);font-size:20px;line-height:1.28;
+  letter-spacing:-.02em;color:var(--ink);word-break:keep-all;
+}
+.msd-sub{margin:3px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.msd-x{
+  flex:0 0 auto;width:34px;height:34px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+  font-size:13px;font-weight:900;cursor:pointer;line-height:1;
+}
+.msd-body{
+  flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:2px 0 12px;overscroll-behavior:contain;
+}
+.msd-ex{
+  margin:0 0 10px;padding:8px 11px;border-radius:11px;
+  background:linear-gradient(160deg,rgba(198,161,91,.16),rgba(198,161,91,.05));
+  border:1px dashed rgba(198,161,91,.55);
+  font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all;
+}
+.msd-ex b{font-weight:900;color:var(--ink)}
+.msd-sec{margin:0 0 15px;min-width:0}
+.msd-t{
+  display:flex;align-items:center;gap:6px;margin:0 0 7px;
+  font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:var(--green);
+}
+.msd-t::after{content:'';flex:1 1 auto;height:1px;background:var(--line)}
+.msd-none{
+  padding:12px 13px;border-radius:12px;border:1px dashed var(--line);background:var(--paper-2);
+  font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all;
+}
+/* 사진 갤러리 — 좌우로 넘기는 큰 사진 */
+.msd-gal{
+  display:flex;gap:8px;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none;
+}
+.msd-gal::-webkit-scrollbar{display:none}
+.msd-shot{
+  flex:0 0 78%;min-width:0;margin:0;scroll-snap-align:center;
+  aspect-ratio:4 / 3;border-radius:13px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-2);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.msd-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.msd-shot-ph{
+  display:none;position:absolute;inset:0;padding:10px;text-align:center;
+  font-size:11px;line-height:1.5;color:var(--muted);
+  align-items:center;justify-content:center;word-break:keep-all;
+}
+.msd-shot.bad img{display:none}
+.msd-shot.bad .msd-shot-ph{display:flex}
+.msd-gal-n{margin:6px 2px 0;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 홍보 알림판 */
+.msd-bulletin{
+  padding:11px 13px;border-radius:12px;background:var(--green-soft);
+  border:1px solid rgba(44,107,84,.28);
+  font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all;
+}
+.msd-hours{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+/* 표준 가격표 */
+.msd-pt{
+  width:100%;border-collapse:collapse;table-layout:fixed;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  font-size:12px;line-height:1.45;background:var(--paper);
+}
+.msd-pt th,.msd-pt td{padding:8px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.msd-pt thead th{
+  background:var(--green);color:var(--btn-fg);font-size:10.5px;font-weight:900;
+  letter-spacing:.02em;border-bottom:0;
+}
+.msd-pt thead th:first-child{width:46%}
+.msd-pt tbody th{
+  font-weight:800;color:var(--ink-2);word-break:keep-all;
+  background:var(--paper-2);
+}
+.msd-pt td b{display:block;font-size:13px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all}
+.msd-pt td span{display:block;margin-top:2px;font-size:10.5px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.msd-pt tbody tr:last-child th,.msd-pt tbody tr:last-child td{border-bottom:0}
+.msd-law{
+  margin:7px 0 0;padding:8px 11px;border-radius:10px;
+  background:rgba(180,67,47,.07);border:1px solid rgba(180,67,47,.25);
+  font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all;
+}
+/* 위치 · 길찾기 */
+.msd-addr{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.msd-dir{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.msd-map{
+  display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 8px;
+  border-radius:11px;border:1px solid var(--line);background:var(--paper-2);
+  font-size:12px;font-weight:900;color:var(--ink-2);text-decoration:none;
+  letter-spacing:-.02em;word-break:keep-all;text-align:center;
+}
+.msd-map.naver{border-color:rgba(3,199,90,.45);background:rgba(3,199,90,.1);color:var(--green)}
+.msd-map.google{border-color:rgba(66,133,244,.4);background:rgba(66,133,244,.09);color:var(--sat)}
+.msd-map:active{transform:scale(.98)}
+.msd-dir-n{margin:6px 2px 0;font-size:10.5px;color:var(--muted)}
+/* 홍보 영상 */
+.msd-video{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 12px;
+  border-radius:12px;background:var(--btn-bg);color:var(--btn-fg);
+  font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.02em;
+}
+.msd-video:active{transform:scale(.985)}
+.msd-video-n{margin:6px 2px 0;font-size:10.5px;color:var(--muted)}
+/* 사업자 정보 */
+.msd-bizsec{
+  padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--paper-2);
+}
+.msd-biz{margin:0;display:grid;gap:5px}
+.msd-biz > div{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:start}
+.msd-biz dt{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:-.01em;padding-top:1px}
+.msd-biz dd{margin:0;font-size:11.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.msd-biz dd a{color:var(--green);font-weight:800;text-decoration:none}
+.msd-biznote{
+  margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);
+  font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all;
+}
+.msd-biznote b{color:var(--ink-2);font-weight:900}
+/* 하단 버튼 (닫기 · 전화) */
+.msd-foot{
+  flex:0 0 auto;display:grid;grid-template-columns:88px 1fr;gap:8px;
+  padding:10px 0 calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--paper);
+}
+.msd-foot .sheet-btn{margin:0}
+.msd-call{
+  display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;
+  border-radius:12px;background:var(--btn-bg);color:var(--btn-fg);
+  font-size:13.5px;font-weight:900;text-decoration:none;letter-spacing:-.02em;text-align:center;
+}
+.msd-call.off{background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+@media (max-width:359px){
+  .msd-shot{flex-basis:88%}
+  .msd-biz > div{grid-template-columns:76px 1fr}
+  .msd-dir{grid-template-columns:1fr}
+  .msd-pt thead th:first-child{width:42%}
+}
 .ms-info-in{padding:2px 0 0}
 .ms-info-in h2{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--ink)}
 .ms-info-in p{margin:7px 0 0;font-size:12px;line-height:1.6;color:var(--muted);word-break:keep-all}
@@ -5667,7 +5835,7 @@ body.wbm-lock{overflow:hidden}
       </div>
 
       <div class="ms-list" id="masterList" aria-live="polite"></div>
-      <p class="ms-fine">※ 마스터 반장 카드는 대표자가 사업자등록·자격증을 확인해 게시한 지역 업체 정보이며, <b>예시</b> 배지 카드는 실제 업체가 등록되기 전 보여 드리는 예시입니다. 실제 견적·시공·결제·A/S는 해당 업체와 직접 진행돼요.</p>
+      <p class="ms-fine">※ 마스터 반장 카드는 대표자가 사업자등록·자격증을 확인해 게시한 지역 업체 정보이며, <b>예시</b> 배지 카드는 실제 업체가 등록되기 전 보여 드리는 예시입니다. 업체의 <b>사업자등록번호·대표자·사업장 주소·전화번호</b>와 사진·표준 가격표·길찾기는 카드의 <b>‘상세 보기’</b>에서 확인할 수 있어요. 실제 견적·시공·결제·A/S는 해당 업체와 직접 진행돼요.</p>
 
       <details class="fold fold-master" id="masterApplyFold">
         <summary class="fold-sum">
@@ -5879,12 +6047,13 @@ body.wbm-lock{overflow:hidden}
         <summary class="fold-sum">
           <span class="fold-mark" aria-hidden="true">▸</span>
           <span class="fold-txt">
-            <span class="fold-t">＋ 마스터 반장 직접 등록</span>
-            <span class="fold-s">받은 가격표·정보를 옮겨 적으면 바로 게시</span>
+            <span class="fold-t">＋ 마스터 반장 직접 등록 · 수정</span>
+            <span class="fold-s">받은 사진·가격표를 옮겨 적으면 바로 게시 · 아래 목록의 ‘수정’으로 불러오기</span>
           </span>
         </summary>
         <div class="fold-body">
           <p class="pick-hint" style="margin:0 0 12px">대표자가 확인한 업체는 <b>저장하는 순간 바로 게시</b>됩니다. 사업자·자격증은 직접 확인한 뒤 적어 주세요.</p>
+          <p class="ms-edit-on" id="mEditOn" hidden>✏️ <b>수정 중</b> · <span id="mEditName"></span> <button type="button" class="ms-edit-x" id="mEditCancel">새로 등록으로 바꾸기</button></p>
 
           <div class="field">
             <label for="aBiz">상호명</label>
@@ -5933,6 +6102,40 @@ body.wbm-lock{overflow:hidden}
               <option value="월 50,000원">월 단위 · 월 50,000원</option>
             </select>
           </div>
+
+          <p class="ms-sub-h">🏪 매장 상세 페이지 <span>사진·가격표·위치·사업자 정보 — 고객이 ‘상세 보기’로 보는 한 장</span></p>
+
+          <div class="field">
+            <label for="aBizNo">사업자등록번호 <span class="hint">(전자상거래법 제20조② 필수)</span></label>
+            <input id="aBizNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 111-07-92662">
+          </div>
+          <div class="field">
+            <label for="aRep">대표자명</label>
+            <input id="aRep" class="inp" type="text" autocomplete="off" placeholder="예: 홍길동">
+          </div>
+          <div class="field">
+            <label for="aAddr">사업장 주소 <span class="hint">(도로명 + 상세)</span></label>
+            <input id="aAddr" class="inp" type="text" autocomplete="off" placeholder="예: 남양주시 와부읍 덕소로2번길 135, 102동 402호">
+          </div>
+          <div class="field">
+            <label for="aTable">표준 가격표 <span class="hint">(한 줄에 항목 | 금액 | 조건)</span></label>
+            <textarea id="aTable" class="inp ms-mono" rows="5" placeholder="싱크대 막힘 뚫기 | 80,000원 | 자재(부품) 별도&#10;수전 교체 | 60,000원 | 수전 본체 별도"></textarea>
+            <p class="pick-hint">표에 조건(별도·최소 조건)을 꼭 적어 주세요 — 추가금을 숨기면 기만 광고가 됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="aNotice">홍보 알림판 <span class="hint">(이번 달 혜택·휴무·주차)</span></label>
+            <textarea id="aNotice" class="inp" rows="3" placeholder="예: 12월 한파 대비 보일러 점검 10% 할인 · 주차는 건물 뒤 2대"></textarea>
+          </div>
+          <div class="field">
+            <label for="aPhotos">사진 주소 <span class="hint">(한 줄에 1개 · 최대 10장)</span></label>
+            <textarea id="aPhotos" class="inp ms-mono" rows="3" placeholder="https://.../간판.jpg&#10;https://.../내부.jpg"></textarea>
+            <p class="pick-hint">카톡으로 받은 사진은 주소로 바꾸기 어려우면 대표자 PC에 올린 뒤 링크를 넣어 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="aVideo">홍보 영상 링크 <span class="hint">(유튜브 등 · 선택)</span></label>
+            <input id="aVideo" class="inp" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
+          </div>
+
           <button type="button" class="btn-call" id="mAddSubmit">바로 게시하기</button>
         </div>
       </details>
@@ -5959,6 +6162,24 @@ body.wbm-lock{overflow:hidden}
     <p class="pp-tip" id="ppTip">지도를 움직이면 가운데 핀 자리가 만날 위치가 됩니다</p>
   </div>
 </div>
+
+  <!-- 🏪 마스터 반장 매장 상세 페이지 — 사진 · 홍보 알림판 · 표준 가격표 · 위치(길찾기) · 홍보 영상 · 사업자 정보 -->
+  <div class="sheet-wrap msd-wrap" id="msDetail" hidden>
+    <div class="sheet-bd" data-msd-close="1"></div>
+    <div class="sheet msd" role="dialog" aria-modal="true" aria-labelledby="msdName">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="msd-head">
+        <div class="msd-headin">
+          <div class="msd-badges" id="msdBadges"></div>
+          <h3 class="msd-name" id="msdName">업체</h3>
+          <p class="msd-sub" id="msdSub"></p>
+        </div>
+        <button type="button" class="msd-x" data-msd-close="1" aria-label="상세 페이지 닫기">✕</button>
+      </div>
+      <div class="msd-body" id="msdBody"></div>
+      <div class="msd-foot" id="msdFoot"></div>
+    </div>
+  </div>
 
   <footer class="bizfoot" aria-label="사업자 정보와 약관">
     <div class="bf-links">
@@ -16438,26 +16659,66 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   /* ---------------- 🏆 마스터 반장 (지역 확인 업체 전용관) ---------------- */
   var MS_FILTER = '전체';
+  /* 🏪 예시 카드도 '상세 보기'가 실제 화면 그대로 열립니다.
+     실제 업체가 아니므로 사업자등록번호·대표자·주소·금액은 지어내지 않고 '○○'로 비워 둡니다. */
+  var MS_EX_NO = '000-00-00000 (입점 시 실제 사업자번호 표기)';
+  var MS_EX_REP = '예시 · 대표자명 표기';
+  var MS_EX_ADDR = '남양주시 와부읍 ○○로 ○○ (입점 시 실제 사업장 주소)';
   var MS_SAMPLE = [
     { id:'ms-ex-tool', is_sample:true, biz_name:'덕소 공구·설비', category:'공구·설비',
       area:'남양주시 와부읍 덕소', price_summary:'전구·형광등 교체·출장 점검 ○○원~',
-      intro:'전구·형광등 교체, 전동공구·설비 점검, 소규모 보수', hours:'영업시간 · 실제 업체 등록 시 표시' },
+      intro:'전구·형광등 교체, 전동공구·설비 점검, 소규모 보수', hours:'영업시간 · 실제 업체 등록 시 표시',
+      biz_no:MS_EX_NO, rep_name:MS_EX_REP, biz_addr:MS_EX_ADDR, photos:[], video_url:'',
+      notice:'예시 알림판 · 이번 달 혜택(겨울 보일러 점검)·영업시간·주차 안내가 이 자리에 표시됩니다',
+      price_table:[
+        { item:'전구·형광등 교체', price:'○○,○○○원~', note:'출장 포함 · 자재 별도' },
+        { item:'전등 스위치·콘센트 교체', price:'○○,○○○원~', note:'출장 포함 · 자재 별도' },
+        { item:'누전·차단기 점검', price:'○○,○○○원~', note:'현장 확인 후 안내' }
+      ] },
     { id:'ms-ex-paper', is_sample:true, biz_name:'와부 도배·장판', category:'도배·장판',
       area:'남양주시 와부읍 도심', price_summary:'부분 도배·장판 교체 ○○원~',
-      intro:'부분 도배·장판 교체, 이사 도배', hours:'영업시간 · 실제 업체 등록 시 표시' },
+      intro:'부분 도배·장판 교체, 이사 도배', hours:'영업시간 · 실제 업체 등록 시 표시',
+      biz_no:MS_EX_NO, rep_name:MS_EX_REP, biz_addr:MS_EX_ADDR, photos:[], video_url:'',
+      notice:'예시 알림판 · 이번 달 혜택·영업시간·주차 안내가 이 자리에 표시됩니다',
+      price_table:[
+        { item:'부분 도배(벽 1면)', price:'○○,○○○원~', note:'벽지 종류·면적에 따라 달라져요' },
+        { item:'장판 교체(1실)', price:'○○,○○○원~', note:'자재·철거 별도' },
+        { item:'이사 도배·장판', price:'현장 견적', note:'방문 확인 후 안내' }
+      ] },
     { id:'ms-ex-pipe', is_sample:true, biz_name:'남양주 하수도·배관', category:'하수도·배관',
       area:'남양주시 와부읍', price_summary:'막힘 뚫기·수전 교체·배관 점검 ○○원~',
-      intro:'싱크대·변기 막힘, 배관 누수 점검, 수전·수도꼭지·샤워기 교체', hours:'영업시간 · 실제 업체 등록 시 표시' },
+      intro:'싱크대·변기 막힘, 배관 누수 점검, 수전·수도꼭지·샤워기 교체', hours:'영업시간 · 실제 업체 등록 시 표시',
+      biz_no:MS_EX_NO, rep_name:MS_EX_REP, biz_addr:MS_EX_ADDR, photos:[], video_url:'',
+      notice:'예시 알림판 · 긴급 막힘 출동 가능 시간·영업시간 안내가 이 자리에 표시됩니다',
+      price_table:[
+        { item:'싱크대·변기 막힘 뚫기', price:'○○,○○○원~', note:'출장·장비 포함 · 자재(부품) 별도' },
+        { item:'수전·샤워기 교체', price:'○○,○○○원~', note:'수전 본체 별도' },
+        { item:'배관 누수 점검', price:'○○,○○○원~', note:'현장 확인 후 안내' }
+      ] },
     { id:'ms-ex-move', is_sample:true, biz_name:'덕소 이사·용달', category:'이사·운반',
       area:'남양주시 와부읍 덕소', price_summary:'원룸 이사·용달 ○○원~',
-      intro:'원룸·투룸 이사, 소형 용달', hours:'영업시간 · 실제 업체 등록 시 표시' },
+      intro:'원룸·투룸 이사, 소형 용달', hours:'영업시간 · 실제 업체 등록 시 표시',
+      biz_no:MS_EX_NO, rep_name:MS_EX_REP, biz_addr:MS_EX_ADDR, photos:[], video_url:'',
+      notice:'예시 알림판 · 이번 달 예약 가능일·주차 안내가 이 자리에 표시됩니다',
+      price_table:[
+        { item:'원룸 이사(용달 1대)', price:'○○,○○○원~', note:'거리·짐 양에 따라 달라져요' },
+        { item:'투룸 이사', price:'○○,○○○원~', note:'엘리베이터·계단 여부 확인' },
+        { item:'소형 용달(편도)', price:'○○,○○○원~', note:'짐 싣고 내리기 포함' }
+      ] },
     /* 🎒 등하원·어르신·학습 — 정식 과외·교습은 교육청 신고를 마친 곳만 게시합니다.
        검색어(과외·수학·영어·국어·초등·중등·학습·공부방)가 모두 이 카드에 걸립니다. */
     { id:'ms-ex-tutor', is_sample:true, biz_name:'예시 · 교육청 신고 확인 과외·공부방', category:'교육·과외',
       area:'남양주시 와부읍 덕소·도심', price_summary:'초등 수학·영어 주 2회 ○○원~ (신고 확인 후 게시)',
       intro:'과외·수학·영어·국어·초등·중등·학습·공부방 — 개인과외교습자 신고(교육지원청) 확인 업체만 게시',
       license_info:'개인과외교습자 신고증(교육지원청) 확인 예정',
-      hours:'수업 시간 · 실제 등록 시 표시' }
+      hours:'수업 시간 · 실제 등록 시 표시',
+      biz_no:MS_EX_NO, rep_name:MS_EX_REP, biz_addr:MS_EX_ADDR, photos:[], video_url:'',
+      notice:'예시 알림판 · 수업 시간표·방학 특강·상담 가능 시간이 이 자리에 표시됩니다',
+      price_table:[
+        { item:'초등 수학 주 2회(회당 60분)', price:'○○,○○○원~', note:'교재비 별도 · 신고 확인 후 게시' },
+        { item:'중등 영어 주 2회(회당 90분)', price:'○○,○○○원~', note:'교재비 별도' },
+        { item:'시험 대비 단기 특강', price:'현장 상담', note:'상담 후 안내' }
+      ] }
   ];
   var MS_NAMYANGJU = /남양주|덕소|와부|도심|팔당|수석|삼패|능내|조안|진건/;
   /* 관호님 확정 요금(2026-12-11): 기본 정가 월 50,000원 · 런칭 프로모션 4개월 120,000원 */
@@ -16579,42 +16840,34 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   function msDigits(v){ return String(v || '').replace(/\D/g, ''); }
 
-  /* 마스터 반장 카드 — 기본은 상호 · 업종 · 지역만, '상세 보기 ▾'에 자격·가격표·소개·영업시간 */
-  var msOpen = {};
+  /* 마스터 반장 카드 — 한눈에 보는 요약(상호·업종·지역·대표 가격)만 두고,
+     사진·알림판·표준 가격표·위치·영상·사업자 정보는 '상세 보기' 매장 페이지에서 보여 줍니다. */
+  var msById = {};
   function msCard(m){
     var ex = !!m.is_sample;
     var tel = msDigits(m.phone);
     var cat = esc(m.category || '업종 미정');
     var key = String(m.id || m.biz_name || 'ms');
-    var open = !!msOpen[key];
+    msById[key] = m;
     var badges = '<span class="ms-cat">' + cat + '</span>' +
       (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>');
     var lic = (!ex && m.license_info) ? '<p class="ms-lic">🪪 ' + esc(m.license_info) + '</p>' : '';
     var price = m.price_summary
       ? '<div class="ms-price"><span>대표 가격표</span>' + esc(m.price_summary) + '</div>' : '';
-    var intro = m.intro ? '<p class="ms-intro">' + esc(m.intro) + '</p>' : '';
-    var hours = m.hours ? '<p class="ms-hours">🕒 ' + esc(m.hours) + '</p>' : '';
     var foot = ex
       ? '<span class="ms-call off">예시 카드</span>'
       : (tel ? '<a class="ms-call" href="tel:' + esc(tel) + '" aria-label="' + esc(m.biz_name || '마스터 반장') + ' 전화 문의">📞 전화 문의</a>'
              : '<span class="ms-call off">연락처 준비 중</span>');
-    var more = (lic || price || intro || hours || (!ex && tel)) ||
-      '<p class="ms-hours">상세 정보는 업체 확인 후 게시돼요</p>';
-    return '<article class="ms-card' + (ex ? ' ex' : '') + (open ? ' open' : '') + '">' +
+    return '<article class="ms-card' + (ex ? ' ex' : '') + '">' +
         '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
           (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
         '<div class="ms-badges">' + badges + '</div>' +
         '<p class="ms-area">📍 ' + esc(m.area || '남양주시') + '</p>' +
+        lic + price +
         '<div class="ms-acts">' +
-          '<button type="button" class="ms-open" data-msopen="' + esc(key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-            '상세 보기<span class="tg-ar" aria-hidden="true">▾</span></button>' +
+          '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
+            '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
           foot +
-        '</div>' +
-        '<div class="ms-more" data-msmore="' + esc(key) + '"' + (open ? '' : ' hidden') + '>' +
-          lic + price + intro + hours +
-          '<p class="ms-verify" style="margin:7px 0 0">' +
-            (ex ? '실제 업체가 등록되면 이 자리에 게시돼요' : '대표자 확인 완료 · 남양주 실제 사업장') +
-          '</p>' +
         '</div>' +
       '</article>';
   }
@@ -16649,17 +16902,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   (function bindMasters(){
     var list = $('#masterList');
     if(list) list.addEventListener('click', function(e){
-      var b = e.target && e.target.closest ? e.target.closest('[data-msopen]') : null;
+      var b = e.target && e.target.closest ? e.target.closest('[data-msdetail]') : null;
       if(!b) return;
-      var key = b.getAttribute('data-msopen');
-      var card = b.closest('.ms-card');
-      var body = card ? card.querySelector('[data-msmore]') : null;
-      if(!body) return;
-      var willOpen = body.hidden;
-      body.hidden = !willOpen;
-      msOpen[key] = willOpen;
-      card.classList.toggle('open', willOpen);
-      b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      msdOpen(msById[b.getAttribute('data-msdetail')]);
     });
     var f = $('#msFilter');
     if(f) f.addEventListener('click', function(e){
@@ -16798,6 +17043,170 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     });
   })();
 
+  /* ---------------- 🏪 마스터 반장 매장 상세 페이지 ----------------
+     카드에는 요약만 두고, 사진·홍보 알림판·표준 가격표·위치(길찾기)·홍보 영상·사업자 정보를
+     한 장에서 보여 줍니다. 전자상거래법 제20조②(사업자 신원정보)·표시광고법(추가금 고지) 대응. */
+  var MSD_ADD = '현장 상황에 따라 추가 비용이 발생할 수 있으며 작업 전 사전 안내드립니다';
+
+  function msdBlock(title, body, cls){
+    return '<section class="msd-sec' + (cls ? ' ' + cls : '') + '">' +
+      '<h4 class="msd-t">' + title + '</h4>' + body + '</section>';
+  }
+
+  function msdHTML(m){
+    var ex = !!m.is_sample;
+    var tel = msDigits(m.phone);
+    var addr = String(m.biz_addr || m.area || '').trim();
+    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }) : [];
+    var rows = Array.isArray(m.price_table) ? m.price_table : [];
+    var out = '';
+
+    if(ex){
+      out += '<p class="msd-ex">이 화면은 <b>예시</b>입니다 · 사업자 정보·금액은 입점한 실제 업체의 것으로 바뀝니다</p>';
+    }
+
+    /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진 */
+    var gal;
+    if(ph.length){
+      gal = '<div class="msd-gal" role="group" aria-label="매장 사진">' +
+        ph.map(function(u, i){
+          return '<figure class="msd-shot"><img src="' + esc(u) + '" alt="' +
+            esc((m.biz_name || '매장') + ' 사진 ' + (i + 1)) + '" loading="lazy" decoding="async">' +
+            '<figcaption class="msd-shot-ph">사진을 불러오지 못했어요</figcaption></figure>';
+        }).join('') + '</div>' +
+        '<p class="msd-gal-n">사진 ' + ph.length + '장 · 좌우로 넘겨 보세요</p>';
+    } else {
+      gal = '<div class="msd-none">📷 등록된 사진이 아직 없어요' +
+        (ex ? ' — 실제 업체는 간판·내부·작업 사진을 올려 드립니다' : '') + '</div>';
+    }
+    out += msdBlock('📷 매장 사진', gal);
+
+    /* ② 홍보 알림판 — 이번 달 혜택·영업시간·주차 안내 */
+    var bill = m.notice
+      ? '<div class="msd-bulletin">' + esc(m.notice).replace(/\n/g, '<br>') + '</div>'
+      : '<div class="msd-none">이번 달 알림이 아직 없어요</div>';
+    if(m.hours) bill += '<p class="msd-hours">🕒 영업시간 · ' + esc(m.hours) + '</p>';
+    out += msdBlock('📢 홍보 알림판', bill);
+
+    /* ③ 표준 가격표 — 항목 / 금액·조건 2열 + 표시광고법 추가금 고지 */
+    var pt;
+    if(rows.length){
+      pt = '<table class="msd-pt"><thead><tr><th scope="col">항목</th><th scope="col">금액 · 조건</th></tr></thead><tbody>' +
+        rows.map(function(r){
+          return '<tr><th scope="row">' + esc(r.item || '-') + '</th>' +
+            '<td><b>' + esc(r.price || '전화 문의') + '</b>' +
+            (r.note ? '<span>' + esc(r.note) + '</span>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    } else if(m.price_summary){
+      pt = '<table class="msd-pt"><tbody><tr><th scope="row">대표 가격</th>' +
+        '<td><b>' + esc(m.price_summary) + '</b></td></tr></tbody></table>';
+    } else {
+      pt = '<div class="msd-none">가격표 준비 중이에요 · 전화로 견적을 문의해 주세요</div>';
+    }
+    pt += '<p class="msd-law">⚠️ ' + MSD_ADD + '</p>';
+    out += msdBlock('💴 표준 가격표', pt);
+
+    /* ④ 위치 · 길찾기 — 네이버·구글 지도로 바로 연결 */
+    var loc;
+    if(addr){
+      var q = encodeURIComponent(addr);
+      loc = '<p class="msd-addr">📍 ' + esc(addr) + '</p>' +
+        '<div class="msd-dir">' +
+          '<a class="msd-map naver" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">🟢 네이버 지도</a>' +
+          '<a class="msd-map google" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">🔵 구글 지도</a>' +
+        '</div>' +
+        '<p class="msd-dir-n">길찾기는 지도 앱(새 창)으로 열립니다</p>';
+    } else {
+      loc = '<div class="msd-none">사업장 주소가 아직 등록되지 않았어요</div>';
+    }
+    out += msdBlock('📍 위치 · 길찾기', loc);
+
+    /* ⑤ 홍보 영상 슬롯 */
+    var vurl = String(m.video_url || '');
+    var vid = vurl
+      ? '<a class="msd-video" href="' + esc(vurl) + '" target="_blank" rel="noopener">▶ 홍보 영상 보기</a>' +
+        '<p class="msd-video-n">유튜브 같은 외부 링크로 열립니다</p>'
+      : '<div class="msd-none">🎬 홍보 영상 준비 중이에요' +
+        (ex ? ' — 입점하면 15~30초 템플릿 영상 1편을 만들어 올려 드립니다' : '') + '</div>';
+    out += msdBlock('🎬 홍보 영상', vid);
+
+    /* ⑥ 사업자 정보 — 전자상거래법 제20조②(청약 전 고지) */
+    var telTxt = tel ? fmtPhone(tel) : '';
+    var biz = '<dl class="msd-biz">' +
+        '<div><dt>상호</dt><dd>' + esc(m.biz_name || '상호 미정') + '</dd></div>' +
+        '<div><dt>대표자</dt><dd>' + esc(m.rep_name || (ex ? '예시 대표' : '미등록')) + '</dd></div>' +
+        '<div><dt>사업자등록번호</dt><dd>' + esc(m.biz_no || (ex ? '000-00-00000 (입점 시 실제 사업자번호)' : '미등록')) + '</dd></div>' +
+        '<div><dt>사업장 주소</dt><dd>' + esc(addr || '미등록') + '</dd></div>' +
+        '<div><dt>전화번호</dt><dd>' +
+          (telTxt ? '<a href="tel:' + esc(tel) + '">' + esc(telTxt) + '</a>'
+                  : (ex ? '예시 카드 · 전화 없음' : '미등록')) + '</dd></div>' +
+      '</dl>' +
+      '<p class="msd-biznote">우리동네반장은 <b>통신판매중개</b> 서비스로 거래 당사자가 아닙니다. ' +
+        '견적·시공·결제·A/S의 당사자는 고객과 이 업체이며, 위 정보는 전자상거래법 제20조②에 따라 ' +
+        '청약 전에 안내드리는 업체 정보입니다.</p>';
+    out += msdBlock('🧾 사업자 정보', biz, 'msd-bizsec');
+
+    return out;
+  }
+
+  function msdOpen(m){
+    if(!m) return;
+    var ex = !!m.is_sample;
+    var tel = msDigits(m.phone);
+    var bd = $('#msdBadges');
+    if(bd) bd.innerHTML = '<span class="ms-cat">' + esc(m.category || '업종 미정') + '</span>' +
+      (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>');
+    var nm = $('#msdName');
+    if(nm) nm.textContent = m.biz_name || '상호 미정';
+    var sub = $('#msdSub');
+    if(sub) sub.textContent = [m.area || '', m.hours || '', (!ex && m.license_info) ? m.license_info : '']
+      .filter(Boolean).join(' · ');
+    var body = $('#msdBody');
+    if(body){
+      body.innerHTML = msdHTML(m);
+      body.scrollTop = 0;
+      /* 외부 사진 주소가 막혀 있으면(앱은 외부 인터넷을 쓰지 않습니다) 깨친 그림 대신 안내를 보입니다. */
+      $$('img', body).forEach(function(im){
+        var fail = function(){
+          var f = im.closest ? im.closest('.msd-shot') : null;
+          if(f) f.classList.add('bad');
+        };
+        im.addEventListener('error', fail);
+        if(im.complete && im.naturalWidth === 0) fail();
+      });
+    }
+    var foot = $('#msdFoot');
+    if(foot){
+      foot.innerHTML = '<button type="button" class="sheet-btn" data-msd-close="1">닫기</button>' +
+        (ex ? '<span class="msd-call off">예시 카드 · 전화 문의 없음</span>'
+            : (tel ? '<a class="msd-call" href="tel:' + esc(tel) + '">📞 전화 문의 ' + esc(fmtPhone(tel)) + '</a>'
+                   : '<span class="msd-call off">연락처 준비 중</span>'));
+    }
+    var wrap = $('#msDetail');
+    if(wrap){
+      wrap.hidden = false;
+      document.body.classList.add('msd-lock');
+    }
+  }
+
+  function msdClose(){
+    var wrap = $('#msDetail');
+    if(wrap) wrap.hidden = true;
+    document.body.classList.remove('msd-lock');
+  }
+
+  (function bindMsd(){
+    var wrap = $('#msDetail');
+    if(!wrap) return;
+    wrap.addEventListener('click', function(e){
+      var c = e.target && e.target.closest ? e.target.closest('[data-msd-close]') : null;
+      if(c) msdClose();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !wrap.hidden) msdClose();
+    });
+  })();
+
   /* ---------------- ⚙️ 운영 · 마스터 반장 관리 ---------------- */
   function renderMasterAdmin(){
     var box = $('#masterQueue');
@@ -16812,15 +17221,23 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     box.innerHTML = rows.map(function(m){
       var st = m.status || 'pending';
       var label = m.status_label || ({ pending:'승인 대기', approved:'게시 중', hidden:'숨김' }[st] || st);
-      var acts = '';
+      var acts = '<button type="button" class="mq-btn" data-medit="' + esc(m.id) + '">✏️ 수정</button>';
       if(st !== 'approved') acts += '<button type="button" class="mq-btn ok" data-mst="' + esc(m.id) + '" data-mstst="approved">승인·게시</button>';
       if(st !== 'hidden') acts += '<button type="button" class="mq-btn" data-mst="' + esc(m.id) + '" data-mstst="hidden">숨김</button>';
       if(st === 'approved') acts += '<button type="button" class="mq-btn" data-mst="' + esc(m.id) + '" data-mstst="pending">검수 대기로</button>';
+      /* 🏪 상세 페이지 준비 상황 — 사업자정보·가격표·사진이 다 차 있는지 한눈에 */
+      var nPh = Array.isArray(m.photos) ? m.photos.length : 0;
+      var nPt = Array.isArray(m.price_table) ? m.price_table.length : 0;
+      var ready = '<p class="mq-meta">🏪 상세 ' +
+        (m.biz_no ? '사업자번호 ✓' : '<b style="color:var(--seal)">사업자번호 없음</b>') + ' · ' +
+        (m.rep_name ? '대표자 ✓' : '대표자 없음') + ' · ' +
+        (m.biz_addr ? '주소 ✓' : '주소 없음') + ' · 사진 ' + nPh + '장 · 가격표 ' + nPt + '줄</p>';
       return '<div class="mq-card ' + esc(st) + '">' +
         '<div class="mq-top"><span class="mq-badge ' + esc(st) + '">' + esc(label) + '</span>' +
           '<span class="mq-name">' + esc(m.biz_name || '상호 미정') + '</span>' +
           '<span class="mq-cat">' + esc(m.category || '') + '</span></div>' +
         '<p class="mq-meta">📍 ' + esc(m.area || '-') + ' · ☎ ' + esc(m.phone ? fmtPhone(m.phone) : '연락처 없음') + '</p>' +
+        ready +
         (m.license_info ? '<p class="mq-meta">🪪 ' + esc(m.license_info) + '</p>' : '') +
         (m.price_summary ? '<p class="mq-price">' + esc(m.price_summary) + '</p>' : '') +
         (m.intro ? '<p class="mq-meta">' + esc(m.intro) + '</p>' : '') +
@@ -16843,51 +17260,135 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     }, function(){ toast('서버에 연결하지 못했어요'); });
   }
 
+  /* 🏪 상세 페이지 입력폼 — 새 등록 / 기존 업체 수정(같은 칸에서 불러와 고칩니다) */
+  var msEditId = '';
+  var msEditStatus = 'approved';
+
+  function msFormReset(){
+    msEditId = '';
+    msEditStatus = 'approved';
+    ['#aBiz', '#aArea', '#aLicense', '#aPrice', '#aIntro', '#aHours', '#aPhone',
+     '#aBizNo', '#aRep', '#aAddr', '#aTable', '#aNotice', '#aPhotos', '#aVideo'].forEach(function(sel){
+      var el = $(sel); if(el) el.value = '';
+    });
+    if($('#aCat')) $('#aCat').value = '';
+    if($('#aPromo')) $('#aPromo').selectedIndex = 0;
+    var on = $('#mEditOn'); if(on) on.hidden = true;
+    var sub = $('#mAddSubmit'); if(sub) sub.textContent = '바로 게시하기';
+  }
+
+  function msFormFill(m){
+    if(!m) return;
+    msEditId = String(m.id || '');
+    msEditStatus = m.status || 'approved';
+    var set = function(sel, v){ var el = $(sel); if(el) el.value = v == null ? '' : String(v); };
+    set('#aBiz', m.biz_name); set('#aArea', m.area); set('#aLicense', m.license_info);
+    set('#aPrice', m.price_summary); set('#aIntro', m.intro); set('#aHours', m.hours);
+    set('#aPhone', m.phone); set('#aBizNo', m.biz_no); set('#aRep', m.rep_name);
+    set('#aAddr', m.biz_addr); set('#aNotice', m.notice); set('#aVideo', m.video_url);
+    set('#aTable', (Array.isArray(m.price_table) ? m.price_table : []).map(function(r){
+      return [r.item || '', r.price || '', r.note || ''].join(' | ');
+    }).join('\n'));
+    set('#aPhotos', (Array.isArray(m.photos) ? m.photos : []).join('\n'));
+    if($('#aCat')) $('#aCat').value = m.category || '';
+    if($('#aPromo')){
+      var opt = [].slice.call($('#aPromo').options).filter(function(o){ return o.value === (m.promo_plan || ''); })[0];
+      if(opt) $('#aPromo').value = opt.value;
+    }
+    var on = $('#mEditOn'); if(on) on.hidden = false;
+    var nm = $('#mEditName'); if(nm) nm.textContent = m.biz_name || '업체';
+    var sub = $('#mAddSubmit'); if(sub) sub.textContent = '수정 저장하기';
+    var fold = $('#masterAddFold'); if(fold) fold.open = true;
+    try{ if(fold) fold.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+  }
+
   (function bindMasterAdmin(){
     var q = $('#masterQueue');
     if(q) q.addEventListener('click', function(e){
-      var b = e.target && e.target.closest ? e.target.closest('[data-mst]') : null;
+      if(!e.target || !e.target.closest) return;
+      var ed = e.target.closest('[data-medit]');
+      if(ed){
+        var id = ed.getAttribute('data-medit');
+        var m = (SRV.mastersAdmin || []).filter(function(x){ return String(x.id) === String(id); })[0];
+        if(!m){ toast('업체 정보를 불러오지 못했어요'); return; }
+        msFormFill(m);
+        toast('✏️ 입력폼에 불러왔어요 · 고친 뒤 ‘수정 저장하기’를 눌러 주세요');
+        return;
+      }
+      var b = e.target.closest('[data-mst]');
       if(!b) return;
       setMasterStatus(b.getAttribute('data-mst'), b.getAttribute('data-mstst'));
     });
+
+    var cx = $('#mEditCancel');
+    if(cx) cx.addEventListener('click', function(){
+      msFormReset();
+      toast('새로 등록 모드로 바꿨어요');
+    });
+
     var add = $('#mAddSubmit');
     if(add) add.addEventListener('click', function(){
-      var biz = ($('#aBiz').value || '').trim();
-      var cat = $('#aCat').value || '';
-      var area = ($('#aArea').value || '').trim();
+      var val = function(sel){ var el = $(sel); return el ? String(el.value || '').trim() : ''; };
+      var biz = val('#aBiz');
+      var cat = $('#aCat') ? $('#aCat').value : '';
+      var area = val('#aArea');
       if(!biz){ toast('상호명을 적어 주세요'); try{ $('#aBiz').focus(); }catch(e){} return; }
       if(!cat){ toast('업종을 골라 주세요'); try{ $('#aCat').focus(); }catch(e){} return; }
       if(!area){ toast('사업장 소재지를 적어 주세요'); try{ $('#aArea').focus(); }catch(e){} return; }
-      add.disabled = true;
-      add.textContent = '게시 중…';
-      srvPost('admin/masters', {
+      var bizNo = val('#aBizNo');
+      var digits = bizNo.replace(/\D/g, '');
+      if(!bizNo){
+        toast('사업자등록번호를 적어 주세요 · 전자상거래법 제20조② 필수');
+        try{ $('#aBizNo').focus(); }catch(e){}
+        return;
+      }
+      if(digits.length !== 10){
+        toast('사업자등록번호 10자리를 확인해 주세요 (예: 111-07-92662)');
+        try{ $('#aBizNo').focus(); }catch(e){}
+        return;
+      }
+      var payload = {
         biz_name: biz,
         category: cat,
         area: area,
-        license_info: ($('#aLicense').value || '').trim(),
-        price_summary: ($('#aPrice').value || '').trim(),
-        intro: ($('#aIntro').value || '').trim(),
-        hours: ($('#aHours').value || '').trim(),
-        phone: ($('#aPhone').value || '').trim(),
-        promo_plan: ($('#aPromo').value || MS_PLAN_DEF),
-        status: 'approved'
-      }).then(function(d){
+        license_info: val('#aLicense'),
+        price_summary: val('#aPrice'),
+        intro: val('#aIntro'),
+        hours: val('#aHours'),
+        phone: val('#aPhone'),
+        promo_plan: (($('#aPromo') && $('#aPromo').value) || MS_PLAN_DEF),
+        biz_no: bizNo,
+        rep_name: val('#aRep'),
+        biz_addr: val('#aAddr'),
+        price_table: val('#aTable'),
+        notice: val('#aNotice'),
+        photos: val('#aPhotos'),
+        video_url: val('#aVideo')
+      };
+      if(msEditId){
+        payload.id = msEditId;
+        payload.status = msEditStatus || 'approved';
+      } else {
+        payload.status = 'approved';
+      }
+      add.disabled = true;
+      var was = add.textContent;
+      add.textContent = msEditId ? '저장 중…' : '게시 중…';
+      srvPost('admin/masters', payload).then(function(d){
         add.disabled = false;
-        add.textContent = '바로 게시하기';
+        add.textContent = was;
         if(!d || d.ok !== true){ toast((d && d.error) || '등록하지 못했어요'); return; }
-        ['#aBiz', '#aArea', '#aLicense', '#aPrice', '#aIntro', '#aHours', '#aPhone'].forEach(function(sel){
-          var el = $(sel); if(el) el.value = '';
-        });
-        $('#aCat').value = '';
-        $('#aPromo').selectedIndex = 0;
+        var edited = !!msEditId;
+        msFormReset();
         var fold = $('#masterAddFold');
         if(fold) fold.open = false;
-        toast('마스터 반장 등록 완료 · 🏆 마스터 반장 탭에 바로 게시했어요');
+        toast(edited ? '✏️ 마스터 반장 수정 저장 완료 · 상세 페이지에 바로 반영됐어요'
+                     : '마스터 반장 등록 완료 · 🏆 마스터 반장 탭에 바로 게시했어요');
         loadAdmin(true, true);
         refreshServer(true);
       }, function(){
         add.disabled = false;
-        add.textContent = '바로 게시하기';
+        add.textContent = was;
         toast('서버에 연결하지 못했어요');
       });
     });
