@@ -16942,7 +16942,12 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   /* 한 단계가 실패해도 나머지 화면(특히 지도)까지 멈추지 않도록 단계별로 감쌉니다. */
   function bootStep(name, fn){ try{ fn(); }catch(err){ mapFail('boot:' + name, err); } }
   bootStep('data', function(){
-    if(window.initialData){ srvIngest(window.initialData); syncExtras(); }
+    if(window.initialData){
+      srvIngest(window.initialData);
+      syncExtras();
+      /* 처음 받은 스냅샷은 공개 요약만 담고 있어, 내 접수·내가 맡은 일은 따로 받아옵니다(서버 피드). */
+      refreshServer(true);
+    }
     else refreshServer(true);
   });
   bootStep('server', function(){ paintServer(SRV.ok); renderInbox(); });
