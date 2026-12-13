@@ -159,7 +159,7 @@ h1,h2,h3{margin:0;font-weight:400}
   .ch-chip:hover{background:#1E3A30;border-color:rgba(111,199,158,.4)}
 }
 /* ---------- 4단계 안심 흐름 스트립 (미션 등록 → 반장 배정 → 안심 선결제 → 완료·정산) ---------- */
-.flow-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 2px}
+.flow-strip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);column-gap:2px;row-gap:0;align-items:stretch;margin:12px 0 2px}
 .fs-i{
   display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;
   padding:8px 3px 7px;border-radius:12px;text-align:center;
@@ -172,12 +172,8 @@ h1,h2,h3{margin:0;font-weight:400}
 }
 .fs-i b{font-size:10.5px;font-weight:900;letter-spacing:-.04em;line-height:1.2;color:var(--ink);word-break:keep-all}
 .fs-i em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:var(--muted);word-break:keep-all}
-.fs-i.safe{border-color:rgba(44,107,84,.42);background:var(--green-soft)}
-.fs-i.safe b{color:var(--green)}
-.fs-i.safe .fs-n{background:var(--paper);color:var(--green);border-color:rgba(44,107,84,.4)}
-@media (prefers-color-scheme: dark){
-  .fs-i.safe{background:#16362B;border-color:rgba(111,199,158,.42)}
-}
+/* 칸 사이 → : 4칸은 버튼이 아니라 '순서 안내'라는 걸 보여 주는 흐름 표시 */
+.fs-a{display:flex;align-items:center;justify-content:center;width:6px;color:var(--muted);font-size:10px;font-weight:900;line-height:1;opacity:.62;user-select:none}
 
 /* ---------- 인기 미션 1초 태그 칩 (AI 도우미 검색창 바로 아래) ---------- */
 .pop-row{
@@ -1234,13 +1230,22 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 }
 .m-meta{font-size:11.5px;color:var(--muted);margin:3px 0 0;line-height:1.45}
 .m-priv{
-  display:flex;align-items:flex-start;gap:5px;
+  display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap;
   margin-top:6px;padding:6px 9px;border-radius:9px;
   font-size:10.5px;line-height:1.45;
   background:var(--paper-2);color:var(--muted);
 }
 .m-priv.open{background:var(--green-soft);color:var(--ink-2)}
 .m-priv b{font-weight:800;color:var(--ink-2)}
+/* 📞 수락 후 배정 반장이 바로 전화할 수 있는 연락처 버튼(고객 본인·대표자에게도 같은 번호가 보입니다) */
+.m-priv .m-tel{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  padding:3px 9px;border-radius:8px;
+  background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.m-priv .m-tel:active{transform:scale(.97);filter:brightness(.96)}
 /* 📍 수락 후에만 열리는 길찾기 — 고객이 적은 상세 주소(동·호수)로 바로 이동 */
 .m-dir-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
 .m-dir-row .m-dir-lbl{font-size:10px;font-weight:800;color:var(--muted)}
@@ -4050,11 +4055,18 @@ body{ font-size:16px; line-height:1.62; }
 
 /* ================= 2026-12-12 접기·펼치기(Progressive Disclosure) 정리 ================= */
 /* 첫 화면 ① 슬림 4단계 스트립 */
-.flow-strip{gap:4px;margin:10px 0 4px}
+.flow-strip{column-gap:2px;row-gap:0;margin:10px 0 4px}
 .fs-i{padding:7px 3px}
 .fs-i .fs-n{font-size:13px;margin-bottom:2px}
 .fs-i b{font-size:10px}
 .fs-i em{font-size:9px}
+.fs-a{width:5px;font-size:9.5px}
+@media (max-width:359px){
+  .fs-i{padding:7px 2px}
+  .fs-i b{font-size:9.5px}
+  .fs-i em{font-size:8.5px}
+  .fs-a{width:4px;font-size:9px;opacity:.55}
+}
 
 /* 🙋 비전문가(동네 이웃) 반장 안내 — 한 줄 핵심 + 자세히 ▾ */
 .nb-explain{margin:8px 1px 0}
@@ -4469,11 +4481,12 @@ body{ font-size:16px; line-height:1.62; }
 @media (prefers-color-scheme: dark){ .wbm-scale{background:rgba(24,36,47,.9)} }
 .wbm-scale i{display:block; height:8px; border:1.6px solid var(--m-txt-2); border-top:0; border-radius:0 0 2px 2px; min-width:24px}
 .wbm-credit{
-  height:22px; display:inline-flex; align-items:center; padding:0 5px; border-radius:6px;
-  font-size:8.5px; font-weight:700; color:var(--m-txt-3); letter-spacing:-.02em;
-  background:rgba(255,253,247,.72); border:1px solid var(--m-ui-line); white-space:nowrap; backdrop-filter:blur(6px);
+  position:absolute; right:7px; bottom:3px; z-index:2; pointer-events:none; user-select:none;
+  padding:0; border:0; background:none; border-radius:0;
+  font-size:8.5px; font-weight:700; color:var(--m-txt-3); letter-spacing:-.01em; line-height:1.2;
+  opacity:.6; white-space:nowrap; text-shadow:0 1px 2px rgba(255,255,255,.8);
 }
-@media (prefers-color-scheme: dark){ .wbm-credit{background:rgba(24,36,47,.72)} }
+@media (prefers-color-scheme: dark){ .wbm-credit{background:none;opacity:.58;text-shadow:0 1px 2px rgba(8,16,24,.85)} }
 .wbm-lv{
   height:24px; display:inline-flex; align-items:center; padding:0 7px; border-radius:8px;
   background:rgba(255,253,247,.97); border:1.2px solid var(--m-ui-line);
@@ -4591,6 +4604,9 @@ body.wbm-lock{overflow:hidden}
 .socar-stage .wbm-open{top:auto;bottom:auto;right:10px;top:104px;height:32px;font-size:11.5px;padding:0 10px;border-radius:10px}
 .socar-stage .wbm-ctrl{right:10px;top:144px;bottom:auto;gap:7px}
 .socar-stage .wbm-foot{left:10px;top:104px;bottom:auto;gap:5px}
+/* 지도 맨 아래 — 모바일은 반열림 시트(620px × 40% = 248px)가 지도 아래를 덮으므로 그 위에 놓습니다 */
+.socar-stage .wbm-credit{left:12px;right:auto;top:auto;bottom:8px}
+@media (max-width:999px){ .socar-stage .wbm-credit{bottom:252px} }
 .socar-stage .wbm-btn{width:36px;height:36px;border-radius:10px;font-size:18px}
 .socar-stage .wbm-scale{height:24px}
 /* 지도 엔진이 어떤 이유로 그리지 못했을 때 — 빈 판 대신 안내와 '다시 그리기' 버튼 */
@@ -4930,8 +4946,11 @@ body.wbm-lock{overflow:hidden}
       <!-- ① 슬림 4단계 안심 스트립 — 돈이 언제 나가고 어떻게 돌려받는지만 한 줄로 -->
       <div class="flow-strip" role="list" aria-label="이용 흐름 4단계 · 미션 등록 → 반장 배정 → 안심 선결제(시작 전 100% 환불) → 완료·당일 정산">
         <div class="fs-i" role="listitem"><i class="fs-n" aria-hidden="true">📝</i><b>미션 등록</b><em>9,900원부터</em></div>
+        <span class="fs-a" aria-hidden="true">→</span>
         <div class="fs-i" role="listitem"><i class="fs-n" aria-hidden="true">🙋</i><b>반장 배정</b><em>동네 반장 매칭</em></div>
-        <div class="fs-i safe" role="listitem"><i class="fs-n" aria-hidden="true">🔒</i><b>안심 선결제</b><em>시작 전 100% 환불</em></div>
+        <span class="fs-a" aria-hidden="true">→</span>
+        <div class="fs-i" role="listitem"><i class="fs-n" aria-hidden="true">🔒</i><b>안심 선결제</b><em>시작 전 100% 환불</em></div>
+        <span class="fs-a" aria-hidden="true">→</span>
         <div class="fs-i" role="listitem"><i class="fs-n" aria-hidden="true">✅</i><b>완료·정산</b><em>당일 정산</em></div>
       </div>
 
@@ -7133,9 +7152,11 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var scaleBar = el('div', 'wbm-scale', foot);
     scaleBar.innerHTML = '<i></i><span>1 km</span>';
     var badge = el('div', 'wbm-lv', foot);
-    var credit = el('div', 'wbm-credit', foot);
-    credit.textContent = '© OpenStreetMap';
+    /* 출처 표기 — 테두리·바탕 없이 지도 맨 아래 아주 작은 반투명 글자로만 */
+    var credit = el('div', 'wbm-credit', host);
+    credit.textContent = '© OSM';
     credit.title = '지도 데이터: OpenStreetMap 기여자 (ODbL)';
+    credit.setAttribute('aria-label', '지도 데이터 © OpenStreetMap 기여자, ODbL');
 
     /* ---------- 상태 ---------- */
     var view = { lat: 37.578, lng: 127.226, z: 12.2 };
@@ -7365,7 +7386,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       scaleBar.querySelector('i').style.width = Math.round(pick / mp) + 'px';
       scaleBar.querySelector('span').textContent = pick >= 1000 ? (pick / 1000) + ' km' : pick + ' m';
       var band = zoomBand(view.z);
-      badge.textContent = band + ' · Lv ' + (Math.round(view.z * 10) / 10).toFixed(1);
+      badge.textContent = band;
       host.setAttribute('data-band', band);
       host.setAttribute('data-z', view.z.toFixed(2));
       host.setAttribute('data-scale', pick >= 1000 ? (pick / 1000) + ' km' : pick + ' m');
@@ -8245,6 +8266,29 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   /* 🙋 나의 자격 — 대표자·승인 반장 여부(서버 GET api/me). '수락' 버튼을 여는 기준입니다.
      화면에서 숨기기만 하면 요청을 직접 만들 수 있으므로, 서버도 같은 기준으로 403 을 돌려줍니다. */
   var ME = { known:false, owner:false, approved:false, name:'' }, meBusy = false, meAt = 0;
+
+  /* 📲 다른 폰·새 창에서도 승인 상태 유지 — 서버(api/me)가 이 기기(X-User)를 승인 반장으로
+     알고 있으면, 기기 저장(wb.leader)에 이름·분야·'승인'을 채워 반장 등록 신청서 대신
+     승인된 반장 화면(미션 도전하기·수락 가능)이 바로 열리게 합니다.
+     · 새 기기(저장값 없음): 빈 값에서 시작 — 신청서가 뜨지 않습니다.
+     · 이미 있는 신청서·명함 값: 지우지 않고 빈 칸만 서버 값으로 채원니다.
+     · 대표자 기기(owner)는 운영 탭의 승인/취소 작업을 덮지 않도록 건드리지 않습니다. */
+  function syncLeaderFromServer(d){
+    var ln = d && d.leader;
+    if(!ln || ln.approved !== true || !!(d && d.owner)) return false;
+    var raw = get('wb.leader', null);
+    if(!raw || typeof raw !== 'object') raw = {};
+    var before = JSON.stringify(raw);
+    raw.status = '승인';
+    if(ln.name) raw.name = String(ln.name);
+    if(ln.cats && !raw.cats) raw.cats = String(ln.cats);
+    if(ln.area && !raw.area) raw.area = String(ln.area);
+    if(!raw.approvedTs) raw.approvedTs = Date.now();
+    if(JSON.stringify(raw) === before) return false;
+    set('wb.leader', raw);
+    return true;
+  }
+
   function loadMe(force){
     /* 공개 웹에는 백엔드가 없습니다(빌드가 WBW_OFFLINE 을 머리에 심습니다). */
     if(window.WBW_OFFLINE) return;
@@ -8257,13 +8301,18 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       return r.json();
     }).then(function(d){
       meBusy = false; meAt = Date.now();
-      var was = ME.approved, wasOwner = ME.owner;
+      var was = ME.approved, wasOwner = ME.owner, wasKnown = ME.known;
       ME.known = true;
       ME.owner = !!(d && d.owner);
       ME.approved = !!(d && d.leader && d.leader.approved);
       ME.name = (d && d.leader && d.leader.name) || '';
-      if(ME.approved !== was || ME.owner !== wasOwner) renderFeed();
-    }).catch(function(){ meBusy = false; });
+      /* 다른 기기에서도 승인 반장이면 신청서 대신 승인 화면이 열리도록 기기 저장값을 맞춥니다. */
+      var synced = syncLeaderFromServer(d);
+      if(ME.approved !== was || ME.owner !== wasOwner || synced || !wasKnown){
+        renderLeaderGate();
+        renderFeed();
+      }
+    }).catch(function(){ meBusy = false; ME.known = true; try{ renderLeaderGate(); }catch(e){} });
   }
   var SRV_ORDER = ['모집 중', '배정 완료', '이동 중', '작업 중', '확인 대기', 'confirmed', '취소됨'];
   var SRV_LEADER = ['접수', '승인', '반려'];
@@ -12789,9 +12838,14 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
          네이버·구글 지도 길찾기를 엽니다. 지도 데이터에는 동 번호가 없으므로
          동·호수는 오직 고객이 적은 주소 글자로만 표시합니다(지어내지 않음). */
       var where = m.addr || thr.addr || m.detail || '';
+      /* 📞 수락(배정) 뒤에만 서버가 내려 주는 고객님 연락처 — 바로 전화 걸기(tel:) 버튼으로. */
+      var custDigits = String(m.phone || thr.cust_phone || '').replace(/[^0-9]/g, '');
+      var custPhTxt = custDigits ? fmtPhone(custDigits) : '';
       priv = '<div class="m-priv open" data-priv="' + esc(m.id) + '">📍 ' + esc(where || '상세 주소 미등록') +
         (meetTxt ? ' · 🤝 ' + esc(meetTxt) : '') + (meetNoteTxt ? ' · ' + esc(meetNoteTxt) : '') +
-        ' · ☎ ' + esc(m.phone ? fmtPhone(m.phone) : '연락처 미등록') + (m.phone ? ' (안심번호 경유)' : '') + '</div>' +
+        (custDigits
+          ? ' · <a class="m-tel" href="tel:' + esc(custDigits) + '" aria-label="고객님께 전화 걸기 ' + esc(custPhTxt) + '">📞 ' + esc(custPhTxt) + '</a>'
+          : ' · ☎ 연락처 미등록') + '</div>' +
         dirHTML(where, m.area || '');
     }
 
@@ -14469,6 +14523,8 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       can: res.can || {},
       /* 📍 수락 후 당사자에게만 내려오는 상세 주소·만남 위치·핀 (제3자는 서버가 빈 값으로 보냅니다) */
       addr: res.addr || '',
+      /* 📞 고객님 연락처 — 배정된 반장·고객 본인·대표자에게만 서버가 내려 줍니다(그 외 빈 값). */
+      cust_phone: res.cust_phone || '',
       meet_point: res.meet_point || '',
       meet_note: res.meet_note || '',
       pin_lat: Number(res.pin_lat) || 0,
@@ -14509,7 +14565,10 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
          카드가 먼저 그려져 '상세 주소 미등록'으로 남아 있으면 한 번 다시 그립니다. */
       var pr = document.querySelector('.m-priv[data-priv="' + id + '"]');
       var th0 = THREAD[id] || {};
-      if(pr && th0.addr && String(pr.textContent || '').indexOf(th0.addr) < 0){
+      /* 주소·연락처는 카드가 먼저 그려진 뒤(공유 보드 응답)에 도착합니다 —
+         '상세 주소 미등록'·'연락처 미등록'으로 남아 있으면 한 번 다시 그립니다. */
+      if(pr && ((th0.addr && String(pr.textContent || '').indexOf(th0.addr) < 0) ||
+                (th0.cust_phone && !pr.querySelector('a.m-tel')))){
         try{ renderFeed(); }catch(e){}
       }
     }, function(){
@@ -15986,7 +16045,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var f = v.files || {};
     var a = v.agree || {};
     return {
-      status: (v.status === 'approved') ? 'approved' : 'pending',
+      status: (v.status === 'approved' || v.status === '승인') ? 'approved' : 'pending',
       name: String(v.name || ''),
       phone: String(v.phone || ''),
       emergency: String(v.emergency || ''),
@@ -16131,7 +16190,29 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       gate.innerHTML = '';
       return;
     }
+    /* 📲 이 기기에 반장 정보가 없는데 서버에는 승인 기록이 있을 수 있습니다(다른 폰).
+       확인이 끝나기 전에 신청서를 먼저 보여 주면 '새 폰에서 신청서가 뜨는' 혼잡이 생기므로,
+       잠시 '확인 중'을 보여 주고 api/me 응답으로 승인 화면을 엽니다(오프라인 페이지는 제외). */
+    if(!L && !ME.known && !offlinePage()){
+      gate.innerHTML = paintGateLoading();
+      setTimeout(function(){
+        if(!ME.known){ ME.known = true; try{ renderLeaderGate(); }catch(e){} }
+      }, 5000);
+      return;
+    }
     gate.innerHTML = L ? paintGatePending(L) : paintGateEmpty();
+  }
+
+  function offlinePage(){
+    return !!(window.WBW_OFFLINE || (typeof WBW !== 'undefined' && WBW && WBW.offline));
+  }
+
+  function paintGateLoading(){
+    return '<div class="dash"><div><div class="dash-k">1기 반장 등록</div>' +
+        '<div class="dash-v">확인<small>중</small></div></div>' +
+        '<div class="dash-fee">승인 상태<span class="fee-big">확인 중</span>이 기기의 승인 기록을 서버에서 확인해요</div></div>' +
+      '<div class="sec-head"><span class="sec-no">01</span><h3>🪪 반장 승인 상태 확인 중</h3></div>' +
+      '<p class="sec-sub">이 기기에는 아직 반장 정보가 없어 <b>승인 상태를 확인</b>하고 있어요. 잠시만 기다려 주세요 — 승인된 반장이면 <b>미션 도전·수락 화면</b>이 바로 열립니다.</p>';
   }
 
   function submitApplication(){
