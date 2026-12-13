@@ -8564,6 +8564,10 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
           equipment: o.equipment || '',
           equipment_note: o.equipmentNote || '',
           neighbor_ok: o.neighborOk ? 1 : 0,
+          pay_status: (function(){
+            var p = payOf(id);
+            return (p.status === 'done' || p.status === 'waiting') ? p.status : 'none';
+          })(),
           created_at: o.ts ? new Date(Number(o.ts)).toISOString() : '',
           localOnly: true
         });
