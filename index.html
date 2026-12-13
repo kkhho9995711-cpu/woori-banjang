@@ -7148,15 +7148,18 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     for(var li = 0; li < LAB.length; li++) seenLab[LAB[li].t] = li;
     (BD && BD.p ? BD.p : []).forEach(function(x){
       var kind = POI_KINDS[x[3]] || 'bld';
+      /* 🏘️ 단지(아파트) 이름은 동네 배율(15.3, ≈1.1km)부터 보여 줍니다 —
+         기본 화면에서 '우리 동네 단지 이름'이 한눈에 들어오고, 겹치는 이름은 아래 배치 규칙이 걸러 냅니다. */
+      var mn = (kind === 'apt') ? Math.min(Number(x[5]) || 16.4, 15.3) : x[5];
       var j = seenLab[x[0]];
       if(j != null){
         /* 같은 이름(아파트 단지 등)은 더 일찍·중요하게 나오는 한 곳만 남깁니다 */
-        if(LAB[j].min <= x[5]) return;
-        LAB[j] = { t: x[0], lat: x[1], lng: x[2], kind: kind, min: x[5], pri: x[4] };
+        if(LAB[j].min <= mn) return;
+        LAB[j] = { t: x[0], lat: x[1], lng: x[2], kind: kind, min: mn, pri: x[4] };
         return;
       }
       seenLab[x[0]] = LAB.length;
-      LAB.push({ t: x[0], lat: x[1], lng: x[2], kind: kind, min: x[5], pri: x[4] });
+      LAB.push({ t: x[0], lat: x[1], lng: x[2], kind: kind, min: mn, pri: x[4] });
     });
     (D.st || []).forEach(function(s){
       LAB.push({ t:s[0], lat:s[1], lng:s[2], kind:'station', min:12.3, pri:0 });
@@ -11914,7 +11917,13 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(canvas){
       /* 지도 엔진이 던지는 오류가 화면 전체(탭·시트)를 멈추지 않게 감싸고 안전장치로 다시 그립니다. */
       try{
-        var m = mountMap('zmap', canvas, { onExpand: function(){ openMapFull('zmap'); }, insetTop: 104, insetBottom: mapInsetBottom() });
+        /* 🗺️ 첫 화면은 '우리 동네'를 1km 남짓(단지명이 보이는 수준)으로 보여 줍니다.
+           와부읍 전체를 보려면 지도 오른쪽 ⌖(전체 보기)를 누르면 됩니다. */
+        var m = mountMap('zmap', canvas, {
+          onExpand: function(){ openMapFull('zmap'); },
+          insetTop: 104, insetBottom: mapInsetBottom(),
+          initial: { lat: base.lat, lng: base.lng, z: 15.4 }
+        });
         if(m){ m.setInset(mapInsetBottom(), 104); m.refresh(st, base, ZONES); }
       }catch(err){ mapFail('renderZmap', err); }
       if(!(ZMAPS.zmap && ZMAPS.zmap.host === canvas)) setTimeout(function(){ mapHeal('mount'); }, 60);
