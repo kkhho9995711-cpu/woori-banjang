@@ -9043,7 +9043,8 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     }, function(){});
   }
 
-  var SEED = [
+  /* 공개 웹 빌드: 손님에게 가짜 미션을 보여 주지 않습니다. */
+  var SEED = window.WBW_OFFLINE ? [] : [
     { id:'sample-ddeokso', area:'덕소 두산위브',   task:'거실 유리창·창틀 청소 1시간', price:22000, sample:true },
     { id:'sample-dosim',   area:'도심역 한양수자인', task:'선반 1개 설치',              price:25000, sample:true }
   ];
@@ -16000,6 +16001,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
    - 접수 완료/안내 모달은 페이지의 색 변수(--paper, --ink …)를 그대로 씁니다.
    ============================================================ */
 .adm-btn{ display:none !important; }
+#reset{ display:none !important; }   /* '샘플 초기화' 데모 버튼 */
 
 #wbwToast{
   position:fixed; left:50%; transform:translateX(-50%);
@@ -16058,7 +16060,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 }
 .wbw-sum div:first-child{ border-top:0; }
 .wbw-sum span{ color:var(--muted); flex:0 0 auto; }
-.wbw-sum b{ text-align:right; font-weight:800; word-break:break-all; }
+.wbw-sum b{ text-align:right; font-weight:800; word-break:keep-all; overflow-wrap:anywhere; }
 .wbw-note{
   margin:12px 0 0; font-size:12px; line-height:1.55; color:var(--muted); text-align:center;
 }
@@ -16262,77 +16264,39 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     return out.join('&');
   }
 
-  function iframePost(action, body, cb){
-    var name = 'wbwFrame' + Date.now();
-    var frame = document.createElement('iframe');
-    frame.name = name;
-    frame.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0';
-    document.body.appendChild(frame);
-
-    var form = document.createElement('form');
-    form.method = 'POST';
-    form.action = action + (action.indexOf('?') < 0 ? '?hl=ko' : '&hl=ko');
-    form.target = name;
-    form.style.display = 'none';
-    body.split('&').forEach(function(kv){
-      if (!kv) return;
-      var i = kv.indexOf('=');
-      var inp = document.createElement('input');
-      inp.type = 'hidden';
-      inp.name = decodeURIComponent(kv.slice(0, i));
-      inp.value = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
-      form.appendChild(inp);
-    });
-    document.body.appendChild(form);
-
-    var done = false, fired = false;
-    function finish(ok){
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      setTimeout(function(){
-        try { form.parentNode && form.parentNode.removeChild(form); } catch(e){}
-        try { frame.parentNode && frame.parentNode.removeChild(frame); } catch(e){}
-      }, 1500);
-      cb(ok);
-    }
-    frame.addEventListener('load', function(){ if (fired) finish(true); });
-    var timer = setTimeout(function(){ finish(false); }, 15000);
-    fired = true;
-    form.submit();
-  }
-
+  /* 구글 폼으로 전송합니다.
+     fetch(mode:'no-cors')는 응답을 읽지 못하지만, 요청이 실제로 도착했는지(성공/실패)는
+     약속(promise)으로 알 수 있습니다. 실패하면 '접수 확인 안 됨' 안내로 넘깁니다.
+     (숨은 iframe 전송은 성공/실패를 구분할 수 없어 쓰지 않습니다.) */
   function postForm(action, body, cb){
     var settled = false;
     function finish(ok){ if (settled) return; settled = true; cb(ok); }
-    if (window.fetch){
-      var ctrl = null, timer = 0;
-      try {
-        if (window.AbortController){
-          ctrl = new AbortController();
-          timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 12000);
-        }
-        fetch(action + '?hl=ko', {
-          method: 'POST',
-          mode: 'no-cors',
-          credentials: 'omit',
-          cache: 'no-store',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: body,
-          signal: ctrl ? ctrl.signal : undefined
-        }).then(function(){
-          clearTimeout(timer);
-          finish(true);
-        }).catch(function(){
-          clearTimeout(timer);
-          iframePost(action, body, function(ok){ finish(ok); });
-        });
-        return;
-      } catch(e){
-        clearTimeout(timer);
+    if (!window.fetch){ finish(false); return; }
+    var timer = 0, ctrl = null;
+    try {
+      if (window.AbortController){
+        ctrl = new AbortController();
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 20000);
       }
+      fetch(action + '?hl=ko', {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body,
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(){
+        clearTimeout(timer);
+        finish(true);
+      }).catch(function(){
+        clearTimeout(timer);
+        finish(false);
+      });
+    } catch(e){
+      clearTimeout(timer);
+      finish(false);
     }
-    iframePost(action, body, function(ok){ finish(ok); });
   }
 
   /* ---------- 8. 주문 → 구글 폼 값 ---------- */
@@ -16348,17 +16312,15 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
 
   function zoneOption(o){
     var z = String(o.zone || '');
-    if (z === 'wolmun'){
-      var area = String((o.area || '') + ' ' + (o.addr || ''));
-      return area.indexOf('율석') >= 0 ? ZONE_OPT.yulseok : ZONE_OPT.wolmun;
-    }
-    if (ZONE_OPT[z]) return ZONE_OPT[z];
     var text = String((o.area || '') + ' ' + (o.addr || ''));
+    if (z === 'wolmun') return text.indexOf('율석') >= 0 ? ZONE_OPT.yulseok : ZONE_OPT.wolmun;
+    if (z && z !== 'etc' && ZONE_OPT[z]) return ZONE_OPT[z];
+    /* 권역을 고르지 않고 주소만 적은 경우 — 주소 글자로 동네를 잡습니다. */
     if (/도심|도곡|수자인/.test(text)) return ZONE_OPT.dogok;
-    if (/팔당|예봉/.test(text)) return ZONE_OPT.paldang;
+    if (/팔당|예봉|산수유/.test(text)) return ZONE_OPT.paldang;
+    if (/율석|수레로/.test(text)) return ZONE_OPT.yulseok;
     if (/월문/.test(text)) return ZONE_OPT.wolmun;
-    if (/율석/.test(text)) return ZONE_OPT.yulseok;
-    if (/강변|현대|아이파크/.test(text)) return ZONE_OPT.river;
+    if (/강변|현대|아이파크|두산위브|래미안|코오롱|휴먼시아/.test(text)) return ZONE_OPT.river;
     if (/덕소|주공|중앙로/.test(text)) return ZONE_OPT.deokso;
     return ZONE_OPT.etc;
   }
