@@ -1227,6 +1227,16 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 }
 .m-priv.open{background:var(--green-soft);color:var(--ink-2)}
 .m-priv b{font-weight:800;color:var(--ink-2)}
+/* 📍 수락 후에만 열리는 길찾기 — 고객이 적은 상세 주소(동·호수)로 바로 이동 */
+.m-dir-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.m-dir-row .m-dir-lbl{font-size:10px;font-weight:800;color:var(--muted)}
+.m-dir{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  border-radius:9px;padding:7px 10px;text-decoration:none;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+}
+.m-dir:active{transform:scale(.985);background:var(--paper-2)}
 .m-money{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}
 .m-price{
   font-family:var(--font-display);font-size:18px;color:var(--ink);
@@ -5287,9 +5297,10 @@ body.wbm-lock{overflow:hidden}
         </div>
         <label class="agree" id="agreeRow">
           <input type="checkbox" id="agree">
-          <span><b>고위험 작업(외창·고소·전기배선) 제외</b>, <b>20만 원 이상 고가품 사전 안내</b>, <b>취소·환불 기준</b>(작업 시작 전 100% 전액 환불, 작업 착수 후 30분 단위 실사용 공제)을 확인하고 동의합니다</span>
+          <span><b>고위험 작업(외창·고소·전기배선) 제외</b>, <b>20만 원 이상 고가품 사전 안내</b>, <b>취소·환불 기준</b>(작업 시작 전 100% 전액 환불, 작업 착수 후 30분 단위 실사용 공제), <b>개인정보 수집·이용 및 국외 이전</b>(Google LLC · 미국) 안내를 확인하고 동의합니다</span>
         </label>
         <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정 전문 보기</button>
+        <p class="cta-note" style="border:0;padding-top:0;margin-top:2px">접수 내용(이름·휴대폰번호·동네·만남 위치·요청)은 접수와 응답 시트 보관을 위해 <b style="color:var(--ink-2)">Google LLC(미국 서버)</b>로 이전됩니다 · <button type="button" class="cta-legal" data-legal="privacySheet" style="margin:0;font-size:10.5px">개인정보처리방침</button></p>
         <div class="guard-card" id="guardWarn" role="alert" hidden></div>
         <button type="button" class="btn-call" id="submit">반장님 부르기</button>
       </div>
@@ -5909,7 +5920,7 @@ body.wbm-lock{overflow:hidden}
   <div class="pp-foot">
     <div class="pp-here"><span class="pp-z" id="ppZone">🚩 와부읍</span><span class="pp-at" id="ppAt">지도를 움직여 위치를 골라 주세요</span></div>
     <button type="button" class="pp-ok" id="ppOk">여기로 정하기</button>
-    <p class="pp-tip">지도를 움직이면 가운데 핀 자리가 만날 위치가 됩니다</p>
+    <p class="pp-tip" id="ppTip">지도를 움직이면 가운데 핀 자리가 만날 위치가 됩니다</p>
   </div>
 </div>
 
@@ -6112,7 +6123,7 @@ body.wbm-lock{overflow:hidden}
       <h3 id="privacyTitle">개인정보처리방침</h3>
       <button type="button" class="legal-x" data-close="privacySheet" aria-label="닫기">✕</button>
     </div>
-    <p class="legal-meta">시행일 2026. 12. 10. · 창업공간(대표 권관호)</p>
+    <p class="legal-meta">시행일 2026. 12. 10. · 개정 2026. 12. 14.(국외 이전 고지 추가) · 창업공간(대표 권관호)</p>
     <div class="legal-body">
       <p>창업공간(이하 “회사”)은 「개인정보 보호법」 등 관계 법령에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 밝힙니다.</p>
 
@@ -6157,40 +6168,51 @@ body.wbm-lock{overflow:hidden}
       </ul>
       <p>위탁할 때는 개인정보 보호 의무를 계약에 밝히고 관리·감독합니다.</p>
 
-      <h4>6. 파기 절차와 방법</h4>
+      <h4>6. 개인정보의 국외 이전</h4>
+      <p>미션 접수는 Google 설문지(Forms)로 받고 응답은 Google 스프레드시트에 보관하므로, 아래와 같이 개인정보가 국외로 이전됩니다.</p>
+      <ul>
+        <li><b>이전받는 자</b> Google LLC (미국 소재 서버)</li>
+        <li><b>이전 항목</b> 이름, 휴대전화번호, 동네·만남 위치(주소), 요청 내용, 접수 일시</li>
+        <li><b>이전 국가·시기·방법</b> 미국 · 접수 즉시 · 정보통신망을 통한 전송(Google Forms 접수, Google Sheets 보관)</li>
+        <li><b>이전 목적</b> 설문 접수 및 응답 시트 보관(접수·배정·정산 기록 관리)</li>
+        <li><b>보유 기간</b> 위 3항의 보유·이용 기간과 같습니다(목적 달성 후 파기, 법정 보존 기록은 해당 기간).</li>
+        <li><b>거부 방법과 불이익</b> 접수 화면의 동의를 거부할 수 있습니다. 다만 필수 항목이므로 거부하시면 화면 접수가 어렵고, 전화(010-7932-5711)로 접수하실 수 있습니다.</li>
+      </ul>
+
+      <h4>7. 파기 절차와 방법</h4>
       <ul>
         <li>파기 사유가 생기면 내부 절차에 따라 즉시 파기하고, 법령상 보존 대상은 별도로 분리해 보관합니다.</li>
         <li>종이 문서는 분쇄 또는 소각하고, 전자 파일은 복구할 수 없는 방법으로 삭제합니다.</li>
       </ul>
 
-      <h4>7. 정보주체의 권리와 행사 방법</h4>
+      <h4>8. 정보주체의 권리와 행사 방법</h4>
       <ul>
         <li>언제든지 개인정보의 열람·정정·삭제·처리정지를 요구하실 수 있습니다(고객센터 접수).</li>
         <li>요구를 받으면 지체 없이 조치하며, 정정·삭제를 요구한 정보는 조치가 끝날 때까지 이용하거나 제공하지 않습니다.</li>
         <li>만 14세 미만 아동의 개인정보는 법정대리인의 동의를 받아 처리합니다.</li>
       </ul>
 
-      <h4>8. 안전성 확보조치</h4>
+      <h4>9. 안전성 확보조치</h4>
       <p>접근 권한을 최소한으로 두고, 접속 기록을 보관하며, 전송 구간을 암호화하고, 위탁사 관리와 문서 보관에 주의를 기울입니다.</p>
 
-      <h4>9. 개인정보 보호책임자</h4>
+      <h4>10. 개인정보 보호책임자</h4>
       <ul>
         <li>성명: 권관호(대표)</li>
         <li>연락처: 010-7932-5711 · kkhho9995711@gmail.com</li>
         <li>문의·불만·피해구제는 위 연락처로 접수해 주시면 확인 후 3영업일 안에 답변드립니다.</li>
       </ul>
 
-      <h4>10. 권익침해 구제 방법</h4>
+      <h4>11. 권익침해 구제 방법</h4>
       <ul>
         <li>개인정보침해 신고센터 — 국번없이 118, privacy.go.kr</li>
         <li>개인정보 분쟁조정위원회 — 1833-6972, kopico.go.kr</li>
         <li>대검찰청 사이버수사과 — 1301 · 경찰청 사이버수사국 — 182</li>
       </ul>
 
-      <h4>11. 기기 저장값(로컬 저장소)</h4>
+      <h4>12. 기기 저장값(로컬 저장소)</h4>
       <p>서비스 화면은 주문 진행 상황과 선택한 내용을 기기의 브라우저 저장 공간(로컬 저장소)에 보관합니다. 이 값은 화면 표시를 위해 쓰이며, 브라우저나 앱의 저장 공간을 삭제하면 함께 지워집니다. 접수된 미션 정보는 회사 서버에 저장됩니다.</p>
 
-      <h4>12. 고지의 의무</h4>
+      <h4>13. 고지의 의무</h4>
       <p>내용이 추가·삭제·수정되면 시행 7일 전에 화면에 공지합니다. 이 방침은 2026년 12월 10일부터 시행하며, 1기 파일럿 기준으로 정식 오픈 전 법률 검토를 거쳐 개정될 수 있습니다.</p>
 
       <p class="legal-note">본 방침은 1기 파일럿 운영을 위한 요약본입니다. 정식 서비스 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
@@ -6220,7 +6242,7 @@ body.wbm-lock{overflow:hidden}
         <li><b>배정 후 반장 출발 전 취소</b> — 결제 금액 <b>100% 전액 환불</b></li>
         <li><b>반장 출발 후 취소(도착 전)</b> — 결제 금액 <b>100% 전액 환불</b></li>
         <li><b>현장 도착 후 취소(노쇼 포함)</b> — 결제 금액 <b>100% 전액 환불</b></li>
-        <li><b>작업 착수 후 중도 취소</b> — 30분 단위 <b>실사용 금액을 공제</b>하고 남은 금액 환불</li>
+        <li><b>작업 착수 후 중도 취소</b> — 30분 단위 <b>실사용 금액을 공제</b>하고 남은 금액 환불 (1단위 30분 9,900원, 30분 미만은 30분으로 계산, 공제액은 결제 금액 한도)</li>
         <li><b>완료 후</b> — 원칙적으로 환불하지 않습니다. 다만 요청과 다른 수행, 미이행, 하자가 있으면 재작업 또는 해당 부분 환불로 처리합니다.</li>
       </ul>
 
@@ -6733,6 +6755,20 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   var WPX = 256 * Math.pow(2, ZREF);      /* 줌 16 기준 세계 픽셀 크기 */
   var D2R = Math.PI / 180;
   var MIN_Z = 11.0, MAX_Z = 17.6;
+  /* 🗺️ 화면 배율 구간 — 와부읍(37.58도) 기준 360px 폭 환산(156543×cos÷2^z)
+       Lv 15.4 ≈ 1.0 km  동네(리) 수준 · 단지 2~3곳
+       Lv 16.4 ≈ 460 m  단지 수준 · 건물 윤곽과 단지명
+       Lv 17.0 ≈ 260 m  건물 앞 · 출입구·만남 위치를 맞추는 배율 (최대 17.6 ≈ 205 m)
+     동 번호는 지도 데이터(OSM 원본)에 없으므로 어떤 배율에서도 지어내지 않습니다. */
+  var Z_NEIGHBOR = 15.4, Z_COMPLEX = 16.4, Z_ENTRANCE = 17.0;
+  function zoomBand(z){
+    if(z >= Z_ENTRANCE) return '건물 앞';
+    if(z >= Z_COMPLEX) return '단지';
+    if(z >= Z_NEIGHBOR) return '동네';
+    return '동네 전체';
+  }
+  /* 지도 화면 밖(핀 고르기 안내 문구 등)에서도 같은 배율 기준을 쓰도록 내보냅니다. */
+  global.WBZoom = { NEIGHBOR: Z_NEIGHBOR, COMPLEX: Z_COMPLEX, ENTRANCE: Z_ENTRANCE, band: zoomBand };
   var PAD = 96;                            /* 캔버스 여유분(px) — 드래그 중 GPU 이동 거리 */
 
   function proj(lat, lng){
@@ -7306,7 +7342,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       for(var j = 0; j < steps.length; j++){ if(steps[j] / mp <= maxPx) pick = steps[j]; }
       scaleBar.querySelector('i').style.width = Math.round(pick / mp) + 'px';
       scaleBar.querySelector('span').textContent = pick >= 1000 ? (pick / 1000) + ' km' : pick + ' m';
-      badge.textContent = 'Lv ' + (Math.round(view.z * 10) / 10).toFixed(1);
+      var band = zoomBand(view.z);
+      badge.textContent = band + ' · Lv ' + (Math.round(view.z * 10) / 10).toFixed(1);
+      host.setAttribute('data-band', band);
       host.setAttribute('data-z', view.z.toFixed(2));
       host.setAttribute('data-scale', pick >= 1000 ? (pick / 1000) + ' km' : pick + ' m');
     }
@@ -8516,7 +8554,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       equipment_note: o.equipmentNote || '',
       neighbor_ok: o.neighborOk ? 1 : 0,
       /* 📍 고객이 고른 만날 위치 — 상세 주소(addr)는 당사자에게만, 만남 유형은 공개 피드에도 */
-      addr: o.addr || '',
+      /* 상세 주소에는 고객이 적은 동·호수(detail)까지 붙여 서버에 남깁니다 —
+         반장이 수락한 뒤 카드에서 바로 길찾기로 이어지게 하기 위함입니다. */
+      addr: ([String(o.addr || '').trim(), String(o.detail || '').trim()].filter(function(x){ return !!x; }).join(' ')).slice(0, 120),
       pin_lat: (typeof o.pinLat === 'number' ? o.pinLat : 0),
       pin_lng: (typeof o.pinLng === 'number' ? o.pinLng : 0),
       meet_point: o.meetPoint || '',
@@ -9865,7 +9905,15 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     PP.lat = v.lat; PP.lng = v.lng;
     var zid = zoneNear(v.lat, v.lng);
     var near = (WBMap.nearby ? WBMap.nearby(v.lat, v.lng) : null) || {};
-    var at = $('#ppAt'), z = $('#ppZone');
+    var at = $('#ppAt'), z = $('#ppZone'), tip = $('#ppTip');
+    if(tip){
+      var bz = v.z, Z = window.WBZoom || { COMPLEX: 16.4, ENTRANCE: 17.0 };
+      tip.textContent = (bz >= Z.ENTRANCE)
+        ? '🏢 건물 앞 · 출입구에 핀을 맞춰 주세요 · 동·호수는 주소에 적어 주시면 수락 후 반장님께만 공개돼요'
+        : (bz >= Z.COMPLEX
+          ? '🏘️ 단지 보기 · 건물 윤곽을 보고 만날 곳에 핀을 맞춰 주세요'
+          : '🗺️ 동네 보기 · 확대하면 건물 윤곽이 보여요 · 동 번호는 표시하지 않아요');
+    }
     if(z) z.textContent = '🚩 ' + (zid && ZONE_BY[zid] ? ZONE_BY[zid].short : '와부 인근');
     if(at) at.textContent = near.road ? (near.road + ' 인근')
                        : (near.place ? (near.place + ' 인근')
@@ -9877,10 +9925,11 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     wrap.hidden = false;
     PP.open = true;
     var start = null;
+    /* 기본은 단지 수준(≈460m) — 동네(≈1km)에서 시작하면 건물 윤곽이 안 보여 위치를 고르기 어렵습니다. */
     if(typeof ADDR.lat === 'number') start = { lat: ADDR.lat, lng: ADDR.lng, z: 16.6 };
     else if(selZone && ZONE_BY[selZone] && typeof ZONE_BY[selZone].lat === 'number')
-      start = { lat: ZONE_BY[selZone].lat, lng: ZONE_BY[selZone].lng, z: 15.8 };
-    else start = { lat: 37.5872, lng: 127.2086, z: 15.4 };
+      start = { lat: ZONE_BY[selZone].lat, lng: ZONE_BY[selZone].lng, z: 16.4 };
+    else start = { lat: 37.5872, lng: 127.2086, z: 16.4 };
     try{
       if(!PP.m || PP.m.host !== $('#ppCanvas')){
         if(PP.m){ try{ PP.m.destroy(); }catch(e){} }
@@ -11894,7 +11943,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       if(base.gps){
         note.innerHTML = '📡 현재 위치 기준 · 가장 가까운 동네는 <b>' + esc(nearestZone(base.lat, base.lng).short) + '</b>';
       }else{
-        note.innerHTML = '📍 <b>' + esc(ZONE_BY[base.id].short) + '</b> 기준 · 깃발을 누르면 그 동네만';
+        note.innerHTML = '📍 <b>' + esc(ZONE_BY[base.id].short) + '</b> 기준 · 깃발을 누르면 그 동네만 · <b>동·호수는 수락 후 공개</b>';
       }
     }
 
@@ -11951,7 +12000,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var n = (zoneStatsChip()[id] || { n: 0 }).n;
     setZoneFilter(same ? null : id);
     if(!same){
-      focusZone(id, 13.4);
+      focusZone(id, 15.4);   /* 동네(≈1km) 배율 — 단지명이 보이는 수준으로 */
       /* 접혀 있던 시트를 반쯤 올려 그 동네 미션을 바로 보여 줍니다. */
       if(SHEET_STATE === 'collapsed') sheetSnap('half', true);
     }
@@ -12375,7 +12424,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       if(!ZONE_BY[id]) return;
       ssSet('wb.zbase', { id: id });
       paintMissionUI();
-      focusZone(id, 13.4);
+      focusZone(id, 15.4);   /* 동네(≈1km) 배율 — 단지명이 보이는 수준으로 */
       toast('📍 ' + ZONE_BY[id].short + ' 기준 · 가까운 순으로 맞췄어요');
     });
 
@@ -12411,7 +12460,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       if(!ZONE_BY[id]) return;
       ssSet('wb.zbase', { id: id });
       paintMissionUI();
-      focusZone(id, 13.4);
+      focusZone(id, 15.4);   /* 동네(≈1km) 배율 — 단지명이 보이는 수준으로 */
       toast('📍 ' + ZONE_BY[id].short + ' 기준 · 가까운 순으로 맞췄어요');
     });
     var fg = $('#feedGps');
@@ -12660,18 +12709,32 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var thr = THREAD[m.id] || {};
     var meetTxt = m.meetLabel || meetLabel(m.meetPoint || thr.meet_point) || '';
     var meetNoteTxt = m.meetNote || m.meet_note || thr.meet_note || '';
+    /* 📍 네이버·구글 지도 길찾기 — 주소가 있을 때만(수락 후 당사자 화면에서만 불립니다). */
+    function dirHTML(addr, area){
+      var q = String(addr || '').trim();
+      if(!q) return '';
+      var e = encodeURIComponent(q);
+      return '<div class="m-dir-row"><span class="m-dir-lbl">길찾기</span>' +
+        '<a class="m-dir" href="https://map.naver.com/p/search/' + e + '" target="_blank" rel="noopener">🟢 네이버 지도</a>' +
+        '<a class="m-dir" href="https://www.google.com/maps/search/?api=1&amp;query=' + e + '" target="_blank" rel="noopener">🔵 구글 지도</a>' +
+        '</div>';
+    }
     var priv;
     if(st === 'new'){
       /* 수락 전 — 동네·도로/단지·만날 위치 '유형'까지만. 상세 동·호수는 절대 나가지 않습니다. */
-      priv = '<div class="m-priv">🔒 상세 주소는 수락 후 공개 · 연락처 비공개' +
+      priv = '<div class="m-priv" data-priv="' + esc(m.id) + '">🔒 상세 주소는 수락 후 공개 · 연락처 비공개' +
         (meetTxt ? ' · 🤝 ' + esc(meetTxt) : '') + '</div>';
     } else if(st === 'cancelled'){
       priv = '<div class="m-priv">🚫 취소된 미션 · 상세 주소·연락처 비공개</div>';
     } else {
+      /* 수락 후(배정 완료~확인 완료) — 고객이 적은 상세 주소(도로명 + 동·호수)와
+         네이버·구글 지도 길찾기를 엽니다. 지도 데이터에는 동 번호가 없으므로
+         동·호수는 오직 고객이 적은 주소 글자로만 표시합니다(지어내지 않음). */
       var where = m.addr || thr.addr || m.detail || '';
-      priv = '<div class="m-priv open">📍 ' + esc(where || '상세 주소 미등록') +
+      priv = '<div class="m-priv open" data-priv="' + esc(m.id) + '">📍 ' + esc(where || '상세 주소 미등록') +
         (meetTxt ? ' · 🤝 ' + esc(meetTxt) : '') + (meetNoteTxt ? ' · ' + esc(meetNoteTxt) : '') +
-        ' · ☎ ' + esc(m.phone ? fmtPhone(m.phone) : '연락처 미등록') + (m.phone ? ' (안심번호 경유)' : '') + '</div>';
+        ' · ☎ ' + esc(m.phone ? fmtPhone(m.phone) : '연락처 미등록') + (m.phone ? ' (안심번호 경유)' : '') + '</div>' +
+        dirHTML(where, m.area || '');
     }
 
     var creBlock = (st === 'done' || st === 'confirmed') ? creviewHTML(m.id) : '';
@@ -14338,6 +14401,12 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       prep_note: res.prep_note || '',
       entries: res.entries || [],
       can: res.can || {},
+      /* 📍 수락 후 당사자에게만 내려오는 상세 주소·만남 위치·핀 (제3자는 서버가 빈 값으로 보냅니다) */
+      addr: res.addr || '',
+      meet_point: res.meet_point || '',
+      meet_note: res.meet_note || '',
+      pin_lat: Number(res.pin_lat) || 0,
+      pin_lng: Number(res.pin_lng) || 0,
       at: Date.now()
     };
   }
@@ -14370,6 +14439,13 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
         return;
       }
       sharePaint(id);
+      /* 📍 수락 후 상세 주소·길찾기는 공유 보드 응답으로 옵니다.
+         카드가 먼저 그려져 '상세 주소 미등록'으로 남아 있으면 한 번 다시 그립니다. */
+      var pr = document.querySelector('.m-priv[data-priv="' + id + '"]');
+      var th0 = THREAD[id] || {};
+      if(pr && th0.addr && String(pr.textContent || '').indexOf(th0.addr) < 0){
+        try{ renderFeed(); }catch(e){}
+      }
     }, function(){
       var cur = THREAD[id];
       if(cur) delete cur.loading;
@@ -14867,10 +14943,12 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
   }
 
   /* ---------------- 내 요청: 취소하기 · 단계별 환불 안내 --------------
-     확정 기준(취소·환불 규정·약정서와 같음)
+     확정 기준(취소·환불 규정·약정서 제5조·단가표·서버 API와 같은 문장)
        · 작업 시작 전(모집 중·배정 완료·이동 중·현장 도착) → 100% 전액 환불 (공제 없음)
-       · 작업 시작(▶️ 작업 시작) 뒤 / 확인 대기 / 확인 완료 → 취소 버튼 없음(대표자 문의) */
+       · 작업 착수 후(▶️ 작업 시작) → 30분 단위(30분 미만은 30분) 실사용 금액 공제 후 잔액 환불
+       · 확인 대기 / 확인 완료 → 취소 버튼 없음(사후 안심 센터에서 환불·조정) */
   var CNL_REASONS = ['일정이 바뀌었어요', '직접 해결했어요', '반장과 시간이 안 맞아요', '기타'];
+  var CNL_UNIT_MIN = 30, CNL_UNIT_WON = 9900;   /* 1단위 = 30분 9,900원 (서버 CANCEL_UNIT_PRICE와 같음) */
   var cnlId = null, cnlPick = '', cnlBusy = false;
 
   function cancelRule(id){
@@ -14878,10 +14956,35 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     if(!o) return null;
     var st = statusOf(id);
     if(st === 'cancelled' || st === 'done' || st === 'confirmed') return null;
-    if(workAtOf(o)) return null;          /* 작업 시작을 누른 미션은 취소할 수 없어요 */
-    /* 작업 시작 전이면 모집 중·배정 완료·이동 중·현장 도착 모두 100% 전액 환불 (50% 공제 폐지) */
-    if(st === 'new' || st === 'accepted' || st === 'moving' || st === 'arrived') return { rate: 100, before: true };
+    /* 작업 시작 전이면 모집 중·배정 완료·이동 중·현장 도착 모두 100% 전액 환불 (공제 폐지) */
+    if(st === 'new' || st === 'accepted' || st === 'moving') return { rate: 100, before: true };
+    /* ‘작업 중’은 시작 시각이 있으면 착수 후(30분 단위 공제), 없으면 현장 도착(전액 환불) */
+    if(st === 'arrived'){
+      if(workAtOf(o)) return { rate: null, mid: true };
+      return { rate: 100, before: true };
+    }
     return null;
+  }
+
+  /* 착수 후 중도 취소 — 서버(POST /api/orders/<id>/cancel)와 같은 계산식.
+     경과 분을 30분 단위로 올림(최소 1단위)해 9,900원씩 공제하고, 공제액은 결제 금액을 한도로 합니다. */
+  function midChargeOf(o, nowMs){
+    var at = workAtOf(o);
+    var mins = at ? Math.max(0, Math.floor(((nowMs || Date.now()) - at) / 60000)) : 0;
+    var units = Math.max(1, Math.ceil(mins / CNL_UNIT_MIN));
+    var paid = paidOf(o);
+    var used = Math.min(paid, units * CNL_UNIT_WON);
+    var refund = Math.max(0, paid - used);
+    return {
+      mins: mins, units: units, used: used, refund: refund, paid: paid,
+      billed: units * CNL_UNIT_MIN,
+      rate: paid ? Math.round(refund * 100 / paid) : 100
+    };
+  }
+  function chargeOf(o, rule, nowMs){
+    return rule && rule.mid ? midChargeOf(o, nowMs)
+      : { mins: 0, units: 0, used: 0, refund: refundOf(o, rule ? rule.rate : 100), paid: paidOf(o),
+          billed: 0, rate: rule ? rule.rate : 100 };
   }
 
   /* 환불 기준 금액 = 실결제 금액(기본 + 연장 − 쿠폰 할인). 서버와 같은 계산식입니다. */
@@ -14922,16 +15025,20 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var rule = cancelRule(id);
     if(!o || !rule){ toast('지금은 취소할 수 없는 미션이에요'); return; }
     cnlId = id; cnlPick = ''; cnlBusy = false;
-    var paid = paidOf(o), refund = refundOf(o, rule.rate);
+    var chg = chargeOf(o, rule);
     var t = $('#cnlTask');
     if(t) t.textContent = String(o.task || '') + (o.slot ? ' · ' + o.slot : '');
     var k = $('#cnlBandK'), v = $('#cnlBandV'), s = $('#cnlBandS');
-    /* 작업 시작 전에는 단계와 상관없이 100% 전액 환불 (출발·도착 후 50% 공제 없음) */
-    if(k) k.textContent = '작업 시작 전 · 100% 전액 환불';
-    if(v) v.textContent = won(refund) + '원';
-    if(s) s.textContent = '취소 수수료 0원 · 결제 ' + won(paid) + '원을 그대로 돌려받아요';
+    if(k) k.textContent = rule.mid
+      ? '작업 착수 후 · 30분 단위 실사용 공제'
+      : '작업 시작 전 · 100% 전액 환불';
+    if(v) v.textContent = won(chg.refund) + '원';
+    if(s) s.textContent = rule.mid
+      ? ('실사용 ' + chg.billed + '분 기준 ' + won(chg.used) + '원 공제 · 결제 ' +
+         won(chg.paid) + '원 중 ' + won(chg.refund) + '원 환불 · 30분 미만은 30분으로 계산해요')
+      : ('취소 수수료 0원 · 결제 ' + won(chg.paid) + '원을 그대로 돌려받아요');
     var band = $('#cancelSheet .cnl-band');
-    if(band) band.setAttribute('data-rate', '100');
+    if(band) band.setAttribute('data-rate', String(rule.mid ? chg.rate : 100));
     $$('#cancelSheet [data-cnreason]').forEach(function(b){
       b.classList.remove('on');
       b.setAttribute('aria-pressed', 'false');
@@ -14949,6 +15056,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var o = orderOf(id);
     var rule = cancelRule(id);
     if(!o || !rule){ cnlId = null; closeSheets(); return; }
+    var chg = chargeOf(o, rule);
     var memoEl = $('#cnlMemo');
     var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 80) : '';
     var reason = cnlPick || '기타';
@@ -14959,10 +15067,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
        ‘운영자 취소 접수(전화·카톡)’로 안내합니다(P-35). */
     if(window.WBW && window.WBW.requestCancel){
       window.WBW.requestCancel(id, o, function(){
-        var rate = rule.rate, amt = refundOf(o, rule.rate);
         set('wb.status.' + id, 'cancelled');
         setOrderField(id, {
-          cancelAt: Date.now(), cancelRate: rate, cancelAmount: amt,
+          cancelAt: Date.now(), cancelRate: chg.rate, cancelAmount: chg.refund,
           cancelReason: reason + (memo ? ' · ' + memo : '')
         });
         cnlBusy = false; cnlId = null;
@@ -14981,9 +15088,9 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     function done(res){
       var row = (res && res.order) ? res.order : null;
       var at = (row && row.cancelled_at) ? Date.parse(String(row.cancelled_at)) : 0;
-      var rate = Number((row && row.refund_rate) || rule.rate) || rule.rate;
+      var rate = Math.max(0, Number((row && row.refund_rate) || chg.rate) || 0);
       var amt = (row && row.refund_amount != null) ? Math.max(0, Number(row.refund_amount) || 0)
-                                                   : refundOf(o, rule.rate);
+                                                   : chg.refund;
       set('wb.status.' + id, 'cancelled');
       setOrderField(id, {
         cancelAt: (at && isFinite(at)) ? at : Date.now(),
@@ -15406,13 +15513,16 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     var ext = (st === 'confirmed' || isMicroOrder(o)) ? '' : extBlockHTML(o);
     /* 모집 중(배정 전) 내 요청 — 고객이 직접 금액을 올려 다시 부를 수 있어요. */
     var boost = (st === 'new') ? boostBlockHTML(o) : '';
-    /* 취소하기 — 작업 시작 전(모집 중·배정 완료·이동 중·현장 도착)에만 보입니다. */
+    /* 취소하기 — 작업 시작 전(모집 중·배정 완료·이동 중·현장 도착)은 전액 환불,
+       착수 후(작업 중)는 30분 단위 실사용 공제 후 잔액 환불. 끝난 미션은 버튼 없음. */
     var rule = cancelRule(o.id);
     var cnl = '';
     if(rule){
       cnl = '<div class="cnl-bar">' +
-        '<span class="cnl-hint">작업 시작 전이라 <b>전액 환불</b>돼요</span>' +
-        '<button type="button" class="cnl-btn" data-cnlopen="' + esc(o.id) + '" aria-haspopup="dialog">취소하기</button>' +
+        '<span class="cnl-hint">' + (rule.mid
+          ? '작업 착수 후 · <b>30분 단위 실사용 공제</b> 후 잔액 환불'
+          : '작업 시작 전이라 <b>전액 환불</b>돼요') + '</span>' +
+        '<button type="button" class="cnl-btn" data-cnlopen="' + esc(o.id) + '" aria-haspopup="dialog">' + (rule.mid ? '중도 취소' : '취소하기') + '</button>' +
         '</div>';
     }
     var hotCls = (st === 'new' && boostIsHot(o)) ? ' bst-hot' : '';
@@ -17478,8 +17588,10 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       zone:  'entry.1537202298',   /* 어느 동네인가요? */
       meet:  'entry.1893963483',   /* 반장님이 어디까지 가면 될까요? */
       body:  'entry.1769658572',   /* 부탁하실 내용 */
-      phone: 'entry.786099729'     /* 연락받으실 전화번호 */
-    }
+      phone: 'entry.786099729',    /* 연락받으실 전화번호 */
+      consent: 'entry.1945998532'  /* 개인정보 수집·이용 및 국외 이전 동의 (필수, questionId 73fd94c4) */
+    },
+    consentOpt: '위 내용을 확인했으며 개인정보 수집·이용 및 국외 이전에 동의합니다.'
   };
 
   /* ---------- 2. 반장 지원서 (공식 폼 · 미리 채우기) ---------- */
@@ -17489,12 +17601,13 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       name:  'entry.675610301',
       phone: 'entry.1418121243',
       area:  'entry.2000781082',
-      gender:'entry.821505578',
-      cats:  'entry.2027668847',
+      gender:'entry.1152757913',
+      cats:  'entry.1968421868',
       gear:  'entry.1940802076'
     },
     areaOpt: { deokso: '덕소역 인근', dogok: '도심역 인근', etc: '기타 와부읍/남양주' },
-    genderOpt: { '여': '여성', '여성': '여성', '남': '남성', '남성': '남성' },
+    /* 앱 화면의 칩 값(data-gender)은 female/male, 폼 선택지는 여성/남성입니다. */
+    genderOpt: { 'female': '여성', 'male': '남성', '여': '여성', '여성': '여성', '남': '남성', '남성': '남성' },
     catsOpt: {
       '🧹 집안일·청소': '🧹 집안일·청소',
       '🍳 반찬·집밥': '🍳 반찬·집밥',
@@ -17520,29 +17633,30 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     phone: '010-7932-5711',
     tel: 'tel:01079325711',
     kakao: 'https://open.kakao.com/o/sGgmT30i',
-    hours: '오전 9:40 ~ 밤 9:00'
+    hours: '오전 10:00 ~ 밤 9:00'
   };
 
   /* ---------- 3. 앱 분야 → 폼 선택지 ---------- */
+  /* ⚠️ 값은 구글 폼의 선택지 문자열과 **글자까지 같아야** 기록됩니다(2026-12-14 폼 기준). */
   var CAT_OPT = {
     '⚡ 10분 미만 초간단': '⚡ 10분 초간단 (6,000원) - 쓰레기·택배·전등',
     '집안일·청소': '🧹 집안일·청소 (9,900원~)',
     '반찬·집밥': '🍳 반찬·집밥 (9,900원~)',
-    '생활 심부름': '🛍️ 생활 심부름·장보기 (9,900원~)',
-    '취미생활': '🏸 취미생활·배드민턴·등산 (9,900원~)',
-    '반려·화분·돌봄': '💬 기타·직접 적기',
-    '등하원·어르신 동행': '💬 기타·직접 적기',
+    '생활 심부름': '🛍️ 생활 심부름 (9,900원~)',
+    '취미생활': '🏸 취미생활 (9,900원~)',
+    '반려·화분·돌봄': '🐶 반려·화분·돌봄 (9,900원~)',
+    '등하원·어르신 동행': '🎒 등하원·어르신 동행 (9,900원~)',
     '스마트폰·인터넷 도움': '📱 스마트폰·인터넷 도움 (9,900원~)',
-    '조립·간단 수리': '🔧 수리·설치·조립 (전문가/반장)',
+    '조립·간단 수리': '🔧 조립·간단 수리 (9,900원~)',
     '농촌·텃밭 일손': '🌾 농촌·텃밭 일손 (9,900원~)',
-    '기타·직접 요청': '💬 기타·직접 적기',
-    /* 이전 분야명 — 저장된 주문 호환 (폼에 없는 분야는 기타로) */
+    '기타·직접 요청': '💬 기타·직접 요청',
+    /* 이전 분야명 — 저장된 주문 호환 */
     '청소·정리': '🧹 집안일·청소 (9,900원~)',
     '반찬·요리·냉장고 정리': '🍳 반찬·집밥 (9,900원~)',
-    '생활 심부름·픽업': '🛍️ 생활 심부름·장보기 (9,900원~)',
-    '간단 수리·설치': '🔧 수리·설치·조립 (전문가/반장)',
-    '가구·짐 운반': '💬 기타·직접 적기',
-    '공부·등하원': '💬 기타·직접 적기'
+    '생활 심부름·픽업': '🛍️ 생활 심부름 (9,900원~)',
+    '간단 수리·설치': '🔧 조립·간단 수리 (9,900원~)',
+    '가구·짐 운반': '💬 기타·직접 요청',
+    '공부·등하원': '🎒 등하원·어르신 동행 (9,900원~)'
   };
   var ZONE_OPT = {
     deokso: '덕소역 주변',
@@ -17761,7 +17875,14 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
     return L.join('\n');
   }
 
-  /* 주문 → formResponse 본문 (entry 이름 + 값) */
+  /* 주문 → formResponse 본문 (entry 이름 + 값)
+     · 개인정보·국외 이전 동의는 화면의 동의 체크(#agree)를 했을 때만 함께 보냅니다.
+       (폼의 6번 문항은 필수라, 동의 없이 보내면 응답 시트에 동의 없이 기록됩니다.) */
+  function consentChecked(){
+    var el = document.getElementById('agree');
+    return !!(el && el.checked);
+  }
+
   function formBody(id, o){
     var rows = [
       [ORDER_FORM.entry.cat, catOption(o)],
@@ -17770,6 +17891,7 @@ window.WBBLD={"bx":[37.53,127.17,37.645,127.3],"ts":0.02,"tw":7,"th":6,"b":[[0,0
       [ORDER_FORM.entry.body, composeBody(id, o)],
       [ORDER_FORM.entry.phone, fmtPhone(o.phone)]
     ];
+    if (consentChecked()) rows.push([ORDER_FORM.entry.consent, ORDER_FORM.consentOpt]);
     return encodeParams(rows);
   }
 
