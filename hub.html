@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 심부름 10개 분야. 30분 9,900원부터, 10분 미만 초간단 6,000원. 앱 설치 없이 전화·카톡·웹으로 1분 안에 연결됩니다.">
+<meta name="description" content="와부읍 생활 심부름 10개 분야. 30분 9,900원부터, 10분 미만 초간단 6,000원. 앱 설치 없이 화면에서 1분 만에 직접 신청합니다.">
 <meta name="theme-color" content="#1F5140">
 <title>우리동네반장 · 와부읍 | 30분 9,900원부터</title>
 <link rel="canonical" href="https://kkhho9995711-cpu.github.io/woori-banjang/">
@@ -64,7 +64,7 @@
     display:grid; place-items:center;
   }
 
-  /* ---------- 상단 핵심 3버튼 (스크롤 없이 보이게) ---------- */
+  /* ---------- 상단 바로 신청 버튼 (스크롤 없이 보이게) ---------- */
   .top3{display:grid; gap:10px; margin:14px 0 0}
   .bigbtn{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
@@ -75,20 +75,16 @@
   .bigbtn:active{transform:scale(.994)}
   .bigbtn .b1{display:block; font-size:19px; line-height:1.25}
   .bigbtn .b2{display:block; font-size:14.5px; font-weight:800; opacity:.92; margin-top:2px}
-  .bigbtn.call{min-height:70px; background:var(--green); color:#fff}
-  .bigbtn.call .b1{font-size:20px}
-  .bigbtn.kakao{min-height:62px; background:#FEE500; color:#3B1E1E; border-color:#EBD300}
-  .bigbtn.kakao .b1{font-size:19px}
-  .bigbtn.micro{min-height:62px; background:linear-gradient(180deg,#FFF7E4,#FDEFD3); color:var(--ink); border-color:var(--gold)}
+  .bigbtn.micro{min-height:74px; background:linear-gradient(180deg,#FFF7E4,#FDEFD3); color:var(--ink); border-color:var(--gold)}
   .bigbtn.micro .b1{font-size:19px}
   .bigbtn.micro .b1 b{color:var(--seal); font-size:21px}
   .bigbtn.micro .b2{color:#7A5C22}
 
   /* ---------- 분야 ---------- */
-  .hero{margin:22px 0 0}
-  .hero h1{margin:0; font-size:22px; line-height:1.34; letter-spacing:-.04em}
-  .hero p{margin:7px 0 0; font-size:15.5px; line-height:1.55; color:var(--ink-2)}
-  .hero p b{color:var(--green)}
+  .pickguide{
+    display:flex; align-items:center; gap:8px; margin:16px 0 0;
+    font-size:17px; font-weight:900; letter-spacing:-.03em; line-height:1.4; color:var(--green);
+  }
 
   ul.cats{list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
   @media (max-width:339px){ ul.cats{grid-template-columns:1fr} }
@@ -182,25 +178,15 @@
     <span>동네 신원 확인된 반장이 갑니다<span class="tl2">· 앱 설치 없음</span></span>
   </p>
 
-  <!-- 화면을 열면 스크롤 없이 이 3개가 먼저 보입니다 -->
+  <!-- 화면을 열면 스크롤 없이 이 버튼이 먼저 보입니다 -->
   <div class="top3">
-    <a class="bigbtn call" href="tel:01079325711">
-      <span class="b1">📞 전화로 바로 물어보기</span>
-      <span class="b2">010-7932-5711 · 말로만 하시면 됩니다</span>
-    </a>
-    <a class="bigbtn kakao" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">
-      <span class="b1">💬 카톡으로 물어보기</span>
-    </a>
-    <a class="bigbtn micro" href="./?cat=micro" data-copy="./?cat=micro" id="microCard">
-      <span class="b1">⚡ <b>6,000원</b> 초간단</span>
+    <a class="bigbtn micro" href="./?cat=micro" id="microCard">
+      <span class="b1">⚡ <b>6,000원</b> 초간단 바로 신청</span>
       <span class="b2">분리수거 · 택배 · 편의점 · 우편함 확인</span>
     </a>
   </div>
 
-  <section class="hero">
-    <h1>어떤 도움이 필요하세요?</h1>
-    <p><b>10개 분야</b> · 누르면 신청 화면이 바로 열려요</p>
-  </section>
+  <p class="pickguide"><span aria-hidden="true">📋</span> 아래 10개 분야 중 골라 바로 신청하세요</p>
 
   <ul class="cats" id="cats">
     <li class="cw">
@@ -307,14 +293,14 @@
     </ul>
     <p class="fine">
       작업 <b>시작 전에는 100% 전액 환불</b>, 착수 후에는 30분 단위 실사용 공제예요.
-      결제는 담당자가 내용을 확인하고 <b class="nowrap">010-7932-5711</b>로 연락드린 뒤 안내드립니다.
+      결제는 담당자가 내용을 확인한 뒤 신청서에 적어 주신 연락처로 안내드립니다.
       신청 정보는 접수를 위해 <b>Google LLC(미국)</b>의 구글 폼으로 전송됩니다.
     </p>
   </section>
 
   <footer>
-    우리동네반장 · 와부읍 1기 · 대표 권관호 · 010-7932-5711<br>
-    상담 오전 10:00 ~ 밤 9:00 · 카카오톡 상담 open.kakao.com/o/sGgmT30i
+    우리동네반장 · 와부읍 1기 · 대표 권관호<br>
+    문의: 화면 안 고객센터 (10:00~21:00)
   </footer>
 
 </div>
