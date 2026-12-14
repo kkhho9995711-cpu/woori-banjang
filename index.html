@@ -8866,7 +8866,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(meBusy) return;
     if(!force && (Date.now() - meAt) < 30000) return;
     meBusy = true;
-    fetch('api/me', { cache: 'no-store' }).then(function(r){
+    apiFetch('api/me', { cache: 'no-store' }).then(function(r){
       if(!r.ok) throw new Error('http ' + r.status);
       return r.json();
     }).then(function(d){
@@ -8996,15 +8996,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return changed;
   }
 
+  /* 🛡 네트워크 도우미 — 어떤 웹뷰는 fetch 가 null 을 돌려주기도 합니다
+     (실기기 진단 기록: "Cannot read properties of null (reading 'then')" — 운영 탭을 열 때).
+     그때 화면이 통째로 죽지 않게, 항상 Promise 를 돌려줍니다. */
+  function apiFetch(url, opts){
+    var p = null;
+    try{ p = (typeof fetch === 'function') ? fetch(url, opts) : null; }catch(e){ p = null; }
+    if(p && typeof p.then === 'function') return p;
+    return Promise.reject(new Error('network-unavailable'));
+  }
+
   function srvGet(path){
-    return fetch('api/' + path, { cache: 'no-store' }).then(function(r){
+    return apiFetch('api/' + path, { cache: 'no-store' }).then(function(r){
       if(!r.ok) throw new Error('http ' + r.status);
       return r.json();
     });
   }
 
   function srvPost(path, body){
-    return fetch('api/' + path, {
+    return apiFetch('api/' + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body || {})
@@ -9085,7 +9095,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 창 크기 변경·화면 복귀가 연달아 불러도 요청이 몰리지 않게 합니다(force는 예외). */
     if(quiet && !force && SRV.admin && Date.now() - adminAt < 4000) return null;
     adminBusy = true;
-    return fetch('api/admin/state', { cache: 'no-store' }).then(function(r){
+    return apiFetch('api/admin/state', { cache: 'no-store' }).then(function(r){
       if(r.status === 403) throw new Error('locked');
       if(!r.ok) throw new Error('http ' + r.status);
       return r.json();
@@ -15297,7 +15307,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!force && t && t.at && Date.now() - t.at < 4000) return;
     if(t && t.loading) return;
     if(t){ t.loading = true; } else { THREAD[id] = { loading: true, entries: [], at: 0 }; }
-    fetch('api/thread/' + encodeURIComponent(id), { cache: 'no-store' }).then(function(r){
+    apiFetch('api/thread/' + encodeURIComponent(id), { cache: 'no-store' }).then(function(r){
       return r.json().then(function(j){ return { code: r.status, body: j }; },
         function(){ return { code: r.status, body: null }; });
     }).then(function(res){
@@ -15395,7 +15405,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     shareBusy[id] = true;
     shareOptimistic(id, body.kind, body);
     sharePaint(id);
-    fetch('api/thread/' + encodeURIComponent(id) + '/post', {
+    apiFetch('api/thread/' + encodeURIComponent(id) + '/post', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
@@ -15444,7 +15454,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!t || !Array.isArray(t.prep)) return;
     t.prep.forEach(function(p){ if(p.k === item) p.done = done; });
     sharePaint(id);
-    fetch('api/thread/' + encodeURIComponent(id) + '/prep', {
+    apiFetch('api/thread/' + encodeURIComponent(id) + '/prep', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ item: item, done: done })
