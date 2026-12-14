@@ -19891,11 +19891,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     };
     try { r.start(); }
     catch(e){ clearTimeout(wd); rec = null; micFail(inp, MIC_UNSUPPORTED); return; }
-    /* 마이크가 켜지지도, 오류가 오지도 않는 브라우저(인앱 웹뷰 등) — 먹통이 되지 않게 4초 뒤 안내. */
+    /* 마이크가 켜지지도, 오류가 오지도 않는 브라우저(인앱 웹뷰 등) — 먹통이 되지 않게 4초 뒤 안내합니다.
+       단, 권한 창에서 '허용'을 늦게 누르는 경우도 있으므로 **인식을 중단하지는 않습니다.**
+       (나중에 마이크가 켜지면 onstart가 다시 '듣고 있어요'로 바꿉니다) */
     wd = setTimeout(function(){
       if (started || failed || !rec) return;
-      micFail(inp, MIC_UNSUPPORTED);
-      try { if (r.abort) r.abort(); } catch(e){}
+      micPaint(false, MIC_UNSUPPORTED, true);
     }, 4000);
   }
 
