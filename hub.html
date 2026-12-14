@@ -401,12 +401,28 @@
 
   <ul class="cats" id="cats">
     <li class="cw">
+      <a class="card" href="./?cat=study" data-copy="./?cat=study">
+        <span class="ci" aria-hidden="true">📚</span>
+        <span class="cn">자녀학습·등하원</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=study" aria-label="자녀학습·등하원 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
       <a class="card" href="./?cat=clean" data-copy="./?cat=clean">
         <span class="ci" aria-hidden="true">🧹</span>
         <span class="cn">집안일·청소</span>
         <span class="cp">30분 9,900원</span>
       </a>
       <button type="button" class="cbtn" data-copy-link="./?cat=clean" aria-label="집안일·청소 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=phone" data-copy="./?cat=phone">
+        <span class="ci" aria-hidden="true">🧓</span>
+        <span class="cn">어르신·스마트폰 도움</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=phone" aria-label="어르신·스마트폰 도움 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=cook" data-copy="./?cat=cook">
@@ -425,12 +441,20 @@
       <button type="button" class="cbtn" data-copy-link="./?cat=errand" aria-label="생활 심부름 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
-      <a class="card" href="./?cat=hobby" data-copy="./?cat=hobby">
-        <span class="ci" aria-hidden="true">🏸</span>
-        <span class="cn">취미생활</span>
+      <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
+        <span class="ci" aria-hidden="true">🔧</span>
+        <span class="cn">조립·간단 수리</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=hobby" aria-label="취미생활 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=repair" aria-label="조립·간단 수리 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=hobby" data-copy="./?cat=hobby">
+        <span class="ci" aria-hidden="true">🏸</span>
+        <span class="cn">취미·운동 동행</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=hobby" aria-label="취미·운동 동행 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=pet" data-copy="./?cat=pet">
@@ -439,30 +463,6 @@
         <span class="cp">30분 9,900원</span>
       </a>
       <button type="button" class="cbtn" data-copy-link="./?cat=pet" aria-label="반려·화분·돌봄 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=study" data-copy="./?cat=study">
-        <span class="ci" aria-hidden="true">🎒</span>
-        <span class="cn">등하원·어르신·학습</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=study" aria-label="등하원·어르신·학습 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=phone" data-copy="./?cat=phone">
-        <span class="ci" aria-hidden="true">📱</span>
-        <span class="cn">스마트폰·인터넷 도움</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=phone" aria-label="스마트폰·인터넷 도움 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
-        <span class="ci" aria-hidden="true">🔧</span>
-        <span class="cn">조립·간단 수리</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=repair" aria-label="조립·간단 수리 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=farm" data-copy="./?cat=farm">
@@ -648,13 +648,13 @@
               prices:{ '30':9900, '60':18900 } },
     errand: { ico:'🛍️', name:'생활 심부름',   task:'분리수거·세탁소·장보기·픽업',        price:9900,
               prices:{ '30':9900, '60':18900 } },
-    care:   { ico:'🏸', name:'취미생활',      task:'배드민턴·등산·걷기·만들기 취미 동행', price:9900,
+    care:   { ico:'🏸', name:'취미·운동 동행',  task:'배드민턴·등산·걷기·만들기 동행', price:9900,
               prices:{ '30':9900, '60':18900 } },
     pet:    { ico:'🐶', name:'반려·화분·돌봄', task:'반려견 산책·화분 물주기·집 보기',    price:9900,
               prices:{ '30':9900, '60':18900 } },
-    study:  { ico:'🎒', name:'등하원·어르신·학습', task:'등하원·숙제·준비물 보조, 책 읽기, 어르신 동행',  price:9900,
+    study:  { ico:'📚', name:'자녀학습·등하원', task:'등하원·학원 픽업, 숙제·준비물·독서 챙기기',  price:9900,
               prices:{ '30':9900, '60':18900 } },
-    phone:  { ico:'📱', name:'스마트폰·인터넷 도움', task:'앱 설치·민원·프린터·와이파이 연결', price:9900,
+    phone:  { ico:'🧓', name:'어르신·스마트폰 도움', task:'병원 동행·앱 설치·민원·프린터·와이파이', price:9900,
               prices:{ '30':9900, '60':18900 } },
     repair: { ico:'🔧', name:'조립·간단 수리', task:'전구·수전·선반·가구 조립',           price:9900,
               prices:{ '30':9900, '60':18900 } },
@@ -718,16 +718,16 @@
       keys:['심부름','픽업','장보기','마트','세탁소','약국','택배','분리수거','은행','대신','줄서기','수령','전달','맡겨'],
       desc:'분리수거·세탁소·장보기·픽업을 대신 다녀와요.' },
     { id:'study', kind:'cat', cat:'study', rec:'60', altCat:'교육·과외',
-      /* 🎒 등하원·어르신·학습 — 숙제·준비물·독서 보조는 일반 반장,
-         정식 과외·교습(수학·영어)은 교육청 신고 마스터 반장과 나란히 보여 줍니다. */
-      keys:['공부','숙제','등하원','학원','하원','과외','학습','문제집','학교','초등','초등학생','중등','중학생','고등','영어','수학','국어','과학','독서','책읽기','받아쓰기','어르신','병원동행','병원','주민센터','마트동행','유치원','아이봐'],
-      desc:'등하원·숙제·준비물 보조, 책 읽기·학습 습관 돌봄과 어르신 병원·마트 동행을 도와드려요.' },
+      /* 📚 자녀학습·등하원 — 숙제·준비물·독서 챙기기는 일반 반장,
+         정식 수업(가르치기)은 교육청 신고 마스터 반장 카드를 나란히 보여 줍니다. */
+      keys:['공부','숙제','등하원','학원','하원','과외','학습','문제집','학교','초등','초등학생','중등','중학생','고등','영어','수학','국어','과학','독서','독서록','책읽기','받아쓰기','유치원','아이봐','픽업','하교','준비물','방학숙제','책가방','자녀','아이','학습지도'],
+      desc:'등하원·학원 픽업, 숙제·준비물 챙기기, 책 읽기·독서록, 학습 습관 돌봄을 도와드려요.' },
     /* 🏆 정식 과외·교습 — ‘공부방’·‘교육청 신고 과외’처럼 분명한 말은 바로 마스터 반장 탭으로.
        (수학·영어 같은 과목만 치면 위 study 카드에서 두 갈래를 함께 보여 줍니다) */
     { id:'tutor', kind:'master', cat:'교육·과외', mission:'study',
-      keys:['교육청신고','개인과외교습','교습소','정식과외','과외교습','방문과외','공부방','학원강사','과외선생','과외교사'],
-      title:'🏆 교육·과외 마스터 반장 (교육청 신고)',
-      tip:'교육청에 개인과외교습자 신고를 마친 마스터 반장이 정식 과외·교습을 맡아요. 단순 숙제·준비물 보조·책 읽기는 일반 반장 9,900원~에서 가능해요.' },
+      keys:['교육청신고','개인과외교습','교습소','정식과외','과외교습','방문과외','공부방','학원강사','과외선생','과외교사','교습','레슨','피아노','바이올린','미술레슨'],
+      title:'🏆 정식 수업 마스터 반장 (교육청 신고)',
+      tip:'교육청에 신고를 마친 마스터 반장이 정식 수업을 맡아요. 등하원·숙제·준비물·책 읽기는 일반 반장 9,900원~에서 가능해요.' },
     /* 🚰 수전·수도꼭지·샤워기 헤드 교체 — 부품만 갈면 되는 단순 교체는 일반 반장,
        배관을 뜯는 시공은 🏆 하수도·배관 마스터 반장으로 갈라집니다(두 카드 함께 노출). */
     { id:'faucet', kind:'cat', cat:'repair', rec:'30', altCat:'하수도·배관',
@@ -741,8 +741,9 @@
       keys:['농촌','농사','텃밭','밭','잡초','수확','추수','농산물','비닐하우스','퇴비','모종','밭일','일손','밭물주기','농장','과수원','고구마','감자','배추','옥수수','깨','고추'],
       desc:'텃밭 잡초 제거·수확·비닐하우스 정리를 도와드려요.' },
     { id:'phone', kind:'cat', cat:'phone', rec:'30',
-      keys:['스마트폰','휴대폰','핸드폰','인터넷','프린터','와이파이','민원','정부24','앱설치','배달앱','병원앱','은행앱','사진백업','백업','스미싱','보이스피싱','보안','유튜브','카카오톡','카톡','본인인증','공인인증서','tv연결','앱'],
-      desc:'앱 설치·인터넷 민원·프린터·와이파이 연결을 도와드려요.' }
+      keys:['스마트폰','휴대폰','핸드폰','인터넷','프린터','와이파이','민원','정부24','앱설치','배달앱','병원앱','은행앱','사진백업','백업','스미싱','보이스피싱','보안','유튜브','카카오톡','카톡','본인인증','공인인증서','tv연결','앱',
+            '어르신','어른','병원','병원동행','접수','주민센터','마트동행','관공서','말벗','산책친구','보행','휠체어'],
+      desc:'어르신 병원·관공서 동행과 스마트폰·프린터·와이파이 도움을 함께 도와드려요.' }
   ];
   var AI_PRO_FIRST = ['누수','물샘','배관','막힘','막혔','뚫','하수구','변기','역류','트랩','보일러','누전','배선','차단기',
     '도배','벽지','장판','타일','방수','철거','샷시','창호','인테리어','리모델링','도장','페인트','가스','온수','에어컨',
@@ -779,12 +780,12 @@
   ];
 
   /* ---------- 화면에 쓰는 고정 목록 ---------- */
-  var EXAMPLES = ['분리수거 내놓기', '반찬 좀 해주세요', '어르신 병원 동행',
-                  '카톡 글씨 크게', '수전 교체', '텃밭 잡초'];
+  var EXAMPLES = ['분리수거 내놓기', '반찬 좀 해주세요', '등하원 숙제 봐주세요',
+                  '어르신 병원 동행', '카톡 글씨 크게', '수전 교체', '텃밭 잡초'];
   /* 두 갈래(일반 반장 / 마스터 반장)일 때 아래에 한 줄 설명.
      (설명글에 이미 들어 있는 건 반복하지 않습니다 — 화면 문구 중복 금지) */
   var ALT_NOTE = {
-    'study': '숙제·준비물·책 읽기 보조는 일반 반장이 해요. 정식 과외·교습(수학·영어 등)은 교육청 신고를 마친 🏆 마스터 반장만 가능해요.'
+    'study': '숙제·준비물·책 읽기 챙기기는 일반 반장이 해요. 가르치는 정식 수업(수학·영어 등)은 교육청 신고를 마친 🏆 마스터 반장만 가능해요.'
   };
   /* 분야별 주의사항 — 모두 앱의 표(CATS·GUARD_RULES)에 있는 사실만 적었습니다.
      (표에 없는 금액·조건을 지어내지 않습니다) */
