@@ -1,0 +1,39 @@
+# 우리동네반장 · 와부읍 — 카테고리 직통 리다이렉트 (Cloudflare Pages 용)
+#
+#   /clean   → /?cat=clean   : 광고·카톡·숏폼에 넣는 짧은 주소
+#   /qr/clean → /?cat=clean  : 전단·명함 QR 전용 (목적지를 바꿔도 QR은 그대로)
+#
+# 302(임시)로 두었습니다 — 나중에 목적지를 바꿔도 이미 인쇄한 QR·전단이 살아 있습니다.
+# GitHub Pages는 이 파일을 해석하지 않으므로(그냥 파일로 서빙), 지금 주소에서는
+# ?cat=clean 형태를 쓰고 전용 도메인을 Cloudflare Pages에 붙이는 순간 /clean 이 열립니다.
+
+/hub            /hub.html               200
+
+/micro          /?cat=micro             302
+/clean          /?cat=clean             302
+/cook           /?cat=cook              302
+/errand         /?cat=errand            302
+/hobby          /?cat=hobby             302
+/pet            /?cat=pet               302
+/study          /?cat=study             302
+/phone          /?cat=phone             302
+/repair         /?cat=repair            302
+/farm           /?cat=farm              302
+/etc            /?cat=etc               302
+
+# 앱 내부 키(care)로 들어오는 예전 링크도 취미생활로
+/care           /?cat=hobby             302
+
+/qr/micro       /?cat=micro             302
+/qr/clean       /?cat=clean             302
+/qr/cook        /?cat=cook              302
+/qr/errand      /?cat=errand            302
+/qr/hobby       /?cat=hobby             302
+/qr/pet         /?cat=pet               302
+/qr/study       /?cat=study             302
+/qr/phone       /?cat=phone             302
+/qr/repair      /?cat=repair            302
+/qr/farm        /?cat=farm              302
+/qr/etc         /?cat=etc               302
+
+/qr/hub         /hub.html               302

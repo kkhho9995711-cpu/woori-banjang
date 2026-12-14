@@ -6,11 +6,24 @@
 <meta name="description" content="와부읍 생활 심부름·집안일·동행을 동네 반장이 도와드립니다. 30분 9,900원부터, 사진으로 접수하고 전화로 확인합니다.">
 <meta name="theme-color" content="#1F5140">
 <meta property="og:title" content="우리동네반장 · 와부읍">
-<meta property="og:description" content="동네 반장이 30분 만에 도와드리는 생활 심부름. 지도에서 만날 자리를 고르고 신청하세요.">
+<meta property="og:description" content="동네 반장이 30분 만에 도와드리는 생활 심부름. 30분 9,900원부터 · 10분 미만 6,000원.">
 <meta property="og:type" content="website">
-<script>window.WBW_OFFLINE = true;</script>
+<meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/">
+<meta property="og:image" content="https://kkhho9995711-cpu.github.io/woori-banjang/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="우리동네반장 — 동네 반장이 30분 만에 도와드려요. 30분 9,900원부터.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kkhho9995711-cpu.github.io/woori-banjang/og-image.png">
+<link rel="canonical" href="https://kkhho9995711-cpu.github.io/woori-banjang/">
+<link rel="manifest" href="manifest.webmanifest">
+<script>window.WBW_OFFLINE = true;
+/* ?hub=1 로 들어오면 1페이지 진입 허브로 넘깁니다(내용이 무거운 지도 페이지를 그리지 않음). */
+(function(){try{ if(new URLSearchParams(location.search).get("hub")==="1" && !/hub\.html?$/i.test(location.pathname)) location.replace("hub.html"); }catch(e){}})();</script>
 <link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>우리동네반장 · 와부읍</title>
 <style>
 :root{
@@ -5227,6 +5240,13 @@ body.wbm-lock{overflow:hidden}
       </div>
 
         <p class="cat-guide" id="catGuide">👆 위 아이콘을 누르면 <b>신청 화면이 펼쳐져요</b></p>
+
+        <!-- 🔗 이 분야 링크 복사 — 카톡·문자로 보내면 같은 분야 신청 화면이 바로 열립니다 -->
+        <div class="wbw-copyrow" id="wbwCopyRow">
+          <button type="button" class="wbw-copy" id="wbwCopyLink" aria-label="지금 고른 분야 링크 복사"><span aria-hidden="true">🔗</span> <span id="wbwCopyLabel">이 분야 링크 복사</span></button>
+          <button type="button" class="wbw-copy ghost" id="wbwCopyHub">🏠 허브 링크</button>
+          <span class="wbw-copy-hint" id="wbwCopyHint">카톡에 붙여넣으면 바로 열려요</span>
+        </div>
       </div>
 
       <!-- 접수 완료 영수증 (아이콘 바로 아래 · 접혀 있어도 보입니다) -->
@@ -18340,6 +18360,49 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
+  /* ==================================================================
+     광고·전단·카톡 유입용 — 분야 직통 주소 (?cat= / #cat=)
+     · ?cat=clean, #cat=clean  → 🧹 집안일·청소 신청 화면으로 바로
+     · ?cat=hobby              → 내부 키 care(취미생활)로 매핑
+     · ?cat=micro              → ⚡ 10분 미만 초간단 6,000원
+     · 주소에 분야가 없으면 지금까지처럼 '미션 진행중' 지도부터 (그대로)
+     ================================================================== */
+  var ENTRY_CAT = {
+    micro:'micro', clean:'clean', cook:'cook', errand:'errand',
+    hobby:'care', care:'care', pet:'pet', study:'study',
+    phone:'phone', repair:'repair', farm:'farm', etc:'etc'
+  };
+  function entryParams(){
+    var out = {};
+    function read(s){
+      if(!s) return;
+      try{
+        var q = new URLSearchParams(String(s).replace(/^#/, ''));
+        q.forEach(function(v, k){ if(!(k in out)) out[k] = v; });
+      }catch(e){}
+    }
+    read(String(location.search || '').replace(/^\?/, ''));
+    read(String(location.hash || ''));
+    return out;
+  }
+  function wbwEntryRoute(){
+    var p = entryParams();
+    var raw = String(p.cat || '').trim().toLowerCase();
+    if(!raw) return false;
+    var key = ENTRY_CAT[raw] || '';
+    if(!key || !CATS[key]) return false;
+    try{ document.documentElement.setAttribute('data-entry-cat', key); }catch(e){}
+    setMode('customer', true);
+    if(key === 'micro') selectMicro(MICRO_SUB, null);
+    else selectCat(key, null, document.querySelector('.cat[data-cat="' + key + '"]'));
+    /* 광고로 들어온 손님이 아이콘부터 다시 찾지 않도록 신청서 머리를 화면 위로 올립니다. */
+    setTimeout(function(){
+      var f = document.getElementById('reqFold');
+      if(f && typeof scrollToEl === 'function') scrollToEl(f);
+    }, 520);
+    return true;
+  }
+
   /* ---------------- boot ---------------- */
   /* 기본 시작 화면은 '진행 중인 미션'(첫 번째 탭). 같은 세션 안에서 탭을 옮겼다면 그 탭을 이어서 연다. */
   var savedMode = 'my';
@@ -18366,6 +18429,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   bootStep('admin', function(){ renderAdmin(); renderMasters(); renderMasterAdmin(); });
   bootStep('mine', function(){ renderMyMissions(); });
   setMode(savedMode, true);
+  bootStep('entry', function(){ wbwEntryRoute(); });   /* ?cat= 직통 진입 */
   bootStep('cta', function(){ updateCta(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
@@ -18470,6 +18534,37 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 .wbw-btn.primary{ background:var(--btn-bg); color:var(--btn-fg); border-color:transparent; }
 .wbw-btn.kakao{ background:#FEE500; color:#3B1E1E; border-color:transparent; }
 .wbw-btn:active{ transform:translateY(1px); }
+
+/* ============================================================
+   🔗 링크 복사 줄 — 분야를 고른 화면(①→② 사이)에 붙습니다.
+   카톡·문자로 보내면 같은 분야 신청 화면이 바로 열려요.
+   ============================================================ */
+.wbw-copyrow{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:10px 0 2px; padding:10px 12px;
+  border:1px dashed var(--line); border-radius:14px; background:var(--paper-2);
+}
+.wbw-copy{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+  min-height:38px; padding:8px 13px; border-radius:11px;
+  border:1px solid transparent; background:var(--green); color:#fff;
+  font-family:var(--font-body); font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+  cursor:pointer; white-space:nowrap;
+}
+.wbw-copy.ghost{
+  background:var(--paper); color:var(--ink-2); border-color:var(--line);
+}
+.wbw-copy:active{ transform:translateY(1px); }
+.wbw-copy:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+.wbw-copy-hint{
+  flex:1 1 120px; min-width:0; font-size:11px; font-weight:700; line-height:1.4;
+  color:var(--muted);
+}
+@media (max-width:359px){
+  .wbw-copyrow{ padding:9px 10px; gap:6px; }
+  .wbw-copy{ font-size:11.5px; padding:7px 10px; }
+  .wbw-copy-hint{ flex-basis:100%; }
+}
 
 </style>
 <script>
@@ -19077,8 +19172,95 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
   }
 
+  /* ---------- 12. 🔗 링크 복사 (카톡·문자로 바로 보내기) ---------- */
+  function siteBase(){
+    return location.origin + String(location.pathname || '/').replace(/(?:index|hub)\.html?$/i, '');
+  }
+  function catUrl(key){ return siteBase() + '?cat=' + encodeURIComponent(key); }
+  function hubUrl(){ return siteBase() + 'hub.html'; }
+
+  /* 지금 화면에서 고른 분야 — 아이콘 강조(.on) 또는 ⚡ 초간단 모드 */
+  function catNow(){
+    var on = document.querySelector('#cats .cat.on') || document.querySelector('.cat.on');
+    if (on){
+      var nameEl = on.querySelector('.cat-name');
+      return { key: on.getAttribute('data-cat') || '', label: nameEl ? String(nameEl.textContent || '').trim() : '' };
+    }
+    var ms = document.getElementById('microSlot');
+    if (ms && !ms.hidden) return { key: 'micro', label: '⚡ 10분 미만 초간단' };
+    return { key: '', label: '' };
+  }
+
+  /* 클립보드 API → 옛 방식(textarea) → 마지막에는 주소를 보여 주고 직접 복사 */
+  function oldCopy(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, txt.length); } catch(e){}
+      var ok = false;
+      try { ok = document.execCommand && document.execCommand('copy'); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch(e){ return false; }
+  }
+  function copyLink(txt, okMsg){
+    function done(ok){
+      if (ok) { toast(okMsg || '🔗 링크를 복사했어요 · 카톡에 붙여넣기 하세요'); return; }
+      try { window.prompt('아래 주소를 길게 눌러 복사해 주세요', txt); }
+      catch(e){ toast('주소를 복사하지 못했어요 · ' + txt); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); })
+        .catch(function(){ done(oldCopy(txt)); });
+      return;
+    }
+    done(oldCopy(txt));
+  }
+
+  var copyBtn = document.getElementById('wbwCopyLink');
+  var copyLbl = document.getElementById('wbwCopyLabel');
+  var copyHubBtn = document.getElementById('wbwCopyHub');
+
+  function paintCopyLabel(){
+    if (!copyLbl) return;
+    var c = catNow();
+    copyLbl.textContent = c.key ? ((c.label || '이 분야') + ' 링크 복사') : '이 분야 링크 복사';
+    if (copyBtn) copyBtn.setAttribute('aria-label', c.key ? (c.label || '이 분야') + ' 링크 복사' : '이 분야 링크 복사');
+  }
+
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var c = catNow();
+    if (!c.key){
+      copyLink(hubUrl(), '🔗 허브 주소를 복사했어요 · 분야를 고르면 그 분야 링크가 복사돼요');
+      return;
+    }
+    copyLink(catUrl(c.key), '🔗 ' + (c.label || '이 분야') + ' 링크를 복사했어요 · 카톡에 붙여넣기');
+  });
+  if (copyHubBtn) copyHubBtn.addEventListener('click', function(){
+    copyLink(hubUrl(), '🔗 허브 링크를 복사했어요 · 광고·전단·프로필에 붙여넣기');
+  });
+
+  try {
+    if (window.MutationObserver){
+      var catsBox = document.getElementById('cats');
+      if (catsBox) new MutationObserver(paintCopyLabel).observe(catsBox, { attributes: true, subtree: true, attributeFilter: ['class', 'aria-pressed'] });
+      var msBox = document.getElementById('microSlot');
+      if (msBox) new MutationObserver(paintCopyLabel).observe(msBox, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    paintCopyLabel();
+  } catch(e){}
+
   window.WBW = {
     offline: true,
+    copyLink: copyLink,
+    catUrl: catUrl,
+    hubUrl: hubUrl,
     sendOrder: sendOrder,
     requestCancel: requestCancel,
     leaderSubmit: leaderSubmit,

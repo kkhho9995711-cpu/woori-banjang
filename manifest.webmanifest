@@ -1,0 +1,25 @@
+{
+  "name": "우리동네반장 · 와부읍",
+  "short_name": "우리동네반장",
+  "description": "와부읍 생활 심부름. 30분 9,900원부터, 10분 미만 초간단 6,000원.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./hub.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1F5140",
+  "background_color": "#FFFDF7",
+  "categories": ["lifestyle", "shopping", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "청소·집안일", "short_name": "청소", "url": "./?cat=clean" },
+    { "name": "10분 미만 6,000원", "short_name": "초간단", "url": "./?cat=micro" },
+    { "name": "전체 분야 보기", "short_name": "허브", "url": "./hub.html" }
+  ]
+}

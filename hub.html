@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="와부읍 생활 심부름 10개 분야. 30분 9,900원부터, 10분 미만 초간단 6,000원. 누르면 신청 화면이 바로 열려요.">
+<meta name="theme-color" content="#1F5140">
+<title>우리동네반장 · 와부읍 | 30분 9,900원부터</title>
+<link rel="canonical" href="https://kkhho9995711-cpu.github.io/woori-banjang/">
+<meta property="og:title" content="우리동네반장 · 와부읍">
+<meta property="og:description" content="집안일·청소, 반찬, 심부름, 동행까지 10개 분야. 30분 9,900원부터 · 10분 미만 6,000원.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/hub.html">
+<meta property="og:image" content="https://kkhho9995711-cpu.github.io/woori-banjang/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="우리동네반장 — 동네 반장이 30분 만에 도와드려요. 30분 9,900원부터.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kkhho9995711-cpu.github.io/woori-banjang/og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --paper:#FFFDF7; --paper-2:#F5EFE1; --ink:#162438; --ink-2:#2B3A4E;
+    --muted:#7C7466; --line:#E5DDC9; --green:#1F5140; --green-2:#2C6954;
+    --green-soft:#E9F1EA; --seal:#B4432F; --gold:#C6A15B;
+    --font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --shadow:0 2px 6px rgba(22,36,56,.06), 0 12px 26px -18px rgba(22,36,56,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--font);
+    -webkit-text-size-adjust:100%; word-break:keep-all;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  }
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+
+  .wrap{max-width:520px; margin:0 auto; padding:0 16px}
+
+  /* ---------- 머리 ---------- */
+  header{padding:calc(14px + env(safe-area-inset-top,0px)) 0 6px}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand img{width:44px; height:44px; border-radius:12px; background:#fff; border:1px solid var(--line)}
+  .brand b{display:block; font-size:18px; letter-spacing:-.03em; line-height:1.2}
+  .brand span{display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em; margin-top:2px}
+
+  /* ---------- 첫 문장 ---------- */
+  .hero{margin:18px 0 0}
+  .hero h1{margin:0; font-size:26px; line-height:1.32; letter-spacing:-.04em}
+  .hero p{margin:7px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink-2)}
+  .hero p b{color:var(--green)}
+
+  /* ---------- 초간단 큰 버튼 ---------- */
+  .micro{
+    display:flex; align-items:center; gap:12px; margin:16px 0 0;
+    padding:15px 16px; border-radius:18px; border:1.5px solid var(--gold);
+    background:linear-gradient(180deg,#FFF8E8,#FDF2D9); box-shadow:var(--shadow);
+  }
+  .micro .mi{font-size:26px; line-height:1}
+  .micro .mt{flex:1 1 auto; min-width:0}
+  .micro b{display:block; font-size:15.5px; letter-spacing:-.03em}
+  .micro em{display:block; font-style:normal; font-size:12px; font-weight:700; color:#8A6A2F; margin-top:2px}
+  .micro .mp{flex:0 0 auto; font-size:17px; font-weight:900; color:var(--seal); font-variant-numeric:tabular-nums}
+  .micro:active{transform:scale(.995)}
+
+  /* ---------- 분야 ---------- */
+  .cap{display:flex; align-items:baseline; gap:8px; margin:22px 0 8px}
+  .cap b{font-size:15px; letter-spacing:-.03em}
+  .cap span{font-size:11.5px; font-weight:700; color:var(--muted)}
+
+  ul.cats{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:339px){ ul.cats{grid-template-columns:1fr} }
+  .cw{position:relative}
+  .card{
+    display:flex; flex-direction:column; gap:2px; height:100%;
+    padding:13px 12px 12px; border-radius:16px; background:#fff;
+    border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .card:active{transform:scale(.99); background:#FCFAF3}
+  .card .ci{font-size:21px; line-height:1.1}
+  .card .cn{font-size:13.5px; font-weight:800; letter-spacing:-.04em; line-height:1.35; margin-top:2px; padding-right:26px}
+  .card .cp{font-size:11.5px; font-weight:800; color:var(--green); margin-top:2px}
+  .card .cp.mut{color:var(--muted)}
+  .cbtn{
+    position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:9px;
+    border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2);
+    font-size:14px; line-height:1; display:grid; place-items:center; cursor:pointer; padding:0;
+  }
+  .cbtn:active{background:var(--green-soft)}
+  .cbtn:focus-visible{outline:2px solid var(--green); outline-offset:1px}
+
+  /* ---------- 연락 ---------- */
+  .acts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 0}
+  @media (max-width:339px){ .acts{grid-template-columns:1fr} }
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    min-height:52px; padding:12px; border-radius:15px; font-size:14.5px; font-weight:900;
+    letter-spacing:-.03em; border:1px solid transparent;
+  }
+  .btn:active{transform:scale(.995)}
+  .btn.call{background:var(--green); color:#fff; box-shadow:var(--shadow)}
+  .btn.kakao{background:#FEE500; color:#3B1E1E; border-color:#F5DC00}
+
+  .hubcopy{margin:12px 0 0}
+  .hubcopy button{
+    width:100%; min-height:46px; border-radius:13px; border:1.5px dashed var(--line);
+    background:#FFFDF7; color:var(--ink-2); font-size:13.5px; font-weight:800; cursor:pointer;
+  }
+  .hubcopy button:active{background:var(--paper-2)}
+
+  /* ---------- 피클 보조 ---------- */
+  .pk{margin:16px 0 0; text-align:center}
+  .pk-t{
+    background:none; border:0; padding:7px 4px; color:var(--muted);
+    font-size:11.5px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+  .pk-box{
+    margin:8px auto 0; max-width:420px; text-align:left; border:1px solid var(--line);
+    background:var(--paper-2); border-radius:13px; padding:11px 13px; font-size:12px; line-height:1.6; color:var(--ink-2);
+  }
+  .pk-box b{color:var(--ink)}
+  .pk-box a{display:inline-block; margin-top:6px; font-weight:900; color:var(--green); text-decoration:underline; text-underline-offset:2px}
+
+  /* ---------- 안심 안내 ---------- */
+  .trust{margin:22px 0 0; border-top:1px solid var(--line); padding-top:16px}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0; padding:0; list-style:none}
+  .steps li{text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.35}
+  .steps li i{display:block; font-style:normal; font-size:16px; margin-bottom:3px}
+  .fine{margin:14px 0 0; font-size:11px; line-height:1.65; color:var(--muted)}
+  .fine b{color:var(--ink-2)}
+
+  footer{margin:20px auto 0; padding:14px 0 0; border-top:1px solid var(--line); font-size:10.5px; line-height:1.7; color:var(--muted); text-align:center;}
+
+  /* ---------- 토스트 ---------- */
+  #toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,10px); max-width:min(92vw,460px);
+    background:var(--green); color:#fff; font-size:13px; font-weight:800; line-height:1.45;
+    padding:11px 16px; border-radius:13px; text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:50;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.5);
+  }
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+  .sheet{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,18,28,.5); padding:18px}
+  .sheet-card{background:var(--paper); border-radius:18px; padding:18px; width:100%; max-width:420px; box-shadow:0 24px 60px -22px rgba(0,0,0,.55)}
+  .sheet-card h3{margin:0 0 8px; font-size:16px}
+  .sheet-card p{margin:0 0 10px; font-size:12.5px; line-height:1.6; color:var(--ink-2)}
+  .sheet-card input{width:100%; padding:11px; border:1px solid var(--line); border-radius:11px; background:#fff; font-size:12.5px; color:var(--ink); font-family:var(--font)}
+  .sheet-card .row{display:flex; gap:8px; margin-top:10px}
+  .sheet-card .row button{flex:1 1 0; min-height:44px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:800; cursor:pointer}
+  .sheet-card .row button.pri{background:var(--green); color:#fff; border-color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="우리동네반장 로고" width="44" height="44">
+      <div>
+        <b>우리동네반장</b>
+        <span>와부읍 1기 · 생활 심부름</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>어떤 도움이<br>필요하세요?</h1>
+    <p>열 가지 중 <b>하나만 누르면</b> 신청 화면이 바로 열려요 · 30분 9,900원부터</p>
+  </section>
+
+  <a class="micro" href="./?cat=micro" data-copy="./?cat=micro" id="microCard">
+    <span class="mi" aria-hidden="true">⚡</span>
+    <span class="mt">
+      <b>10분 미만 초간단</b>
+      <em>분리수거 · 택배 픽업 · 편의점 · 우편함 확인</em>
+    </span>
+    <span class="mp">6,000원</span>
+  </a>
+
+  <div class="cap"><b>10개 분야</b><span>누르면 신청 화면으로 바로</span></div>
+
+  <ul class="cats" id="cats">
+    <li class="cw">
+      <a class="card" href="./?cat=clean" data-copy="./?cat=clean">
+        <span class="ci" aria-hidden="true">🧹</span>
+        <span class="cn">집안일·청소</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=clean" aria-label="집안일·청소 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=cook" data-copy="./?cat=cook">
+        <span class="ci" aria-hidden="true">🍳</span>
+        <span class="cn">반찬·집밥</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=cook" aria-label="반찬·집밥 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=errand" data-copy="./?cat=errand">
+        <span class="ci" aria-hidden="true">🛍️</span>
+        <span class="cn">생활 심부름</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=errand" aria-label="생활 심부름 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=hobby" data-copy="./?cat=hobby">
+        <span class="ci" aria-hidden="true">🏸</span>
+        <span class="cn">취미생활</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=hobby" aria-label="취미생활 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=pet" data-copy="./?cat=pet">
+        <span class="ci" aria-hidden="true">🐶</span>
+        <span class="cn">반려·화분·돌봄</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=pet" aria-label="반려·화분·돌봄 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=study" data-copy="./?cat=study">
+        <span class="ci" aria-hidden="true">🎒</span>
+        <span class="cn">등하원·어르신·학습</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=study" aria-label="등하원·어르신·학습 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=phone" data-copy="./?cat=phone">
+        <span class="ci" aria-hidden="true">📱</span>
+        <span class="cn">스마트폰·인터넷 도움</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=phone" aria-label="스마트폰·인터넷 도움 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
+        <span class="ci" aria-hidden="true">🔧</span>
+        <span class="cn">조립·간단 수리</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=repair" aria-label="조립·간단 수리 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=farm" data-copy="./?cat=farm">
+        <span class="ci" aria-hidden="true">🌾</span>
+        <span class="cn">농촌·텃밭 일손</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=farm" aria-label="농촌·텃밭 일손 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=etc" data-copy="./?cat=etc">
+        <span class="ci" aria-hidden="true">💬</span>
+        <span class="cn">기타·직접 요청</span>
+        <span class="cp mut">금액 직접 적기</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=etc" aria-label="기타·직접 요청 링크 복사" title="링크 복사">🔗</button>
+    </li>
+  </ul>
+
+  <div class="acts">
+    <a class="btn call" href="tel:01079325711">📞 전화로 문의</a>
+    <a class="btn kakao" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카카오톡 상담</a>
+  </div>
+
+  <div class="hubcopy">
+    <button type="button" id="copyHub">🔗 이 페이지 링크 복사 (광고·전단·프로필에 붙여넣기)</button>
+  </div>
+
+  <div class="pk">
+    <button type="button" class="pk-t" id="pkToggle" aria-expanded="false" aria-controls="pkBox">피클 앱이 있으신가요? (초대받은 반장·파트너용)</button>
+    <div class="pk-box" id="pkBox" hidden>
+      <b>일반 손님은 위에서 웹으로 신청</b>하시면 됩니다.<br>
+      피클 앱 초대를 받은 반장·파트너만 앱 화면으로 열 수 있어요.
+      <a href="pickle://mini-app?id=2f88ef32-43bd-4cfc-abbd-0a3416c20bb3">피클 앱으로 열기 →</a>
+    </div>
+  </div>
+
+  <section class="trust">
+    <ul class="steps">
+      <li><i aria-hidden="true">📝</i>미션 등록</li>
+      <li><i aria-hidden="true">🙋</i>반장 배정</li>
+      <li><i aria-hidden="true">🔒</i>안심 결제</li>
+      <li><i aria-hidden="true">✅</i>완료·정산</li>
+    </ul>
+    <p class="fine">
+      작업 <b>시작 전에는 100% 전액 환불</b>, 착수 후에는 30분 단위 실사용 공제예요.
+      결제는 담당자가 내용을 확인하고 <b>010-7932-5711</b>로 연락드린 뒤 안내드립니다.
+      신청 정보는 접수를 위해 <b>Google LLC(미국)</b>의 구글 폼으로 전송됩니다.
+    </p>
+  </section>
+
+  <footer>
+    우리동네반장 · 와부읍 1기 · 대표 권관호 · 010-7932-5711<br>
+    상담 오전 10:00 ~ 밤 9:00 · 카카오톡 상담 open.kakao.com/o/sGgmT30i
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2600);
+  }
+
+  function abs(rel){
+    try { return new URL(rel, location.href).href; }
+    catch(e){ return rel; }
+  }
+
+  /* 클립보드 → 안 되면 옛 방식(textarea) → 그래도 안 되면 골라서 복사할 창 */
+  function fallbackCopy(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = false;
+      try { ok = document.execCommand && document.execCommand('copy'); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch(e){ return false; }
+  }
+
+  function manualCopy(txt){
+    var ov = document.createElement('div');
+    ov.className = 'sheet';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML =
+      '<div class="sheet-card">' +
+        '<h3>링크를 복사해 주세요</h3>' +
+        '<p>아래 주소를 길게 눌러 <b>전체 선택 → 복사</b>한 뒤, 카톡·문자에 붙여넣으시면 돼요.</p>' +
+        '<input id="mkLink" readonly>' +
+        '<div class="row"><button type="button" class="pri" id="mkOk">확인</button></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var inp = ov.querySelector('#mkLink');
+    inp.value = txt;
+    setTimeout(function(){ try { inp.focus(); inp.select(); } catch(e){} }, 60);
+    function close(){ if (ov.parentNode) ov.parentNode.removeChild(ov); }
+    ov.querySelector('#mkOk').addEventListener('click', close);
+    ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+  }
+
+  function copyText(txt, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        toast(okMsg || '링크를 복사했어요 · 카톡에 붙여넣기 하세요');
+      }).catch(function(){
+        if (fallbackCopy(txt)) toast(okMsg || '링크를 복사했어요 · 카톡에 붙여넣기 하세요');
+        else manualCopy(txt);
+      });
+      return;
+    }
+    if (fallbackCopy(txt)) toast(okMsg || '링크를 복사했어요 · 카톡에 붙여넣기 하세요');
+    else manualCopy(txt);
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-copy-link]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var rel = b.getAttribute('data-copy-link');
+    var name = b.getAttribute('aria-label') || '';
+    copyText(abs(rel), '🔗 ' + name.replace(/ ?링크 복사$/, '') + ' 링크를 복사했어요');
+  });
+
+  var hubBtn = document.getElementById('copyHub');
+  if (hubBtn) hubBtn.addEventListener('click', function(){
+    var base = location.href.split('#')[0].split('?')[0];
+    copyText(base, '🔗 허브 주소를 복사했어요 · 광고·전단·프로필에 붙여넣기');
+  });
+
+  var pkBtn = document.getElementById('pkToggle');
+  var pkBox = document.getElementById('pkBox');
+  if (pkBtn && pkBox) pkBtn.addEventListener('click', function(){
+    var open = pkBox.hidden;
+    pkBox.hidden = !open;
+    pkBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
