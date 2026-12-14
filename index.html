@@ -697,6 +697,12 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .day.sel.sat,.day.sel.sun{color:var(--btn-fg)}
 .day.sel.today::after{background:var(--btn-fg);opacity:.55}
 .day-ph{display:block}
+/* 🌙 밤 23:50처럼 오늘 남은 30분 시간이 0개면 '오늘' 칸을 '마감'으로 잠급니다.
+   (빈 시간으로 '선택 완료'가 닫히던 현상을 화면에서부터 막습니다) */
+.day.full{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.day.full::after{display:none}
+.day.full .d-x{font-size:8.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--seal)}
+.day.full:disabled{opacity:1;color:var(--muted);cursor:default;background:var(--paper-2)}
 .sum-chip{
   display:inline-flex;align-items:center;gap:4px;
   margin-left:auto;
@@ -11606,6 +11612,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var days = new Date(viewY, viewM + 1, 0).getDate();
     var lead = new Date(viewY, viewM, 1).getDay();
     var html = '';
+    /* 🌙 밤 23:50처럼 오늘 남은 30분 시간이 0개면 '오늘' 칸을 '마감'으로 처리하고 잠급니다.
+       마감된 날은 고를 수 없으므로 빈 시간으로 '선택 완료'가 닫히지 않습니다. */
+    var todayFull = (firstSlotMin(todayD) === null);
     for(var b = 0; b < lead; b++) html += '<span class="day-ph" aria-hidden="true"></span>';
     for(var d = 1; d <= days; d++){
       var dt = new Date(viewY, viewM, d);
@@ -11614,12 +11623,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(dow === 0) cls += ' sun';
       if(dow === 6) cls += ' sat';
       var past = dt.getTime() < todayD.getTime();
-      if(past) cls += ' off';
+      var full = sameDay(dt, todayD) && todayFull;
+      if(past || full) cls += ' off';
+      if(full) cls += ' full';
       if(sameDay(dt, todayD)) cls += ' today';
       if(sameDay(dt, selDate)) cls += ' sel';
       html += '<button type="button" class="' + cls + '" data-day="' + ymd(dt) + '"' +
-        (past ? ' disabled' : '') +
-        (sameDay(dt, selDate) ? ' aria-current="date"' : '') + '>' + d + '</button>';
+        (past || full ? ' disabled' : '') +
+        (full ? ' aria-label="' + (dt.getMonth() + 1) + '월 ' + d + '일 · 오늘 접수 마감"' : '') +
+        (sameDay(dt, selDate) ? ' aria-current="date"' : '') + '>' +
+        '<span class="d-num">' + d + '</span>' + (full ? '<span class="d-x">마감</span>' : '') + '</button>';
     }
     $('#calGrid').innerHTML = html;
   }
@@ -11757,14 +11770,31 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     tr.setAttribute('aria-expanded', open ? 'true' : 'false');
     act.textContent = open ? '접기 ▴' : '날짜·시간 선택 ▾';
     if(open){
-      /* 열 때마다 지난 시간 기준을 새로 계산하고 드럼을 지금 위치에 맞춘다 */
+      /* 열 때마다 지난 시간 기준을 새로 계산하고 드럼을 지금 위치에 맞춘다.
+         달력도 다시 그려서, 화면을 열어 둔 사이 밤 23:30을 넘겨 '오늘 마감'이 된 경우
+         오늘 칸이 곷바로 '마감'으로 보이게 합니다. */
+      renderCal();
       buildDrum();
       var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
       applyPick(s.h, s.m, { smooth: false, silent: true });
     }
   }
   $('#dtTrigger').addEventListener('click', function(){ setPickerOpen($('#dtPicker').hidden); });
-  $('#dtDone').addEventListener('click', function(){ setPickerOpen(false); });
+  $('#dtDone').addEventListener('click', function(){
+    /* 🌙 시간이 비어 있으면 창을 닫지 않습니다.
+       빈 시간으로 '선택 완료'가 닫히면 신청 버튼이 '시간을 골라 주세요'인 채로 남아
+       손님은 왜 접수가 안 되는지 알 수 없습니다. 그 자리에서 이유와 다음 할 일을 알려 줍니다. */
+    if(!selTime){
+      var fT = firstSlotMin(selDate);
+      if(sameDay(selDate, todayD) && fT === null){
+        toast('오늘은 남은 시간이 없어요. 내일 이후를 골라 주세요');
+      } else {
+        toast('방문할 시간을 먼저 골라 주세요');
+      }
+      return;
+    }
+    setPickerOpen(false);
+  });
 
   function renderPicker(){ renderCal(); buildDrum(); syncDrumScroll(); paintDrum(); updatePickSum(); }
 
