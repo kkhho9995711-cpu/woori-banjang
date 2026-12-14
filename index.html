@@ -1783,6 +1783,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   font-variant-numeric:tabular-nums;
 }
 .settle-done.cnl-stop{background:rgba(180,67,47,.07);color:var(--seal);border-color:rgba(180,67,47,.28)}
+/* ⏱ 24시간 자동 정산 확정 안내 — 조건을 누르지 않아도 확정된다는 사실을 같은 자리에 보여 줍니다 */
+.settle-auto{margin-top:5px;font-size:11px;line-height:1.45;color:var(--muted);text-align:center}
+.rev-auto{margin:7px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
 
 .stamp{
   position:absolute;left:50%;top:50%;
@@ -2811,6 +2814,8 @@ body{ font-size:16px; line-height:1.62; }
 .rev-s{ font-size:13px; }
 .rev-inp{ font-size:16px; }
 .rev-btn{ font-size:15px; padding:14px; }
+.settle-auto{ font-size:12px; }
+.rev-auto{ font-size:12px; }
 .rev-done{ font-size:13px; }
 .star{ font-size:32px; }
 .mm-empty{ font-size:14px; }
@@ -3146,7 +3151,7 @@ body{ font-size:16px; line-height:1.62; }
 .cs-main-b{width:100%;min-height:52px;border-radius:13px;border:0;background:var(--btn-bg);color:var(--btn-fg);
   font-size:14.5px;font-weight:900;letter-spacing:-.02em}
 .cs-main-b:active{transform:scale(.99)}
-.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cs-two{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .cs-two .sheet-btn{min-height:46px}
 
 /* ---------- 운영 패널 머리(탭에서 빠졌으니 돌아갈 길을 둔다) ---------- */
@@ -5194,7 +5199,11 @@ body.wbm-lock{overflow:hidden}
           <div class="ai-slot" id="aiResult" aria-live="polite"></div>
         </div>
 
-      <div class="cats" id="cats" role="group" aria-label="도움 분야 선택">
+      
+        <!-- 🤖 말로 맡기기 — 말이나 글로 적으면 분야·요금을 안내하고 기본 신청 화면으로 넘깁니다 -->
+        <button type="button" class="wbwai-open mini" data-wbwai-open><span class="b1">🤖 말로 맡기기 (AI 가이드)</span><span class="b2">적어 주시면 알맞은 분야·요금을 바로 안내</span></button>
+
+        <div class="cats" id="cats" role="group" aria-label="도움 분야 선택">
         <button type="button" class="cat" data-cat="clean" aria-pressed="false">
           <span class="ico" aria-hidden="true">🧹</span>
           <span class="cat-name">집안일·청소</span>
@@ -5248,9 +5257,6 @@ body.wbm-lock{overflow:hidden}
       </div>
 
         <p class="cat-guide" id="catGuide">👆 위 아이콘을 누르면 <b>신청 화면이 펼쳐져요</b></p>
-
-        <!-- 🤖 AI 안내 도우미 — 말로 적으면 알맞은 분야·요금을 안내하고 기본 신청 화면으로 넘겨 줍니다 -->
-        <button type="button" class="wbwai-open mini" data-wbwai-open><span class="b1">🤖 AI 도우미 · 분야·요금 안내</span><span class="b2">적어 주시면 알맞은 분야·요금을 바로 안내</span></button>
 
         <!-- 🔗 이 분야 링크 복사 — 카톡·문자로 보내면 같은 분야 신청 화면이 바로 열립니다 -->
         <div class="wbw-copyrow" id="wbwCopyRow">
@@ -6684,7 +6690,6 @@ body.wbm-lock{overflow:hidden}
     <div class="cs-main">
       <button type="button" class="cs-main-b" id="csFormToggle">📝 접수 남기기 · 담당자에게 전달</button>
       <div class="cs-two">
-        <a class="sheet-btn" href="tel:01079325711">📞 010-7932-5711</a>
         <a class="sheet-btn" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>
       </div>
     </div>
@@ -13230,6 +13235,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       extraPrice: Number(r.extra_price || 0),
       leader: r.leader || '',
       payStatus: r.pay_status || 'none',
+      /* ⏱ 완료 시각·자동 정산 확정 — 서버 값을 그대로 씁니다(기기 시계와 무관하게 같은 안내). */
+      doneAt: r.done_at ? (Date.parse(String(r.done_at)) || 0) : 0,
+      autoConfirmed: !!r.auto_confirmed,
+      autoConfirmAt: r.auto_confirm_at ? (Date.parse(String(r.auto_confirm_at)) || 0) : 0,
       startedAt: r.started_at ? (Date.parse(String(r.started_at)) || 0) : 0,
       ts: Date.parse(String(r.created_at || '')) || 0,
       srv: true
@@ -13338,14 +13347,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       action = '<button type="button" class="act act-3" data-act="finish" data-mid="' + esc(m.id) + '">미션 완수' + (doneShots.length ? ' (사진 ' + doneShots.length + '장)' : '') + '</button>' +
         '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기 (테스트)</button>';
     } else if(st === 'done'){
-      action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · ' + won(fee) + '원' : '📮 고객 확인 대기 · ' + won(fee) + '원') + '</div>';
+      action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · ' + won(fee) + '원' : '📮 고객 확인 대기 · ' + won(fee) + '원') + '</div>' +
+        (m.sample ? '' : '<div class="settle-auto">⏱ 고객이 확인하지 않아도 ' + autoConfirmLeftText(m) + '돼요</div>');
       if(doneShots.length){
         proofHTML = '<div class="proof"><div class="m-meta" style="margin:0">완료 사진 ' + doneShots.length + '장 · ' + (m.doneAt ? hm(m.doneAt) : '') + '</div>' + thumbs(doneShots) + '</div>';
       }
     } else if(st === 'cancelled'){
       action = '<div class="settle-done cnl-stop">🚫 고객이 취소한 미션 · 정산 없음</div>';
     } else {
-      action = '<div class="settle-done">✅ 정산 확정 · ' + won(fee) + '원</div>';
+      action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · ' : '✅ 정산 확정 · ') + won(fee) + '원</div>';
       if(doneShots.length){
         proofHTML = '<div class="proof"><div class="proof-thumbs">' + doneShots.map(function(u){
           return '<img src="' + u + '" alt="완료 인증 사진">';
@@ -14623,13 +14633,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       a:'취소·환불 기준은 이렇게 돼요.<br>· <b>작업 시작 전</b> — 100% 전액 환불<br>· <b>작업을 시작한 뒤</b> — 30분 단위 실사용 공제<br>· <b>확인 완료 뒤</b> — 취소 불가<br>계좌이체 환불은 확인 뒤 <b>3영업일 안</b>에 보내 드려요.<br>실제 환불 요청은 카드의 <b>🛡️ 사후 안심 센터 → 💸 환불 요청</b>으로 남겨 주세요(접수번호가 자동으로 붙어요).' },
     { k:'noshow', tags:['안 와','안와','안옴','노쇼','지연','늦','연락이 없','오지 않'], kind:'complaint',
       title:'👷 반장님이 안 와요',
-      a:'약속 시간이 <b>10분</b> 지나도 연락이 없다면 <b>지연·노쇼</b>로 접수해 주세요.<br>확인되면 <b>다시 배정</b>하거나 <b>전액 환불</b>로 처리해 드려요.<br>급하시면 <b>010-7932-5711</b> 로 전화 주세요. 바로 확인해 드려요.' },
+      a:'약속 시간이 <b>10분</b> 지나도 연락이 없다면 <b>지연·노쇼</b>로 접수해 주세요.<br>확인되면 <b>다시 배정</b>하거나 <b>전액 환불</b>로 처리해 드려요.<br>아래 <b>📝 접수 남기기</b>로 알려 주시면 담당자가 바로 확인해 연락드려요.' },
     { k:'damage', tags:['파손','깨','망가','불편','불만','다쳤','금이','손상','흡집','엎질'], kind:'complaint',
       title:'💥 파손·불편 신고',
       a:'불편을 겪으셔서 죄송해요.<br>파손은 <b>사진</b>을 남겨 주시면 확인이 빨라요. 접수번호와 함께 <b>접수 남기기</b>로 알려 주시면 <b>보험·배상 절차</b>를 안내해 드려요.<br>현장 사진은 카드의 🛡️ 사후 안심 센터에서도 남길 수 있어요.' },
     { k:'howto', tags:['사용법','어려','모르겠','어떻게','방법','사용하','가입'], kind:'inquiry',
       title:'📱 사용법이 어려워요',
-      a:'전화 주시면 <b>하나씩</b> 알려 드려요(<b>010-7932-5711</b>).<br>접수 순서는 ① 분야 고르기 → ② 날짜·시간·주소 → ③ 연락처·동의예요.<br>화면 글씨가 작으면 폰 설정에서 <b>큰 글씨</b>를 켜 주세요. 그래도 어려우시면 접수 남기기에 연락처만 남겨 주셔도 돼요.' },
+      a:'화면에서 <b>하나씩</b> 따라오시면 어렵지 않아요.<br>접수 순서는 ① 분야 고르기 → ② 날짜·시간·주소 → ③ 연락처·동의예요.<br>화면 글씨가 작으면 폰 설정에서 <b>큰 글씨</b>를 켜 주세요. 막히면 아래 <b>📝 접수 남기기</b>에 하던 데까지 적어 주시면 담당자가 도와드려요.' },
     { k:'pay', tags:['입금','계좌','이체','결제','카드','무통장'], kind:'inquiry',
       title:'💳 결제·입금 안내',
       a:'지금은 <b>계좌이체 + 담당자 확인</b>으로 진행해요(카드·간편결제는 준비 중입니다).<br>입금하신 뒤 카드의 <b>입금 확인 요청</b>을 누르면 담당자가 확인하고 반장님께 전달해 드려요(보통 10~30분).<br><b>확인 전에는 배차되지 않아요</b> — 돈이 오간 뒤에만 반장님이 움직입니다.' },
@@ -14670,8 +14680,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!rule){
       csKind = 'inquiry';
       box.innerHTML = '<b class="cs-ans-t">🙋 바로 알아듣지 못했어요</b>' +
-        '위에서 가까운 항목을 골라 주시거나, 아래 <b>📝 접수 남기기</b>에 적어 주세요. 담당자가 확인해 연락드려요.<br>' +
-        '급하시면 <b>010-7932-5711</b> 로 전화 주세요.';
+        '위에서 가까운 항목을 골라 주시거나, 아래 <b>📝 접수 남기기</b>에 적어 주세요. 담당자가 확인해 연락드려요.';
       csPaintKind();
       return;
     }
@@ -14745,16 +14754,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         toast('💬 CS 접수 · ' + ticketNo + ' · 확인 뒤 연락드려요');
         return;
       }
-      toast((res && res.error) || '접수하지 못했어요 · 전화 010-7932-5711 로 알려 주세요');
+      toast((res && res.error) || '접수하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 카톡 상담으로 알려 주세요');
     }, function(){
       csBusy = false;
       if(send){ send.disabled = false; send.textContent = '접수하기'; }
       var box = $('#csAns');
       if(box){
         box.innerHTML = '<b class="cs-ans-t">📵 서버에 닿지 않았어요</b>' +
-          '적어 주신 내용은 화면에 그대로 있어요. 전화 <b>010-7932-5711</b> 또는 카톡으로 알려 주시면 바로 접수해 드려요.';
+          '적어 주신 내용은 화면에 그대로 있어요. 잠시 뒤 <b>접수하기</b>를 다시 누르거나 <b>💬 카톡 상담</b>으로 보내 주세요.';
       }
-      toast('서버에 연결하지 못했어요 · 전화 010-7932-5711 로 알려 주세요');
+      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 카톡 상담을 이용해 주세요');
     });
   }
 
@@ -15423,6 +15432,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<p class="rev-s">별점과 한 줄 후기는 반장님 명함 평점에 바로 반영돼요.</p>' +
       '<div class="stars">' + stars + '</div>' +
       '<input class="inp rev-inp" id="revIn_' + esc(o.id) + '" type="text" maxlength="60" placeholder="예: 시간 약속 잘 지키고 깔끔하게 끝내주셨어요">' +
+      '<p class="rev-auto">⏱ 확인하지 않으시면 ' + autoConfirmLeftText(o) + '돼요(작업 완료 후 24시간).</p>' +
       '<button type="button" class="rev-btn" data-cust="review" data-mid="' + esc(o.id) + '">고객 확인 완료 + 후기 남기기</button>' +
       '</div>';
   }
@@ -16067,6 +16077,37 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* 내 주문 카드 — 기본은 요약(제목 · 금액 · 상태 · 핵심 버튼 1개)만 보이고,
      '상세 보기 ▾'를 눌러야 준비물 · 정기 요일 · 타이머 · 후기 · 취소/금액 올리기가 펼쳐집니다. */
+  /* ⏱ 24시간 자동 정산 확정 — 고객이 '확인'을 누르지 않아도 작업 완료(done_at) 24시간 뒤
+     서버가 정산을 확정합니다. 기준 시각은 서버(done_at)를 먼저 쓰고, 없으면 기기 기록(doneAt)을 씁니다.
+     (약관 '완료·정산 안내' · 약정서 제4조와 같은 약속입니다.) */
+  var AUTO_CONFIRM_MS = 24 * 3600 * 1000;
+  function doneAtOf(o){
+    var id = (o && o.id) || '';
+    var row = id ? srvRow(id) : null;
+    var t = row && row.done_at ? Date.parse(String(row.done_at)) : NaN;
+    if(t && !isNaN(t)) return t;
+    return Number((o && o.doneAt) || 0) || 0;
+  }
+  function autoConfirmLeft(o){
+    var at = doneAtOf(o);
+    if(!at) return 0;
+    var left = at + AUTO_CONFIRM_MS - Date.now();
+    return left > 0 ? left : 0;
+  }
+  function autoConfirmLeftText(o){
+    var left = autoConfirmLeft(o);
+    if(!left) return '24시간이 지나면 자동 정산 확정';
+    var h = Math.floor(left / 3600000), m = Math.round((left % 3600000) / 60000);
+    if(m === 60){ h += 1; m = 0; }
+    var hh = h > 0 ? h + '시간 ' : '';
+    return hh + m + '분 뒤 자동 정산 확정';
+  }
+  function autoConfirmedOf(o){
+    var id = (o && o.id) || '';
+    var row = id ? srvRow(id) : null;
+    return !!(row && row.auto_confirmed);
+  }
+
   /* 진행 안심 바 — 접수 → 배정 → 이동 → 도착 → 완료 (지금 단계 강조) */
   function safeBarHTML(o, st){
     if(st === 'cancelled') return '';
@@ -16085,8 +16126,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     } else if(st === 'accepted') note = '반장님이 수락했어요 · 출발하면 도착 예정 시간이 표시돼요';
     else if(st === 'moving') note = '반장님이 이동 중이에요' + (o.eta ? ' · 약 ' + o.eta + '분' : '');
     else if(st === 'arrived') note = '반장님이 도착했어요 · 작업 전에 확인해 주세요';
-    else if(st === 'done') note = '작업이 끝났어요 · 확인하고 후기를 남겨 주세요';
-    else if(st === 'confirmed') note = '확인 완료 · 영수증은 🧾 영수증에서 언제든 볼 수 있어요';
+    else if(st === 'done') note = '작업이 끝났어요 · 확인하고 후기를 남겨 주세요 · ' + autoConfirmLeftText(o);
+    else if(st === 'confirmed') note = (autoConfirmedOf(o)
+      ? '확인 완료 · 24시간이 지나 자동으로 정산 확정됐어요'
+      : '확인 완료 · 영수증은 🧾 영수증에서 언제든 볼 수 있어요');
     return h + (note ? '<p class="safe-note' + (st === 'new' && payStatusOf(o.id) !== 'done' ? ' warn' : '') + '">' + note + '</p>' : '');
   }
 
@@ -19401,7 +19444,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
-  /* ---------- 9-c. 💬 CS 상담·수정 접수 (공개 웹 — 서버가 없어 전화·카톡으로 연결) ---------- */
+  /* ---------- 9-c. 💬 CS 상담·수정 접수 (공개 웹 — 서버가 없어 카톡·문구 복사로 연결) ----------
+     대표 전화번호는 일반 고객 CS 창구에 노출하지 않습니다(1인 운영 응대 관리).
+     반장 모집·마스터 입점 문의 등 다른 화면의 연락처는 그대로 둡니다. */
   var CS_KIND_LABEL = { order_edit: '주문수정', complaint: '불편신고', inquiry: '문의' };
 
   function csRequestText(v){
@@ -19416,7 +19461,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 웹에는 백엔드가 없습니다 — 적어 둔 내용을 잃지 않게 문구로 복사하고
-     전화·카톡 1탭으로 바로 접수되게 합니다(헛돌지 않게). */
+     카톡 1탭으로 바로 접수되게 합니다(헛돌지 않게). */
   function csSubmit(v){
     v = v || {};
     var text = String(v.text || '').slice(0, 500);
@@ -19437,12 +19482,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     ];
     modal({
       icon: '💬',
-      title: '이 화면은 전화·카톡으로 접수해요',
-      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 번호로 <b>접수번호</b>와 함께 알려 주시면 담당자가 바로 확인해 드려요.<br>적어 두신 내용은 <b>문구 복사</b>로 카톡에 그대로 보낼 수 있어요.',
+      title: '이 화면은 카톡으로 접수해요',
+      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 카카오톡으로 접수</b>를 누르면 적어 두신 내용을 그대로 보내실 수 있어요.<br>담당자가 확인해 적어 주신 연락처로 연락드려요.',
       rows: rows,
-      note: '운영 시간 ' + CONTACT.hours + ' · 급하시면 카카오톡이 가장 빨라요.',
+      note: '운영 시간 ' + CONTACT.hours + ' · 적어 두신 내용은 <b>문구 복사</b>로도 보낼 수 있어요.',
       actions: [
-        { label: '📞 ' + CONTACT.phone + ' 전화하기', kind: 'primary', href: CONTACT.tel },
         { label: '💬 카카오톡으로 접수', kind: 'kakao', href: CONTACT.kakao },
         { label: '💬 요청 문구 복사', fn: function(){ copyText(csRequestText(v)); } },
         { label: '닫기', fn: closeModal }
