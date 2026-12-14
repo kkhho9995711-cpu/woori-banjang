@@ -3037,6 +3037,20 @@ body{ font-size:16px; line-height:1.62; }
 .bf-info b{font-weight:800;color:var(--ink-2);margin-right:3px}
 .bf-info i{font-style:normal;color:var(--line);margin:0 5px}
 .bf-info a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+/* 푸터 '💬 CS 상담' — 누르면 CS 상담 창이 열립니다(번호는 법정 표시용 글자만, 전화 연결 없음) */
+.bf-info .bf-cs-link{
+  border:0;background:transparent;border-radius:6px;padding:1px 6px;margin:0 1px;
+  font-family:inherit;font-size:inherit;font-weight:800;line-height:1.45;
+  color:var(--green);cursor:pointer;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;
+  transition:background .15s;
+}
+.bf-info .bf-cs-link:hover{background:rgba(31,81,64,.08)}
+.bf-info .bf-cs-link:active{transform:scale(.97)}
+.bf-info .bf-cs-link:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+@media (prefers-color-scheme:dark){
+  .bf-info .bf-cs-link:hover{background:rgba(111,199,158,.12)}
+}
 .bf-note{
   margin:7px 0 0;font-size:9.5px;line-height:1.6;color:var(--muted);
   opacity:.85;letter-spacing:-.01em;word-break:keep-all;
@@ -6334,7 +6348,7 @@ body.wbm-lock{overflow:hidden}
     <div class="bf-info">
       <p><b>상호</b>창업공간<i>|</i><b>대표</b>권관호<i>|</i><b>사업자등록번호</b>111-07-92662</p>
       <p><b>주소</b>경기도 남양주시 와부읍 덕소로2번길 135, 102동 402호</p>
-      <p><b>고객센터</b><a href="tel:01079325711">010-7932-5711</a></p>
+      <p><b>고객센터</b><button type="button" class="bf-cs-link" id="bfCsBtn" data-csopen="" aria-haspopup="dialog" aria-controls="csSheet" aria-label="고객센터 CS 상담 열기">💬 CS 상담</button><i>|</i>010-7932-5711</p>
       <p><b>이메일</b>kkhho9995711@gmail.com</p>
       <p><b>통신판매업</b>2027-01-02 신고 예정</p>
     </div>
