@@ -793,9 +793,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   margin:9px 2px 0;font-size:11px;color:var(--muted);line-height:1.45;
 }
 .pick-hint{
-  display:flex;align-items:flex-start;gap:5px;
+  /* 문장 안의 <b>가 별도 칸으로 갈라져 세로로 찢어지지 않게 한 덩어리로 흐르게 합니다(F-3). */
+  display:block;
   margin:8px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.5;
 }
+.pick-hint[hidden]{display:none}
 @media (min-width:1000px){
   .cal-dow span{font-size:11.5px}
   .cal-dow,.cal-grid{max-width:420px;margin-left:auto;margin-right:auto}
@@ -5015,10 +5017,10 @@ body.wbm-lock{overflow:hidden}
 .rc-rows b{font-weight:800;text-align:right;word-break:keep-all}
 .rc-no{display:flex;align-items:center;gap:7px;justify-content:space-between;padding:10px 12px;border-radius:11px;
   background:rgba(44,107,84,.1);border:1px solid rgba(44,107,84,.3);margin:2px 0 10px}
-.rc-no span{font-size:11px;color:var(--muted);font-weight:700}
+.rc-no span{font-size:11px;color:var(--muted);font-weight:700;flex:0 0 auto;white-space:nowrap}
 .rc-no b{font-size:13.5px;letter-spacing:.04em;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--green)}
 .rc-no button{min-height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(44,107,84,.35);background:transparent;
-  color:var(--green);font-size:11.5px;font-weight:800}
+  color:var(--green);font-size:11.5px;font-weight:800;flex:0 0 auto;width:auto;white-space:nowrap}
 .r-no{margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--green)}
 .hold{max-width:520px;margin:14px auto;padding:15px 15px 13px;border-radius:15px;
   background:rgba(176,64,48,.08);border:1.5px solid rgba(176,64,48,.45)}
@@ -10313,8 +10315,38 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var KIND_LABEL = { a:'아파트', b:'건물', s:'학교', k:'유치원', h:'병원', p:'약국', n:'은행',
                      m:'마트', c:'가게', w:'교회', u:'기관', f:'주유소', g:'공원', r:'도로', z:'동네',
                      d:'동 번호' };
-  function addrSearch(q){
-    var s = String(q || '').replace(/\s+/g, '');
+  /* 앞에 붙은 시·도·시·군·구·읍·면 이름을 하나씩 떼며 다시 찾습니다 (F-2).
+     '경기도 남양주시 와부읍 덕소로 97'처럼 전체 주소를 그대로 붙여 넣어도
+     '덕소로97'로 줄여 지도 지명에서 찾아냅니다. */
+  var ADDR_TAIL_RE = /(특별시|광역시|특별자치시|특별자치도|시|도|군|구|읍|면)$/;
+  var ADDR_HEAD_RE = /^([가-힣]{2,5}?(?:특별시|광역시|특별자치시|특별자치도|시|도|군|구|읍|면))/;
+  function addrCandidates(q){
+    var raw = String(q || '').trim();
+    var seen = {}, out = [];
+    function add(x){
+      var s = String(x || '').replace(/\s+/g, '');
+      if(s.length < 2 || seen[s]) return;
+      seen[s] = 1; out.push(s);
+    }
+    add(raw);
+    /* ① 띄어 쓴 접두어를 앞에서부터 하나씩 떼 봅니다. */
+    var toks = raw.split(/\s+/).filter(function(t){ return !!t; });
+    for(var i = 1; i < toks.length; i++){
+      if(!ADDR_TAIL_RE.test(toks[i - 1])) break;
+      add(toks.slice(i).join(''));
+    }
+    /* ② 띄어쓰기 없이 붙여 쓴 접두어도 같은 방식으로(최대 3개) 떼 봅니다. */
+    var head = out[out.length - 1] || '';
+    for(var k = 0; k < 3; k++){
+      var m = ADDR_HEAD_RE.exec(head);
+      if(!m) break;
+      head = head.slice(m[1].length);
+      if(head.length < 3) break;
+      add(head);
+    }
+    return out;
+  }
+  function addrSearchOne(s){
     if(s.length < 2) return [];
     var out = [];
     /* 1) 동네 이름이면 그 권역을 바로 */
@@ -10347,6 +10379,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       seen[key] = 1; uniq.push(x);
     });
     return uniq.slice(0, 6);
+  }
+  /* 접두어를 떼며 재검색 — 처음(전체 그대로) 찾았을 때 결과가 있으면 그대로 씁니다. */
+  function addrSearch(q){
+    var cands = addrCandidates(q);
+    for(var i = 0; i < cands.length; i++){
+      var rows = addrSearchOne(cands[i]);
+      if(rows.length) return rows;
+    }
+    return [];
   }
   function applyAddrPick(row){
     if(!row) return;
@@ -13116,10 +13157,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ---------------- missions ---------------- */
   function statusOf(id){
     var s = get('wb.status.' + id, null);
-    if(s && STORDER.hasOwnProperty(s)) return s;
-    /* 다른 기기에서 만든 주문(서버 피드)은 서버 상태를 그대로 따릅니다. */
+    var ok = !!(s && STORDER.hasOwnProperty(s));
+    /* 다른 기기에서 만든 주문(서버 피드)은 서버 상태를 그대로 따릅니다.
+       서버가 이 기기보다 **앞으로** 갔으면(고객 확인·다른 반장의 진행) 서버 상태를 씁니다 —
+       고객이 '확인 완료'를 누르면 반장 화면이 바로 '정산 확정'으로 바뀌게(F-1). 뒤로는 되돌리지 않음. */
     var row = srvRow(id);
-    if(row && SRV_TO_ST[row.status]) return SRV_TO_ST[row.status];
+    var ss = (row && SRV_TO_ST[row.status]) || '';
+    if(ss){
+      var si = ST_ORDER.indexOf(ss), ci = ok ? ST_ORDER.indexOf(s) : -1;
+      if(si >= 0 && (ci < 0 || si > ci)) return ss;
+    }
+    if(ok) return s;
     return 'new';
   }
 
@@ -14969,8 +15017,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     var can = t.can || {};
     var live = (stage >= 0 && stage < 4);
+    /* 끝난 미션(확인 대기·confirmed·취소)에서는 '지금 출발해요·도착했어요·진행 중이에요'
+       진행 버튼을 그리지 않습니다(F-4). 서버 상태와 이 기기 상태 중 하나라도 끝이면 숨김. */
+    var srvSt = String(t.status || '');
+    var locSt = String(statusOf(id) || '');
+    var ended = (srvSt === '확인 대기' || srvSt === 'confirmed' || srvSt === '취소됨' ||
+                 locSt === 'done' || locSt === 'confirmed' || locSt === 'cancelled' ||
+                 stage >= 4 || stage < 0);
     var quick = '';
-    if(live && can.leader_actions){
+    if(live && !ended && can.leader_actions){
       quick += SH_LEAD.map(function(b){
         return '<button type="button" class="sh-btn lg" data-shact="' + b.k + '">' + b.t + '</button>';
       }).join('');
@@ -16427,6 +16482,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       .then(function(res){ if(res && res.ok) SRV.ok = true; }).catch(function(){});
     setOrderField(id, { confirmedAt: Date.now() });
     set('wb.status.' + id, 'confirmed');
+    /* 📮 고객 '확인 완료'를 서버에도 바로 반영합니다(F-1) — 이걸 보내지 않으면 서버는
+       영원히 '확인 대기'로 남아 반장 화면의 '정산 확정'이 일어나지 않습니다. */
+    pushOrderStatus(id);
     delete starDraft[id];
     renderMyMissions();
     renderFeed();
