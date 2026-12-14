@@ -5241,8 +5241,8 @@ body.wbm-lock{overflow:hidden}
 
         <p class="cat-guide" id="catGuide">👆 위 아이콘을 누르면 <b>신청 화면이 펼쳐져요</b></p>
 
-        <!-- 🤖 AI한테 말로 맡기기 — 말로 적으면 2~3가지만 물어보고 신청서를 대신 채워 접수합니다 -->
-        <button type="button" class="wbwai-open mini" data-wbwai-open><span class="b1">🤖 AI한테 말로 맡기기</span><span class="b2">1분 자동 등록 · 아이콘 고르기 어려우시면</span></button>
+        <!-- 🤖 AI 안내 도우미 — 말로 적으면 알맞은 분야·요금을 안내하고 기본 신청 화면으로 넘겨 줍니다 -->
+        <button type="button" class="wbwai-open mini" data-wbwai-open><span class="b1">🤖 AI 도우미 · 분야·요금 안내</span><span class="b2">적어 주시면 알맞은 분야·요금을 바로 안내</span></button>
 
         <!-- 🔗 이 분야 링크 복사 — 카톡·문자로 보내면 같은 분야 신청 화면이 바로 열립니다 -->
         <div class="wbw-copyrow" id="wbwCopyRow">
@@ -18415,15 +18415,42 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!raw) return false;
     var key = ENTRY_CAT[raw] || '';
     if(!key || !CATS[key]) return false;
+    /* 🤖 AI 도우미가 넘기며 붙인 말(?req=…) — 기본 화면의 요청 칸에 그대로 옮겨 둡니다.
+       (손님이 두 번 적지 않게. 링크를 복사·공유해도 남의 요청 글이 따라가지 않도록 주소에서는 지웁니다.) */
+    var req = String(p.req || p.q || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     try{ document.documentElement.setAttribute('data-entry-cat', key); }catch(e){}
+    if(req){
+      try{ AI_NONE_Q = req; }catch(e){}
+      if(key === 'etc'){
+        try{ setEtcTask(req); }catch(e){}
+        try{ aiFocusPending = true; etcFocusPending = true; }catch(e){}
+      } else {
+        try{
+          var mm = document.getElementById('memo');
+          if(mm && !String(mm.value || '').trim()) mm.value = req;
+        }catch(e){}
+      }
+    }
     setMode('customer', true);
     if(key === 'micro') selectMicro(MICRO_SUB, null);
     else selectCat(key, null, document.querySelector('.cat[data-cat="' + key + '"]'));
+    if(req && key !== 'etc'){ try{ setQuickTitle(req.slice(0, 40)); }catch(e){} }
+    if(req){
+      try{
+        var u = new URL(location.href);
+        if(u.searchParams.has('req') || u.searchParams.has('q')){
+          u.searchParams.delete('req'); u.searchParams.delete('q');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      }catch(e){}
+    }
     /* 광고로 들어온 손님이 아이콘부터 다시 찾지 않도록 신청서 머리를 화면 위로 올립니다. */
-    setTimeout(function(){
-      var f = document.getElementById('reqFold');
-      if(f && typeof scrollToEl === 'function') scrollToEl(f);
-    }, 520);
+    if(key !== 'etc'){
+      setTimeout(function(){
+        var f = document.getElementById('reqFold');
+        if(f && typeof scrollToEl === 'function') scrollToEl(f);
+      }, 520);
+    }
     return true;
   }
   /* 🏆 ?go=master&mcat=하수도·배관 — AI 도우미가 '마스터 반장(전문가)'으로 넘겨줄 때
@@ -18601,10 +18628,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 }
 
 /* ============================================================
-   🤖 AI한테 말로 맡기기 — 규칙형 대화 도우미 (허브·메인 공용)
+   🤖 AI 안내 도우미 — 분야·요금 안내 시트 (허브·메인 공용)
    · build.py 가 hub.html 과 site/index.html 양쪽에 이 CSS를 그대로 넣습니다.
    · 페이지 색 변수에 기대지 않고 색을 직접 적었습니다(두 페이지 모두 같은 모습).
-   · 어르신 기준: 본문 15~18px, 버튼 높이 46~52px, 누르는 칸 넓게.
+   · 어르신 기준: 본문 15~18px, 버튼 높이 48~54px, 누르는 칸 넓게.
    ============================================================ */
 
 /* ---------- 여는 버튼 ---------- */
@@ -18621,13 +18648,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 .wbwai-open:active{ transform:scale(.994); }
 .wbwai-open:focus-visible{ outline:3px solid #1B4B3B; outline-offset:2px; }
 .wbwai-open .b1{ display:block; font-size:18px; line-height:1.25; }
-.wbwai-open .b2{ display:block; font-size:14.5px; font-weight:800; color:#27624F; margin-top:2px; }
+.wbwai-open .b2{ display:block; font-size:14.5px; font-weight:800; color:#27624F; margin-top:2px; line-height:1.35; }
 .wbwai-open.big{ min-height:66px; flex-direction:column; gap:0; }
 .wbwai-open.mini{ min-height:58px; flex-direction:column; gap:0; margin:10px 0 0; }
 .wbwai-open.mini .b1{ font-size:16.5px; }
 .wbwai-open.mini .b2{ font-size:13.5px; }
 
-/* ---------- 시트(대화 창) ---------- */
+/* ---------- 시트(안내 창) ---------- */
 .wbwai{
   position:fixed; inset:0; z-index:1400;
   display:flex; align-items:flex-end; justify-content:center;
@@ -18662,7 +18689,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 .wbwai-ic{ flex:0 0 auto; font-size:22px; line-height:1; }
 .wbwai-ht{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
 .wbwai-ht b{ font-size:17px; font-weight:900; letter-spacing:-.03em; line-height:1.25; }
-.wbwai-ht span{ font-size:12.5px; font-weight:800; color:#CBE0D0; margin-top:1px; }
+.wbwai-ht span{ font-size:12.5px; font-weight:800; color:#CBE0D0; margin-top:1px; line-height:1.35; }
 .wbwai-x{
   flex:0 0 auto; width:44px; height:44px; border-radius:50%;
   border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.12); color:#fff;
@@ -18679,13 +18706,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
   background:#FFFDF7; border-top:1px solid #EDE6D6;
 }
+/* 두 갈래(일반/마스터)일 때는 큰 버튼을 위아래로 */
+.wbwai-ft.col{ flex-direction:column; gap:7px; }
+.wbwai-ft.col > button{ width:100%; flex:0 0 auto; }
 
 /* ---------- 글 ---------- */
 .wbwai-q{
   margin:0 0 11px; font-size:18px; font-weight:900; line-height:1.38; letter-spacing:-.03em; color:#141F2E;
 }
-.wbwai-q em{ display:block; font-style:normal; font-size:14px; font-weight:800; color:#5C574D; margin-top:4px; letter-spacing:-.02em; }
-.wbwai-q2{ margin:16px 0 9px; font-size:16px; font-weight:900; color:#141F2E; letter-spacing:-.02em; }
+.wbwai-q em{ display:block; font-style:normal; font-size:14px; font-weight:800; color:#5C574D; margin-top:4px; letter-spacing:-.02em; line-height:1.45; }
 .wbwai-hint{ margin:16px 0 7px; font-size:13px; font-weight:900; color:#5C574D; }
 .wbwai-qa{ margin:0 0 13px; display:flex; flex-direction:column; gap:5px; }
 .wbwai-qa .q{ font-size:13px; font-weight:800; color:#5C574D; }
@@ -18719,9 +18748,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 }
 .wbwai-chip:active{ background:#F1EBDB; }
 .wbwai-chip.on{ background:#1B4B3B; border-color:#1B4B3B; color:#fff; }
-.wbwai-chip.on:active{ background:#16402F; }
 
-/* ---------- 카드 ---------- */
+/* ---------- 안내 카드 ---------- */
 .wbwai-card{
   display:flex; flex-direction:column; gap:6px;
   border:1.5px solid #E2DAC6; border-radius:16px; background:#fff;
@@ -18739,78 +18767,39 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 }
 .wbwai-pill b{ font-weight:900; }
 
-/* 두 갈래 선택 (일반 반장 / 마스터 반장) */
-.wbwai-roles{ display:grid; gap:8px; margin:0 0 12px; }
-.wbwai-role{
-  display:flex; align-items:center; gap:9px; text-align:left;
-  min-height:58px; padding:10px 13px; border-radius:14px;
-  border:1.6px solid #D8CFB8; background:#fff; color:#141F2E;
-  font-family:inherit; font-size:16.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+/* 주의사항 — 카드와 구분되는 옅은 줄 */
+.wbwai-caution{
+  display:flex; flex-direction:column; gap:4px;
+  border-left:4px solid #C6A15B; border-radius:6px;
+  background:#FFF7E4; padding:10px 12px; margin:0 0 12px;
 }
-.wbwai-role.pro{ border-color:#C6A15B; background:#FFF7E4; }
-.wbwai-role em{ display:block; font-style:normal; font-size:14.5px; font-weight:800; color:#5C574D; margin-top:2px; }
-.wbwai-role .ar-i{ flex:0 0 auto; font-size:20px; }
-.wbwai-role:active{ transform:scale(.995); }
-
-/* ---------- 요약 · 동의 ---------- */
-.wbwai-sum{ border:1.5px solid #E2DAC6; border-radius:14px; overflow:hidden; background:#fff; margin:10px 0; }
-.wbwai-sum div{
-  display:flex; gap:10px; justify-content:space-between; align-items:flex-start;
-  padding:10px 12px; font-size:15.5px; line-height:1.45; border-top:1px solid #F0EADE;
-}
-.wbwai-sum div:first-child{ border-top:0; }
-.wbwai-sum span{ flex:0 0 auto; color:#5C574D; font-weight:800; }
-.wbwai-sum b{ text-align:right; font-weight:900; color:#141F2E; word-break:keep-all; overflow-wrap:anywhere; }
-.wbwai-agree{
-  display:block; margin:0; padding:11px 12px; border-radius:12px;
-  border:1.6px solid #D8CFB8; background:#fff;
-  font-size:15.5px; font-weight:700; line-height:1.55; color:#2B3A4E;
-}
-.wbwai-agree.bad{ border-color:#A93A26; background:#FDF3EF; }
-.wbwai-agree input{
-  width:22px; height:22px; margin:0 8px 0 0; vertical-align:-4px; accent-color:#1B4B3B;
-}
+.wbwai-caution .wbwai-k{ color:#7A5C22; }
+.wbwai-caution .wbwai-d{ font-size:15.5px; }
 
 /* ---------- 버튼 ---------- */
-.wbwai-go, .wbwai-alt{
-  flex:1 1 0; min-height:52px; border-radius:14px;
+.wbwai-go, .wbwai-alt, .wbwai-pro{
+  flex:1 1 0; min-height:54px; border-radius:14px;
   font-family:inherit; font-size:17px; font-weight:900; letter-spacing:-.02em;
-  cursor:pointer; padding:12px 10px; line-height:1.2;
+  cursor:pointer; padding:12px 10px; line-height:1.25;
 }
 .wbwai-go{ border:1.6px solid #1B4B3B; background:#1B4B3B; color:#fff; }
 .wbwai-go:active{ background:#16402F; }
 .wbwai-go[disabled]{ opacity:.6; cursor:default; }
+.wbwai-pro{ border:1.6px solid #C6A15B; background:linear-gradient(180deg,#FFF7E4,#FDEFD3); color:#141F2E; }
+.wbwai-pro:active{ background:#FBE6BC; }
 .wbwai-alt{ flex:0 0 auto; border:1.5px solid #D8CFB8; background:#F1EBDB; color:#2B3A4E; font-size:15.5px; }
 .wbwai-alt:active{ background:#E7DFCB; }
-.wbwai-footnote{ margin:9px 0 0; font-size:13.5px; font-weight:700; line-height:1.5; color:#5C574D; text-align:center; }
-
-/* ---------- 접수 결과 ---------- */
-.wbwai-res{ text-align:center; padding:6px 0 2px; }
-.wbwai-res .ico{ font-size:42px; line-height:1; }
-.wbwai-res .tt{ display:block; margin:8px 0 0; font-size:21px; font-weight:900; letter-spacing:-.03em; line-height:1.3; }
-.wbwai-res .no{
-  display:inline-block; margin:10px 0 0; padding:7px 14px; border-radius:999px;
-  background:#E7F0E8; color:#1B4B3B; font-size:16px; font-weight:900; letter-spacing:.01em;
+.wbwai-again{
+  min-height:44px; border:0; background:none; color:#5C574D;
+  font-family:inherit; font-size:14.5px; font-weight:800; letter-spacing:-.02em;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 4px;
 }
-.wbwai-res .tx{ display:block; margin:11px 0 0; font-size:16px; font-weight:700; line-height:1.6; color:#2B3A4E; }
-.wbwai-res .tx b{ color:#141F2E; }
-.wbwai-res.warn .tt{ color:#A93A26; }
-
-/* 접수 중 */
-.wbwai-sending{ text-align:center; padding:26px 0 20px; }
-.wbwai-sending .dot{
-  display:inline-block; width:34px; height:34px; border-radius:50%;
-  border:3px solid #D8CFB8; border-top-color:#1B4B3B;
-  animation:wbwaiSpin .8s linear infinite;
-}
-@keyframes wbwaiSpin{ to{ transform:rotate(360deg); } }
-.wbwai-sending .tx{ display:block; margin:12px 0 0; font-size:16px; font-weight:900; color:#141F2E; }
-.wbwai-sending .sx{ display:block; margin:5px 0 0; font-size:13.5px; font-weight:700; color:#5C574D; }
+.wbwai-footnote{ margin:9px 0 0; font-size:13.5px; font-weight:700; line-height:1.55; color:#5C574D; text-align:center; }
 
 @media (max-width:359px){
   .wbwai-chip{ font-size:14.5px; padding:8px 11px; }
   .wbwai-t{ font-size:16.5px; }
-  .wbwai-res .tt{ font-size:19px; }
+  .wbwai-go, .wbwai-alt, .wbwai-pro{ font-size:15.5px; }
 }
 
 </style>
@@ -19523,18 +19512,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 </script>
 <script>
 /* ============================================================
-   🤖 AI한테 말로 맡기기 — 추가 비용 0원 · 규칙형 대화 도우미
+   🤖 AI 안내 도우미 — 적어 주신 말로 '분야·요금'만 안내합니다 (1단계 가이드)
    ─────────────────────────────────────────────────────────────
    · 외부 AI API를 부르지 않습니다(0원). 화면 안의 표만 조회합니다.
+   · 날짜·시간·연락처를 묻지 않고, 신청서를 대신 보내지도 않습니다.
+     실제 선택과 신청은 기본 신청 화면(날짜·시간·지도·상세 입력 완비)에서
+     손님이 직접 하십니다 → 이 도우미에는 구글 폼 전송 코드가 없습니다(전송 0건).
    · 표는 build.py 가 원본에서 그대로 추출해 아래 표 자리에 넣습니다.
-       - mini-apps/woori-banjang/index.html : AI_MAP(분류표) · CATS(분야·단가)
+       - mini-apps/woori-banjang/index.html : AI_MAP(분류) · CATS(분야·단가)
          · MICRO_PRICE(6,000원) · AI_PRO_FIRST(전문 시공 우선) · GUARD_RULES(금지 작업)
-       - web/patch/standalone.js           : ORDER_FORM(구글 폼) · CAT_OPT(폼 선택지)
-         · ZONE_OPT(동네) · MEET_OPT(만남 위치)
-     → 앱의 스마트 도우미 검색과 글자까지 100% 같은 기준으로 분류하고,
-       접수는 기존 구글 폼(formResponse)으로 그대로 보냅니다.
-   · 흐름: ①무엇이 필요한가요 → ②언제·어디인가요 → ③연락처·확인 → [이대로 신청하기]
-   · 전화번호·카톡 상담 유도를 넣지 않습니다(화면 안 접수 완결).
+     → 앱의 스마트 도우미 검색과 글자까지 같은 기준으로 분류합니다.
+   · 흐름: 말로 적기(또는 예시 칩) → 분야·예상 요금·주의사항 안내 → [신청하러 가기]
+   · 전화번호·카톡 상담 유도를 넣지 않습니다(문의는 화면 푸터 한 줄).
    ============================================================ */
 (function(){
   'use strict';
@@ -19678,75 +19667,28 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       d: '식품위생법상 조리·판매는 허가가 필요해요. 반찬은 고객님 댁 주방에서 함께 만드는 방식만 가능합니다.',
       keys: ['집에서만든', '조리해서배달', '만들어서배달', '직접조리배달', '손수만든배달', '반찬배달', '김치배달'] }
   ];
-  var ORDER_FORM = {
-    action: 'https://docs.google.com/forms/d/e/1FAIpQLSdsCugLiwPsJd78-nld05oP2WPYxcrX9_rudHj6Ej5FSWrDWg/formResponse',
-    entry: {
-      cat:   'entry.2014734399',   /* 어떤 도움이 필요하신가요? */
-      zone:  'entry.1537202298',   /* 어느 동네인가요? */
-      meet:  'entry.1893963483',   /* 반장님이 어디까지 가면 될까요? */
-      body:  'entry.1769658572',   /* 부탁하실 내용 */
-      phone: 'entry.786099729',    /* 연락받으실 전화번호 */
-      consent: 'entry.1945998532'  /* 개인정보 수집·이용 및 국외 이전 동의 (필수, questionId 73fd94c4) */
-    },
-    consentOpt: '위 내용을 확인했으며 개인정보 수집·이용 및 국외 이전에 동의합니다.'
-  };
-  var CAT_OPT = {
-    '⚡ 10분 미만 초간단': '⚡ 10분 초간단 (6,000원) - 쓰레기·택배·전등',
-    '집안일·청소': '🧹 집안일·청소 (9,900원~)',
-    '반찬·집밥': '🍳 반찬·집밥 (9,900원~)',
-    '생활 심부름': '🛍️ 생활 심부름 (9,900원~)',
-    '취미생활': '🏸 취미생활 (9,900원~)',
-    '반려·화분·돌봄': '🐶 반려·화분·돌봄 (9,900원~)',
-    /* 2026-12-14 폼에서 선택지 이름을 '🎒 등하원·어르신·학습'으로 바꿨습니다(앱·웹·폼 일치). */
-    '등하원·어르신·학습': '🎒 등하원·어르신·학습 (9,900원~)',
-    '등하원·어르신 동행': '🎒 등하원·어르신·학습 (9,900원~)',
-    '스마트폰·인터넷 도움': '📱 스마트폰·인터넷 도움 (9,900원~)',
-    '조립·간단 수리': '🔧 조립·간단 수리 (9,900원~)',
-    '농촌·텃밭 일손': '🌾 농촌·텃밭 일손 (9,900원~)',
-    '기타·직접 요청': '💬 기타·직접 요청',
-    /* 이전 분야명 — 저장된 주문 호환 */
-    '청소·정리': '🧹 집안일·청소 (9,900원~)',
-    '반찬·요리·냉장고 정리': '🍳 반찬·집밥 (9,900원~)',
-    '생활 심부름·픽업': '🛍️ 생활 심부름 (9,900원~)',
-    '간단 수리·설치': '🔧 조립·간단 수리 (9,900원~)',
-    '가구·짐 운반': '💬 기타·직접 요청',
-    '공부·등하원': '🎒 등하원·어르신·학습 (9,900원~)'
-  };
-  var ZONE_OPT = {
-    deokso: '덕소역 주변',
-    river: '덕소강변',
-    dogok: '도심역 주변',
-    wolmun: '월문리',
-    yulseok: '율석리',
-    paldang: '팔당역 주변',
-    etc: '기타 와부읍'
-  };
-  var MEET_OPT = {
-    entrance: '🏢 아파트·빌라 1층 입구에서 만나요',
-    door: '🚪 집 현관문 앞까지 와주세요',
-    gate: '🅿️ 단지 정문·주차장 앞',
-    pin: '📞 전화로 말씀드릴게요'
-  };
 
   /* ---------- 화면에 쓰는 고정 목록 ---------- */
-  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var ZONE_CHIPS = [
-    { k: 'deokso',  label: '덕소역 주변' },
-    { k: 'dogok',   label: '도심역·도곡' },
-    { k: 'paldang', label: '팔당역 주변' },
-    { k: 'etc',     label: '기타 와부읍' }
-  ];
-  var TIME_CHIPS = [
-    { k: '오전', label: '오전 (9~12시)' },
-    { k: '오후', label: '오후 (1~6시)' },
-    { k: '저녁', label: '저녁 (7~9시)' }
-  ];
   var EXAMPLES = ['분리수거 내놓기', '반찬 좀 해주세요', '어르신 병원 동행',
                   '카톡 글씨 크게', '수전 교체', '텃밭 잡초'];
   /* 두 갈래(일반 반장 / 마스터 반장)일 때 아래에 한 줄 설명.
      (설명글에 이미 들어 있는 건 반복하지 않습니다 — 화면 문구 중복 금지) */
   var ALT_NOTE = {
     'study': '숙제·준비물·책 읽기 보조는 일반 반장이 해요. 정식 과외·교습(수학·영어 등)은 교육청 신고를 마친 🏆 마스터 반장만 가능해요.'
+  };
+  /* 분야별 주의사항 — 모두 앱의 표(CATS·GUARD_RULES)에 있는 사실만 적었습니다.
+     (표에 없는 금액·조건을 지어내지 않습니다) */
+  var CAUTION = {
+    micro: '정말 10분 안에 끝나는 가벼운 일만 6,000원이에요. 그보다 오래 걸리면 일반 반장 요금(30분 9,900원부터)으로 안내드려요.',
+    clean: '안쪽 유리창·베란다·부엌·욕실 정리까지예요. 2층 바깥창처럼 위험한 곳은 전문 업체에 맡겨 주세요.',
+    cook: '손님 댁 주방에서 함께 만드는 방식만 가능해요. 만든 음식을 배달하는 일은 할 수 없어요.',
+    errand: '세탁소·장보기·픽업처럼 다녀오는 일이에요. 20kg이 넘는 짐은 2인 작업이나 이사·운반 업체로 안내드려요.',
+    care: '함께 운동·산책·취미를 하는 동행이에요. 차로 태워 드리는 일은 할 수 없어요.',
+    pet: '산책·물주기·집 보기까지예요. 약을 먹이는 일은 반장님이 할 수 없어요.',
+    phone: '앱 설치·인터넷 민원·프린터·와이파이 연결을 도와드려요. 송금·비밀번호·인증번호를 대신하는 일은 할 수 없어요.',
+    repair: '부품·자재 값은 실비로 따로 들어요. 가스·전기배선·보일러 같은 위험한 설비는 마스터 반장이 맡아요.',
+    farm: '텃밭 잡초·수확·비닐하우스 정리 같은 일손이에요. 20kg이 넘는 자재·수확물은 나눠서 옮겨요.',
+    etc: '적어 주신 내용을 보고 담당자가 요금을 정해요. 신청 화면에서 작업 내용과 희망 금액을 적어 주세요.'
   };
 
   var HEAVY_RULE = null;
@@ -19761,46 +19703,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function won(n){ return Number(n || 0).toLocaleString('ko-KR'); }
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-  function digits(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
-  function fmtPhone(raw){
-    var d = digits(raw);
-    if (d.length > 11 && d.slice(0, 2) === '82') d = '0' + d.slice(2);
-    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
-    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
-    return d;
-  }
-  /* 앱과 같은 기준 — 한국 전화번호 9~11자리(010·02·070 등) */
-  function phoneOk(v){
-    var d = digits(v);
-    if (d.length === 12 && d.slice(0, 2) === '82') d = '0' + d.slice(2);
-    if (d.length < 9 || d.length > 11) return false;
-    if (d.charAt(0) !== '0') return false;
-    return true;
-  }
-  function ymdhms(d){
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
-      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-  }
-  function dayLabel(off){
-    var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + Number(off || 0));
-    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')';
-  }
-  function dayWord(off){ return off === 0 ? '오늘' : (off === 1 ? '내일' : '모레'); }
-  function dayShort(off){
-    var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + Number(off || 0));
-    return (d.getMonth() + 1) + '/' + d.getDate();
-  }
   function base(){
     return location.origin + String(location.pathname || '/').replace(/(?:index|hub)\.html?$/i, '');
-  }
-  function orderNo(id){
-    var s = String(id || '').replace(/^o/i, '').replace(/[^0-9a-z]/gi, '').toUpperCase();
-    return s ? 'WB-' + s : 'WB-';
-  }
-  function zLabel(){
-    if (S.zone && ZONE_OPT[S.zone]) return ZONE_OPT[S.zone];
-    return ZONE_OPT.etc || '기타 와부읍';
   }
 
   /* ---------- 분류·금지 (앱과 같은 표·같은 규칙) ---------- */
@@ -19850,41 +19754,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return best;
   }
 
-  /* 분류 결과 → 접수용 정보 */
+  /* 분류 결과 → 안내용 정보 */
   function catInfo(e){
     if (e.kind === 'micro'){
-      return { catKey: 'micro', name: CATS.micro.name, ico: CATS.micro.ico,
-               price: MICRO_PRICE, dur: '10분 미만 · 초간단', formCat: '⚡ 10분 미만 초간단' };
+      return { catKey: 'micro', name: CATS.micro.name, ico: CATS.micro.ico, desc: e.desc || '' };
     }
     var c = CATS[e.cat] || {};
-    var p30 = (c.prices && typeof c.prices['30'] === 'number') ? c.prices['30'] : (c.price || 0);
     return { catKey: e.cat, name: c.name || '기타·직접 요청', ico: c.ico || '💬',
-             price: (e.cat === 'etc' ? 0 : p30), dur: '30분', formCat: c.name || '기타·직접 요청' };
+             desc: e.desc || e.task || c.task || '' };
   }
 
   /* ---------- 상태 ---------- */
-  var S = {
-    step: 'ask1',
-    raw: '',
-    hit: null,
-    guard: null,
-    info: null,
-    day: 1,
-    timeK: '오후',
-    timeText: '',
-    zone: '',
-    addr: '',
-    phone: '',
-    agree: false,
-    id: '',
-    no: '',
-    sent: false,
-    retry: false
-  };
-  var lastBody = '';
+  var S = { step: 'ask', raw: '', hit: null, guard: null, info: null };
 
   /* ---------- 창 만들기 ---------- */
-  var root = null, bodyEl = null, footEl = null, stepEl = null, opener = null;
+  var root = null, bodyEl = null, footEl = null, opener = null;
 
   function ensure(){
     if (root) return root;
@@ -19897,8 +19781,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<div class="wbwai-sheet" role="dialog" aria-modal="true" aria-labelledby="wbwaiTitle">' +
         '<div class="wbwai-hd">' +
           '<span class="wbwai-ic" aria-hidden="true">🤖</span>' +
-          '<div class="wbwai-ht"><b id="wbwaiTitle">AI 도우미 · 말로 맡기기</b>' +
-            '<span id="wbwaiStep">1단계 / 3</span></div>' +
+          '<div class="wbwai-ht"><b id="wbwaiTitle">AI 안내 도우미</b>' +
+            '<span>적어 주시면 분야·요금을 바로 안내해 드려요</span></div>' +
           '<button type="button" class="wbwai-x" data-wbwai-close="1" aria-label="닫기">✕</button>' +
         '</div>' +
         '<div class="wbwai-bd" id="wbwaiBody"></div>' +
@@ -19907,10 +19791,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     document.body.appendChild(root);
     bodyEl = root.querySelector('#wbwaiBody');
     footEl = root.querySelector('#wbwaiFoot');
-    stepEl = root.querySelector('#wbwaiStep');
     root.addEventListener('click', function(e){
-      var t = e.target && e.target.closest ? e.target.closest('[data-wbwai-close]') : null;
-      if (t) close();
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest('[data-wbwai-close]')){ close(); return; }
+      var again = e.target.closest('[data-again]');
+      if (again){ S.raw = ''; S.step = 'ask'; render(); return; }
+      var go = e.target.closest('[data-go-cat]');
+      if (go){ goApply(go.getAttribute('data-go-cat'), go.getAttribute('data-go-req') === '1'); return; }
+      var ms = e.target.closest('[data-go-master]');
+      if (ms){ goMaster(ms.getAttribute('data-go-master')); }
     });
     document.addEventListener('keydown', function(e){
       if ((e.key === 'Escape' || e.keyCode === 27) && root && !root.hasAttribute('hidden')) close();
@@ -19923,11 +19812,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     opener = document.activeElement;
     root.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
-    if (S.step === 'done') restart();   /* 지난 접수 결과가 다시 뜨지 않게 */
-    else render();
+    S.step = 'ask';            /* 지난 안내 결과가 다시 뜨지 않게 */
+    S.raw = ''; S.hit = null; S.guard = null; S.info = null;
+    render();
     setTimeout(function(){
       var f = bodyEl.querySelector('input');
-      if (f && S.step === 'ask1'){ try { f.focus(); } catch(e){} }
+      if (f){ try { f.focus(); } catch(e){} }
     }, 120);
   }
 
@@ -19939,23 +19829,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function restart(){
-    S.step = 'ask1'; S.raw = ''; S.hit = null; S.guard = null; S.info = null;
-    S.day = 1; S.timeK = '오후'; S.timeText = ''; S.zone = ''; S.addr = '';
-    S.agree = false; S.id = ''; S.no = ''; S.sent = false; S.retry = false;
+    S.step = 'ask'; S.raw = ''; S.hit = null; S.guard = null; S.info = null;
     render();
   }
 
   /* ---------- 그리기 ---------- */
   function render(){
     if (!root) return;
-    var st = S.step;
-    if (st === 'ask1') renderAsk1();
-    else if (st === 'result') renderResult();
-    else if (st === 'when') renderWhen();
-    else if (st === 'final') renderFinal();
-    else if (st === 'sending') renderSending();
-    else if (st === 'done') renderDone();
-    else if (st === 'fail') renderFail();
+    if (S.step === 'result') renderResult();
+    else renderAsk();
     bodyEl.scrollTop = 0;
   }
 
@@ -19965,17 +19847,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 1단계 — 무엇이 필요한가요? */
-  function renderAsk1(){
-    if (stepEl) stepEl.textContent = '1단계 / 3';
+  function renderAsk(){
     bodyEl.innerHTML =
-      '<p class="wbwai-q">무엇을 도와드릴까요?<em>편하게 말하듯 몇 글자만 적으시면 돼요</em></p>' +
+      '<p class="wbwai-q">무엇을 도와드릴까요?<em>편하게 말하듯 몇 글자만 적으시면, 알맞은 분야와 요금을 바로 알려 드려요</em></p>' +
       '<div class="wbwai-in"><input id="wbwaiQ" type="text" autocomplete="off" enterkeyhint="go" ' +
         'aria-label="필요한 도움을 말로 적기" placeholder="예: 씽크대 막혔어요" value="' + esc(S.raw) + '"></div>' +
       '<p class="wbwai-hint">이렇게 말해 보세요</p>' +
       '<div class="wbwai-chips">' + EXAMPLES.map(function(x){
         return '<button type="button" class="wbwai-chip" data-ex="' + esc(x) + '">' + esc(x) + '</button>';
       }).join('') + '</div>';
-    footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiGo1">다음 →</button>';
+    footEl.className = 'wbwai-ft';
+    footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiGo">안내 받기 →</button>';
 
     var inp = bodyEl.querySelector('#wbwaiQ');
     function go(){
@@ -19992,7 +19874,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       S.step = 'result';
       render();
     }
-    footEl.querySelector('#wbwaiGo1').addEventListener('click', go);
+    footEl.querySelector('#wbwaiGo').addEventListener('click', go);
     inp.addEventListener('keydown', function(e){
       if (e.key === 'Enter'){ e.preventDefault(); go(); }
     });
@@ -20004,126 +19886,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       });
     });
   }
-
-  /* 1단계 결과 — 분류·요금 안내 */
-  function renderResult(){
-    if (stepEl) stepEl.textContent = '1단계 / 3';
-    var h = qa('무엇을 도와드릴까요?', S.raw);
-
-    /* (1) 금지·위험 작업 */
-    if (S.guard){
-      var r = S.guard;
-      h += '<div class="wbwai-card warn">' +
-             '<span class="wbwai-k">🚫 반장님이 할 수 없는 일</span>' +
-             '<b class="wbwai-t">' + esc(r.t) + '</b>' +
-             '<span class="wbwai-d">' + esc(r.d) + '</span>' +
-           '</div>';
-      bodyEl.innerHTML = h;
-      footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiAgain">다른 일 적기</button>' +
-        (r.k === '전기·가스 설비'
-          ? '<button type="button" class="wbwai-alt" data-master="공구·설비">🏆 마스터 반장</button>' : '');
-      footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-      var mb = footEl.querySelector('[data-master]');
-      if (mb) mb.addEventListener('click', function(){ goMaster(mb.getAttribute('data-master')); });
-      return;
-    }
-
-    /* (2) 못 알아들음 → 기타·직접 요청으로도 접수 가능 */
-    if (!S.hit){
-      h += '<div class="wbwai-card">' +
-             '<span class="wbwai-k">💬 기타·직접 요청</span>' +
-             '<b class="wbwai-t">이 말은 아직 못 알아들었어요</b>' +
-             '<span class="wbwai-d">‘기타·직접 요청’으로 접수하면 담당자가 내용을 보고 연락드려요. ' +
-             '다른 말로 다시 적으셔도 돼요.</span>' +
-           '</div>';
-      bodyEl.innerHTML = h;
-      footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiEtc">기타·직접 요청으로 접수</button>' +
-                         '<button type="button" class="wbwai-alt" id="wbwaiAgain">다시 적기</button>';
-      footEl.querySelector('#wbwaiEtc').addEventListener('click', function(){
-        S.info = { catKey: 'etc', name: CATS.etc.name, ico: CATS.etc.ico, price: 0, dur: '협의', formCat: CATS.etc.name };
-        S.step = 'when'; render();
-      });
-      footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-      return;
-    }
-
-    var e = S.hit;
-
-    /* (3) 마스터 반장(전문가) 영역 */
-    if (e.kind === 'master' && !e.altCat){
-      h += '<div class="wbwai-card">' +
-             '<span class="wbwai-k">🏆 마스터 반장 · 전문 업체</span>' +
-             '<b class="wbwai-t">' + esc(e.title || (e.cat + ' 마스터 반장')) + '</b>' +
-             '<span class="wbwai-d">' + esc(e.tip || '전문 시공·업체 영역이라 일반 반장이 맡을 수 없어요.') + '</span>' +
-             '<span class="wbwai-d">일정·견적은 마스터 반장 화면에서 바로 보실 수 있어요.</span>' +
-           '</div>';
-      bodyEl.innerHTML = h;
-      footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiMs">🏆 마스터 반장 화면 열기</button>' +
-                         '<button type="button" class="wbwai-alt" id="wbwaiAgain">다른 일 적기</button>';
-      footEl.querySelector('#wbwaiMs').addEventListener('click', function(){ goMaster(e.cat); });
-      footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-      return;
-    }
-
-    /* (4) 주문 확인·취소·환불, 반장 지원 — 접수가 아니라 안내 */
-    if (e.kind === 'my' || e.kind === 'leader'){
-      var my = (e.kind === 'my');
-      h += '<div class="wbwai-card">' +
-             '<span class="wbwai-k">' + (my ? '📋 미션 진행중' : '🛠️ 도전하기') + '</span>' +
-             '<b class="wbwai-t">' + (my ? '주문 확인·취소·환불은 ‘미션 진행중’ 화면이에요' : '반장 지원은 ‘도전하기’ 화면이에요') + '</b>' +
-             '<span class="wbwai-d">' + (my
-               ? '접수번호로 진행 상황을 보고, 시간 변경·취소는 그 화면에서 이어서 하실 수 있어요.'
-               : '이름·연락처·활동 동네를 적으면 공식 지원서로 접수돼요.') + '</span>' +
-           '</div>';
-      bodyEl.innerHTML = h;
-      footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiMain">메인 화면 열기</button>' +
-                         '<button type="button" class="wbwai-alt" id="wbwaiAgain">다른 일 적기</button>';
-      footEl.querySelector('#wbwaiMain').addEventListener('click', function(){ location.href = base(); });
-      footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-      return;
-    }
-
-    /* (5) 일반 반장 접수 (분야·요금 안내) */
-    var info = catInfo(e);
-    S.info = info;
-    h += '<div class="wbwai-card">' +
-           '<span class="wbwai-k">' + (e.altCat ? '두 가지 방법이 있어요' : '🙋 일반 이웃 반장 · 이렇게 접수할게요') + '</span>' +
-           '<b class="wbwai-t">' + esc(info.ico) + ' ' + esc(info.name) + '</b>' +
-           (e.desc ? '<span class="wbwai-d">' + esc(e.desc) + '</span>' : '') +
-           pricePills(info) +
-         '</div>';
-    if (e.altCat){
-      h += '<div class="wbwai-roles" role="group" aria-label="일반 반장 또는 마스터 반장 선택">' +
-             '<button type="button" class="wbwai-role" data-pick="cat">' +
-               '<span class="ar-i" aria-hidden="true">🙋</span>' +
-               '<span class="ar-t">일반 이웃 반장<em>' + priceShort(info) + '</em></span>' +
-             '</button>' +
-             '<button type="button" class="wbwai-role pro" data-master="' + esc(e.altCat) + '">' +
-               '<span class="ar-i" aria-hidden="true">🏆</span>' +
-               '<span class="ar-t">마스터 반장<em>전문가 · 현장 견적</em></span>' +
-             '</button>' +
-           '</div>' +
-           (ALT_NOTE[info.catKey] ? '<p class="wbwai-footnote">' + esc(ALT_NOTE[info.catKey]) + '</p>' : '');
-      bodyEl.innerHTML = h;
-      footEl.innerHTML = '<button type="button" class="wbwai-alt" id="wbwaiAgain">다시 적기</button>' +
-                         '<button type="button" class="wbwai-go" id="wbwaiNext">🙋 일반 반장으로 계속 →</button>';
-      footEl.querySelector('#wbwaiNext').addEventListener('click', nextWhen);
-      Array.prototype.forEach.call(bodyEl.querySelectorAll('[data-pick="cat"]'), function(b){
-        b.addEventListener('click', nextWhen);
-      });
-      var mb2 = bodyEl.querySelector('[data-master]');
-      if (mb2) mb2.addEventListener('click', function(){ goMaster(mb2.getAttribute('data-master')); });
-      footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-      return;
-    }
-    bodyEl.innerHTML = h;
-    footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiNext">이걸로 접수하기 →</button>' +
-                       '<button type="button" class="wbwai-alt" id="wbwaiAgain">다시 적기</button>';
-    footEl.querySelector('#wbwaiNext').addEventListener('click', nextWhen);
-    footEl.querySelector('#wbwaiAgain').addEventListener('click', function(){ S.raw = ''; S.step = 'ask1'; render(); });
-  }
-
-  function nextWhen(){ S.step = 'when'; render(); }
 
   function pricePills(info){
     if (info.catKey === 'micro'){
@@ -20140,274 +19902,124 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     out += '<span class="wbwai-pill">시작 전 <b>100% 환불</b></span></div>';
     return out;
   }
-  function priceShort(info){
-    if (info.catKey === 'micro') return '10분 미만 ' + won(MICRO_PRICE) + '원';
-    if (info.catKey === 'etc') return '금액 확인 후 안내';
-    var c = CATS[info.catKey] || {};
-    var p30 = c.prices && c.prices['30'];
-    return p30 ? '30분 ' + won(p30) + '원부터' : '가볍게 맡기기';
-  }
 
-  /* 2단계 — 언제·어디인가요? */
-  function renderWhen(){
-    if (stepEl) stepEl.textContent = '2단계 / 3';
-    var info = S.info || { name: '기타·직접 요청', ico: '💬' };
-    var h = qa('무엇을 도와드릴까요?', info.ico + ' ' + info.name + ' · ' + S.raw);
-    h += '<p class="wbwai-q">언제 하시면 좋을까요?</p><div class="wbwai-chips" id="wbwaiDayChips">' +
-      [0, 1, 2].map(function(off){
-        return '<button type="button" class="wbwai-chip' + (S.day === off ? ' on' : '') + '" data-day="' + off + '">' +
-          dayWord(off) + ' (' + dayShort(off) + ')</button>';
-      }).join('') + '</div>';
-    h += '<p class="wbwai-q2">시간대는요?</p><div class="wbwai-chips" id="wbwaiTimeChips">' +
-      TIME_CHIPS.map(function(t){
-        return '<button type="button" class="wbwai-chip' + (S.timeK === t.k && !S.timeText ? ' on' : '') +
-          '" data-time="' + esc(t.k) + '">' + esc(t.label) + '</button>';
-      }).join('') + '</div>';
-    h += '<div class="wbwai-in" style="margin-top:9px"><input id="wbwaiTimeText" type="text" autocomplete="off" ' +
-      'aria-label="시간 직접 적기" placeholder="시간 직접 적기 (예: 오후 3시)" value="' + esc(S.timeText) + '"></div>';
-    h += '<p class="wbwai-q2">어느 동네세요?</p><div class="wbwai-chips" id="wbwaiZoneChips">' +
-      ZONE_CHIPS.map(function(z){
-        return '<button type="button" class="wbwai-chip' + (S.zone === z.k ? ' on' : '') +
-          '" data-zone="' + esc(z.k) + '">' + esc(z.label) + '</button>';
-      }).join('') + '</div>';
-    h += '<div class="wbwai-in" style="margin-top:9px"><input id="wbwaiAddr" type="text" autocomplete="off" ' +
-      'aria-label="상세 위치" placeholder="동·아파트 이름 (예: 덕소주공2단지)" value="' + esc(S.addr) + '"></div>';
-    bodyEl.innerHTML = h;
-    footEl.innerHTML = '<button type="button" class="wbwai-alt" id="wbwaiBack">← 이전</button>' +
-                       '<button type="button" class="wbwai-go" id="wbwaiGo2">다음 →</button>';
-
-    function pick(sel, attr, set){
-      Array.prototype.forEach.call(bodyEl.querySelectorAll(sel + ' [data-' + attr + ']'), function(b){
-        b.addEventListener('click', function(){
-          set(b.getAttribute('data-' + attr));
-          Array.prototype.forEach.call(bodyEl.querySelectorAll(sel + ' .wbwai-chip'), function(x){ x.classList.remove('on'); });
-          b.classList.add('on');
-          var box = bodyEl.querySelector(sel);
-          if (box) box.classList.remove('bad');
-        });
-      });
-    }
-    pick('#wbwaiDayChips', 'day', function(v){ S.day = Number(v); });
-    pick('#wbwaiTimeChips', 'time', function(v){ S.timeK = v; S.timeText = ''; var t = bodyEl.querySelector('#wbwaiTimeText'); if (t) t.value = ''; });
-    pick('#wbwaiZoneChips', 'zone', function(v){ S.zone = v; });
-
-    var tIn = bodyEl.querySelector('#wbwaiTimeText');
-    var aIn = bodyEl.querySelector('#wbwaiAddr');
-    if (tIn) tIn.addEventListener('input', function(){
-      S.timeText = tIn.value;
-      Array.prototype.forEach.call(bodyEl.querySelectorAll('#wbwaiTimeChips .wbwai-chip'), function(x){ x.classList.remove('on'); });
-    });
-    if (aIn) aIn.addEventListener('input', function(){ S.addr = aIn.value; });
-
-    footEl.querySelector('#wbwaiBack').addEventListener('click', function(){ S.step = 'result'; render(); });
-    footEl.querySelector('#wbwaiGo2').addEventListener('click', function(){
-      S.addr = String((aIn && aIn.value) || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-      if (!S.zone && !S.addr){
-        var zc = bodyEl.querySelector('#wbwaiZoneChips');
-        if (zc){
-          zc.classList.add('bad');
-          try { zc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
-        }
-        return;
-      }
-      S.step = 'final';
-      render();
-    });
-  }
-
-  /* 3단계 — 연락처 & 최종 확인 */
-  function renderFinal(){
-    if (stepEl) stepEl.textContent = '3단계 / 3';
-    var info = S.info || { name: '기타·직접 요청', ico: '💬', price: 0, catKey: 'etc' };
+  function cautionBox(info){
+    var note = ALT_NOTE[info.catKey] || '';
+    var caution = note ? '' : (CAUTION[info.catKey] || '');
     var h = '';
-    h += '<p class="wbwai-q">연락받으실 전화번호를 적어 주세요</p>' +
-      '<div class="wbwai-in"><input id="wbwaiPhone" type="tel" inputmode="tel" autocomplete="tel" ' +
-      'aria-label="연락받으실 전화번호" placeholder="010-1234-5678" value="' + esc(fmtPhone(S.phone)) + '"></div>';
-    h += '<p class="wbwai-q2">이대로 접수할까요?</p>';
-    h += '<div class="wbwai-sum">' +
-           '<div><span>분야</span><b>' + esc(info.name) + '</b></div>' +
-           '<div><span>내용</span><b>' + esc(S.raw.length > 40 ? S.raw.slice(0, 40) + '…' : S.raw) + '</b></div>' +
-           '<div><span>희망 일시</span><b>' + esc(slotText()) + '</b></div>' +
-           '<div><span>위치</span><b>' + esc(zLabel() + (S.addr ? ' ' + S.addr : '')) + '</b></div>' +
-           '<div><span>예상 요금</span><b>' + esc(priceText(info)) + '</b></div>' +
-           '<div><span>환불</span><b>시작 전 <b>100%</b> · 시작 후 30분 단위</b></div>' +
-         '</div>';
-    h += '<label class="wbwai-agree" id="wbwaiAgreeBox"><input type="checkbox" id="wbwaiAgree"' + (S.agree ? ' checked' : '') + '>' +
-         '위 내용을 확인했으며, 신청 접수를 위해 개인정보(연락처·동네·요청 내용) 수집·이용 및 ' +
-         '<b>Google LLC(미국)</b> 국외 이전에 동의합니다.</label>';
+    if (caution){
+      h += '<div class="wbwai-caution">' +
+             '<span class="wbwai-k">⚠️ 주의사항</span>' +
+             '<span class="wbwai-d">' + esc(caution) + '</span>' +
+           '</div>';
+    }
+    if (note) h += '<p class="wbwai-footnote">' + esc(note) + '</p>';
+    return h;
+  }
+
+  /* 결과 — 분야·예상 요금·주의사항 안내 + 기본 신청 화면으로 */
+  function renderResult(){
+    var h = qa('무엇을 도와드릴까요?', S.raw);
+    footEl.className = 'wbwai-ft';
+
+    /* (1) 금지·위험 작업 → 안내 카드만, 신청 버튼 없음 */
+    if (S.guard){
+      var r = S.guard;
+      h += '<div class="wbwai-card warn">' +
+             '<span class="wbwai-k">🚫 반장님이 할 수 없는 일</span>' +
+             '<b class="wbwai-t">' + esc(r.t) + '</b>' +
+             '<span class="wbwai-d">' + esc(r.d) + '</span>' +
+           '</div>';
+      bodyEl.innerHTML = h;
+      footEl.innerHTML = '<button type="button" class="wbwai-go" data-again>다른 일 적기</button>' +
+        (r.k === '전기·가스 설비'
+          ? '<button type="button" class="wbwai-alt" data-go-master="공구·설비">🏆 마스터 반장</button>' : '');
+      return;
+    }
+
+    /* (2) 못 알아들음 → 기타·직접 요청 신청 화면으로 */
+    if (!S.hit){
+      S.info = { catKey: 'etc', name: CATS.etc.name, ico: CATS.etc.ico, desc: '' };
+      h += '<div class="wbwai-card">' +
+             '<span class="wbwai-k">💬 기타·직접 요청</span>' +
+             '<b class="wbwai-t">이 말은 아직 못 알아들었어요</b>' +
+             '<span class="wbwai-d">‘기타·직접 요청’으로 신청하면 담당자가 내용을 보고 연락드려요. ' +
+             '다른 말로 다시 적으셔도 돼요.</span>' +
+           '</div>' + cautionBox(S.info);
+      bodyEl.innerHTML = h;
+      footEl.innerHTML = '<button type="button" class="wbwai-alt" data-again>다시 적기</button>' +
+        '<button type="button" class="wbwai-go" data-go-cat="etc" data-go-req="1">💬 기타·직접 요청으로 신청</button>';
+      return;
+    }
+
+    var e = S.hit;
+
+    /* (3) 마스터 반장(전문가) 영역 → 마스터 반장 화면으로 */
+    if (e.kind === 'master' && !e.altCat){
+      h += '<div class="wbwai-card">' +
+             '<span class="wbwai-k">🏆 마스터 반장 · 전문 업체</span>' +
+             '<b class="wbwai-t">' + esc(e.title || (e.cat + ' 마스터 반장')) + '</b>' +
+             '<span class="wbwai-d">' + esc(e.tip || '전문 시공·업체 영역이라 일반 반장이 맡을 수 없어요.') + '</span>' +
+             '<span class="wbwai-d">일정·견적은 마스터 반장 화면에서 바로 보실 수 있어요.</span>' +
+           '</div>';
+      bodyEl.innerHTML = h;
+      footEl.innerHTML = '<button type="button" class="wbwai-go" data-go-master="' + esc(e.cat) + '">🏆 마스터 반장 화면 열기</button>' +
+                         '<button type="button" class="wbwai-alt" data-again>다시 적기</button>';
+      return;
+    }
+
+    /* (4) 주문 확인·취소·환불, 반장 지원 — 접수가 아니라 안내 */
+    if (e.kind === 'my' || e.kind === 'leader'){
+      var my = (e.kind === 'my');
+      h += '<div class="wbwai-card">' +
+             '<span class="wbwai-k">' + (my ? '📋 미션 진행중' : '🛠️ 도전하기') + '</span>' +
+             '<b class="wbwai-t">' + (my ? '주문 확인·취소·환불은 ‘미션 진행중’ 화면이에요' : '반장 지원은 ‘도전하기’ 화면이에요') + '</b>' +
+             '<span class="wbwai-d">' + (my
+               ? '접수번호로 진행 상황을 보고, 시간 변경·취소는 그 화면에서 이어서 하실 수 있어요.'
+               : '이름·연락처·활동 동네를 적으면 공식 지원서로 접수돼요.') + '</span>' +
+           '</div>';
+      bodyEl.innerHTML = h;
+      footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiMain">메인 화면 열기</button>' +
+                         '<button type="button" class="wbwai-alt" data-again>다시 적기</button>';
+      footEl.querySelector('#wbwaiMain').addEventListener('click', function(){ location.href = base(); });
+      return;
+    }
+
+    /* (5) 일반 반장 분야 — 예상 요금 + 주의사항 + 신청하러 가기 */
+    var info = catInfo(e);
+    S.info = info;
+    h += '<div class="wbwai-card">' +
+           '<span class="wbwai-k">' + (e.altCat ? '두 가지 방법이 있어요' : '🙋 일반 이웃 반장 · 이 분야예요') + '</span>' +
+           '<b class="wbwai-t">' + esc(info.ico) + ' ' + esc(info.name) + '</b>' +
+           (info.desc ? '<span class="wbwai-d">' + esc(info.desc) + '</span>' : '') +
+           pricePills(info) +
+         '</div>' + cautionBox(info);
     bodyEl.innerHTML = h;
-    footEl.innerHTML = '<button type="button" class="wbwai-alt" id="wbwaiBack">← 이전</button>' +
-                       '<button type="button" class="wbwai-go" id="wbwaiSend">이대로 신청하기</button>';
 
-    var ph = bodyEl.querySelector('#wbwaiPhone');
-    var ag = bodyEl.querySelector('#wbwaiAgree');
-    var ab = bodyEl.querySelector('#wbwaiAgreeBox');
-    ph.addEventListener('input', function(){ S.phone = ph.value; ph.parentNode.classList.remove('bad'); });
-    ag.addEventListener('change', function(){ S.agree = !!ag.checked; ab.classList.remove('bad'); });
-    footEl.querySelector('#wbwaiBack').addEventListener('click', function(){ S.step = 'when'; render(); });
-    footEl.querySelector('#wbwaiSend').addEventListener('click', submit);
-  }
-
-  function priceText(info){
-    if (info.catKey === 'micro') return won(MICRO_PRICE) + '원 (10분 미만)';
-    if (info.catKey === 'etc') return '담당자 확인 후 안내';
-    var c = CATS[info.catKey] || {};
-    var p30 = c.prices && c.prices['30'];
-    return (p30 ? won(p30) + '원 (30분 기준)' : '확인 후 안내') + ' · 현장 확인 후 결제';
-  }
-
-  function slotText(){
-    var t = String(S.timeText || '').replace(/\s+/g, ' ').trim();
-    return dayLabel(S.day) + ' ' + (t || S.timeK || '오후');
-  }
-
-  /* ---------- 접수 ---------- */
-  function buildBody(){
-    var info = S.info || { name: '기타·직접 요청', catKey: 'etc', formCat: '기타·직접 요청' };
-    var id = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    S.id = id;
-    S.no = orderNo(id);
-    var L = [];
-    L.push('[분야] ' + (info.catKey === 'micro' ? '⚡ 10분 미만 초간단' : info.name));
-    if (S.raw) L.push('[요청] ' + S.raw);
-    L.push('[희망 일시] ' + slotText() + (info.dur ? ' · ' + info.dur : ''));
-    if (info.price) L.push('[금액] ' + won(info.price) + '원 (시작가 · 현장 확인 후 결제)');
-    L.push('[동네] ' + zLabel());
-    if (S.addr) L.push('[주소] ' + S.addr);
-    L.push('[만남] ' + MEET_OPT.pin);
-    L.push('[추가 답변] 🤖 AI 도우미 자동 접수 · 손님이 적은 말: "' + S.raw + '"');
-    L.push('[접수번호] ' + S.no);
-    L.push('[접수시각] ' + ymdhms(new Date()));
-    L.push('[접수경로] 우리동네반장 웹 · 🤖 AI 도우미');
-    var rows = [
-      [ORDER_FORM.entry.cat, CAT_OPT[info.formCat] || CAT_OPT['기타·직접 요청']],
-      [ORDER_FORM.entry.zone, zLabel()],
-      [ORDER_FORM.entry.meet, MEET_OPT.pin],
-      [ORDER_FORM.entry.body, L.join('\n')],
-      [ORDER_FORM.entry.phone, fmtPhone(S.phone)],
-      [ORDER_FORM.entry.consent, ORDER_FORM.consentOpt]
-    ];
-    var out = [];
-    for (var i = 0; i < rows.length; i++){
-      if (!rows[i][0] || rows[i][1] === undefined || rows[i][1] === null || rows[i][1] === '') continue;
-      out.push(encodeURIComponent(rows[i][0]) + '=' + encodeURIComponent(String(rows[i][1])));
-    }
-    return out.join('&');
-  }
-
-  function postForm(body, cb){
-    var settled = false;
-    function finish(ok){ if (settled) return; settled = true; cb(ok); }
-    if (!window.fetch){ finish(false); return; }
-    var timer = 0, ctrl = null;
-    try {
-      if (window.AbortController){
-        ctrl = new AbortController();
-        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 20000);
-      }
-      fetch(ORDER_FORM.action + '?hl=ko', {
-        method: 'POST',
-        mode: 'no-cors',
-        credentials: 'omit',
-        cache: 'no-store',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: body,
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function(){ clearTimeout(timer); finish(true); })
-        .catch(function(){ clearTimeout(timer); finish(false); });
-    } catch(e){
-      clearTimeout(timer);
-      finish(false);
-    }
-  }
-
-  function submit(){
-    if (S.step === 'sending' || S.sent) return;
-    var ph = bodyEl.querySelector('#wbwaiPhone');
-    var ag = bodyEl.querySelector('#wbwaiAgree');
-    var ab = bodyEl.querySelector('#wbwaiAgreeBox');
-    S.phone = String((ph && ph.value) || '');
-    S.agree = !!(ag && ag.checked);
-    if (!phoneOk(S.phone)){
-      if (ph) ph.parentNode.classList.add('bad');
-      try { if (ph) ph.focus(); } catch(e){}
+    if (e.altCat){
+      /* 일반 반장 / 마스터 반장 두 갈래 — 큰 버튼 2개 */
+      footEl.className = 'wbwai-ft col';
+      footEl.innerHTML =
+        '<button type="button" class="wbwai-go" data-go-cat="' + esc(info.catKey) + '" data-go-req="1">🙋 일반 반장 신청하러 가기</button>' +
+        '<button type="button" class="wbwai-pro" data-go-master="' + esc(e.altCat) + '">🏆 마스터 반장 보러 가기</button>' +
+        '<button type="button" class="wbwai-again" data-again>다른 일 적기</button>';
       return;
     }
-    if (!S.agree){
-      if (ab) ab.classList.add('bad');
-      try { if (ab) ab.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
-      return;
-    }
-    if (typeof navigator !== 'undefined' && navigator.onLine === false){
-      S.step = 'fail'; render(); return;
-    }
-    lastBody = buildBody();
-    S.step = 'sending'; render();
-    postForm(lastBody, function(ok){
-      if (ok){ S.sent = true; S.step = 'done'; }
-      else { S.step = 'fail'; }
-      render();
-    });
+    footEl.innerHTML = '<button type="button" class="wbwai-alt" data-again>다시 적기</button>' +
+                       '<button type="button" class="wbwai-go" data-go-cat="' + esc(info.catKey) + '" data-go-req="1">이 분야 신청하러 가기 →</button>';
   }
 
-  function renderSending(){
-    if (stepEl) stepEl.textContent = '접수 중';
-    bodyEl.innerHTML =
-      '<div class="wbwai-sending"><span class="dot" aria-hidden="true"></span>' +
-      '<span class="tx">신청서를 보내고 있어요</span>' +
-      '<span class="sx">잠시만 기다려 주세요 (보통 2~5초)</span></div>';
-    footEl.innerHTML = '<button type="button" class="wbwai-go" disabled>보내는 중…</button>';
+  /* ---------- 기본 신청 화면으로 ---------- */
+  /* ?cat=…&req=… — 기본 화면(날짜·시간·지도·상세 입력)이 열리고, 적은 말은
+     요청 칸에 그대로 옮겨 둡니다(두 번 적지 않게). */
+  function goApply(catKey, keepReq){
+    var key = String(catKey || '').trim();
+    if (!CATS[key] && key !== 'micro') key = 'etc';
+    var q = '?cat=' + encodeURIComponent(key);
+    if (keepReq && S.raw) q += '&req=' + encodeURIComponent(S.raw.slice(0, 120));
+    location.href = base() + q;
   }
 
-  function renderDone(){
-    if (stepEl) stepEl.textContent = '접수 완료';
-    bodyEl.innerHTML =
-      '<div class="wbwai-res">' +
-        '<span class="ico" aria-hidden="true">✅</span>' +
-        '<b class="tt">접수되었습니다</b>' +
-        '<span class="no">' + esc(S.no) + '</span>' +
-        '<span class="tx">적어 주신 내용으로 신청서를 접수했어요.<br>' +
-        '담당자가 내용을 확인한 뒤 <b>적어 주신 번호</b>로 연락드립니다.</span>' +
-        '<span class="tx">운영 시간 10:00 ~ 21:00 · 접수 순서대로 연락드려요.</span>' +
-      '</div>' +
-      '<div class="wbwai-sum">' +
-        '<div><span>분야</span><b>' + esc((S.info && S.info.name) || '기타·직접 요청') + '</b></div>' +
-        '<div><span>희망 일시</span><b>' + esc(slotText()) + '</b></div>' +
-        '<div><span>위치</span><b>' + esc(zLabel() + (S.addr ? ' ' + S.addr : '')) + '</b></div>' +
-      '</div>' +
-      '<p class="wbwai-footnote">접수번호를 문자·메모에 적어 두시면 확인할 때 편해요.</p>';
-    footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiClose2">확인</button>';
-    footEl.querySelector('#wbwaiClose2').addEventListener('click', function(){ close(); });
-  }
-
-  function renderFail(){
-    if (stepEl) stepEl.textContent = '접수 확인 안 됨';
-    bodyEl.innerHTML =
-      '<div class="wbwai-res warn">' +
-        '<span class="ico" aria-hidden="true">📵</span>' +
-        '<b class="tt">접수 연결이 잠시 지연되고 있어요</b>' +
-        '<span class="tx">지금은 접수가 확인되지 않았어요.<br>' +
-        '적어 주신 내용은 <b>이 화면에 그대로</b> 남아 있어요. 잠시 뒤 다시 눌러 주세요.</span>' +
-      '</div>' +
-      '<div class="wbwai-sum">' +
-        '<div><span>분야</span><b>' + esc((S.info && S.info.name) || '기타·직접 요청') + '</b></div>' +
-        '<div><span>희망 일시</span><b>' + esc(slotText()) + '</b></div>' +
-        '<div><span>연락처</span><b>' + esc(fmtPhone(S.phone)) + '</b></div>' +
-      '</div>';
-    footEl.innerHTML = '<button type="button" class="wbwai-go" id="wbwaiRetry">다시 보내기</button>' +
-                       '<button type="button" class="wbwai-alt" id="wbwaiClose3">닫기</button>';
-    footEl.querySelector('#wbwaiRetry').addEventListener('click', function(){
-      if (typeof navigator !== 'undefined' && navigator.onLine === false){ renderFail(); return; }
-      S.step = 'sending'; render();
-      postForm(lastBody || buildBody(), function(ok){
-        if (ok){ S.sent = true; S.step = 'done'; } else { S.step = 'fail'; }
-        render();
-      });
-    });
-    footEl.querySelector('#wbwaiClose3').addEventListener('click', function(){ close(); });
-  }
-
-  /* ---------- 마스터 반장 화면으로 ---------- */
   function goMaster(cat){
     var q = '?go=master';
     if (cat) q += '&mcat=' + encodeURIComponent(cat);
