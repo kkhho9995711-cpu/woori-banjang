@@ -3617,6 +3617,14 @@ body{ font-size:16px; line-height:1.62; }
 }
 .ai-x[hidden]{ display:none; }
 .ai-x:active{ background:var(--bg-2); }
+/* 🎙️ 첫 화면에서 바로 말로 물어보기 — 시트를 열지 않아도 분야·요금 안내까지 */
+.ai-mic{
+  flex:0 0 auto; display:grid; place-items:center; width:38px; height:38px;
+  border:1.5px solid rgba(44,107,84,.4); border-radius:50%; background:var(--green-soft);
+  color:var(--green); font-size:16px; line-height:1; cursor:pointer;
+}
+.ai-mic.on{ background:#B2402F; border-color:#B2402F; color:#fff; }
+.ai-mic:active{ transform:scale(.96); }
 .ai-chips{
   display:flex; gap:6px; margin:8px -2px 0; padding:2px;
   overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
@@ -5242,6 +5250,7 @@ body.wbm-lock{overflow:hidden}
                    placeholder="무엇이든 물어보세요 (예: 싱크대 막힘)"
                    title="예: 싱크대 막힘, 반찬, 반장 지원, 환불"
                    aria-label="우리동네 AI 도우미에게 물어보기 (예: 싱크대 막힘, 반찬, 반장 지원, 환불)">
+            <button type="button" class="ai-mic" id="aiMic" aria-pressed="false" aria-label="말로 물어보기 — 음성으로 적기" title="말로 물어보기">🎙️</button>
             <button type="button" class="ai-x" id="aiClear" aria-label="검색어 지우기" hidden>✕</button>
           </div>
           <!-- 인기 미션 1초 태그 5개 — 누르면 그 분야 신청이 바로 펼쳐지고 제목까지 채워져요 -->
@@ -18710,6 +18719,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var MIC_NOPE = '이 화면에서는 글자로 적어 주세요 · 🎙️는 폰 브라우저에서 열리면 바로 돼요';
     var MIC_AGAIN = '잘 못 들었어요 · 🎙️ 말하기를 한 번 더 누르거나 글자로 적어 주세요';
     var rec = null, listening = false, stopWanted = false;
+    /* 🎙️ 한 벌의 마이크를 두 자리(시트·첫 화면 검색창)가 나눠 씁니다. */
+    var micCtx = { inp: null, paint: null, done: null };
 
     function paintMic(on, msg, bad){
       if(micTxt) micTxt.textContent = on ? '⏹️ 멈추기' : '🎙️ 말하기';
@@ -18724,18 +18735,30 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         msgEl.className = 'ai-say-msg' + (bad ? ' bad' : '');
       }
     }
+    /* 첫 화면 검색창의 말하기 — 시트가 없으니 상태를 버튼과 안내(toast)로 보여 줍니다. */
+    function paintMicTop(on, msg, bad){
+      var b = $('#aiMic');
+      if(b){
+        b.classList.toggle('on', !!on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', on ? '말하기 멈추기' : '말로 물어보기 — 음성으로 적기');
+      }
+      if(msg) toast(msg);
+    }
     function micStop(){
       listening = false; stopWanted = true;
       var r = rec; rec = null;
       try{ if(r && r.stop) r.stop(); }catch(e){}
-      paintMic(false, '', false);
+      if(micCtx.paint) micCtx.paint(false, '', false);
     }
     function micFail(msg){
       listening = false; rec = null;
-      paintMic(false, msg, true);
-      try{ if(qEl && qEl.focus) qEl.focus(); }catch(e){}
+      if(micCtx.paint) micCtx.paint(false, msg, true);
+      else toast(msg);
+      try{ if(micCtx.inp && micCtx.inp.focus) micCtx.inp.focus(); }catch(e){}
     }
-    function micStart(){
+    function micStart(inp, paint, done){
+      micCtx.inp = inp; micCtx.paint = paint || null; micCtx.done = done || null;
       if(rec){ micStop(); return; }
       if(!SR){ micFail(MIC_NOPE); return; }
       var r = null;
@@ -18743,14 +18766,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!r){ micFail(MIC_NOPE); return; }
       rec = r; stopWanted = false;
       var heard = '', failed = false, started = false, wd = 0;
-      paintMic(true, MIC_HEARD, false);
+      if(micCtx.paint) micCtx.paint(true, MIC_HEARD, false);
       try{
         r.lang = 'ko-KR';
         r.interimResults = true;
         r.continuous = false;
         r.maxAlternatives = 1;
       }catch(e){}
-      r.onstart = function(){ started = true; clearTimeout(wd); listening = true; paintMic(true, MIC_HEARD, false); };
+      r.onstart = function(){ started = true; clearTimeout(wd); listening = true; if(micCtx.paint) micCtx.paint(true, MIC_HEARD, false); };
       r.onresult = function(ev){
         var interim = '', res = (ev && ev.results) || [];
         for(var i = (ev && ev.resultIndex) || 0; i < res.length; i++){
@@ -18759,7 +18782,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           if(one && one.isFinal) heard += txt; else interim += txt;
         }
         var show = (heard + interim).replace(/\s+/g, ' ').trim();
-        if(show && qEl) qEl.value = show;
+        if(show && micCtx.inp) micCtx.inp.value = show;
       };
       r.onerror = function(ev){
         failed = true; clearTimeout(wd);
@@ -18773,9 +18796,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         listening = false; rec = null;
         if(stopWanted){ stopWanted = false; return; }
         if(failed) return;
-        paintMic(false, '', false);
-        var v = qEl ? String(qEl.value || '').replace(/\s+/g, ' ').trim() : '';
-        if(v.replace(/\s/g, '').length >= 2) ask();   /* 들은 말로 바로 안내까지 */
+        if(micCtx.paint) micCtx.paint(false, '', false);
+        var v = micCtx.inp ? String(micCtx.inp.value || '').replace(/\s+/g, ' ').trim() : '';
+        if(v.replace(/\s/g, '').length >= 2){ if(micCtx.done) micCtx.done(); }   /* 들은 말로 바로 안내까지 */
         else micFail(MIC_AGAIN);
       };
       try{ r.start(); }
@@ -18783,7 +18806,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       /* 마이크가 켜지지도, 오류가 오지도 않는 웹뷰 — 먹통이 되지 않게 4초 뒤 안내(중단은 안 합니다). */
       wd = setTimeout(function(){
         if(started || failed || !rec) return;
-        paintMic(false, MIC_NOPE, true);
+        if(micCtx.paint) micCtx.paint(false, MIC_NOPE, true);
       }, 4000);
     }
 
@@ -19012,7 +19035,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ask();
       });
     });
-    if(micBtn) micBtn.addEventListener('click', function(){ if(listening || rec) micStop(); else micStart(); });
+    if(micBtn) micBtn.addEventListener('click', function(){
+      if(listening || rec){ micStop(); return; }
+      micStart(qEl, paintMic, function(){ ask(); });
+    });
+    /* 🎙️ 첫 화면 검색창의 말하기 — 시트를 열지 않고 말하면 바로 분야·요금 안내까지 */
+    var topMic = $('#aiMic'), topInp = $('#aiInput');
+    if(topMic && topInp) topMic.addEventListener('click', function(){
+      if(listening || rec){ micStop(); return; }
+      micStart(topInp, paintMicTop, function(){
+        aiRender(topInp.value);
+        try{ var bar = $('#aiBar'); if(bar) bar.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+      });
+    });
     if(qEl) qEl.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); ask(); } });
     /* 바깥(딤)을 누르면 닫힘 — data-close 공통 처리로 이미 닫히지만 말하기는 함께 멈춥니다. */
     $$('#aiSaySheet [data-close]').forEach(function(el){
