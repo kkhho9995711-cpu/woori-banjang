@@ -18882,9 +18882,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
             ? '접수번호로 진행 상황을 보고, 시간 변경·취소는 그 화면에서 이어서 하실 수 있어요. 답답하면 💬 CS 상담에 남겨 주세요.'
             : '이름·연락처·활동 동네를 적으면 공식 지원서로 접수돼요.') + '</span>');
         resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts one';
+        actsEl.className = 'ai-say-acts';
         actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-go="' + e.kind + '">' +
-          (isMy ? '📋 미션 진행중 열기 →' : '🛠️ 도전하기 열기 →') + '</button>';
+          (isMy ? '📋 미션 진행중 열기 →' : '🛠️ 도전하기 열기 →') + '</button>' +
+          '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>';
         bindActs();
         return;
       }
@@ -18894,8 +18895,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         h += cardHTML('🏆 마스터 반장 · 전문 업체', esc(e.title || (e.cat + ' 마스터 반장')),
           '<span class="ai-say-d">' + esc(e.tip || '전문 시공·업체 영역이라 일반 반장이 맡을 수 없어요.') + '</span>');
         resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts one';
-        actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-master="' + esc(e.cat) + '">🏆 마스터 반장 화면 열기 →</button>';
+        actsEl.className = 'ai-say-acts';
+        actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-master="' + esc(e.cat) + '">🏆 마스터 반장 화면 열기 →</button>' +
+          '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>';
         bindActs();
         return;
       }
