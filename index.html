@@ -5606,6 +5606,122 @@ body.wbm-lock{overflow:hidden}
   background:rgba(44,107,84,.08);color:#1F5140;font-size:11.5px;font-weight:800}
 .ibx-pay button.done{border-color:rgba(44,107,84,.3);background:transparent;color:var(--muted)}
 </style>
+<style>
+/* ============================================================================
+   2026-12-16 1안 — 미션 주기 7단계 단순화(6하원칙) · 15분 미푸쉬업 배지
+   · 단계 머리: 「1단계」 표 + 6하원칙 말(누가·언제·얼마·어디서·무엇을·약정·부르기)
+   · 2단계 3열 롤(날짜/시작 시각/이용 시간) · 3단계 확정 금액 1줄 카드
+   ========================================================================= */
+.st{margin:16px 0 0;padding:0;border-top:1px dashed rgba(124,116,102,.22);padding-top:15px}
+#stepWho{border-top:0;padding-top:2px;margin-top:8px}
+.st-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px;
+  font-family:var(--font-display);font-size:16px;line-height:1.25;color:var(--ink);
+  letter-spacing:-.005em;font-weight:400;word-break:keep-all}
+.st-n{flex:0 0 auto;display:inline-grid;place-items:center;height:23px;padding:0 9px;
+  border-radius:8px;background:var(--green);color:var(--btn-fg);
+  font-family:var(--font-display);font-size:11.5px;letter-spacing:.02em}
+.st-q{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:900;
+  letter-spacing:.04em;color:#8A6A24;background:rgba(198,161,91,.16);
+  border:1px solid rgba(198,161,91,.45);border-radius:999px;padding:2px 8px}
+
+/* ---------- 2단계 · 3열 롤 ---------- */
+.roll3{display:grid;grid-template-columns:1.18fr .92fr 1fr;gap:6px;align-items:start;min-width:0}
+.roll-col{min-width:0}
+.roll-cap{text-align:center;font-size:10.5px;font-weight:900;letter-spacing:.05em;
+  color:var(--muted);margin:0 0 4px}
+.drum.roll{height:160px;padding:60px 0;border:1px solid var(--line);background:var(--paper)}
+.drum-frame .drum.roll + .drum-band{top:60px}
+.drum.roll .drum-item{font-size:15px;font-weight:800}
+.drum.roll .drum-item.on{font-size:17.5px}
+.drum.roll .drum-item.past{opacity:.2}
+.roll-sum{margin:9px 2px 0;font-size:12px;color:var(--ink-2);line-height:1.5;font-weight:700}
+.roll-sum b{color:var(--green);font-weight:900}
+.cal-fold{margin:8px 2px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 11px}
+.cal-fold>summary{font-size:12px;font-weight:800;color:var(--ink-2);cursor:pointer;list-style:none}
+.cal-fold>summary::-webkit-details-marker{display:none}
+.cal-fold[open]>summary{margin-bottom:8px;color:var(--green)}
+
+/* ---------- 3단계 · 확정 금액 1줄 카드 ---------- */
+.pc{border:1.5px solid rgba(44,107,84,.42);border-radius:16px;background:var(--green-soft);
+  padding:13px 15px;box-shadow:var(--shadow)}
+.pc-main{display:flex;align-items:baseline;gap:10px;min-width:0}
+.pc-k{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.35;word-break:keep-all}
+.pc-v{flex:0 0 auto;font-family:var(--font-display);font-size:27px;line-height:1.1;
+  color:var(--green);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc-v.todo{font-size:16px;color:var(--muted)}
+.pc-sub{margin:6px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+.pc.nego .pc-v{color:#8A6A24}
+
+/* ---------- 5단계 · 업무강도 3단계 ---------- */
+.load{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.load-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;
+  color:var(--ink-2);font-size:13px;font-weight:900;line-height:1.2;min-width:0}
+.load-c i{font-style:normal;font-size:18px;line-height:1}
+.load-c b{font-size:13.5px;font-weight:900;color:var(--ink)}
+.load-c small{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;text-align:center;line-height:1.3}
+.load-c.on{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 1px rgba(44,107,84,.25) inset}
+.load-c.on b{color:var(--green)}
+.load-c:active{transform:scale(.985)}
+.load-note{margin:8px 2px 0;font-size:11px;color:var(--muted);line-height:1.5}
+.load-note b{color:var(--green);font-weight:900}
+
+/* ---------- 6단계 · 통합 약정 1칸 ---------- */
+.agree-all{margin:0;padding:12px 13px;border:1.5px solid rgba(198,161,91,.55);border-radius:14px;
+  background:rgba(198,161,91,.08);align-items:flex-start;gap:10px}
+.agree-all input{margin-top:1px}
+.agree-all>span{display:flex;flex-direction:column;gap:5px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.agree-all>span>b{font-size:12.5px;color:var(--ink);font-weight:900}
+.ag-i{font-style:normal;display:block;font-size:11px;color:var(--ink-2);font-weight:700;word-break:keep-all}
+.ag-i b{color:var(--ink);font-weight:900}
+.ag-btns{display:flex;flex-wrap:wrap;gap:6px;margin:9px 2px 0}
+.ag-btns .cta-legal{margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 10px;
+  background:var(--paper);font-size:11px;font-weight:800;color:var(--ink-2)}
+.ag-btns .cta-legal.strong{border-color:rgba(44,107,84,.45);color:var(--green);background:var(--green-soft)}
+
+/* ---------- 7단계 · 결제 예정 한 줄 ---------- */
+.call-sum{display:flex;align-items:baseline;gap:8px;margin:12px 2px 0;
+  padding:10px 0 0;border-top:1px dashed var(--line)}
+.call-sum span{font-size:12px;font-weight:800;color:var(--muted)}
+.call-sum b{margin-left:auto;font-family:var(--font-display);font-size:21px;color:var(--ink);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* ---------- 🔔 반장 미선택 · 15분 푸쉬업 배지/카드 ---------- */
+.pushbar{margin:10px 0 0;border:1.5px solid rgba(176,67,47,.45);border-radius:14px;
+  background:rgba(176,67,47,.07);padding:11px 13px}
+.pushbar[hidden]{display:none}
+.pb-head{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:#8E2F21;line-height:1.3}
+.pb-n{margin-left:auto;font-family:var(--font-display);font-size:14px;color:#fff;
+  background:#B2402F;border-radius:999px;padding:2px 9px}
+.pb-sub{margin:6px 0 0;font-size:11px;font-weight:700;color:#7A5A20;line-height:1.5}
+.pb-list{margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
+.pb-row{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.pb-row em{font-style:normal;color:var(--muted);font-weight:700;font-size:10.5px}
+.pb-row .pb-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-row .pb-r{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#8E2F21}
+.pb-row.wait{opacity:.72}
+.pb-btns{display:flex;gap:6px;margin-top:8px}
+.pb-btns button{flex:1 1 0;min-height:34px;border-radius:10px;border:1.5px solid rgba(176,67,47,.4);
+  background:var(--paper);color:#8E2F21;font-size:11.5px;font-weight:900;cursor:pointer}
+.pb-btns button.solid{background:#B2402F;color:#fff;border-color:#B2402F}
+@media (prefers-color-scheme: dark){
+  .st{border-top-color:rgba(255,255,255,.12)}
+  .st-q{color:#E0C489;background:rgba(198,161,91,.15)}
+  .pc{background:rgba(111,199,158,.10);border-color:rgba(111,199,158,.4)}
+  .pc-v{color:#8FD9B4}
+  .load-c{background:rgba(255,255,255,.04)}
+  .load-c.on{background:rgba(111,199,158,.14)}
+  .agree-all{background:rgba(198,161,91,.10)}
+  .pushbar{background:rgba(226,120,96,.12)}
+  .pb-row{background:rgba(255,255,255,.05)}
+}
+@media (max-width:374px){
+  .pc-v{font-size:24px}
+  .st-h{font-size:15px}
+  .load-c small{font-size:9px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -5833,481 +5949,485 @@ body.wbm-lock{overflow:hidden}
       <div class="req-fold" id="reqFold" inert>
        <div class="req-in">
 
-        <div class="req-head" id="reqHead">
-          <div class="req-pick" role="status" aria-live="polite">
-            <span class="req-cat" id="baseCatTxt">분야를 골라 주세요</span>
-            <span class="req-price" id="basePriceTxt">—</span>
-          </div>
-          <button type="button" class="req-close" id="reqClose" aria-label="신청 화면 접기">✕ 접기</button>
-        </div>
-
-        <!-- 🙋 일반 이웃 반장(비전문가) vs 🏆 마스터 반장(전문가) — 신청 화면 위에서 한눈에 비교·선택 -->
-        <div class="wbr" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 이웃 반장 또는 마스터 반장" hidden></div>
-
-        <!-- 🛡️ 전문 기술·시공 안내 — 🔧 조립·간단 수리를 펼쳤을 때만 한 줄로 보입니다(마스터 반장 연결) -->
-        <div class="msn" id="msNudge" hidden>
-          <span class="msn-i" aria-hidden="true">🛡️</span>
-          <p class="msn-t">전문 기술·시공이 필요한 건은 정식 업체·전문가인 <b>마스터 반장</b>에게 맡기시는 게 안전해요</p>
-          <button type="button" class="msn-go" data-mastergo="all">🏆 마스터 반장(전문 업체) 찾기 →</button>
-        </div>
-
-        <!-- 인기 칩이 채워 주는 요청 제목 — 그대로 두거나 고쳐 쓰시면 돼요 -->
-        <div class="qtitle" id="qTitleRow" hidden>
-          <label class="qlbl" for="qTitle">요청 제목 <b>자동 입력</b> <span class="hint">· 고쳐 쓰셔도 돼요</span></label>
-          <input id="qTitle" class="inp" type="text" maxlength="40" autocomplete="off" placeholder="예: 🏸 배드민턴 같이 하기 30분">
-        </div>
-
-        <!-- ===== ② 무엇을 · 얼마나 (세부 작업 · 이용 시간 · 희망가) — 필수 입력만 바로 보입니다 ===== -->
-        <div class="step" id="stepSub">
-          <div class="sec-head"><span class="sec-no">②</span><h3>무엇을 · 얼마나 도와드릴까요?</h3></div>
-          <div id="surveySlot" class="survey-wrap" hidden></div>
-        </div>
-
-        <!-- ⚡ 10분 미만 초간단 전용 4가지 일 — 접히지 않고 바로 보입니다. -->
-        <div class="micro-wrap" id="microSlot" hidden></div>
-
-        <!-- ===== 📷 사진 · 기본 정보 (필수) =====
-             🧹 청소 · 🔧 조립·간단 수리 · 🛍️ 생활 심부름(짐·분리수거)을 고르면 자동으로 펼쳐집니다.
-             값싼 9,900원으로 무거운 짐·대량 쓰레기를 떠넘기는 일을 막으려고, 반장님이 수락 전에
-             짐 크기·계단·양을 미리 알 수 있는 최소 정보를 필수로 받습니다. -->
-        <div class="spec-block" id="specBlock" hidden aria-labelledby="specHeadT">
-          <div class="spec-head">
-            <span class="spec-req">필수</span>
-            <h3 id="specHeadT">사진과 기본 정보를 먼저 알려 주세요</h3>
-          </div>
-          <p class="spec-lead">현장 사진 1장과 아래 3가지만 고르면 반장님이 <b>수락 전에</b> 짐 크기·계단·양을 미리 알고 와요. 이게 없으면 헛걸음과 추가 요구가 생깁니다.</p>
-
-          <!-- 사진 첨부 칸은 이 자리로 옮겨 옵니다(청소·수리·심부름을 고를 때). -->
-          <div id="specPhotoSlot"></div>
-
-          <div class="spec-q">
-            <div class="spec-lbl">무게·부피 <em>필수</em></div>
-            <div class="spec-chips" id="specVolChips" role="group" aria-label="무게·부피 선택">
-              <button type="button" class="spec-chip" data-sv="volume" data-svv="가벼움(혼자 가능)" aria-pressed="false">가벼움<small>혼자 가능</small></button>
-              <button type="button" class="spec-chip" data-sv="volume" data-svv="중간(10~20kg·상자 2~3개)" aria-pressed="false">중간<small>10~20kg · 상자 2~3개</small></button>
-              <button type="button" class="spec-chip" data-sv="volume" data-svv="크고 무거움(2인·도구 필요)" aria-pressed="false">크고 무거움<small>2인 · 도구 필요</small></button>
+          <div class="req-head" id="reqHead">
+            <div class="req-pick" role="status" aria-live="polite">
+              <span class="req-cat" id="baseCatTxt">분야를 골라 주세요</span>
+              <span class="req-price" id="basePriceTxt">—</span>
             </div>
+            <button type="button" class="req-close" id="reqClose" aria-label="신청 화면 접기">✕ 접기</button>
           </div>
 
-          <div class="spec-q">
-            <div class="spec-lbl">엘리베이터·층수 <em>필수</em></div>
-            <div class="spec-chips" id="specElevChips" role="group" aria-label="엘리베이터·층수 선택">
-              <button type="button" class="spec-chip" data-sv="elevator" data-svv="1층·엘리베이터 있음" aria-pressed="false">1층·엘리베이터<small>있음</small></button>
-              <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 2~3층" aria-pressed="false">계단<small>2~3층</small></button>
-              <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 4층 이상" aria-pressed="false">계단<small>4층 이상</small></button>
-            </div>
-          </div>
+        <!-- ===================== 1단계 · 누가 (누가 도와드릴까요) ===================== -->
+        <section class="st" id="stepWho" aria-labelledby="stepWhoT">
+          <h4 class="st-h" id="stepWhoT"><span class="st-n">1단계</span>누가 도와드릴까요?<em class="st-q">누가</em></h4>
+          <div class="wbr" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 이웃 반장 또는 마스터 반장" hidden></div>
 
-          <div class="spec-q">
-            <div class="spec-lbl">수량·분량 <em>필수</em></div>
-            <div class="spec-chips" id="specQtyChips" role="group" aria-label="수량·분량 선택">
-              <button type="button" class="spec-chip" data-sv="qty" data-svv="소량(1~2개)" aria-pressed="false">소량<small>1~2개</small></button>
-              <button type="button" class="spec-chip" data-sv="qty" data-svv="보통(3~5개)" aria-pressed="false">보통<small>3~5개</small></button>
-              <button type="button" class="spec-chip" data-sv="qty" data-svv="많음(6개 이상)" aria-pressed="false">많음<small>6개 이상</small></button>
-            </div>
+          <!-- 🛡️ 전문 기술·시공 안내 — 🔧 조립·간단 수리를 펼쳤을 때만 한 줄로 보입니다(마스터 반장 연결) -->
+          <div class="msn" id="msNudge" hidden>
+            <span class="msn-i" aria-hidden="true">🛡️</span>
+            <p class="msn-t">전문 기술·시공이 필요한 건은 정식 업체·전문가인 <b>마스터 반장</b>에게 맡기시는 게 안전해요</p>
+            <button type="button" class="msn-go" data-mastergo="all">🏆 마스터 반장(전문 업체) 찾기 →</button>
           </div>
+        </section>
 
-          <p class="spec-warn" id="specWarn" hidden aria-live="polite"></p>
-          <p class="spec-note">📷 <b>사진·기본 정보와 실제 현장이 크게 다를 경우 반장님이 현장 거절 또는 합의 취소할 수 있습니다.</b></p>
-        </div>
-
-      <!-- ===== ③ 언제·어디서 ===== -->
-      <div class="step" id="step2">
-        <div class="sec-head"><span class="sec-no">③</span><h3>언제·어디서 하나요?</h3></div>
-
-      <div class="field">
-        <div class="label cal-label">방문 날짜 · 시간</div>
-        <button type="button" class="dt-trigger" id="dtTrigger" aria-expanded="false">
-          <span id="pickSum">📅 <b id="pickSumTxt">날짜를 골라 주세요</b></span>
-          <span class="dt-trig-act" id="dtTrigAct">날짜·시간 선택 ▾</span>
-        </button>
-        <div class="picker" id="dtPicker" hidden>
-          <div class="cal-head">
-            <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
-            <div class="cal-title" id="calTitle">2026년 12월</div>
-            <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
-          </div>
-          <div class="cal-dow" aria-hidden="true">
-            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
-          </div>
-          <div class="cal-grid" id="calGrid" aria-label="방문 날짜 선택"></div>
-          <div class="time-wrap" id="timeWrap">
-            <div class="tg-label">방문 시간 <span class="tw-chip off" id="twSel">--:--</span></div>
-            <div class="drum-wrap" role="group" aria-label="방문 시간 선택 · 30분 단위">
-              <div class="drum-col">
-                <button type="button" class="drum-nav" data-nav="h" data-dir="-1" aria-label="한 시간 앞으로">▲</button>
-                <div class="drum-frame">
-                  <div class="drum" id="hourView" role="listbox" aria-label="시 선택" tabindex="0">
-                    <div class="drum-track" id="hourTrack"></div>
-                  </div>
-                  <span class="drum-band" aria-hidden="true"></span>
+        <!-- ===================== 2단계 · 언제 (3열 롤: 날짜 / 시작 시각 / 이용 시간) ===================== -->
+        <section class="st" id="stepWhen" aria-labelledby="stepWhenT">
+          <h4 class="st-h" id="stepWhenT"><span class="st-n">2단계</span>언제 할까요?<em class="st-q">언제</em></h4>
+          <div class="roll3" id="winRoll" role="group" aria-label="날짜 · 시작 시각 · 이용 시간 고르기">
+            <div class="roll-col">
+              <div class="roll-cap">날짜</div>
+              <div class="drum-frame">
+                <div class="drum roll" id="rollDate" role="listbox" aria-label="날짜 선택 · 위아래로 굴리기" tabindex="0">
+                  <div class="drum-track" id="rollDateTrack"></div>
                 </div>
-                <button type="button" class="drum-nav" data-nav="h" data-dir="1" aria-label="한 시간 뒤로">▼</button>
-                <div class="drum-cap">시</div>
-              </div>
-              <div class="drum-colon" aria-hidden="true">:</div>
-              <div class="drum-col">
-                <button type="button" class="drum-nav" data-nav="m" data-dir="-1" aria-label="30분 앞으로">▲</button>
-                <div class="drum-frame">
-                  <div class="drum" id="minuteView" role="listbox" aria-label="분 선택" tabindex="0">
-                    <div class="drum-track" id="minuteTrack"></div>
-                  </div>
-                  <span class="drum-band" aria-hidden="true"></span>
-                </div>
-                <button type="button" class="drum-nav" data-nav="m" data-dir="1" aria-label="30분 뒤로">▼</button>
-                <div class="drum-cap">분</div>
+                <span class="drum-band" aria-hidden="true"></span>
               </div>
             </div>
-            <p class="time-note" id="timeNote">30분 단위로 맞출 수 있어요. 위아래로 돌리거나 ▲▼를 눌러 주세요.</p>
+            <div class="roll-col">
+              <div class="roll-cap">시작 시각</div>
+              <div class="drum-frame">
+                <div class="drum roll" id="rollStart" role="listbox" aria-label="시작 시각 선택 · 30분 단위" tabindex="0">
+                  <div class="drum-track" id="rollStartTrack"></div>
+                </div>
+                <span class="drum-band" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="roll-col">
+              <div class="roll-cap">이용 시간</div>
+              <div class="drum-frame">
+                <div class="drum roll" id="rollDur" role="listbox" aria-label="이용 시간 선택" tabindex="0">
+                  <div class="drum-track" id="rollDurTrack"></div>
+                </div>
+                <span class="drum-band" aria-hidden="true"></span>
+              </div>
+            </div>
           </div>
-          <button type="button" class="dt-done" id="dtDone">이 날짜·시간으로 선택 완료</button>
-        </div>
-        <p class="pick-hint">버튼을 누르면 달력에서 날짜와 시간(30분 단위)을 고를 수 있어요.</p>
-      </div>
+          <p class="roll-sum" id="winSum" aria-live="polite">📅 날짜를 골라 주세요</p>
+          <details class="cal-fold" id="calFold">
+            <summary>📅 달력에서 먼 날짜 고르기</summary>
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+              <div class="cal-title" id="calTitle">2026년 12월</div>
+              <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+            </div>
+            <div class="cal-dow" aria-hidden="true">
+              <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+            </div>
+            <div class="cal-grid" id="calGrid" aria-label="방문 날짜 선택"></div>
+            <p class="pick-hint">달력에서 날짜를 고르면 위 롤과 금액이 함께 바뀌어요.</p>
+          </details>
+        </section>
 
-      <!-- 📍 어디로 갈까요? — 주소 입력 · 지도 핀 · 만날 위치를 한 블록에 모았습니다.
-           (예전의 '어느 동네인가요?' 6개 칩 질문은 이 블록 안으로 통합 — 주소/핀에서 동네가 자동으로 정해집니다) -->
-      <div class="field addr-field" id="zoneField">
-        <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 만날 곳 · 필수)</span></div>
-        <div class="addr-row">
-          <input id="addrInput" class="inp" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
-                 placeholder="예: 와부읍 덕소로 97, ○○빌라, △△아파트" aria-labelledby="zoneLabel">
-          <button type="button" class="addr-map" id="addrMap"><span aria-hidden="true">🗺️</span> 지도에서</button>
-        </div>
-        <div class="addr-sug" id="addrSug" hidden></div>
-        <div class="addr-found" id="addrFound" hidden>
-          <span class="af-z">🚩 <b id="afZone">덕소역</b></span>
-          <span class="af-at" id="afAt">덕소로 인근</span>
-          <button type="button" class="af-x" id="addrClear" aria-label="고른 주소·위치 지우기">✕</button>
-        </div>
-        <div class="meet-l">반장님과 만날 위치</div>
-        <div class="meet-chips" id="meetChips" role="radiogroup" aria-label="반장님과 만날 위치">
-          <button type="button" class="meet-chip" data-meet="entrance" role="radio" aria-checked="false"><span aria-hidden="true">🏢</span> 1층 공동현관·빌라 입구</button>
-          <button type="button" class="meet-chip" data-meet="door" role="radio" aria-checked="false"><span aria-hidden="true">🚪</span> 집 현관문 앞</button>
-          <button type="button" class="meet-chip" data-meet="gate" role="radio" aria-checked="false"><span aria-hidden="true">🅿️</span> 단지 정문·주차장 앞</button>
-          <button type="button" class="meet-chip" data-meet="pin" role="radio" aria-checked="false"><span aria-hidden="true">📍</span> 지도 핀 위치 그대로</button>
-        </div>
-        <input id="meetNote" class="inp meet-note" type="text" maxlength="40" autocomplete="off"
-               placeholder="한 줄 안내 (선택 · 예: 주차가 어려워 빌라 1층에서 뵐게요)" aria-label="만날 위치 한 줄 안내 (선택)">
-        <div class="addr-ho">
-          <label for="detail" class="sub-label">동·호수 <span class="hint">(선택 · 수락 후에만 공개)</span></label>
-          <input id="detail" class="inp" type="text" autocomplete="off" placeholder="101동 1203호">
-        </div>
-        <!-- 예전 6개 동네 칩 — 주소를 모를 때만 펼쳐 쓰는 보조 수단으로 접어 두었습니다. -->
-        <details class="zone-fold" id="zoneFold">
-          <summary>동네로 직접 고르기</summary>
-          <div class="zchips" id="zoneChips" role="radiogroup" aria-label="동네 직접 고르기">
-            <button type="button" class="zchip" data-zone="deokso" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소역</span></button>
-            <button type="button" class="zchip" data-zone="river" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소강변</span></button>
-            <button type="button" class="zchip" data-zone="dogok" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>도심역</span></button>
-            <button type="button" class="zchip" data-zone="wolmun" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>월문·율석</span></button>
-            <button type="button" class="zchip" data-zone="paldang" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>팔당역</span></button>
-            <button type="button" class="zchip" data-zone="etc" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>와부 인근</span></button>
-          </div>
-          <div class="zmore" id="zoneMore" hidden>
-            <input id="zoneDetail" class="inp" type="text" maxlength="30" autocomplete="off" placeholder="단지·동 이름 (선택 · 예: 아이파크 101동)" aria-label="단지·동 이름 (선택)">
-          </div>
-        </details>
-        <p class="pick-hint zc-hint" id="zoneHint" aria-live="polite">주소를 적거나 🗺️ 지도에서 위치를 고르면 <b>미션 진행중</b> 지도의 그 동네 깃발에 올라가요. 상세 주소는 반장님이 수락한 뒤에만 공개돼요.</p>
-      </div>
-
-      <!-- 🧰 필요 장비·준비물 · 🔄 매주 정기 — 선택 항목이라 ▶ 추가 옵션 안으로 접어 두었습니다. -->
-
-      </div>
-
-      <!-- ===== ④ 연락처 & 반장님 부르기 ===== -->
-      <div class="step" id="step3">
-        <div class="sec-head"><span class="sec-no">④</span><h3>연락처 &amp; 반장님 부르기</h3></div>
-
-      <div class="field" id="phoneField">
-        <label for="phone" class="sub-label">연락처 <span class="hint">(필수 · 반장님이 방문 전에 전화드려요)</span></label>
-        <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required aria-describedby="phoneHint" aria-invalid="false">
-        <p class="pick-hint" id="phoneHint">📞 010·02 등 전화번호 9~11자리 · 전화를 못 받으시면 보호자 번호도 괜찮아요. 번호가 없으면 접수되지 않아요.</p>
-        <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
-        <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
-      </div>
-
-        <!-- 🤖 말로 맡기기(AI 도우미) — 전화 대신, 말하거나 적으면 분야·요금·시간을 신청서에 채워 드립니다. -->
-        <button type="button" class="tel-cta ai-cta" id="aiSayBtn" aria-haspopup="dialog" aria-controls="aiSaySheet" aria-label="말로 맡기기 · AI 도우미 (말하거나 적으면 분야·요금·시간을 채워 드려요)">
-          <span class="tel-ico" aria-hidden="true">🤖</span>
-          <span class="tel-txt">
-            <b>말로 맡기기 (AI 도우미)</b>
-            <span>🎙️ 말하거나 적어 주세요 · 분야·요금·시간을 바로 채워 드려요</span>
-          </span>
-        </button>
-        <p class="tel-note">아래 <b>반장님 부르기</b> 버튼을 누르면 접수돼요. 안전 안내에 동의해야 접수됩니다.</p>
-      </div>
-
-      <!-- ===== 접이식: 추가 옵션 (준비물 · 정기 · 쿠폰) — 필요한 사람만 펼쳐요 ===== -->
-      <details class="fold fold-opt" id="optFold">
-        <summary class="fold-sum">
-          <span class="fold-mark" aria-hidden="true">▸</span>
-          <span class="fold-txt">
-            <span class="fold-t">추가 옵션 (준비물 · 정기 · 쿠폰)</span>
-            <span class="fold-s">준비물 · 매주 정기 · 희망 반장 · 사진 · 메모 · 추천 쿠폰</span>
-          </span>
-        </summary>
-        <div class="fold-body">
-
-      <!-- 🧰 필요 장비·준비물 사전 요청 — 반장님이 방문 전에 미리 챙길 수 있어요 (선택) -->
-      <div class="field eq-wrap" id="eqField">
-        <div class="label">필요 장비 · 준비물 <span class="hint">(선택 · 반장님이 미리 챙겨요)</span></div>
-        <div class="eq-chips" id="eqChips" role="group" aria-label="필요 장비·준비물 선택">
-          <button type="button" class="eq-chip" data-eq="공구 있음" aria-pressed="false">🔧 공구 있음</button>
-          <button type="button" class="eq-chip" data-eq="사다리·도구 필요" aria-pressed="false">🪜 사다리·도구 필요</button>
-          <button type="button" class="eq-chip" data-eq="봉투·소모품 준비" aria-pressed="false">🛍️ 봉투·소모품 준비</button>
-          <button type="button" class="eq-chip" data-eq="반장님과 상의" aria-pressed="false">✋ 반장님과 상의</button>
-        </div>
-        <div class="eq-memo" id="eqMemoWrap" hidden>
-          <input id="eqMemo" class="inp" type="text" maxlength="40" autocomplete="off"
-                 placeholder="한 줄 메모 (예: 사다리 2m, 봉투 30장)" aria-label="준비물 한 줄 메모">
-        </div>
-        <p class="pick-hint">고르지 않아도 괜찮아요 · 비워 두면 반장님이 수락 전에 확인해요.</p>
-      </div>
-
-      <!-- 🔄 진행 방식 — 1회성(기본) / 매주 정기 희망(주 1~2회) · 자동결제는 없어요 -->
-      <div class="field" id="recField">
-        <div class="label">진행 방식</div>
-        <div class="rec-seg" id="recSeg" role="radiogroup" aria-label="진행 방식 선택">
-          <button type="button" class="rec-chip" data-rec="once" role="radio" aria-checked="true">1회성 미션<span>한 번만 맡겨요</span></button>
-          <button type="button" class="rec-chip" data-rec="weekly" role="radio" aria-checked="false">🔄 매주 정기 희망<span>주 1~2회</span></button>
-        </div>
-        <div class="rec-week" id="recWeek" hidden>
-          <p class="rec-note">결제는 <b>매회 시작 전 1회씩</b> 선결제되며, 담당 반장님과 주간 일정을 맞춰 드려요.</p>
-          <div class="label" style="margin:0 2px 6px">희망 요일 <span class="hint">주 1~2회 · 순서대로 눌러 주세요</span></div>
-          <div class="rec-days" id="recDays" role="group" aria-label="희망 요일 선택">
-            <button type="button" class="rec-day" data-day="월" aria-pressed="false">월</button>
-            <button type="button" class="rec-day" data-day="화" aria-pressed="false">화</button>
-            <button type="button" class="rec-day" data-day="수" aria-pressed="false">수</button>
-            <button type="button" class="rec-day" data-day="목" aria-pressed="false">목</button>
-            <button type="button" class="rec-day" data-day="금" aria-pressed="false">금</button>
-            <button type="button" class="rec-day" data-day="토" aria-pressed="false">토</button>
-            <button type="button" class="rec-day" data-day="일" aria-pressed="false">일</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <div class="label">희망 반장 <span class="hint">(안심 매칭)</span></div>
-        <div class="pref" id="prefLeader" role="radiogroup" aria-label="희망 반장 선택">
-          <button type="button" class="pref-chip on" data-pref="any" role="radio" aria-checked="true"><i>🙌</i>상관없음<span>빠른 배정</span></button>
-          <button type="button" class="pref-chip" data-pref="female" role="radio" aria-checked="false"><i>👩</i>여성 반장님<span>희망</span></button>
-          <button type="button" class="pref-chip" data-pref="male" role="radio" aria-checked="false"><i>👨</i>남성 반장님<span>희망</span></button>
-        </div>
-        <p class="pick-hint">🙋 혼자 사는 여성·주부 고객은 여성 반장님을, 힘쓰는 작업은 남성 반장님을 골라 요청할 수 있어요. 희망은 배정 때 우선 반영되고, 해당 반장님이 없으면 상관없음으로 안내드려요.</p>
-      </div>
-
-      <!-- 사진 첨부 — 청소·수리·심부름에서는 위 ‘📷 사진 · 기본 정보(필수)’ 자리로 자동으로 옮겨 갑니다. -->
-      <div id="photoHome"></div>
-      <div class="field" id="photoField">
-        <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
-        <label class="upload" id="uploadBox">
-          <input type="file" id="photo" accept="image/*" multiple>
-          <span class="up-ico" aria-hidden="true">📷</span>
-          <span class="up-txt" id="upTxt">사진 올리기</span>
-        </label>
-        <div class="thumbs" id="thumbs"></div>
-      </div>
-
-      <div class="field">
-        <label for="memo">요청 메모</label>
-        <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
-      </div>
-
-      <!-- 🎁 친구 소개 리워드 · 추천 쿠폰(첫 결제 1회 · 15,000원 이상) -->
-      <div class="refcard" id="refCard">
-        <div class="ref-top">
-          <span class="ref-kicker">🎁 친구 소개 리워드</span>
-          <span class="ref-stamp" id="refStamp" hidden>적용 중</span>
-        </div>
-        <h3 class="ref-title">친구 소개하고 <em>3,000원</em> 받기</h3>
-        <p class="ref-sub">친구는 첫 주문 <b>3,000원 할인</b>, 나는 <b>3,000원 쿠폰</b>.<br>15,000원 이상 첫 결제에만 적용돼요.</p>
-        <div class="ref-who" id="refWho" hidden></div>
-        <div class="ref-acts">
-          <button type="button" class="ref-btn solid" id="refOpen">추천인 입력</button>
-          <button type="button" class="ref-btn ghost" id="copyCustomer">카톡 소개 문구 복사</button>
-        </div>
-        <p class="ref-fine">추천 쿠폰은 첫 결제 1회만 적용되고, 할인액은 회사와 수행 반장이 절반씩 나눠 부담해요. 반장님께는 수락 전에 미리 보여 드립니다.<br>오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)</p>
-      </div>
-
-        </div>
-      </details>
-
-      <div class="cta">
-        <div class="cta-row">
-          <div>
-            <div class="cta-label">예상 금액<span class="cta-dur" id="ctaDur"></span></div>
-            <div class="cta-price" id="estPrice">분야를 선택하세요</div>
-            <span class="cta-nego" id="ctaNego" hidden>(고객 제안 · 협의)</span>
+        <!-- ===================== 3단계 · 얼마 (확정 금액 1줄) ===================== -->
+        <section class="st" id="stepPrice" aria-labelledby="stepPriceT">
+          <h4 class="st-h" id="stepPriceT"><span class="st-n">3단계</span>얼마인가요?<em class="st-q">얼마</em></h4>
+          <div class="pc" id="priceCard" role="status" aria-live="polite">
+            <div class="pc-main">
+              <span class="pc-k" id="ctaDur">이용 시간을 골라 주세요</span>
+              <b class="pc-v" id="estPrice">—</b>
+            </div>
+            <p class="pc-sub" id="pcSub">30분 9,900원 · 1시간 18,900원 · 2시간 37,800원</p>
             <span class="cta-coupon" id="ctaCoupon" hidden></span>
           </div>
-          <div class="cta-side" id="ctaWhen"></div>
-        </div>
-        <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
-        <label class="agree agree-nb" id="nbRow">
-          <input type="checkbox" id="nbOk">
-          <span><b>동네 이웃(비전문가) 반장님</b>이 도와드리는 생활 서비스이며, <b>전문 시공·하자보수는 제외</b>됨을 확인했어요</span>
-        </label>
-        <!-- 🙋 '비전문가'가 불안하지 않도록 — 한 줄 핵심 + 자세히 ▾ -->
-        <div class="nb-explain">
-          <p class="nbe-line">🙋 <b>면허가 필요한 전문 시공업체가 아니라</b>, 신원이 확인된 <b>성실한 동네 이웃 반장님</b>이에요.</p>
-          <details class="nbe-fold" id="nbMore">
-            <summary>자세히 ▾</summary>
-            <p>장보기·취미 동행·정리·간단 조립 같은 <b>생활 일손</b>을 꼼꼼히 도와드려요. 반장님은 신분증·통장으로 신원을 확인하고, 고소·전기배선·가스처럼 위험한 공사는 맡지 않아요. 전문 기술·시공이 필요한 일은 🏆 마스터 반장(정식 업체)에게 연결해 드려요.</p>
+        </section>
+
+        <!-- ===================== 4단계 · 어디서 (주소) ===================== -->
+        <section class="st" id="stepWhere" aria-labelledby="stepWhereT">
+          <h4 class="st-h" id="stepWhereT"><span class="st-n">4단계</span>어디서 할까요?<em class="st-q">어디서</em></h4>
+        <div class="field addr-field" id="zoneField">
+          <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 만날 곳 · 필수)</span></div>
+          <div class="addr-row">
+            <input id="addrInput" class="inp" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
+                   placeholder="예: 와부읍 덕소로 97, ○○빌라, △△아파트" aria-labelledby="zoneLabel">
+            <button type="button" class="addr-map" id="addrMap"><span aria-hidden="true">🗺️</span> 지도에서</button>
+          </div>
+          <div class="addr-sug" id="addrSug" hidden></div>
+          <div class="addr-found" id="addrFound" hidden>
+            <span class="af-z">🚩 <b id="afZone">덕소역</b></span>
+            <span class="af-at" id="afAt">덕소로 인근</span>
+            <button type="button" class="af-x" id="addrClear" aria-label="고른 주소·위치 지우기">✕</button>
+          </div>
+          <div class="meet-l">반장님과 만날 위치</div>
+          <div class="meet-chips" id="meetChips" role="radiogroup" aria-label="반장님과 만날 위치">
+            <button type="button" class="meet-chip" data-meet="entrance" role="radio" aria-checked="false"><span aria-hidden="true">🏢</span> 1층 공동현관·빌라 입구</button>
+            <button type="button" class="meet-chip" data-meet="door" role="radio" aria-checked="false"><span aria-hidden="true">🚪</span> 집 현관문 앞</button>
+            <button type="button" class="meet-chip" data-meet="gate" role="radio" aria-checked="false"><span aria-hidden="true">🅿️</span> 단지 정문·주차장 앞</button>
+            <button type="button" class="meet-chip" data-meet="pin" role="radio" aria-checked="false"><span aria-hidden="true">📍</span> 지도 핀 위치 그대로</button>
+          </div>
+          <input id="meetNote" class="inp meet-note" type="text" maxlength="40" autocomplete="off"
+                 placeholder="한 줄 안내 (선택 · 예: 주차가 어려워 빌라 1층에서 뵐게요)" aria-label="만날 위치 한 줄 안내 (선택)">
+          <div class="addr-ho">
+            <label for="detail" class="sub-label">동·호수 <span class="hint">(선택 · 수락 후에만 공개)</span></label>
+            <input id="detail" class="inp" type="text" autocomplete="off" placeholder="101동 1203호">
+          </div>
+          <!-- 예전 6개 동네 칩 — 주소를 모를 때만 펼쳐 쓰는 보조 수단으로 접어 두었습니다. -->
+          <details class="zone-fold" id="zoneFold">
+            <summary>동네로 직접 고르기</summary>
+            <div class="zchips" id="zoneChips" role="radiogroup" aria-label="동네 직접 고르기">
+              <button type="button" class="zchip" data-zone="deokso" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소역</span></button>
+              <button type="button" class="zchip" data-zone="river" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소강변</span></button>
+              <button type="button" class="zchip" data-zone="dogok" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>도심역</span></button>
+              <button type="button" class="zchip" data-zone="wolmun" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>월문·율석</span></button>
+              <button type="button" class="zchip" data-zone="paldang" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>팔당역</span></button>
+              <button type="button" class="zchip" data-zone="etc" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>와부 인근</span></button>
+            </div>
+            <div class="zmore" id="zoneMore" hidden>
+              <input id="zoneDetail" class="inp" type="text" maxlength="30" autocomplete="off" placeholder="단지·동 이름 (선택 · 예: 아이파크 101동)" aria-label="단지·동 이름 (선택)">
+            </div>
           </details>
+          <p class="pick-hint zc-hint" id="zoneHint" aria-live="polite">주소를 적거나 🗺️ 지도에서 위치를 고르면 <b>미션 진행중</b> 지도의 그 동네 깃발에 올라가요. 상세 주소는 반장님이 수락한 뒤에만 공개돼요.</p>
         </div>
-        <label class="agree" id="agreeRow">
-          <input type="checkbox" id="agree">
-          <span><b>고위험 작업(외창·고소·전기배선) 제외</b>, <b>20만 원 이상 고가품 사전 안내</b>, <b>취소·환불 기준</b>(작업 시작 전 100% 전액 환불, 작업 착수 후 30분 단위 실사용 공제), <b>개인정보 수집·이용 및 국외 이전</b>(Google LLC · 미국) 안내를 확인하고 동의합니다</span>
-        </label>
-        <label class="agree agree-ins" id="insRow">
-          <input type="checkbox" id="insOk">
-          <span><b>🛡️ 시범 기간 배상보험 미적용</b> — 1기 시범 기간에는 단체 배상보험이 없어 <b>반장님 본인 과실로 생긴 손해는 반장님이 직접 배상</b>합니다. <b>안내를 확인했습니다</b></span>
-        </label>
-        <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정 전문 보기</button>
-        <p class="cta-note" style="border:0;padding-top:0;margin-top:2px">접수 내용(이름·휴대폰번호·동네·만남 위치·요청)은 접수와 응답 시트 보관을 위해 <b style="color:var(--ink-2)">Google LLC(미국 서버)</b>로 이전됩니다 · <button type="button" class="cta-legal" data-legal="privacySheet" style="margin:0;font-size:10.5px">개인정보처리방침</button></p>
-        <div class="guard-card" id="guardWarn" role="alert" hidden></div>
-        <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
-        <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
-        <button type="button" class="btn-call" id="submit">반장님 부르기</button>
-      </div>
+        </section>
 
-      <!-- ===== 접이식: 예시 반장 프로필 ===== -->
-      <details class="fold fold-spot" id="spotFold">
-        <summary class="fold-sum">
-          <span class="fold-mark" aria-hidden="true">▸</span>
-          <span class="fold-txt">
-            <span class="fold-t">예시 반장 프로필 보기</span>
-            <span class="fold-s">우리 동네 이런 반장님이 있어요</span>
-          </span>
-        </summary>
-        <div class="fold-body">
+        <!-- ===================== 5단계 · 무엇을·어떻게 (업무강도 · 할 일 · 사진) ===================== -->
+        <section class="st" id="stepWhat" aria-labelledby="stepWhatT">
+          <h4 class="st-h" id="stepWhatT"><span class="st-n">5단계</span>무엇을·어떻게 할까요?<em class="st-q">무엇을</em></h4>
 
-      <!-- 추천 반장 스포트라이트 (예시 프로필) -->
-      <section class="spot" id="spot" aria-label="우리 동네 추천 반장님 예시 프로필">
-        <div class="spot-head">
-          <h3>우리 동네 이런 반장님이 있어요</h3>
-          <span class="spot-ex">예시 프로필</span>
+          <!-- 업무강도 3단계 — 고르는 즉시 3단계 금액과 기준(최소 이용 시간)이 함께 바뀝니다. -->
+          <div class="load" id="loadChips" role="radiogroup" aria-label="업무강도 3단계 선택">
+            <button type="button" class="load-c" data-load="light" role="radio" aria-checked="false">
+              <i aria-hidden="true">🪶</i><b>가벼움</b><small>혼자 가능 · 30분~</small>
+            </button>
+            <button type="button" class="load-c" data-load="normal" role="radio" aria-checked="false">
+              <i aria-hidden="true">🙂</i><b>보통</b><small>10~20kg · 1시간~</small>
+            </button>
+            <button type="button" class="load-c" data-load="heavy" role="radio" aria-checked="false">
+              <i aria-hidden="true">🏋️</i><b>묵직함</b><small>2인·도구 · 2시간~</small>
+            </button>
+          </div>
+          <p class="load-note" id="loadNote" aria-live="polite">강도를 고르면 금액과 기준이 바로 바뀌어요.</p>
+
+            <div id="surveySlot" class="survey-wrap" hidden></div>
+          <div class="micro-wrap" id="microSlot" hidden></div>
+          <div class="qtitle" id="qTitleRow" hidden>
+            <label class="qlbl" for="qTitle">요청 제목 <b>자동 입력</b> <span class="hint">· 고쳐 쓰셔도 돼요</span></label>
+            <input id="qTitle" class="inp" type="text" maxlength="40" autocomplete="off" placeholder="예: 🏸 배드민턴 같이 하기 30분">
+          </div>
+          <div class="spec-block" id="specBlock" hidden aria-labelledby="specHeadT">
+            <div class="spec-head">
+              <span class="spec-req">필수</span>
+              <h3 id="specHeadT">사진과 기본 정보를 먼저 알려 주세요</h3>
+            </div>
+            <p class="spec-lead">현장 사진 1장과 아래 2가지만 고르면 반장님이 <b>수락 전에</b> 짐 크기·계단·양을 미리 알고 와요. 이게 없으면 헛걸음과 추가 요구가 생깁니다.</p>
+
+            <!-- 사진 첨부 칸은 이 자리로 옮겨 옵니다(청소·수리·심부름을 고를 때). -->
+            <div id="specPhotoSlot"></div>
+
+            <div class="spec-q">
+              <div class="spec-lbl">엘리베이터·층수 <em>필수</em></div>
+              <div class="spec-chips" id="specElevChips" role="group" aria-label="엘리베이터·층수 선택">
+                <button type="button" class="spec-chip" data-sv="elevator" data-svv="1층·엘리베이터 있음" aria-pressed="false">1층·엘리베이터<small>있음</small></button>
+                <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 2~3층" aria-pressed="false">계단<small>2~3층</small></button>
+                <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 4층 이상" aria-pressed="false">계단<small>4층 이상</small></button>
+              </div>
+            </div>
+
+            <div class="spec-q">
+              <div class="spec-lbl">수량·분량 <em>필수</em></div>
+              <div class="spec-chips" id="specQtyChips" role="group" aria-label="수량·분량 선택">
+                <button type="button" class="spec-chip" data-sv="qty" data-svv="소량(1~2개)" aria-pressed="false">소량<small>1~2개</small></button>
+                <button type="button" class="spec-chip" data-sv="qty" data-svv="보통(3~5개)" aria-pressed="false">보통<small>3~5개</small></button>
+                <button type="button" class="spec-chip" data-sv="qty" data-svv="많음(6개 이상)" aria-pressed="false">많음<small>6개 이상</small></button>
+              </div>
+            </div>
+
+            <p class="spec-warn" id="specWarn" hidden aria-live="polite"></p>
+            <p class="spec-note">📷 <b>사진·기본 정보와 실제 현장이 크게 다를 경우 반장님이 현장 거절 또는 합의 취소할 수 있습니다.</b></p>
+          </div>
+        <div id="photoHome"></div>
+        <div class="field" id="photoField">
+          <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
+          <label class="upload" id="uploadBox">
+            <input type="file" id="photo" accept="image/*" multiple>
+            <span class="up-ico" aria-hidden="true">📷</span>
+            <span class="up-txt" id="upTxt">사진 올리기</span>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
         </div>
-        <div class="spot-view">
-          <div class="spot-track" id="spotTrack">
-            <div class="sp-slide">
-              <button type="button" class="sp-card" data-cat="repair" data-sub="전구·LED 교체" data-leader="김반장" data-label="조립·간단 수리"
-                      aria-label="김반장 설비·수리 전문가 예시 프로필 · 쓰리스타 반장 · 매너온도 38.9도 · 조립·간단 수리 분야로 요청하기">
-                <span class="sp-top">
-                  <span class="sp-ava" aria-hidden="true">🔧</span>
-                  <span class="sp-id">
-                    <span class="sp-name">김반장<em>설비·수리 전문가</em></span>
-                    <span class="sp-meta">와부읍 덕소 · 경력 10년 · 평일 09~19시</span>
-                  </span>
-                </span>
-                <span class="sp-trust"><span class="sp-tier lv-3">⭐⭐⭐ 쓰리스타 반장</span><span class="sp-temp">🌡️ 38.9℃</span></span>
-                <span class="sp-quote">“전등·수전·선반, 작은 고장은 그날 안에 끝내 드려요.”</span>
-                <span class="sp-tags">
-                  <span class="sp-tag">조립·간단 수리</span><span class="sp-tag">선반·커튼</span><span class="sp-tag">가구 조립</span>
-                </span>
-                <span class="sp-foot">
-                  <span class="sp-price">30분 9,900원~</span>
-                  <span class="sp-go">조립·수리 요청 →</span>
-                </span>
-              </button>
-            </div>
-            <div class="sp-slide">
-              <button type="button" class="sp-card" data-cat="cook" data-sub="함께 반찬 만들기 (2~3가지)" data-leader="박반장" data-label="반찬·집밥"
-                      aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 투스타 반장 · 매너온도 37.9도 · 반찬·집밥 분야로 요청하기">
-                <span class="sp-top">
-                  <span class="sp-ava" aria-hidden="true">🍳</span>
-                  <span class="sp-id">
-                    <span class="sp-name">박반장<em>집밥·정리수납</em></span>
-                    <span class="sp-meta">여성 반장 · 와부읍 도심 · 경력 7년 · 평일 10~17시</span>
-                  </span>
-                </span>
-                <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.9℃</span></span>
-                <span class="sp-quote">“부엌 정리부터 반찬 두 가지까지, 같이 하면서 알려 드려요.”</span>
-                <span class="sp-tags">
-                  <span class="sp-tag">반찬·집밥</span><span class="sp-tag">냉장고 정리</span><span class="sp-tag">옷장 정리수납</span>
-                </span>
-                <span class="sp-foot">
-                  <span class="sp-price">30분 9,900원~</span>
-                  <span class="sp-go">반찬·집밥 요청 →</span>
-                </span>
-              </button>
-            </div>
-            <div class="sp-slide">
-              <button type="button" class="sp-card" data-cat="pet" data-sub="🐶 반려견 산책·화분 물주기" data-leader="한반장" data-label="반려·화분·돌봄"
-                      aria-label="한반장 반려·화분 돌봄 예시 프로필 · 투스타 반장 · 매너온도 37.5도 · 반려·화분·돌봄 분야로 요청하기">
-                <span class="sp-top">
-                  <span class="sp-ava" aria-hidden="true">🐶</span>
-                  <span class="sp-id">
-                    <span class="sp-name">한반장<em>반려·화분 돌봄</em></span>
-                    <span class="sp-meta">와부읍 덕소 · 경력 5년 · 주말 포함 08~20시</span>
-                  </span>
-                </span>
-                <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.5℃</span></span>
-                <span class="sp-quote">“아침 저녁 강아지 산책, 화분 물주기, 집 보기까지 꼼꼼히 다녀올게요.”</span>
-                <span class="sp-tags">
-                  <span class="sp-tag">반려견 산책</span><span class="sp-tag">화분 물주기</span><span class="sp-tag">집 보기</span>
-                </span>
-                <span class="sp-foot">
-                  <span class="sp-price">30분 9,900원~</span>
-                  <span class="sp-go">반려·화분·돌봄 요청 →</span>
-                </span>
-              </button>
-            </div>
-            <div class="sp-slide">
-              <button type="button" class="sp-card" data-cat="study" data-sub="숙제·준비물 챙기기" data-leader="최반장" data-label="자녀학습·등하원"
-                      aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 원스타 반장 · 매너온도 37.1도 · 자녀학습·등하원 분야로 요청하기">
-                <span class="sp-top">
-                  <span class="sp-ava" aria-hidden="true">📚</span>
-                  <span class="sp-id">
-                    <span class="sp-name">최반장<em>등하원·숙제 도우미</em></span>
-                    <span class="sp-meta">여성 반장 · 와부읍 · 경력 4년 · 평일 13~19시</span>
-                  </span>
-                </span>
-                <span class="sp-trust"><span class="sp-tier lv-1">⭐ 원스타 반장</span><span class="sp-temp">🌡️ 37.1℃</span></span>
-                <span class="sp-quote">“초등 저학년 등하원과 숙제, 손잡고 같이 해요.”</span>
-                <span class="sp-tags">
-                  <span class="sp-tag">등하원·숙제</span><span class="sp-tag">숙제 보조</span><span class="sp-tag">돌봄</span>
-                </span>
-                <span class="sp-foot">
-                  <span class="sp-price">30분 9,900원~</span>
-                  <span class="sp-go">등하원·학습 요청 →</span>
-                </span>
-              </button>
-            </div>
-            <div class="sp-slide">
-              <button type="button" class="sp-card" data-cat="care" data-sub="🏸 배드민턴·족구 같이 하기" data-leader="정반장" data-label="취미·운동 동행"
-                      aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 동네 히어로 · 매너온도 39.7도 · 취미·운동 동행 분야로 요청하기">
-                <span class="sp-top">
-                  <span class="sp-ava" aria-hidden="true">🏸</span>
-                  <span class="sp-id">
-                    <span class="sp-name">정반장<em>배드민턴·등산 동행</em></span>
-                    <span class="sp-meta">여성 반장 · 와부읍 덕소 한강권 · 경력 6년 · 평일 08~18시</span>
-                  </span>
-                </span>
-                <span class="sp-trust"><span class="sp-tier lv-4">🦸 동네 히어로</span><span class="sp-temp">🌡️ 39.7℃</span></span>
-                <span class="sp-quote">“배드민턴·족구는 콕 맞춰 드리고, 한강길은 같이 걷고, 종이접기는 손이 느려도 같이 접어요.”</span>
-                <span class="sp-tags">
-                  <span class="sp-tag">배드민턴·족구</span><span class="sp-tag">등산·둘레길</span><span class="sp-tag">종이접기·그림</span><span class="sp-tag">여성·어르신 안심 매칭</span>
-                </span>
-                <span class="sp-foot">
-                  <span class="sp-price">30분 9,900원~</span>
-                  <span class="sp-go">취미·운동 동행 요청 →</span>
-                </span>
-              </button>
+        <div class="field">
+          <label for="memo">요청 메모</label>
+          <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
+        </div>
+        <!-- ===== 접이식: 추가 옵션 (준비물 · 정기 · 쿠폰) — 필요한 사람만 펼쳐요 ===== -->
+        <details class="fold fold-opt" id="optFold">
+          <summary class="fold-sum">
+            <span class="fold-mark" aria-hidden="true">▸</span>
+            <span class="fold-txt">
+              <span class="fold-t">추가 옵션 (준비물 · 정기 · 쿠폰)</span>
+              <span class="fold-s">준비물 · 매주 정기 · 희망 반장 · 추천 쿠폰</span>
+            </span>
+          </summary>
+          <div class="fold-body">
+
+        <!-- 🧰 필요 장비·준비물 사전 요청 — 반장님이 방문 전에 미리 챙길 수 있어요 (선택) -->
+        <div class="field eq-wrap" id="eqField">
+          <div class="label">필요 장비 · 준비물 <span class="hint">(선택 · 반장님이 미리 챙겨요)</span></div>
+          <div class="eq-chips" id="eqChips" role="group" aria-label="필요 장비·준비물 선택">
+            <button type="button" class="eq-chip" data-eq="공구 있음" aria-pressed="false">🔧 공구 있음</button>
+            <button type="button" class="eq-chip" data-eq="사다리·도구 필요" aria-pressed="false">🪜 사다리·도구 필요</button>
+            <button type="button" class="eq-chip" data-eq="봉투·소모품 준비" aria-pressed="false">🛍️ 봉투·소모품 준비</button>
+            <button type="button" class="eq-chip" data-eq="반장님과 상의" aria-pressed="false">✋ 반장님과 상의</button>
+          </div>
+          <div class="eq-memo" id="eqMemoWrap" hidden>
+            <input id="eqMemo" class="inp" type="text" maxlength="40" autocomplete="off"
+                   placeholder="한 줄 메모 (예: 사다리 2m, 봉투 30장)" aria-label="준비물 한 줄 메모">
+          </div>
+          <p class="pick-hint">고르지 않아도 괜찮아요 · 비워 두면 반장님이 수락 전에 확인해요.</p>
+        </div>
+
+        <!-- 🔄 진행 방식 — 1회성(기본) / 매주 정기 희망(주 1~2회) · 자동결제는 없어요 -->
+        <div class="field" id="recField">
+          <div class="label">진행 방식</div>
+          <div class="rec-seg" id="recSeg" role="radiogroup" aria-label="진행 방식 선택">
+            <button type="button" class="rec-chip" data-rec="once" role="radio" aria-checked="true">1회성 미션<span>한 번만 맡겨요</span></button>
+            <button type="button" class="rec-chip" data-rec="weekly" role="radio" aria-checked="false">🔄 매주 정기 희망<span>주 1~2회</span></button>
+          </div>
+          <div class="rec-week" id="recWeek" hidden>
+            <p class="rec-note">결제는 <b>매회 시작 전 1회씩</b> 선결제되며, 담당 반장님과 주간 일정을 맞춰 드려요.</p>
+            <div class="label" style="margin:0 2px 6px">희망 요일 <span class="hint">주 1~2회 · 순서대로 눌러 주세요</span></div>
+            <div class="rec-days" id="recDays" role="group" aria-label="희망 요일 선택">
+              <button type="button" class="rec-day" data-day="월" aria-pressed="false">월</button>
+              <button type="button" class="rec-day" data-day="화" aria-pressed="false">화</button>
+              <button type="button" class="rec-day" data-day="수" aria-pressed="false">수</button>
+              <button type="button" class="rec-day" data-day="목" aria-pressed="false">목</button>
+              <button type="button" class="rec-day" data-day="금" aria-pressed="false">금</button>
+              <button type="button" class="rec-day" data-day="토" aria-pressed="false">토</button>
+              <button type="button" class="rec-day" data-day="일" aria-pressed="false">일</button>
             </div>
           </div>
         </div>
-        <div class="spot-bar">
-          <button type="button" class="spot-arrow" id="spotPrev" aria-label="이전 반장 프로필">‹</button>
-          <div class="spot-dots" id="spotDots" role="group" aria-label="반장 프로필 선택"></div>
-          <button type="button" class="spot-arrow" id="spotNext" aria-label="다음 반장 프로필">›</button>
-        </div>
-        <p class="spot-note">예시 프로필 · 1기 승인 반장님 등록 시 실제 프로필로 노출</p>
-      </section>
 
+        <div class="field">
+          <div class="label">희망 반장 <span class="hint">(안심 매칭)</span></div>
+          <div class="pref" id="prefLeader" role="radiogroup" aria-label="희망 반장 선택">
+            <button type="button" class="pref-chip on" data-pref="any" role="radio" aria-checked="true"><i>🙌</i>상관없음<span>빠른 배정</span></button>
+            <button type="button" class="pref-chip" data-pref="female" role="radio" aria-checked="false"><i>👩</i>여성 반장님<span>희망</span></button>
+            <button type="button" class="pref-chip" data-pref="male" role="radio" aria-checked="false"><i>👨</i>남성 반장님<span>희망</span></button>
+          </div>
+          <p class="pick-hint">🙋 혼자 사는 여성·주부 고객은 여성 반장님을, 힘쓰는 작업은 남성 반장님을 골라 요청할 수 있어요. 희망은 배정 때 우선 반영되고, 해당 반장님이 없으면 상관없음으로 안내드려요.</p>
         </div>
-      </details>
+
+        <!-- 사진 첨부 — 청소·수리·심부름에서는 위 ‘📷 사진 · 기본 정보(필수)’ 자리로 자동으로 옮겨 갑니다. -->
+        <div id="photoHome"></div>
+        <div class="field" id="photoField">
+          <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
+          <label class="upload" id="uploadBox">
+            <input type="file" id="photo" accept="image/*" multiple>
+            <span class="up-ico" aria-hidden="true">📷</span>
+            <span class="up-txt" id="upTxt">사진 올리기</span>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="field">
+          <label for="memo">요청 메모</label>
+          <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
+        </div>
+
+        <!-- 🎁 친구 소개 리워드 · 추천 쿠폰(첫 결제 1회 · 15,000원 이상) -->
+        <div class="refcard" id="refCard">
+          <div class="ref-top">
+            <span class="ref-kicker">🎁 친구 소개 리워드</span>
+            <span class="ref-stamp" id="refStamp" hidden>적용 중</span>
+          </div>
+          <h3 class="ref-title">친구 소개하고 <em>3,000원</em> 받기</h3>
+          <p class="ref-sub">친구는 첫 주문 <b>3,000원 할인</b>, 나는 <b>3,000원 쿠폰</b>.<br>15,000원 이상 첫 결제에만 적용돼요.</p>
+          <div class="ref-who" id="refWho" hidden></div>
+          <div class="ref-acts">
+            <button type="button" class="ref-btn solid" id="refOpen">추천인 입력</button>
+            <button type="button" class="ref-btn ghost" id="copyCustomer">카톡 소개 문구 복사</button>
+          </div>
+          <p class="ref-fine">추천 쿠폰은 첫 결제 1회만 적용되고, 할인액은 회사와 수행 반장이 절반씩 나눠 부담해요. 반장님께는 수락 전에 미리 보여 드립니다.<br>오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)</p>
+        </div>
+
+          </div>
+        </details>
+        </section>
+
+        <!-- ===================== 6단계 · 약정 (1칸 통합) ===================== -->
+        <section class="st" id="stepAgree" aria-labelledby="stepAgreeT">
+          <h4 class="st-h" id="stepAgreeT"><span class="st-n">6단계</span>약정에 동의해 주세요<em class="st-q">약정</em></h4>
+          <label class="agree agree-all" id="agreeRow">
+            <input type="checkbox" id="agreeAll">
+            <span>
+              <b>아래 안내를 모두 확인했고 이에 동의합니다</b>
+              <i class="ag-i">🙋 <b>이웃(비전문가) 반장</b>이 돕는 생활 서비스 · 전문 시공·하자보수 제외</i>
+              <i class="ag-i">🛡️ <b>시범 기간 배상보험 미적용</b> · 반장 본인 과실 손해는 반장이 직접 배상</i>
+              <i class="ag-i">🔒 개인정보 수집·이용 및 <b>국외 이전</b>(Google LLC · 미국) · 취소·환불 기준</i>
+            </span>
+          </label>
+          <div class="ag-btns">
+            <button type="button" class="cta-legal strong" data-legal="noticeSheet">📄 약관·보험 안내 전문 보기</button>
+            <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정</button>
+            <button type="button" class="cta-legal" data-legal="privacySheet">개인정보처리방침</button>
+          </div>
+        </section>
+
+        <!-- ===================== 7단계 · 반장 부르기 ===================== -->
+        <section class="st" id="stepCall" aria-labelledby="stepCallT">
+          <h4 class="st-h" id="stepCallT"><span class="st-n">7단계</span>반장 부르기<em class="st-q">부르기</em></h4>
+        <div class="field" id="phoneField">
+          <label for="phone" class="sub-label">연락처 <span class="hint">(필수 · 반장님이 방문 전에 전화드려요)</span></label>
+          <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required aria-describedby="phoneHint" aria-invalid="false">
+          <p class="pick-hint" id="phoneHint">📞 010·02 등 전화번호 9~11자리 · 전화를 못 받으시면 보호자 번호도 괜찮아요. 번호가 없으면 접수되지 않아요.</p>
+          <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
+          <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
+        </div>
+          <div class="call-sum" id="callSum">
+            <span>결제 예정</span><b id="callAmt">—</b>
+          </div>
+          <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
+          <!-- 🤖 말로 맡기기(AI 도우미) — 전화 대신, 말하거나 적으면 분야·요금·시간을 신청서에 채워 드립니다. -->
+          <button type="button" class="tel-cta ai-cta" id="aiSayBtn" aria-haspopup="dialog" aria-controls="aiSaySheet" aria-label="말로 맡기기 · AI 도우미 (말하거나 적으면 분야·요금·시간을 채워 드려요)">
+            <span class="tel-ico" aria-hidden="true">🤖</span>
+            <span class="tel-txt">
+              <b>말로 맡기기 (AI 도우미)</b>
+              <span>🎙️ 말하거나 적어 주세요 · 분야·요금·시간을 바로 채워 드려요</span>
+            </span>
+          </button>
+          <p class="tel-note">아래 <b>반장님 부르기</b> 버튼을 누르면 접수돼요. 안전 안내에 동의해야 접수됩니다.</p>
+          <div class="guard-card" id="guardWarn" role="alert" hidden></div>
+          <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
+          <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
+          <button type="button" class="btn-call" id="submit">반장 부르기</button>
+        </section>
+
+        <!-- ===== 접이식: 예시 반장 프로필 ===== -->
+        <details class="fold fold-spot" id="spotFold">
+          <summary class="fold-sum">
+            <span class="fold-mark" aria-hidden="true">▸</span>
+            <span class="fold-txt">
+              <span class="fold-t">예시 반장 프로필 보기</span>
+              <span class="fold-s">우리 동네 이런 반장님이 있어요</span>
+            </span>
+          </summary>
+          <div class="fold-body">
+
+        <!-- 추천 반장 스포트라이트 (예시 프로필) -->
+        <section class="spot" id="spot" aria-label="우리 동네 추천 반장님 예시 프로필">
+          <div class="spot-head">
+            <h3>우리 동네 이런 반장님이 있어요</h3>
+            <span class="spot-ex">예시 프로필</span>
+          </div>
+          <div class="spot-view">
+            <div class="spot-track" id="spotTrack">
+              <div class="sp-slide">
+                <button type="button" class="sp-card" data-cat="repair" data-sub="전구·LED 교체" data-leader="김반장" data-label="조립·간단 수리"
+                        aria-label="김반장 설비·수리 전문가 예시 프로필 · 쓰리스타 반장 · 매너온도 38.9도 · 조립·간단 수리 분야로 요청하기">
+                  <span class="sp-top">
+                    <span class="sp-ava" aria-hidden="true">🔧</span>
+                    <span class="sp-id">
+                      <span class="sp-name">김반장<em>설비·수리 전문가</em></span>
+                      <span class="sp-meta">와부읍 덕소 · 경력 10년 · 평일 09~19시</span>
+                    </span>
+                  </span>
+                  <span class="sp-trust"><span class="sp-tier lv-3">⭐⭐⭐ 쓰리스타 반장</span><span class="sp-temp">🌡️ 38.9℃</span></span>
+                  <span class="sp-quote">“전등·수전·선반, 작은 고장은 그날 안에 끝내 드려요.”</span>
+                  <span class="sp-tags">
+                    <span class="sp-tag">조립·간단 수리</span><span class="sp-tag">선반·커튼</span><span class="sp-tag">가구 조립</span>
+                  </span>
+                  <span class="sp-foot">
+                    <span class="sp-price">30분 9,900원~</span>
+                    <span class="sp-go">조립·수리 요청 →</span>
+                  </span>
+                </button>
+              </div>
+              <div class="sp-slide">
+                <button type="button" class="sp-card" data-cat="cook" data-sub="함께 반찬 만들기 (2~3가지)" data-leader="박반장" data-label="반찬·집밥"
+                        aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 투스타 반장 · 매너온도 37.9도 · 반찬·집밥 분야로 요청하기">
+                  <span class="sp-top">
+                    <span class="sp-ava" aria-hidden="true">🍳</span>
+                    <span class="sp-id">
+                      <span class="sp-name">박반장<em>집밥·정리수납</em></span>
+                      <span class="sp-meta">여성 반장 · 와부읍 도심 · 경력 7년 · 평일 10~17시</span>
+                    </span>
+                  </span>
+                  <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.9℃</span></span>
+                  <span class="sp-quote">“부엌 정리부터 반찬 두 가지까지, 같이 하면서 알려 드려요.”</span>
+                  <span class="sp-tags">
+                    <span class="sp-tag">반찬·집밥</span><span class="sp-tag">냉장고 정리</span><span class="sp-tag">옷장 정리수납</span>
+                  </span>
+                  <span class="sp-foot">
+                    <span class="sp-price">30분 9,900원~</span>
+                    <span class="sp-go">반찬·집밥 요청 →</span>
+                  </span>
+                </button>
+              </div>
+              <div class="sp-slide">
+                <button type="button" class="sp-card" data-cat="pet" data-sub="🐶 반려견 산책·화분 물주기" data-leader="한반장" data-label="반려·화분·돌봄"
+                        aria-label="한반장 반려·화분 돌봄 예시 프로필 · 투스타 반장 · 매너온도 37.5도 · 반려·화분·돌봄 분야로 요청하기">
+                  <span class="sp-top">
+                    <span class="sp-ava" aria-hidden="true">🐶</span>
+                    <span class="sp-id">
+                      <span class="sp-name">한반장<em>반려·화분 돌봄</em></span>
+                      <span class="sp-meta">와부읍 덕소 · 경력 5년 · 주말 포함 08~20시</span>
+                    </span>
+                  </span>
+                  <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.5℃</span></span>
+                  <span class="sp-quote">“아침 저녁 강아지 산책, 화분 물주기, 집 보기까지 꼼꼼히 다녀올게요.”</span>
+                  <span class="sp-tags">
+                    <span class="sp-tag">반려견 산책</span><span class="sp-tag">화분 물주기</span><span class="sp-tag">집 보기</span>
+                  </span>
+                  <span class="sp-foot">
+                    <span class="sp-price">30분 9,900원~</span>
+                    <span class="sp-go">반려·화분·돌봄 요청 →</span>
+                  </span>
+                </button>
+              </div>
+              <div class="sp-slide">
+                <button type="button" class="sp-card" data-cat="study" data-sub="숙제·준비물 챙기기" data-leader="최반장" data-label="자녀학습·등하원"
+                        aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 원스타 반장 · 매너온도 37.1도 · 자녀학습·등하원 분야로 요청하기">
+                  <span class="sp-top">
+                    <span class="sp-ava" aria-hidden="true">📚</span>
+                    <span class="sp-id">
+                      <span class="sp-name">최반장<em>등하원·숙제 도우미</em></span>
+                      <span class="sp-meta">여성 반장 · 와부읍 · 경력 4년 · 평일 13~19시</span>
+                    </span>
+                  </span>
+                  <span class="sp-trust"><span class="sp-tier lv-1">⭐ 원스타 반장</span><span class="sp-temp">🌡️ 37.1℃</span></span>
+                  <span class="sp-quote">“초등 저학년 등하원과 숙제, 손잡고 같이 해요.”</span>
+                  <span class="sp-tags">
+                    <span class="sp-tag">등하원·숙제</span><span class="sp-tag">숙제 보조</span><span class="sp-tag">돌봄</span>
+                  </span>
+                  <span class="sp-foot">
+                    <span class="sp-price">30분 9,900원~</span>
+                    <span class="sp-go">등하원·학습 요청 →</span>
+                  </span>
+                </button>
+              </div>
+              <div class="sp-slide">
+                <button type="button" class="sp-card" data-cat="care" data-sub="🏸 배드민턴·족구 같이 하기" data-leader="정반장" data-label="취미·운동 동행"
+                        aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 동네 히어로 · 매너온도 39.7도 · 취미·운동 동행 분야로 요청하기">
+                  <span class="sp-top">
+                    <span class="sp-ava" aria-hidden="true">🏸</span>
+                    <span class="sp-id">
+                      <span class="sp-name">정반장<em>배드민턴·등산 동행</em></span>
+                      <span class="sp-meta">여성 반장 · 와부읍 덕소 한강권 · 경력 6년 · 평일 08~18시</span>
+                    </span>
+                  </span>
+                  <span class="sp-trust"><span class="sp-tier lv-4">🦸 동네 히어로</span><span class="sp-temp">🌡️ 39.7℃</span></span>
+                  <span class="sp-quote">“배드민턴·족구는 콕 맞춰 드리고, 한강길은 같이 걷고, 종이접기는 손이 느려도 같이 접어요.”</span>
+                  <span class="sp-tags">
+                    <span class="sp-tag">배드민턴·족구</span><span class="sp-tag">등산·둘레길</span><span class="sp-tag">종이접기·그림</span><span class="sp-tag">여성·어르신 안심 매칭</span>
+                  </span>
+                  <span class="sp-foot">
+                    <span class="sp-price">30분 9,900원~</span>
+                    <span class="sp-go">취미·운동 동행 요청 →</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="spot-bar">
+            <button type="button" class="spot-arrow" id="spotPrev" aria-label="이전 반장 프로필">‹</button>
+            <div class="spot-dots" id="spotDots" role="group" aria-label="반장 프로필 선택"></div>
+            <button type="button" class="spot-arrow" id="spotNext" aria-label="다음 반장 프로필">›</button>
+          </div>
+          <p class="spot-note">예시 프로필 · 1기 승인 반장님 등록 시 실제 프로필로 노출</p>
+        </section>
+
+          </div>
+        </details>
 
        </div><!-- /req-in -->
       </div><!-- /reqFold -->
@@ -6319,6 +6439,10 @@ body.wbm-lock{overflow:hidden}
       <!-- 🛡️ 제재 상태 안내 배너(2026-12-16) — 주의·7일 정지·해촉이면 맨 위에 바로 보입니다.
            값은 기기 저장값이 아니라 서버(api/me → leader.sanction) 기록입니다. -->
       <div class="lsanc" id="leaderSanction" role="status" aria-live="polite" hidden></div>
+
+      <!-- 🔔 반장 미선택 · 15분 푸쉬업 — 모집 중인데 15분 넘게 반장이 정해지지 않은 미션.
+           값은 서버(api/orders/unassigned-push)가 계산해 내려 줍니다(2026-12-16 1안). -->
+      <div class="pushbar" id="pushBar" role="status" aria-live="polite" hidden></div>
 
       <!-- 상단 안내는 기본 접힘 — 1기 30명 특혜 · 4등급 승급표 · 품질 보호 기준 -->
       <details class="fold fold-batch" id="batchFold">
@@ -6665,6 +6789,9 @@ body.wbm-lock{overflow:hidden}
       </div>
 
       <div id="adminBody" hidden>
+
+      <!-- 🔔 반장 미선택 · 15분 푸쉬업 — 운영에서도 같은 카드로 바로 보입니다. -->
+      <div class="pushbar" id="pushBarAdmin" role="status" aria-live="polite" hidden></div>
 
       <!-- 📬 실시간 접수함 (백엔드 저장) -->
       <section class="ibx" id="inbox" aria-label="실시간 접수함">
@@ -7337,6 +7464,64 @@ body.wbm-lock{overflow:hidden}
     </div>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn solid" data-close="refundSheet">확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 6단계 통합 약정 → 약관·보험 안내 전문 (2026-12-16 1안) ----------
+     체크박스 1칸 뒤에 두는 법적 고지 전문입니다. 세 가지(이웃 반장 범위 · 시범기간 배상보험 미적용 ·
+     개인정보 국외이전)를 빠짐없이 보여 주고, 더 자세한 약관·처리방침·환불 규정으로 이어집니다. -->
+<div class="sheet-wrap" id="noticeSheet" hidden>
+  <div class="sheet-bd" data-close="noticeSheet"></div>
+  <div class="sheet legal-sheet" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="legal-head">
+      <h3 id="noticeTitle">약관·보험 안내 전문</h3>
+      <button type="button" class="legal-x" data-close="noticeSheet" aria-label="닫기">✕</button>
+    </div>
+    <p class="legal-meta">시행일 2026. 12. 16. · 1기 파일럿 운영 기준</p>
+    <div class="legal-body">
+      <h4>1. 이웃(비전문가) 반장이 돕는 생활 서비스입니다</h4>
+      <ul>
+        <li>우리동네반장은 <b>면허가 필요한 전문 시공업체가 아니라</b>, 신분증·통장으로 신원을 확인한 <b>성실한 동네 이웃 반장</b>이 생활 일손을 돕는 서비스입니다.</li>
+        <li>장보기·취미 동행·정리·간단 조립 같은 <b>생활 일손</b>을 돕고, <b>고소 작업·전기배선·가스 설비·구조 변경·외창(창문 바깥) 작업·차량 이사·고가 미술품 운반</b>은 맡지 않습니다.</li>
+        <li>전문 기술과 시공이 필요한 일은 사업자등록·자격증을 확인한 <b>🏆 마스터 반장(정식 업체)</b>에게 연결해 드립니다. 시공·결제·A/S는 업체와 직접 진행합니다.</li>
+        <li>전문 시공과 하자보수는 서비스 대상에서 제외됩니다.</li>
+      </ul>
+
+      <h4>2. 시범 기간에는 단체 배상보험이 적용되지 않습니다</h4>
+      <ul>
+        <li>1기 시범 기간에는 <b>단체 배상보험이 없습니다</b>. 반장님의 <b>본인 과실로 생긴 손해는 반장님이 직접 배상</b>합니다.</li>
+        <li>회사는 사고 사실을 확인하고 분쟁 조정을 돕지만, 보험금 지급 주체가 아닙니다.</li>
+        <li>20만 원 이상 고가품은 작업 전에 미리 알려 주세요. 사전에 알리지 않은 고가품·위험 요소로 생긴 사고는 고객과 반장이 협의해 처리합니다.</li>
+        <li>정식 오픈 전 배상보험 가입을 검토하고 있으며, 가입되면 화면에 먼저 공지합니다.</li>
+      </ul>
+
+      <h4>3. 개인정보 수집·이용 및 국외 이전</h4>
+      <ul>
+        <li><b>수집 항목</b> — 연락처, 동네·만날 위치(상세 주소·동·호수), 요청 내용, 첨부 사진, 결제·정산 기록</li>
+        <li><b>이용 목적</b> — 반장 배정과 연락, 작업 진행, 정산·환불, 분쟁 처리, 접수·응답 기록 보관</li>
+        <li><b>보유 기간</b> — 접수·응답 시트 보관 목적 달성 시까지(관련 법령에 정한 기간 포함)</li>
+        <li><b>국외 이전</b> — 접수 내용은 접수와 응답 시트 보관을 위해 <b>Google LLC(미국 서버)</b>로 이전됩니다. 이전 항목은 위 수집 항목과 같습니다.</li>
+        <li>상세 주소와 연락처는 <b>반장님이 수락한 뒤에만</b> 공개됩니다. 동의를 거부할 수 있으나, 거부하면 접수가 진행되지 않습니다.</li>
+      </ul>
+
+      <h4>4. 결제·취소·환불 기준</h4>
+      <ul>
+        <li>예약이 확정되면 <b>주문 금액 전액을 선결제</b>합니다.</li>
+        <li><b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b>됩니다. 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 남은 금액을 환불합니다.</li>
+        <li>고위험 작업(외창·고소·전기배선)은 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</li>
+      </ul>
+
+      <div class="ag-btns" style="margin-top:12px">
+        <button type="button" class="cta-legal strong" data-legal="termsSheet">이용약관 전문</button>
+        <button type="button" class="cta-legal" data-legal="privacySheet">개인정보처리방침</button>
+        <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정</button>
+      </div>
+      <p class="legal-note">본 안내는 1기 파일럿 운영 기준입니다. 기간 중 기준이 조정되면 화면에 미리 공지하며, 정식 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn solid" data-close="noticeSheet">확인했습니다</button>
     </div>
   </div>
 </div>
@@ -9812,6 +9997,92 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
+  /* ==================================================================
+     🔔 반장 미선택 · 15분 푸쉬업 (2026-12-16 관호님 1안)
+     GET api/orders/unassigned-push — '모집 중'인데 반장이 아직 없고 생성 후 15분이 지난
+     미션을 오래 기다린 순으로 돌려줍니다(elapsed_min · push_round = 경과 분 // 15).
+     · 결제(입금) 확인까지 끝난 건만 '지금 반장이 수락할 수 있는' 푸쉬업으로 셉니다.
+     · 🛠️ 미션 도전하기 상단과 ⚙️ 운영 탭 상단에 같은 카드로 보입니다.
+     ================================================================== */
+  var PUSH = { at: 0, loading: false, rows: [], round: 0, count: 0, waiting: 0 };
+
+  function pushWaitText(min){
+    var m = Math.max(0, Math.round(Number(min) || 0));
+    if(m < 60) return m + '분';
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + '시간' + (r ? ' ' + r + '분' : '');
+  }
+
+  function pushHTML(where){
+    var live = (PUSH.rows || []).filter(function(o){ return o.pay_ok; });
+    if(!live.length) return '';
+    var round = Number(PUSH.round) || 1;
+    var h = '<div class="pb-head">🔔 반장 미선택 · 15분 푸쉬업<em class="pb-n">' + live.length + '건</em></div>';
+    h += '<p class="pb-sub"><b>' + round + '번째 15분 알림</b> · ' +
+      pushWaitText(live[0].elapsed_min) + '째 기다리는 미션이에요' +
+      (PUSH.waiting ? ' · 결제 확인 전 ' + PUSH.waiting + '건은 빼고 셉니다' : '') + '</p>';
+    h += '<div class="pb-list">';
+    live.slice(0, 4).forEach(function(o){
+      h += '<div class="pb-row">' +
+        '<span class="pb-t">' + esc(o.title || o.category || '미션') + '</span>' +
+        '<em>' + esc(o.area || '') + '</em>' +
+        '<span class="pb-r">' + pushWaitText(o.elapsed_min) + ' · ' + (Number(o.push_round) || 1) + 'R</span>' +
+        '</div>';
+    });
+    if(live.length > 4) h += '<div class="pb-row"><span class="pb-t">외 ' + (live.length - 4) + '건 더 있어요</span></div>';
+    h += '</div>';
+    h += '<div class="pb-btns">' +
+      '<button type="button" class="solid" data-pushgo="' + esc(where) + '">' +
+      (where === 'admin' ? '📬 접수함에서 보기' : '🛠️ 미션 피드에서 보기') + '</button>' +
+      '<button type="button" data-pushreload="1">🔄 다시 확인</button>' +
+      '</div>';
+    return h;
+  }
+
+  function paintPush(){
+    var a = $('#pushBar'), b = $('#pushBarAdmin');
+    if(a){
+      var h1 = pushHTML('leader');
+      a.innerHTML = h1; a.hidden = !h1;
+    }
+    if(b){
+      var h2 = pushHTML('admin');
+      b.innerHTML = h2; b.hidden = !h2;
+    }
+  }
+
+  function loadPush(force){
+    /* 공개 웹(백엔드 없음)에서는 부르지 않습니다 — 부르면 404가 콘솔에 남습니다. */
+    if(window.WBW_OFFLINE) return;
+    if(typeof WBW !== 'undefined' && WBW && WBW.offline) return;
+    var now = Date.now();
+    if(!force && now - PUSH.at < 12000) return;
+    if(PUSH.loading) return;
+    PUSH.at = now;
+    PUSH.loading = true;
+    srvGet('orders/unassigned-push').then(function(d){
+      PUSH.loading = false;
+      if(!d || !d.ok) return;
+      PUSH.rows = Array.isArray(d.orders) ? d.orders : [];
+      PUSH.round = Number(d.round) || 0;
+      PUSH.count = Number(d.count) || 0;
+      PUSH.waiting = Number(d.waiting_payment) || 0;
+      paintPush();
+    }).catch(function(){ PUSH.loading = false; });
+  }
+
+  document.addEventListener('click', function(e){
+    var go = e.target && e.target.closest ? e.target.closest('[data-pushgo]') : null;
+    if(go){
+      var where = go.getAttribute('data-pushgo');
+      var t = (where === 'admin') ? $('#inbox') : ($('#feedBaseWrap') || $('#feed'));
+      if(t){ try{ t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e2){} }
+      return;
+    }
+    var rl = e.target && e.target.closest ? e.target.closest('[data-pushreload]') : null;
+    if(rl){ loadPush(true); toast('푸쉬업 목록을 다시 확인했어요'); }
+  });
+
   /* 📡 10초마다 서버 피드를 다시 읽습니다 — 다른 폰의 반장이 수락·출발·도착·완수해도,
      대표자가 입금을 확인해도 이 화면이 따라갑니다(P-22 상태 동기화). */
   setInterval(function(){
@@ -9821,7 +10092,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        그때 .then 을 부르면 'null.then' 오류가 나므로 있는지 확인하고 붙입니다. */
     var poke = refreshServer(true);
     if(poke && typeof poke.then === 'function'){
-      poke.then(function(ok){ if(ok) renderMyMissions(); });
+      poke.then(function(ok){ if(ok){ renderMyMissions(); loadPush(); } });
     }
   }, 10000);
 
@@ -9840,6 +10111,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   var adminBusy = false, adminAt = 0;
   function loadAdmin(quiet, force){
+    /* 공개 웹(백엔드 없음)에서는 부르지 않습니다 — 부르면 404가 콘솔에 남습니다. */
+    if(window.WBW_OFFLINE) return null;
+    if(typeof WBW !== 'undefined' && WBW && WBW.offline) return null;
     if(adminBusy) return null;
     /* 창 크기 변경·화면 복귀가 연달아 불러도 요청이 몰리지 않게 합니다(force는 예외). */
     if(quiet && !force && SRV.admin && Date.now() - adminAt < 4000) return null;
@@ -11116,29 +11390,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return String(p || '');
   }
 
-  var DURS = [
-    { k:'30',  label:'30분 가볍게' },
-    { k:'60',  label:'1시간 기본' },
-    { k:'neg', label:'직접 금액 제안(협의)' }
-  ];
-
-  /* ⏱ 직접 금액 제안(협의) — 예상 소요 시간 (2026-12-16 관호님 확정)
-     · 기본 30분 · 최대 12시간(하루 근무 12시간 = 일당 기준) · 30분 단위 24단계
-     · 접수할 때 '예상 4시간 · 직접 금액' 으로 서버에 저장되어
-       배민식 동시간대 중복 차단이 끝나는 시각까지 계산합니다. */
-  var NEGO_MIN = 30, NEGO_MAX = 720, NEGO_STEP = 30;
-  var NEGO_CHIPS = [30, 60, 120, 240, 480, 720];
-  var negoDur = NEGO_MIN;
-  function negoDurText(m){
-    var v = Math.max(NEGO_MIN, Math.min(NEGO_MAX, Math.round((Number(m) || NEGO_MIN) / NEGO_STEP) * NEGO_STEP));
+  /* ⏱ 이용 시간 — 30분 단위(최대 12시간 = 하루 근무 기준)
+     2026-12-16 1안: 시간은 2단계 3열 롤에서 고르고, 화면 어디에도 '가격 협의·희망가'는 없습니다. */
+  var DUR_MIN = 30, DUR_MAX = 720, DUR_STEP = 30;
+  var P30 = 9900, P60 = 18900;    /* 서버 단가표(app.py _table_price)와 같은 값 */
+  function durText(m){
+    var v = Math.max(0, Math.round((Number(m) || 0) / DUR_STEP) * DUR_STEP);
     var h = Math.floor(v / 60), r = v % 60;
     if(!h) return r + '분';
     return h + '시간' + (r ? ' ' + r + '분' : '');
   }
-  function negoDurList(){
-    var out = [];
-    for(var v = NEGO_MIN; v <= NEGO_MAX; v += NEGO_STEP) out.push(v);
-    return out;
+  /* 서버와 같은 계산: 30분 9,900 · 1시간 18,900 · 2시간 이상은 1시간 단가 기준 30분 합산 */
+  function priceMin(m){
+    var v = Math.max(0, Math.round(Number(m) || 0));
+    if(!v) return 0;
+    if(v <= 30) return P30;
+    if(v <= 60) return P60;
+    return Math.round(P60 * v / 60 / 100) * 100;
   }
 
   /* 2026-12-11 관호님 최종 확정: 전 업종 30분 시작가 9,900원 · 1시간 18,900원
@@ -11204,14 +11472,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var TUTOR_SUB = '🏆 정식 수업 (교육청 신고 마스터 반장 전용)';
 
   function priceOf(k, dur){
-    /* 새 분야 key · 이전 분야명(저장된 주문) 둘 다 받습니다. */
+    /* 새 분야 key · 이전 분야명(저장된 주문) 둘 다 받습니다.
+       이용 시간은 '30'·'60' 같은 분(分) 값으로 옵니다 — 단가표에 없는 시간은 30분 단위로 계산합니다. */
     var c = CATS[k] || CATS[catKeyOf(k)];
     if(!c) return 0;
     var p = c.prices && c.prices[dur];
-    return typeof p === 'number' ? p : c.price;
+    if(typeof p === 'number') return p;
+    if(isMicroCat(k)) return c.price;
+    var mins = Number(dur);
+    if(mins > 0) return priceMin(mins);
+    return c.price;
   }
+  function isMicroCat(k){ return k === 'micro' || (CATS[k] || CATS[catKeyOf(k)] || {}).micro === true; }
   function durLabel(k){
-    for(var i = 0; i < DURS.length; i++){ if(DURS[i].k === k) return DURS[i].label; }
+    var mins = Number(k);
+    if(mins > 0) return durText(mins);
     return '';
   }
 
@@ -11643,7 +11918,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var ST_ORDER = ['new', 'accepted', 'moving', 'arrived', 'done', 'confirmed', 'cancelled'];
   var FLAGS = { 'new':'접수', 'accepted':'수락함', 'moving':'이동 중', 'arrived':'현장 도착', 'done':'고객 확인 대기', 'confirmed':'확인 완료', 'cancelled':'취소됨' };
 
-  var curCat = null, curSub = null, curAns = {}, curDur = '30', customPrice = null, photos = [], photoUrls = [];
+  var curCat = null, curSub = null, curAns = {}, curDur = '30', photos = [], photoUrls = [];
   /* 📷 사진 · 기본 정보(필수) — 청소·수리·생활 심부름에서만 받습니다.
      photoList = 반장님 카드에 그대로 보여 줄 작은 사진(data: 주소) · 반장님이 없는 폰에서도 보입니다. */
   var specVol = '', specElev = '', specQty = '', photoList = [];
@@ -12266,6 +12541,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(fab) fab.hidden = wide || (m === 'customer') || (m === 'my') || (m === 'leader') || (m === 'admin') || (m === 'masters');
     try{ sessionStorage.setItem('wb.mode', m); }catch(e){}
     if(m === 'admin' || wide) loadAdmin(true);
+    if(m === 'leader' || m === 'admin') loadPush(true);
     if(m === 'masters'){ msDirty = true; renderMasters(); refreshServer(true); }
     if(!noScroll && !wide) window.scrollTo({ top:0, behavior:'smooth' });
   }
@@ -12506,6 +12782,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     reqGuide(true);
     paintBase();
     paintWbRole(false);
+    paintLoad();
+    paintRoll();
     /* 🤖 AI 추천으로 자동 이동한 경우에는 아이콘이 아니라 신청 화면(패널) 머리까지 부드럽게 내려갑니다. */
     var focusFold = aiFocusPending;
     aiFocusPending = false;
@@ -12609,98 +12887,36 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var c = CATS[curCat];
-    var isEtc = (curCat === 'etc');
     if(curCat === 'micro'){
       var mt = microTaskOf(curMicro) || MICRO_TASKS[0];
       catTxt.textContent = '⚡ 10분 미만 초간단 · ' + mt.text;
       priceTxt.textContent = won(MICRO_PRICE) + '원';
       priceTxt.classList.add('on');
-      if(link) link.textContent = '희망 반장 · 사진 · 메모 더보기 →';
+      if(link) link.textContent = '가벼움 · 사진 · 메모 더보기 →';
       return;
     }
-    var neg = isEtc || hasProposal() || curDur === 'neg';
-    catTxt.textContent = c.ico + ' ' + c.name + ' · ' +
-      (curDur === 'neg' ? ('예상 ' + negoDurText(negoDur) + ' · 금액 협의') : (neg ? '금액 협의' : durLabel(curDur)));
-    if(isEtc && !hasProposal()){
-      priceTxt.textContent = '희망 금액을 적어 주세요';
-      priceTxt.classList.remove('on');
-      if(link) link.textContent = '작업 내용 · 희망 금액 적기 →';
-      return;
-    }
-    if(curDur === 'neg' && !hasProposal()){
-      priceTxt.textContent = '희망가 직접 제안';
-      priceTxt.classList.remove('on');
-      if(link) link.textContent = '희망 금액 적기 →';
-      return;
-    }
-    var base = neg ? customPrice : priceOf(curCat, curDur);
+    /* 2026-12-16 1안 — 가격 협의(희망가 직접 입력)는 화면에서 사라졌습니다.
+       지금 고른 이용 시간과 업무강도만으로 확정 금액이 정해집니다. */
+    catTxt.textContent = c.ico + ' ' + c.name + ' · ' + durLabel(curDur) + ' · ' + loadText();
+    var base = priceOf(curCat, curDur);
     var cou = couponFor(base || 0);
     priceTxt.textContent = won(Math.max(0, (base || 0) - cou)) + '원' + (cou ? ' (쿠폰 적용)' : '');
     priceTxt.classList.add('on');
-    if(link) link.textContent = '시간 늘리기 · 세부 옵션 고르기 →';
+    if(link) link.textContent = '세부 작업 · 사진 더보기 →';
   }
 
   var optsBtn = $('#openOptsBtn');
   if(optsBtn) optsBtn.addEventListener('click', function(){ openOpts(true); });
 
-  /* ---------------- category ---------------- */
-  function priceBoxHTML(ph){
-    return '<div class="sv-price-box">' +
-        '<input id="customPrice" class="sv-price-inp' + (hasProposal() ? ' filled' : '') + '" type="number" inputmode="numeric" min="1000" step="1000" value="' +
-          (hasProposal() ? String(customPrice) : '') + '" placeholder="' + ph + '" aria-label="희망 가격 직접 입력">' +
-        '<span class="sv-price-unit">원</span>' +
-      '</div>';
-  }
-
-  /* 희망 가격 직접 입력은 '협의 가능'한 선택 항목이라 기본으로 접어 둡니다(필요한 사람만 펼침). */
-  var priceOpen = false;
-  function priceFoldHTML(){
-    var open = priceOpen || hasProposal();
-    return '<button type="button" class="sv-price-toggle" data-pricefold="1" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-        '💬 희망 가격 직접 적기 <span>(선택 · 비워 두면 기본가)</span>' +
-        '<i aria-hidden="true">' + (open ? '▴' : '▾') + '</i></button>' +
-      '<div class="sv-price-wrap"' + (open ? '' : ' hidden') + '>' +
-        priceBoxHTML('예: 18000 · 비워 두면 기본가 적용') +
-        '<p class="sv-price-hint">적은 금액이 예상 금액에 바로 반영되고, 접수하면 협의 가격으로 전달돼요.</p>' +
-      '</div>';
-  }
-
-  /* ⏱ 직접 금액 제안(협의)의 예상 소요 시간 고르기 — 희망 금액 바로 위.
-     빠른 접(30분·1시간·2시간·4시간·8시간·12시간) + 단계 선택기(30분~12시간, 30분 단위 24단계). */
-  function negoDurHTML(){
-    var cur = Math.max(NEGO_MIN, Math.min(NEGO_MAX, Number(negoDur) || NEGO_MIN));
-    var h = '<div class="sv-q sv-negodur">';
-    h += '<div class="sv-qlbl">예상 소요 시간 <span class="sv-opt">기본 30분 · 최대 12시간</span></div>';
-    h += '<div class="sv-chips sv-negodur-chips" role="group" aria-label="예상 소요 시간 빠른 선택">';
-    NEGO_CHIPS.forEach(function(v){
-      h += '<button type="button" class="sv-chip sv-nego-chip' + (cur === v ? ' on' : '') + '"' +
-        ' data-negodur="' + v + '" aria-pressed="' + (cur === v ? 'true' : 'false') + '">' + esc(negoDurText(v)) + '</button>';
-    });
-    h += '</div>';
-    h += '<div class="sv-negodur-sel">' +
-      '<select id="negoDurSel" class="sv-negodur-select" aria-label="예상 소요 시간 30분부터 12시간까지 30분 단위로 고르기">';
-    negoDurList().forEach(function(v){
-      h += '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>예상 ' + esc(negoDurText(v)) + '</option>';
-    });
-    h += '</select></div>';
-    h += '<p class="sv-price-hint">하루 근무 12시간(일당) 기준 · 30분 단위로 고를 수 있어요. 반장님은 이 시간을 보고 금액을 정해요.</p>';
-    h += '</div>';
-    return h;
-  }
-
+  /* ---------------- category ----------------
+     2026-12-16 1안 — '희망 가격 직접 적기'(가격 협의) 입력칸과 예상 소요 시간 선택기를
+     화면에서 완전히 걷어냈습니다. 과거 주문에 남은 협의 표시는 그대로 읽습니다. */
   function etcSurveyHTML(){
     var h = '<div class="sv-head">💬 기타·직접 요청</div>';
-    h += '<p class="sv-cooknote">하고 싶은 일을 그대로 적어 주세요. 반장님이 내용과 시간을 보고 금액을 확인한 뒤 진행해요.</p>';
+    h += '<p class="sv-cooknote">하고 싶은 일을 그대로 적어 주세요. 위에서 고른 이용 시간만큼 진행하고, 현장에서 더 걸리면 반장님이 연장을 먼저 여쭤봐요.</p>';
     h += '<div class="sv-q"><div class="sv-qlbl">원하는 작업 내용 <span class="sv-opt">필수</span></div>' +
       '<textarea id="etcTask" class="sv-ta' + (etcTask.trim() ? ' filled' : '') + '" rows="3" maxlength="200" placeholder="예: 현관 수납장 정리하고 폐건전지·형광등 분리수거까지 부탁드려요">' + esc(etcTask) + '</textarea>' +
       '</div>';
-    h += '<div class="sv-q"><div class="sv-qlbl">예상 소요 시간 <span class="sv-opt">직접 입력</span></div>' +
-      '<input id="etcDur" class="sv-line' + (etcDur.trim() ? ' filled' : '') + '" type="text" maxlength="30" placeholder="예: 약 1시간 30분" value="' + esc(etcDur) + '">' +
-      '</div>';
-    h += '<div class="sv-q sv-priceq"><div class="sv-qlbl">희망 금액 <span class="sv-opt">협의</span></div>' +
-      priceBoxHTML('예: 20000') +
-      '<p class="sv-price-hint">적은 금액으로 접수되면 반장님이 내용을 보고 조정을 제안할 수 있어요.</p>' +
-    '</div>';
     return h;
   }
 
@@ -12739,24 +12955,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var sv = SURVEYS[curCat];
     if(!curSub || sv.subs.indexOf(curSub) < 0) curSub = sv.subs[0];
+    /* 2026-12-16 1안 — 이용 시간은 2단계 롤에서, 금액은 3단계 카드에서만 보여 줍니다.
+       여기(5단계)에는 '할 일 내용'만 남깁니다(중복 안내 제거). */
     var html = '<div class="sv-head">' + esc(sv.title) + '</div>';
     if(sv.note) html += '<p class="sv-cooknote">' + sv.note + '</p>';
-    html += '<div class="sv-q sv-dur"><div class="sv-qlbl">이용 시간 선택</div>';
-    html += '<div class="sv-chips">';
-    DURS.forEach(function(d){
-      var inner;
-      if(d.k === 'neg'){
-        inner = '직접 금액<br><span class="sv-price">제안(협의)</span>';
-      } else {
-        inner = esc(d.label) + '<span class="sv-price">' + won(priceOf(curCat, d.k)) + '원</span>';
-      }
-      html += '<button type="button" class="sv-chip' + (curDur === d.k ? ' on' : '') + '" data-dur="' + d.k + '">' +
-        inner + '</button>';
-    });
-    html += '</div></div>';
-    /* ⏱ 직접 금액 제안(협의) — 희망 금액 바로 위에 예상 소요 시간(30분~12시간) */
-    if(curDur === 'neg') html += negoDurHTML();
-    html += '<div class="sv-q sv-priceq">' + priceFoldHTML() + '</div>';
     html += '<div class="sv-q"><div class="sv-qlbl">세부 작업 선택</div><div class="sv-chips">';
     sv.subs.forEach(function(s){
       html += '<button type="button" class="sv-chip' + (curSub === s ? ' on' : '') + '" data-sub="' + esc(s) + '">' + esc(s) + '</button>';
@@ -12798,27 +13000,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   $('#surveySlot').addEventListener('click', function(e){
-    var pf = e.target.closest ? e.target.closest('[data-pricefold]') : null;
-    if(pf){
-      priceOpen = !priceOpen;
-      renderSurvey();
-      if(priceOpen){
-        var ci0 = $('#customPrice');
-        if(ci0 && ci0.focus){ try{ ci0.focus(); }catch(err){} }
-      }
-      return;
-    }
-    /* ⏱ 직접 금액 제안(협의) — 예상 소요 시간 빠른 접(30분·1시간·2·4·8·12시간) */
-    var nd = e.target.closest ? e.target.closest('[data-negodur]') : null;
-    if(nd){
-      var nv = Number(nd.getAttribute('data-negodur'));
-      if(nv >= NEGO_MIN && nv <= NEGO_MAX){
-        negoDur = nv;
-        renderSurvey();
-        updateCta();
-      }
-      return;
-    }
     var b = e.target.closest ? e.target.closest('.sv-chip') : null;
     var mb = e.target.closest ? e.target.closest('[data-microtask]') : null;
     if(mb){
@@ -12831,15 +13012,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     if(!b) return;
     if(b.hasAttribute('data-dur')){
-      curDur = b.getAttribute('data-dur');
+      /* 옛 화면 호환 — 남아 있는 이용 시간 칩을 누르면 2단계 롤 값으로 옮겨 줍니다. */
+      curDur = String(Number(b.getAttribute('data-dur')) || 30);
+      buildRoll(); paintRoll(); syncRollScroll();
       renderSurvey();
       updateCta();
-      if(curDur === 'neg'){
-        priceOpen = true;
-        renderSurvey();
-        var ci = $('#customPrice');
-        if(ci && ci.focus) ci.focus();
-      }
     } else if(b.hasAttribute('data-sub')){
       /* 🛍️ 생활 심부름 안의 '⚡ 10분 미만 초간단' 칩 → 전용 6,000원 모드로 */
       if(b.getAttribute('data-sub') === MICRO_SUB){ selectMicro(MICRO_SUB, b); return; }
@@ -12867,31 +13044,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
-  /* ⏱ 예상 소요 시간 단계 선택기(select) — 30분~12시간, 30분 단위 */
-  $('#surveySlot').addEventListener('change', function(e){
-    var t = e.target;
-    if(!t || t.id !== 'negoDurSel') return;
-    var v = Number(String(t.value || '').replace(/[^0-9]/g, ''));
-    if(!(v >= NEGO_MIN && v <= NEGO_MAX)) return;
-    negoDur = v;
-    renderSurvey();
-    updateCta();
-  });
-
   $('#surveySlot').addEventListener('input', function(e){
     var t = e.target;
     if(!t || !t.id) return;
-    if(t.id === 'customPrice'){ readProposal(t.value); return; }
     if(t.id === 'etcTask'){
       etcTask = t.value;
       if(t.classList) t.classList.toggle('filled', !!etcTask.trim());
       paintSpec();
-      return;
-    }
-    if(t.id === 'etcDur'){
-      etcDur = t.value;
-      if(t.classList) t.classList.toggle('filled', !!etcDur.trim());
-      updateCta();
       return;
     }
     if(t.id === 'subCustom'){
@@ -12899,19 +13058,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(t.classList) t.classList.toggle('filled', !!curSubCustom.trim());
     }
   });
-
-  function hasProposal(){
-    return typeof customPrice === 'number' && customPrice > 0;
-  }
-
-  function readProposal(v){
-    var digits = String(v == null ? '' : v).replace(/[^0-9]/g, '');
-    var n = digits ? parseInt(digits, 10) : 0;
-    customPrice = (n > 0) ? n : null;
-    var inp = $('#customPrice');
-    if(inp && inp.classList) inp.classList.toggle('filled', hasProposal());
-    updateCta();
-  }
 
   function paintPick(off){
     $$('.cat').forEach(function(b){
@@ -12999,7 +13145,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     box.hidden = false;
   }
 
-  /* 일반 이웃 반장 — 지금 신청 그대로 두고 아래 ‘비전문가 확인’ 체크로 안내합니다(동의는 직접). */
+  /* 일반 이웃 반장 — 지금 신청 그대로 두고 6단계 약정 1칸으로 안내합니다(동의는 직접). */
   function wbPickNb(){
     wbNbPicked = true;
     paintMsNudge();
@@ -13008,7 +13154,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var nb = box.querySelector('[data-wbrole="nb"]');
       if(nb) nb.setAttribute('aria-pressed', 'true');
     }
-    var row = $('#nbRow');
+    var row = $('#agreeRow');
     if(row){
       row.classList.remove('nb-flash');
       void row.offsetWidth;
@@ -13016,7 +13162,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       setTimeout(function(){ row.classList.remove('nb-flash'); }, 3400);
       scrollToEl(row);
     }
-    toast('🙋 일반 이웃 반장(비전문가)이 도와드려요 · 아래 확인에 체크해 주세요');
+    toast('🙋 일반 이웃 반장(비전문가)이 도와드려요 · 6단계 약정에서 한 번만 확인해 주세요');
   }
 
   document.addEventListener('click', function(e){
@@ -13036,13 +13182,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     wbNbPicked = false;
     curSub = MICRO_SUB;
     curAns = {};
-    customPrice = null;
     curDur = '10';
+    workLoad = 'light';
     if(!microTaskOf(curMicro)) curMicro = MICRO_TASKS[0].k;
     clearQuickTitle();
     paintPick();
     renderSurvey();
+    paintLoad();
     paintSpec();
+    buildRoll(); paintRoll(); syncRollScroll();
     updateCta();
     openReq(srcEl || $('#microEntry'));
   }
@@ -13056,7 +13204,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSub = sub;
       paintPick();
       renderSurvey();
+      paintLoad();
       paintSpec();
+      buildRoll(); paintRoll(); syncRollScroll();
       updateCta();
       openReq(srcEl);
       return;
@@ -13065,19 +13215,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     curCat = k;
     curSub = (sub && SURVEYS[k].subs.indexOf(sub) >= 0) ? sub : (SURVEYS[k].subs[0] || null);
     curAns = {};
-    customPrice = null;
     if(k !== prevCat){ curSubCustom = ''; clearQuickTitle(); clearPopPressed(); }
     if(curDur === 'micro' || curDur === '10') curDur = '30';
+    if(workLoad === 'light' && k !== 'micro') workLoad = 'normal';
     applySubAns();
     paintPick();
     renderSurvey();
+    paintLoad();
     paintSpec();
+    buildRoll(); paintRoll(); syncRollScroll();
     updateCta();
     openReq(srcEl);
-    /* 기타·직접 요청은 작업 내용과 금액을 적어야 하므로 ② 단계로 안내합니다
-       (검색어를 들고 자동으로 들어온 경우에는 이미 채워져 있어 토스트를 겹치지 않게 생략) */
+    /* 기타·직접 요청은 5단계에서 작업 내용을 적습니다(금액은 이용 시간으로 정해져요).
+       검색어를 들고 자동으로 들어온 경우에는 이미 채워져 있어 토스트를 겹치지 않게 생략합니다. */
     if(k === 'etc' && !etcQuiet){
-      toast('💬 위 ‘무엇을 도와드릴까요?’에 작업 내용과 희망 금액을 적어 주세요');
+      toast('💬 5단계에 하고 싶은 일을 적어 주세요 · 금액은 고른 이용 시간으로 정해져요');
     }
   }
 
@@ -13109,67 +13261,55 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(prefLeader !== 'any') toast('🙋 ' + prefLabel(prefLeader) + ' · 배정 때 우선 반영할게요');
   });
 
+  /* ---------------- 3단계 · 확정 금액 1줄 카드 ----------------
+     2026-12-16 1안 — 2단계(이용 시간)·5단계(업무강도)에 따라 확정 금액만 크게 보여 줍니다.
+     '가격 협의·희망가'는 화면 어디에도 없고, 금액은 서버 단가표(30분 9,900 · 1시간 18,900 ·
+     2시간 이상 30분 합산)와 같은 값으로 계산합니다. */
   function updateCta(){
     paintBase();
     var el = $('#estPrice');
     var dl = $('#ctaDur');
-    var bg = $('#ctaNego');
+    var sub = $('#pcSub');
     var cp = $('#ctaCoupon');
+    var card = $('#priceCard');
+    var callAmt = $('#callAmt');
     if(cp){ cp.hidden = true; cp.className = 'cta-coupon'; }
+    if(!el) return;
+    el.classList.remove('nego');
+    if(card) card.classList.remove('nego');
     if(!curCat){
-      el.textContent = '분야를 선택하세요';
-      el.classList.remove('on');
-      el.classList.remove('nego');
-      if(dl) dl.textContent = '';
-      if(bg) bg.hidden = true;
+      el.textContent = '—';
+      el.classList.add('todo');
+      if(dl) dl.textContent = '분야를 골라 주세요';
+      if(sub) sub.textContent = '30분 9,900원 · 1시간 18,900원 · 2시간 37,800원';
+      if(callAmt) callAmt.textContent = '—';
       return;
     }
-    var isEtc = (curCat === 'etc');
+    el.classList.remove('todo');
+    var base, label;
     if(curCat === 'micro'){
       var mt2 = microTaskOf(curMicro) || MICRO_TASKS[0];
-      el.textContent = won(MICRO_PRICE) + '원';
-      el.classList.add('on');
-      el.classList.remove('nego');
-      if(bg) bg.hidden = true;
-      if(dl) dl.textContent = '⚡ 10분 미만 초간단 · ' + mt2.text;
-      return;
-    }
-    var base, label;
-    if(isEtc){
-      if(!hasProposal()){
-        el.textContent = '희망 금액을 적어 주세요';
-        el.classList.remove('on');
-        el.classList.remove('nego');
-        if(bg) bg.hidden = true;
-        if(dl) dl.textContent = etcDur.trim() ? '예상 ' + etcDur.trim() : '직접 요청';
-        return;
-      }
-      base = customPrice;
-      label = '직접 요청 · 협의' + (etcDur.trim() ? ' · 예상 ' + etcDur.trim() : '');
-    } else if(hasProposal()){
-      base = customPrice;
-      label = (curDur === 'neg' ? '예상 ' + negoDurText(negoDur) + ' · 직접 제안' : durLabel(curDur) + ' 기준') + ' · 협의';
-    } else if(curDur === 'neg'){
-      el.textContent = '희망가를 적어 주세요';
-      el.classList.remove('on');
-      el.classList.remove('nego');
-      if(bg) bg.hidden = true;
-      if(dl) dl.textContent = '예상 ' + negoDurText(negoDur) + ' · 직접 제안(협의)';
-      return;
+      base = MICRO_PRICE;
+      label = '⚡ 10분 미만 초간단 · ' + mt2.text;
     } else {
       base = priceOf(curCat, curDur);
-      label = durLabel(curDur) + ' 기준';
+      label = '이용 ' + durLabel(curDur) + ' × ' + loadText();
     }
     var cou = couponFor(base);
-    el.textContent = won(base - cou) + '원';
-    el.classList.add('on');
-    el.classList.toggle('nego', hasProposal() || isEtc);
-    if(bg) bg.hidden = !(hasProposal() || isEtc);
-    if(dl) dl.textContent = label + (cou ? ' · 추천 쿠폰 −' + won(COUPON_AMT) + '원' : '');
+    var paid = Math.max(0, base - cou);
+    el.textContent = won(paid) + '원';
+    if(dl) dl.textContent = label;
+    if(sub){
+      sub.textContent = (curCat === 'micro'
+        ? '10분 안에 끝나는 4가지 가벼운 일만 6,000원이에요'
+        : (durText(rollSelectedDur()) + ' 기준 · ' + won(priceOf(curCat, rollSelectedDur())) + '원 (30분 9,900원 · 1시간 18,900원)'))
+        + (cou ? ' · 추천 쿠폰 −' + won(COUPON_AMT) + '원' : '');
+    }
+    if(callAmt) callAmt.textContent = won(paid) + '원';
     if(cp && referOf()){
       cp.hidden = false;
       if(cou){
-        cp.textContent = '🎟 ' + won(base) + '원 → ' + won(base - cou) + '원 (추천인 ' + referOf() + ')';
+        cp.textContent = '🎟 ' + won(base) + '원 → ' + won(paid) + '원 (추천인 ' + referOf() + ')';
       } else if(couponUsed()){
         cp.className = 'cta-coupon warn';
         cp.textContent = '🎟 추천 쿠폰은 이미 사용했어요 (첫 주문 1회)';
@@ -13257,211 +13397,280 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     $('#calGrid').innerHTML = html;
   }
 
-  function buildDrum(){
-    var ht = $('#hourTrack'), mt = $('#minuteTrack');
-    if(!ht || !mt) return;
-    var html = '';
-    HOUR_LIST.forEach(function(h){
-      var past = slotPast(h, 0) && slotPast(h, 30);
-      html += '<div class="drum-item' + (past ? ' past' : '') + '" role="option" data-h="' + h + '" aria-selected="false"><span class="di-t">' + pad2(h) + '시</span></div>';
-    });
-    ht.innerHTML = html;
-    html = '';
-    MIN_LIST.forEach(function(m){
-      html += '<div class="drum-item" role="option" data-m="' + m + '" aria-selected="false"><span class="di-t">' + pad2(m) + '분</span></div>';
-    });
-    mt.innerHTML = html;
+  /* ==================================================================
+     2단계 · 3열 롤 (날짜 / 시작 시각 / 이용 시간) — 2026-12-16 1안
+     · 위아래로 굴리거나 눌러서 고릅니다(휠 형태, 40px 한 칸 스냅).
+     · 날짜는 30일까지 롤에, 그 뒤 먼 날짜는 아래 '달력'에서 고릅니다.
+     · 이용 시간은 30분~12시간(30분 단위) — 고르는 즉시 3단계 금액이 바뀝니다.
+     ================================================================== */
+  var ROLL_DURS = [30, 60, 90, 120, 180, 240, 360, 480, 720];
+  var ROLL_DAYS = 30;
+  var rollLockUntil = 0, rollTimer = null;
+
+  function rollDurList(){
+    if(curCat === 'micro') return [10];
+    return ROLL_DURS.slice();
+  }
+  function rollSelectedDur(){
+    var list = rollDurList();
+    var m = Number(curDur) || 30;
+    if(list.indexOf(m) < 0) m = list[0];
+    return m;
+  }
+  function rollDateList(){
+    var out = [], i;
+    for(i = 0; i < ROLL_DAYS; i++){
+      out.push(new Date(todayD.getFullYear(), todayD.getMonth(), todayD.getDate() + i));
+    }
+    var hit = false;
+    out.forEach(function(d){ if(sameDay(d, selDate)) hit = true; });
+    if(!hit) out.push(selDate);
+    out.sort(function(a, b){ return a - b; });
+    return out;
+  }
+  function rollDateText(d){
+    if(sameDay(d, todayD)) return '오늘';
+    var tm = new Date(todayD.getFullYear(), todayD.getMonth(), todayD.getDate() + 1);
+    if(sameDay(d, tm)) return '내일';
+    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + DOW[d.getDay()] + ')';
+  }
+  function rollStartList(){
+    var out = [];
+    for(var h = 0; h < 24; h++){ out.push(slotStr(h, 0)); out.push(slotStr(h, 30)); }
+    return out;
+  }
+  function rollIndex(sel, val){
+    var v = $(sel);
+    if(!v) return -1;
+    var items = v.querySelectorAll('.roll-it');
+    for(var i = 0; i < items.length; i++){
+      var key = items[i].getAttribute('data-rdate') || items[i].getAttribute('data-rstart') || items[i].getAttribute('data-rdur');
+      if(String(key) === String(val)) return i;
+    }
+    return -1;
+  }
+  function scrollCol(sel, idx){
+    var v = $(sel);
+    if(!v || idx < 0) return;
+    var top = idx * ITEM_H;
+    try{ v.scrollTo({ top: top, behavior: 'auto' }); }catch(e){ v.scrollTop = top; }
   }
 
-  function paintDrum(){
+  /* 롤 다시 그리기 — 날짜가 바뀌면 '지난 시간' 표시도 새 날짜 기준으로 다시 칠합니다. */
+  function buildRoll(){
+    var dt = $('#rollDateTrack'), st = $('#rollStartTrack'), du = $('#rollDurTrack');
+    if(!dt || !st || !du) return;
+    var todayFull = (firstSlotMin(todayD) === null);
+    dt.innerHTML = rollDateList().map(function(d){
+      var full = sameDay(d, todayD) && todayFull;
+      return '<div class="drum-item roll-it' + (full ? ' past' : '') + '" role="option"' +
+        ' data-rdate="' + ymd(d) + '" aria-selected="false"><span class="di-t">' + rollDateText(d) + '</span></div>';
+    }).join('');
+    st.innerHTML = rollStartList().map(function(t){
+      var p = parseSlot(t);
+      var past = slotPast(p.h, p.m);
+      return '<div class="drum-item roll-it' + (past ? ' past' : '') + '" role="option"' +
+        ' data-rstart="' + t + '" aria-selected="false"><span class="di-t">' + t + '</span></div>';
+    }).join('');
+    du.innerHTML = rollDurList().map(function(m){
+      return '<div class="drum-item roll-it" role="option" data-rdur="' + m + '" aria-selected="false">' +
+        '<span class="di-t">' + durText(m) + '</span></div>';
+    }).join('');
+    /* 내용을 다시 채우면 스크롤 위치가 0으로 돌아가며 scroll 이벤트가 한 번 생깁니다.
+       그것을 '손님이 날짜를 오늘로 굴린 것'으로 읽지 않도록 잠깐 잠급니다. */
+    rollLockUntil = Math.max(rollLockUntil, Date.now() + 420);
+  }
+
+  function paintRoll(){
+    $$('#rollDateTrack .roll-it').forEach(function(el){
+      var on = el.getAttribute('data-rdate') === ymd(selDate);
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
     var s = selTime ? parseSlot(selTime) : null;
-    $$('#hourTrack .drum-item').forEach(function(el){
-      var h = Number(el.getAttribute('data-h'));
-      var past = slotPast(h, 0) && slotPast(h, 30);
-      var on = !!s && s.h === h;
-      el.classList.toggle('past', past);
+    $$('#rollStartTrack .roll-it').forEach(function(el){
+      var on = !!s && el.getAttribute('data-rstart') === slotStr(s.h, s.m);
       el.classList.toggle('on', on);
       el.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    $$('#minuteTrack .drum-item').forEach(function(el){
-      var m = Number(el.getAttribute('data-m'));
-      var past = s ? slotPast(s.h, m) : false;
-      var on = !!s && s.m === m;
-      el.classList.toggle('past', past);
+    var selM = rollSelectedDur();
+    $$('#rollDurTrack .roll-it').forEach(function(el){
+      var on = Number(el.getAttribute('data-rdur')) === selM;
       el.classList.toggle('on', on);
       el.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    var chip = $('#twSel');
-    if(chip){
-      chip.textContent = selTime || '--:--';
-      chip.classList.toggle('off', !selTime);
-    }
-    var note = $('#timeNote');
-    if(!note) return;
+    updatePickSum();
+  }
+
+  function syncRollScroll(){
+    rollLockUntil = Date.now() + 260;
+    scrollCol('#rollDate', rollIndex('#rollDate', ymd(selDate)));
+    scrollCol('#rollStart', rollIndex('#rollStart', selTime || ''));
+    scrollCol('#rollDur', rollIndex('#rollDur', rollSelectedDur()));
+  }
+
+  /* 날짜를 골랐을 때 — 오늘을 고르면 지난 시각은 다음 30분으로 당기고,
+     오늘 남은 시간이 없으면 시간을 비워 '시간을 골라 주세요'로 안내합니다. */
+  function rollPickDate(dstr, opts){
+    var p = String(dstr || '').split('-');
+    if(p.length < 3) return;
+    selDate = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    viewY = selDate.getFullYear(); viewM = selDate.getMonth();
+    buildRoll();
     var f = firstSlotMin(selDate);
     if(sameDay(selDate, todayD) && f === null){
-      note.textContent = '오늘은 남은 30분 단위 시간이 없어요. 내일 이후 날짜를 골라 주세요.';
-    } else if(sameDay(selDate, todayD)){
-      note.textContent = '오늘은 ' + slotStr(Math.floor(f / 60), f % 60) + '부터 고를 수 있어요. 지난 시간은 자동으로 건너뛰어요.';
-    } else {
-      note.textContent = '30분 단위로 맞출 수 있어요. 위아래로 돌리거나 ▲▼를 눌러 주세요.';
-    }
-  }
-
-  function syncDrumScroll(){
-    var hv = $('#hourView'), mv = $('#minuteView');
-    if(!hv || !mv || !selTime) return;
-    var s = parseSlot(selTime);
-    drumLockUntil = Date.now() + 140;
-    var hTop = s.h * ITEM_H;
-    var mTop = (s.m === 30 ? 1 : 0) * ITEM_H;
-    try{
-      hv.scrollTo({ top: hTop, behavior: 'auto' });
-      mv.scrollTo({ top: mTop, behavior: 'auto' });
-    }catch(e){
-      hv.scrollTop = hTop;
-      mv.scrollTop = mTop;
-    }
-  }
-
-  /* 선택한 시간을 확정한다. 지난 슬롯이면 다음 가능한 30분 슬롯으로 보정. 보정 여부를 돌려준다 */
-  function applyPick(h, m, opts){
-    opts = opts || {};
-    var before = selTime;
-    var f = firstSlotMin(selDate);
-    if(f === null && sameDay(selDate, todayD)){
       selTime = null;
-      paintDrum();
-      updatePickSum();
-      if(!opts.silent) toast('오늘은 남은 시간이 없어요 · 다른 날짜를 골라 주세요');
-      return false;
+      /* 🌙 오늘 남은 30분 시간이 없으면 날짜만 바뀌고 시작 시각은 비웁니다.
+         왜 비었는지 그 자리에서 알려 주지 않으면 손님은 접수가 안 되는 이유를 모릅니다. */
+      if(!(opts && opts.silent)) toast('오늘은 남은 시간이 없어요 · 내일 이후를 골라 주세요');
+    } else {
+      var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
+      if(sameDay(selDate, todayD) && (s.h * 60 + s.m) < f){ s = { h: Math.floor(f / 60), m: f % 60 }; }
+      selTime = slotStr(s.h, s.m);
     }
-    var corrected = false;
-    if(sameDay(selDate, todayD) && (h * 60 + m) < f){
-      h = Math.floor(f / 60);
-      m = f % 60;
-      corrected = true;
-    }
-    selTime = slotStr(h, m);
-    paintDrum();
-    if(opts.scroll !== false) syncDrumScroll();
-    updatePickSum();
-    if(corrected && before !== selTime) toast('지난 시간은 ' + selTime + '으로 맞췄어요');
-    return corrected;
+    paintRoll(); syncRollScroll(); updateCta(); renderCal();
   }
 
-  function snapDrum(kind){
-    var view = kind === 'h' ? $('#hourView') : $('#minuteView');
-    if(!view) return;
-    var max = kind === 'h' ? HOUR_LIST.length - 1 : MIN_LIST.length - 1;
-    var idx = Math.round(view.scrollTop / ITEM_H);
-    idx = Math.max(0, Math.min(max, idx));
-    var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
-    var fixed = (kind === 'h')
-      ? applyPick(idx, s.m, { smooth: false, scroll: false, silent: false })
-      : applyPick(s.h, idx * 30, { smooth: false, scroll: false, silent: false });
-    if(fixed) syncDrumScroll();
+  function rollPickStart(t){
+    var p = parseSlot(t);
+    if(sameDay(selDate, todayD) && slotPast(p.h, p.m)){
+      var f = firstSlotMin(selDate);
+      if(f === null){ toast('오늘은 남은 시간이 없어요 · 내일 이후를 골라 주세요'); return; }
+      p = { h: Math.floor(f / 60), m: f % 60 };
+      toast('지난 시간은 ' + slotStr(p.h, p.m) + '으로 맞췄어요');
+    }
+    selTime = slotStr(p.h, p.m);
+    paintRoll(); updateCta();
   }
 
-  function stepDrum(kind, dir){
-    if(!selTime){
-      applyPick(10, 0, { smooth: true });
+  function rollPickDur(m){
+    var list = rollDurList();
+    var v = Number(m) || 30;
+    if(list.indexOf(v) < 0) return;
+    curDur = String(v);
+    paintRoll(); updateCta();
+  }
+
+  function rollStep(sel, dir){
+    var idx;
+    if(sel === '#rollDate'){
+      var dates = rollDateList();
+      idx = rollIndex('#rollDate', ymd(selDate)) + dir;
+      idx = Math.max(0, Math.min(dates.length - 1, idx));
+      rollPickDate(ymd(dates[idx]));
       return;
     }
-    var s = parseSlot(selTime);
-    if(kind === 'h'){
-      applyPick(Math.max(0, Math.min(23, s.h + dir)), s.m, { smooth: true });
-    } else {
-      applyPick(s.h, s.m === 0 ? 30 : 0, { smooth: true });
+    if(sel === '#rollStart'){
+      var slots = rollStartList();
+      idx = rollIndex('#rollStart', selTime || '') + dir;
+      idx = Math.max(0, Math.min(slots.length - 1, idx));
+      rollPickStart(slots[idx]);
+      syncRollScroll();
+      rollLockUntil = Date.now() + 220;
+      return;
     }
+    var durs = rollDurList();
+    idx = durs.indexOf(rollSelectedDur()) + dir;
+    idx = Math.max(0, Math.min(durs.length - 1, idx));
+    rollPickDur(durs[idx]);
+    rollLockUntil = Date.now() + 220;
   }
 
+  (function bindRoll(){
+    /* 화면이 스스로 스크롤을 맞출 때(내용 다시 채우기·선택 위치로 이동) 생기는 scroll 이벤트와
+       손님이 실제로 굴린 것을 구분합니다 — 손님이 만진 뒤의 스크롤만 선택으로 인정합니다. */
+    var touched = {};
+    function markTouched(sel){
+      touched[sel] = true;
+      ['#rollDate', '#rollStart', '#rollDur'].forEach(function(k){ if(k !== sel) touched[k] = false; });
+    }
+    function hook(sel, handler){
+      var v = $(sel);
+      if(!v) return;
+      v.addEventListener('pointerdown', function(){ markTouched(sel); }, { passive: true });
+      v.addEventListener('touchstart', function(){ markTouched(sel); }, { passive: true });
+      v.addEventListener('wheel', function(){ markTouched(sel); }, { passive: true });
+      v.addEventListener('scroll', function(){
+        if(!touched[sel]) return;
+        if(Date.now() < rollLockUntil) return;
+        clearTimeout(rollTimer);
+        rollTimer = setTimeout(function(){
+          var idx = Math.round(v.scrollTop / ITEM_H);
+          handler(idx, v);
+        }, 130);
+      }, { passive: true });
+      v.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowUp'){ e.preventDefault(); markTouched(sel); rollStep(sel, -1); }
+        else if(e.key === 'ArrowDown'){ e.preventDefault(); markTouched(sel); rollStep(sel, 1); }
+      });
+    }
+    hook('#rollDate', function(idx){
+      var dates = rollDateList();
+      var d = dates[Math.max(0, Math.min(dates.length - 1, idx))];
+      if(!d || sameDay(d, selDate)) return;
+      rollLockUntil = Date.now() + 240;
+      rollPickDate(ymd(d));
+    });
+    hook('#rollStart', function(idx){
+      var slots = rollStartList();
+      var t = slots[Math.max(0, Math.min(slots.length - 1, idx))];
+      if(!t || t === selTime) return;
+      rollLockUntil = Date.now() + 240;
+      rollPickStart(t);
+      scrollCol('#rollStart', rollIndex('#rollStart', selTime));
+    });
+    hook('#rollDur', function(idx){
+      var durs = rollDurList();
+      var m = durs[Math.max(0, Math.min(durs.length - 1, idx))];
+      if(!m || m === rollSelectedDur()) return;
+      rollLockUntil = Date.now() + 240;
+      rollPickDur(m);
+      scrollCol('#rollDur', rollIndex('#rollDur', rollSelectedDur()));
+    });
+  })();
+
+  /* 롤을 눌러도 바로 고를 수 있게(굴리지 않고 한 번에) */
+  $('#winRoll').addEventListener('click', function(e){
+    var it = e.target.closest ? e.target.closest('.roll-it') : null;
+    if(!it) return;
+    if(it.hasAttribute('data-rdate')){
+      var ds = it.getAttribute('data-rdate');
+      if(ds === ymd(selDate)) return;
+      rollPickDate(ds);
+      return;
+    }
+    if(it.hasAttribute('data-rstart')){
+      rollPickStart(it.getAttribute('data-rstart'));
+      syncRollScroll();
+      return;
+    }
+    if(it.hasAttribute('data-rdur')){
+      rollPickDur(it.getAttribute('data-rdur'));
+      syncRollScroll();
+    }
+  });
+
   function updatePickSum(){
-    $('#pickSumTxt').textContent = kdate(selDate) + (selTime ? ' ' + selTime : ' · 시간 선택');
-    $('#pickSum').classList.toggle('todo', !selTime);
-    var monthDay = (selDate.getMonth() + 1) + '월 ' + selDate.getDate() + '일(' + DOW[selDate.getDay()] + ')';
-    $('#ctaWhen').innerHTML = '📅 <b>' + monthDay + '</b><br>' + (selTime ? selTime + ' 방문' : '시간을 골라 주세요');
+    var el = $('#winSum');
+    if(el){
+      el.innerHTML = '📅 <b>' + kdate(selDate) + '</b> · ' +
+        (selTime ? selTime + ' 시작' : '시작 시각을 골라 주세요') + ' · ' + durText(rollSelectedDur()) +
+        (curCat === 'micro' ? ' (⚡ 초간단)' : '');
+    }
   }
 
   function setPickerOpen(open){
-    var pk = $('#dtPicker'), tr = $('#dtTrigger'), act = $('#dtTrigAct');
-    pk.hidden = !open;
-    tr.classList.toggle('open', open);
-    tr.setAttribute('aria-expanded', open ? 'true' : 'false');
-    act.textContent = open ? '접기 ▴' : '날짜·시간 선택 ▾';
-    if(open){
-      /* 열 때마다 지난 시간 기준을 새로 계산하고 드럼을 지금 위치에 맞춘다.
-         달력도 다시 그려서, 화면을 열어 둔 사이 밤 23:30을 넘겨 '오늘 마감'이 된 경우
-         오늘 칸이 곷바로 '마감'으로 보이게 합니다. */
-      renderCal();
-      buildDrum();
-      var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
-      applyPick(s.h, s.m, { smooth: false, silent: true });
-    }
+    var d = $('#calFold');
+    if(d) d.open = !!open;
   }
-  $('#dtTrigger').addEventListener('click', function(){ setPickerOpen($('#dtPicker').hidden); });
-  $('#dtDone').addEventListener('click', function(){
-    /* 🌙 시간이 비어 있으면 창을 닫지 않습니다.
-       빈 시간으로 '선택 완료'가 닫히면 신청 버튼이 '시간을 골라 주세요'인 채로 남아
-       손님은 왜 접수가 안 되는지 알 수 없습니다. 그 자리에서 이유와 다음 할 일을 알려 줍니다. */
-    if(!selTime){
-      var fT = firstSlotMin(selDate);
-      if(sameDay(selDate, todayD) && fT === null){
-        toast('오늘은 남은 시간이 없어요. 내일 이후를 골라 주세요');
-      } else {
-        toast('방문할 시간을 먼저 골라 주세요');
-      }
-      return;
-    }
-    setPickerOpen(false);
-  });
 
-  function renderPicker(){ renderCal(); buildDrum(); syncDrumScroll(); paintDrum(); updatePickSum(); }
+  function renderPicker(){ renderCal(); buildRoll(); paintRoll(); syncRollScroll(); }
 
   $('#calGrid').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.day') : null;
     if(!b || b.disabled) return;
-    var p = b.getAttribute('data-day').split('-');
-    selDate = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-    buildDrum();
-    var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
-    if(!selTime){ s = { h: 10, m: 0 }; }
-    applyPick(s.h, s.m, { smooth: false });
+    rollPickDate(b.getAttribute('data-day'));
   });
-
-  $('#timeWrap').addEventListener('click', function(e){
-    var nav = e.target.closest ? e.target.closest('.drum-nav') : null;
-    if(nav){
-      stepDrum(nav.getAttribute('data-nav'), Number(nav.getAttribute('data-dir')) || 1);
-      return;
-    }
-    var it = e.target.closest ? e.target.closest('.drum-item') : null;
-    if(!it) return;
-    var s = selTime ? parseSlot(selTime) : { h: 10, m: 0 };
-    if(it.hasAttribute('data-h')) applyPick(Number(it.getAttribute('data-h')), s.m, { smooth: true });
-    else applyPick(s.h, Number(it.getAttribute('data-m')), { smooth: true });
-  });
-
-  (function bindDrum(){
-    var hv = document.getElementById('hourView'), mv = document.getElementById('minuteView');
-    function onScroll(kind){
-      return function(){
-        if(Date.now() < drumLockUntil) return;
-        clearTimeout(drumTimer);
-        drumTimer = setTimeout(function(){ snapDrum(kind); }, 120);
-      };
-    }
-    if(hv) hv.addEventListener('scroll', onScroll('h'), { passive: true });
-    if(mv) mv.addEventListener('scroll', onScroll('m'), { passive: true });
-    if(hv) hv.addEventListener('keydown', function(e){
-      if(e.key === 'ArrowUp'){ e.preventDefault(); stepDrum('h', -1); }
-      else if(e.key === 'ArrowDown'){ e.preventDefault(); stepDrum('h', 1); }
-    });
-    if(mv) mv.addEventListener('keydown', function(e){
-      if(e.key === 'ArrowUp'){ e.preventDefault(); stepDrum('m', -1); }
-      else if(e.key === 'ArrowDown'){ e.preventDefault(); stepDrum('m', 1); }
-    });
-  })();
 
   $('#calPrev').addEventListener('click', function(){
     if(viewM === 0){ viewY -= 1; viewM = 11; } else { viewM -= 1; }
@@ -13472,6 +13681,64 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(viewY === MONTH_END.getFullYear() && viewM >= MONTH_END.getMonth()) return;
     if(viewM === 11){ viewY += 1; viewM = 0; } else { viewM += 1; }
     renderCal();
+  });
+
+  /* ==================================================================
+     5단계 · 업무강도 3단계 (가벼움 / 보통 / 묵직함) — 2026-12-16 1안
+     · 강도를 고르면 '기준(최소 이용 시간)'이 정해지고, 그 기준보다 짧게 골라 두었으면
+       이용 시간을 그 기준으로 올려 3단계 확정 금액이 즉시 바뀝니다.
+     · 최소 시간: 가벼움 30분 · 보통 1시간 · 묵직함 2시간 — 기존 단가표(30분 9,900 ·
+       1시간 18,900 · 2시간 37,800) 안에서만 계산합니다(새 단가를 만들지 않았습니다).
+     · 고른 강도는 반장님 카드의 '부피' 배지(work_bulk)로 그대로 전달됩니다.
+     ================================================================== */
+  var LOAD_MIN = { light: 30, normal: 60, heavy: 120 };
+  var LOAD_TEXT = { light: '가벼움', normal: '보통', heavy: '묵직함' };
+  var LOAD_SPEC = {
+    light:  '가벼움(혼자 가능)',
+    normal: '중간(10~20kg·상자 2~3개)',
+    heavy:  '크고 무거움(2인·도구 필요)'
+  };
+  var workLoad = 'normal';
+
+  function loadText(){ return LOAD_TEXT[workLoad] || '보통'; }
+
+  function paintLoad(){
+    $$('#loadChips .load-c').forEach(function(b){
+      var on = b.getAttribute('data-load') === workLoad;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    /* 강도 = 무게·부피(spec volume) — 예전 '무게·부피' 3칩을 대신합니다. */
+    if(LOAD_SPEC[workLoad]) specVol = LOAD_SPEC[workLoad];
+    var note = $('#loadNote');
+    if(note){
+      note.innerHTML = curCat === 'micro'
+        ? '⚡ 10분 미만 초간단은 늘 <b>가벼움</b>이에요 · 6,000원 정액'
+        : '<b>' + LOAD_TEXT[workLoad] + '</b>은 최소 <b>' + durText(LOAD_MIN[workLoad]) + '부터</b> · 강도를 바꾸면 2단계 이용 시간과 3단계 금액이 바로 따라 바뀌어요';
+    }
+  }
+
+  function setLoad(k, opts){
+    if(!LOAD_TEXT[k]) return;
+    workLoad = k;
+    var min = LOAD_MIN[k];
+    if(curCat !== 'micro' && rollSelectedDur() < min){
+      curDur = String(min);
+      buildRoll(); paintRoll(); syncRollScroll();
+      if(!(opts && opts.silent)){
+        toast('🏋️ ' + LOAD_TEXT[k] + '은 최소 ' + durText(min) + '부터예요 · 이용 시간을 ' + durText(min) + '으로 맞췄어요');
+      }
+    }
+    paintLoad();
+    paintSpec();
+    updateCta();
+  }
+
+  $('#loadChips').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-load]') : null;
+    if(!b) return;
+    if(curCat === 'micro'){ toast('⚡ 초간단은 늘 가벼움이에요 · 6,000원 정액'); return; }
+    setLoad(b.getAttribute('data-load'));
   });
 
   /* ---------------- payment ----------------
@@ -15921,17 +16188,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var isEtc = (curCat === 'etc');
     var area = areaText();
-    var nego = hasProposal();
     if(isEtc && !etcTask.trim()){
       toast('원하는 작업 내용을 적어 주세요');
       var et = $('#etcTask');
       if(et && et.focus) et.focus();
-      return;
-    }
-    if(isEtc && !nego){
-      toast('희망 금액을 적어 주세요');
-      var ep = $('#customPrice');
-      if(ep && ep.focus) ep.focus();
       return;
     }
     if(!isEtc && curSub === OTHER_SUB && !curSubCustom.trim()){
@@ -15948,15 +16208,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(tg){ try{ tg.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
       return;
     }
-    if(!isEtc && curDur === 'neg' && !nego){
-      toast('희망 가격을 먼저 적어 주세요');
-      var cpEl = $('#customPrice');
-      if(cpEl && cpEl.focus) cpEl.focus();
-      return;
-    }
     if(!selTime){
-      toast('방문할 시간을 먼저 골라 주세요');
-      try{ $('#timeWrap').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      toast('2단계에서 시작 시각을 골라 주세요');
+      try{ $('#winRoll').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
     if(!selZone && addrText){
@@ -15982,19 +16236,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       try{ $('#recWeek').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
-    if(!$('#nbOk').checked){
-      toast('이웃(비전문가) 반장 확인에 체크해야 접수할 수 있어요');
-      try{ $('#nbRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
-      return;
-    }
-    if(!$('#agree').checked){
-      toast('안전 안내에 동의해야 접수할 수 있어요');
+    /* 6단계 · 약정 통합 1칸 — 이웃(비전문가) 반장 범위 · 시범기간 배상보험 미적용 ·
+       개인정보 국외이전 · 취소·환불 기준을 한 번에 확인받습니다.
+       서버로는 예전과 똑같이 neighbor_ok / insurance_ok 플래그가 함께 나갑니다. */
+    var agAll = $('#agreeAll');
+    if(!agAll || !agAll.checked){
+      toast('6단계 약정 안내를 확인하고 동의해 주세요');
       try{ $('#agreeRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
-      return;
-    }
-    if(!$('#insOk').checked){
-      toast('시범 기간 배상보험 미적용 안내를 확인해야 접수할 수 있어요');
-      try{ $('#insRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      if(agAll && agAll.focus) agAll.focus();
       return;
     }
     /* 📞 연락처는 필수입니다 — 반장님이 전화할 수 없는 주문은 받지 않아요(P-08). */
@@ -16036,7 +16285,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var id = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     var isMicro = (curCat === 'micro');
     var mtask = isMicro ? (microTaskOf(curMicro) || MICRO_TASKS[0]) : null;
-    var basePrice = isMicro ? MICRO_PRICE : ((isEtc || nego) ? customPrice : priceOf(curCat, curDur));
+    /* 2026-12-16 1안 — 금액은 이용 시간·업무강도로만 정해집니다(가격 협의 없음). */
+    var basePrice = isMicro ? MICRO_PRICE : priceOf(curCat, curDur);
     var cou = couponFor(basePrice);
     var qtitle = String(quickTitle || '').trim();
     var order = {
@@ -16072,15 +16322,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       neighborOk: true,
       /* 🛡️ 시범 기간 배상보험 미적용 안내 확인(필수) — 접수 전 체크 */
       insOk: true,
-      negotiated: isMicro ? false : !!(nego || isEtc),
-      dur: isMicro ? '10분 미만 · 초간단'
-        : (isEtc
-          ? ((etcDur.trim() ? '예상 ' + etcDur.trim() : '소요 시간 미정') + ' · 협의')
-          : (curDur === 'neg'
-            /* ⏱ 직접 금액 제안 — 예상 소요 시간(30분~12시간)을 그대로 저장해
-               중복 차단이 끝나는 시각을 계산합니다. */
-            ? ('예상 ' + negoDurText(negoDur) + ' · 직접 금액')
-            : (durLabel(curDur) + (nego ? ' · 협의' : '')))),
+      /* 협의(negotiated)는 새 화면에 없습니다 — 과거 주문만 그대로 읽습니다. */
+      negotiated: false,
+      load: workLoad,
+      loadLabel: loadText(),
+      dur: isMicro ? '10분 미만 · 초간단' : durLabel(curDur),
       slot: kdate(selDate) + ' ' + selTime,
       dateKey: ymd(selDate),
       time: selTime,
@@ -16130,7 +16376,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
 
     /* 폼 초기화 */
-    curCat = null; curSub = null; curAns = {}; curDur = '30'; customPrice = null;
+    curCat = null; curSub = null; curAns = {}; curDur = '30'; workLoad = 'normal';
     curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k;
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
     prefLeader = 'any'; paintPref();
@@ -16146,9 +16392,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     $('#detail').value = '';
     $('#phone').value = '';
     $('#memo').value = '';
-    $('#agree').checked = false;
-    $('#insOk').checked = false;
-    $('#nbOk').checked = false;
+    if($('#agreeAll')) $('#agreeAll').checked = false;
     clearEq();
     clearPreviews();
     photos = [];
@@ -16483,8 +16727,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(btn) btn.textContent = who ? '추천인 변경' : '추천인 입력';
   }
 
-  var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'cancelSheet',
+  var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
     'safeSheet', 'csSheet', 'aiSaySheet', 'receiptSheet', 'paySheet'];
+
   function openSheet(id){
     SHEETS.forEach(function(k){
       var el = document.getElementById(k);
@@ -21852,6 +22097,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   bootStep('policy', function(){ applyPolicyUI(); loadPolicy(true); });
   bootStep('feed', function(){ renderFeed(); });
   bootStep('profile', function(){ fillProfile(); renderPicker(); paintRefer(); paintPref(); paintRec(); paintQuickTitle(); });
+  bootStep('load', function(){ paintLoad(); loadPush(true); });
   bootStep('leader', function(){ renderLeaderGate(); });
   bootStep('admin', function(){ renderAdmin(); renderMasters(); renderMasterAdmin(); });
   bootStep('mine', function(){ renderMyMissions(); });
@@ -22545,7 +22791,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 개인정보·국외 이전 동의는 화면의 동의 체크(#agree)를 했을 때만 함께 보냅니다.
        (폼의 6번 문항은 필수라, 동의 없이 보내면 응답 시트에 동의 없이 기록됩니다.) */
   function consentChecked(){
-    var el = document.getElementById('agree');
+    /* 2026-12-16 1안 — 약정은 6단계 통합 1칸(#agreeAll)입니다.
+       옛 화면(#agree)이 남아 있는 빌드에서도 그대로 읽습니다. */
+    var el = document.getElementById('agreeAll') || document.getElementById('agree');
     return !!(el && el.checked);
   }
 
