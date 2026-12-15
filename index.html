@@ -11395,7 +11395,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var DUR_MIN = 30, DUR_MAX = 720, DUR_STEP = 30;
   var P30 = 9900, P60 = 18900;    /* 서버 단가표(app.py _table_price)와 같은 값 */
   function durText(m){
-    var v = Math.max(0, Math.round((Number(m) || 0) / DUR_STEP) * DUR_STEP);
+    /* 30분 단위가 기본이지만 ⚡ 10분 미만 초간단(10분)도 그대로 읽어야 합니다. */
+    var v = Math.max(0, Math.round(Number(m) || 0));
     var h = Math.floor(v / 60), r = v % 60;
     if(!h) return r + '분';
     return h + '시간' + (r ? ' ' + r + '분' : '');
@@ -11442,8 +11443,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
               prices:{ '30':9900, '60':18900 } },
     farm:   { ico:'🌾', name:'농촌·텃밭 일손', task:'텃밭 잡초 제거·수확·비닐하우스 정리', price:9900,
               prices:{ '30':9900, '60':18900 } },
-    etc:    { ico:'💬', name:'기타·직접 요청', task:'직접 요청한 작업', price:0,
-              prices:{ '30':0, '60':0 } }
+    /* 💬 기타·직접 요청도 이제 이용 시간으로 금액이 정해집니다(가격 협의 없음).
+       prices 를 비워 두면 priceMin(분) 이 서버 단가표와 같은 값으로 계산합니다. */
+    etc:    { ico:'💬', name:'기타·직접 요청', task:'직접 요청한 작업', price:0, prices:{} }
   };
 
   function microTaskOf(k){
@@ -13100,7 +13102,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       proSub = '사업자·자격증 확인 업체';
     } else if(isEtc){
       nbPrice = won(9900) + '원~';
-      nbSub = '희망 금액 직접 적기';
+      nbSub = '이용 시간으로 금액 확정';
       proSub = '사업자·자격증 확인 업체';
     } else if(cat === 'study'){
       /* 📚 자녀학습 — 일반 반장은 숙제·준비물·독서 챙기기까지, 가르치는 정식 수업은 교육청 신고 마스터 반장 */
@@ -21227,7 +21229,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     etcQuiet = true;
     try{ selectCat('etc', null, document.querySelector('.cat[data-cat="etc"]')); }
     finally{ etcQuiet = false; }
-    if(txt && !isWide()) toast('✏️ ‘' + txt + '’를 작업 내용에 채웠어요 · 희망 금액을 적어 주세요');
+    if(txt && !isWide()) toast('✏️ ‘' + txt + '’를 작업 내용에 채웠어요 · 2단계에서 이용 시간을 골라 주세요');
   }
 
   function aiGo(kind, cat){
@@ -21600,10 +21602,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       } else if(kind === 'cat' || kind === 'etc'){
         var c = CATS[cat] || CATS.etc;
         ico = c.ico; name = c.name;
-        desc = (e && (e.desc || e.task)) || (kind === 'etc' ? '적어 주신 내용을 보고 담당자가 요금을 정해요.' : c.task);
+        desc = (e && (e.desc || e.task)) || (kind === 'etc' ? '적어 주신 내용을 고른 이용 시간만큼 도와드려요.' : c.task);
         if(kind === 'etc'){
-          pills = '<span class="ai-say-pill">금액 <b>확인 후 안내</b></span>';
-          note = '✏️ 신청서에 작업 내용을 그대로 채워 둘게요 · 희망 금액을 함께 적어 주세요.';
+          pills = '<span class="ai-say-pill">30분 <b>' + aiMoney(priceOf('etc', '30')) + '</b>부터</span>';
+          note = '✏️ 신청서에 작업 내용을 그대로 채워 둘게요 · 이용 시간을 고르면 금액이 바로 정해져요.';
         } else {
           var p30 = priceOf(cat, '30'), p60 = priceOf(cat, '60');
           pills = (p30 ? '<span class="ai-say-pill">30분 <b>' + aiMoney(p30) + '</b>부터</span>' : '') +
@@ -23387,8 +23389,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
               prices:{ '30':9900, '60':18900 } },
     farm:   { ico:'🌾', name:'농촌·텃밭 일손', task:'텃밭 잡초 제거·수확·비닐하우스 정리', price:9900,
               prices:{ '30':9900, '60':18900 } },
-    etc:    { ico:'💬', name:'기타·직접 요청', task:'직접 요청한 작업', price:0,
-              prices:{ '30':0, '60':0 } }
+    /* 💬 기타·직접 요청도 이제 이용 시간으로 금액이 정해집니다(가격 협의 없음).
+       prices 를 비워 두면 priceMin(분) 이 서버 단가표와 같은 값으로 계산합니다. */
+    etc:    { ico:'💬', name:'기타·직접 요청', task:'직접 요청한 작업', price:0, prices:{} }
   };
   var AI_MAP = [
     /* --- 📋 미션 진행중 · 취소 / 환불 / 시간 연장 / 타이머 --- */
