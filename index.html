@@ -2154,6 +2154,28 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   flex:0 0 70px;font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.01em;
 }
 .ap-row .inp{padding:10px 11px;font-size:15px}
+/* 🪪 활동 닉네임 — 입력칸 + [중복 확인] + 결과 안내 */
+.ap-nick{margin:0 0 9px;min-width:0}
+.ap-nick-head{display:flex;align-items:baseline;gap:6px;margin:0 2px 6px}
+.ap-nick-head label{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.ap-nick-req{font-size:9.5px;font-weight:900;color:var(--seal);letter-spacing:.02em}
+.ap-nick-box{display:flex;gap:7px;align-items:stretch;min-width:0}
+.ap-nick-box .inp{flex:1 1 auto;min-width:0;padding:10px 11px;font-size:15px}
+.ap-nick-btn{
+  flex:0 0 auto;border:1.5px solid var(--green);background:var(--green-soft);color:var(--green);
+  border-radius:11px;padding:0 12px;font-family:inherit;font-size:12px;font-weight:900;
+  white-space:nowrap;cursor:pointer;
+}
+.ap-nick-btn:active{transform:translateY(1px)}
+.ap-nick-btn[disabled]{opacity:.55;cursor:default}
+.ap-nick-state{margin:6px 2px 0;font-size:10px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.ap-nick-state.ok{color:var(--green);font-weight:800}
+.ap-nick-state.err{color:var(--seal);font-weight:800}
+/* 🙌 주특기 필수 — 라벨 + 실시간 카운터 */
+.ap-lbl-must{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ap-cnt{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em}
+.ap-cnt.ok{color:var(--green)}
+.ap-cnt.short{color:var(--seal)}
 .ap-q{margin:11px 0 0}
 .ap-lbl{font-size:11px;font-weight:800;color:var(--ink-2);margin:0 2px 7px}
 .ap-note{margin:10px 0 0;font-size:10px;line-height:1.55;color:var(--muted);word-break:keep-all}
@@ -2915,6 +2937,12 @@ body{ font-size:16px; line-height:1.62; }
 /* 지원서·승인 카드 */
 .ap-row label{ font-size:13px; flex:0 0 76px; }
 .ap-row .inp{ font-size:16px; }
+.ap-nick-head label{ font-size:13px; }
+.ap-nick-req{ font-size:12px; }
+.ap-nick-box .inp{ font-size:16px; }
+.ap-nick-btn{ font-size:13.5px; padding:0 14px; }
+.ap-nick-state{ font-size:12.5px; }
+.ap-cnt{ font-size:13px; }
 .ap-lbl{ font-size:13px; }
 .ap-note{ font-size:13px; }
 .ap-sum span{ font-size:12px; }
@@ -9000,6 +9028,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var before = JSON.stringify(raw);
     raw.status = '승인';
     if(ln.name) raw.name = String(ln.name);
+    /* 🪪 활동 닉네임 — 새 기기에서도 신청 요약에 같은 닉네임이 보입니다. */
+    if(ln.nickname && !raw.nickname) raw.nickname = String(ln.nickname);
     if(ln.cats && !raw.cats) raw.cats = String(ln.cats);
     if(ln.area && !raw.area) raw.area = String(ln.area);
     if(!raw.approvedTs) raw.approvedTs = Date.now();
@@ -9483,6 +9513,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     srvPost('leaders', {
       id: raw.srvId || '',
       name: L.name,
+      nickname: L.nickname,
       phone: L.phone,
       emergency: L.emergency,
       area: L.area,
@@ -9736,7 +9767,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<span class="ibx-badge' + (L.adult ? ' ok' : ' no') + '">' + (L.adult ? '🔞 성인 확인 완료' : '🔞 성인 미확인') + '</span>' +
         '<span class="ibx-time">' + esc(srvStamp(L.created_at)) + '</span>' +
       '</div>' +
-      '<span class="ibx-t">' + esc(L.name || '이름 없음') + (L.biz ? ' · 사업자' : '') + '</span>' +
+      '<span class="ibx-t">' + esc(L.name || '이름 없음') +
+        (L.nickname ? ' · 닉네임 ' + esc(L.nickname) : '') +
+        (L.biz ? ' · 사업자' : '') + '</span>' +
       '<p class="ibx-li">' + who.map(esc).join(' · ') + '</p>' +
       '<p class="ibx-li">' + (L.area ? '📍 ' + esc(L.area) : '📍 활동 동네 미기재') + (L.gear ? ' · 🧰 ' + esc(L.gear) : '') + '</p>' +
       (L.cats ? '<p class="ibx-li">🙌 ' + esc(L.cats) + '</p>' : '') +
@@ -17305,6 +17338,150 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ---------------- leader registration (approval) ---------------- */
   var LEADER_CATS = ['📚 자녀학습·등하원', '🧹 집안일·청소', '🧓 어르신·스마트폰 도움', '🍳 반찬·집밥', '🛍️ 생활 심부름', '🔧 조립·간단 수리', '🏸 취미·운동 동행', '🐶 반려·화분·돌봄', '🌾 농촌·텃밭 일손', '💬 기타·직접 요청'];
+  var LEADER_CATS_MIN = 1;   /* 주특기: 최소 1가지 이상(필수) */
+  var LEADER_CATS_MAX = 3;   /* 주특기: 최대 3가지까지 — 서버 app.py 와 같은 값 */
+
+  /* 🪪 활동 닉네임 — 고객 화면엔 실명 대신 이 이름만 공개합니다.
+     2~8자 한글·영문·숫자 · 숫자만/전화번호 형태 불가 · 대표자·관리자 사칭어와 기본 비속어 불가.
+     규칙은 서버(app.py _nick_error)와 갈라지지 않도록 같이 고칩니다. */
+  var NICK_MIN = 2, NICK_MAX = 8;
+  var NICK_ROLE_WORDS = ['대표', '관리자', '운영자', '운영진', '어드민', 'admin', 'administrator',
+                         '마스터', 'master', '본사', '공식', '고객센터', '우리동네반장', '센터장', '총괄'];
+  var NICK_BAD_WORDS = ['시발', '씨발', 'ㅅㅂ', '병신', 'ㅂㅅ', '좆', '지랄', '새끼', '씹', '미친',
+                        'tlqkf', 'wlfkf', 'qudtls', 'qkek'];
+  var NICK_HINT = '고객 화면엔 실명 대신 닉네임만 공개 · 2~8자 한글·영문·숫자';
+
+  function leaderNickError(v){
+    var n = String(v == null ? '' : v).trim();
+    if(!n) return '활동 닉네임을 적어 주세요';
+    if(n.length < NICK_MIN || n.length > NICK_MAX) return '닉네임은 2~8자로 정해 주세요';
+    if(!/^[가-힣a-zA-Z0-9]+$/.test(n)) return '닉네임은 한글·영문·숫자만 쓸 수 있어요 (특수문자·공백 불가)';
+    if(/^01[016789]/.test(n)) return '전화번호는 닉네임으로 쓸 수 없어요';
+    if(/^[0-9]+$/.test(n)) return '숫자만으로는 닉네임을 정할 수 없어요';
+    var low = n.toLowerCase();
+    for(var i = 0; i < NICK_ROLE_WORDS.length; i++){
+      if(low.indexOf(NICK_ROLE_WORDS[i]) >= 0) return '대표자·관리자를 사칭하는 말은 닉네임으로 쓸 수 없어요';
+    }
+    for(var j = 0; j < NICK_BAD_WORDS.length; j++){
+      if(low.indexOf(NICK_BAD_WORDS[j]) >= 0) return '사용할 수 없는 단어가 들어 있어요 · 다른 닉네임으로 확인해 주세요';
+    }
+    return '';
+  }
+  /* 공개 웹 조각(web/patch/standalone.js)도 같은 규칙을 쓰도록 밖에 내어 둡니다. */
+  try{ window.wbwNickError = leaderNickError; }catch(e){}
+
+  /* 중복 확인을 마친 닉네임 — 입력이 바뀌면 통과 상태를 지우고 다시 확인하게 합니다. */
+  var apNickOK = { value: '', checked: false };
+
+  function apNickState(msg, kind){
+    var el = document.getElementById('apNickState');
+    if(!el) return;
+    el.textContent = msg;
+    el.className = 'ap-nick-state' + (kind ? ' ' + kind : '');
+  }
+  function apNickReset(msg, kind){
+    apNickOK = { value: '', checked: false };
+    apNickState(msg || NICK_HINT, kind || '');
+    var btn = document.getElementById('apNickCheck');
+    if(btn){ btn.disabled = false; btn.textContent = '중복 확인'; }
+  }
+  function apNickNow(){
+    var el = document.getElementById('apNick');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function apCatsCount(){
+    var n = $$('#apCats .chip.on').length;
+    var el = document.getElementById('apCatsCount');
+    if(el){
+      el.textContent = n + ' / ' + LEADER_CATS_MAX + '개';
+      el.className = 'ap-cnt' + (n >= LEADER_CATS_MIN ? ' ok' : ' short');
+    }
+    return n;
+  }
+
+  /* [중복 확인] — 서버(api/leaders/check-nickname)에 물어봅니다.
+     공개 웹(백엔드 없음)은 형식만 확인하고, 중복은 접수 뒤 대표자가 확인합니다. */
+  function checkNickname(){
+    var nick = apNickNow();
+    var el = document.getElementById('apNick');
+    var btn = document.getElementById('apNickCheck');
+    apNickOK = { value: '', checked: false };
+    var err = leaderNickError(nick);
+    if(err){
+      apNickState(err, 'err');
+      toast(err);
+      if(el) el.focus();
+      return;
+    }
+    if(offlinePage()){
+      apNickOK = { value: nick, checked: true };
+      apNickState('형식 확인 완료 · 접수하면 대표자가 중복을 확인해 드려요', 'ok');
+      if(btn) btn.textContent = '확인 완료';
+      return;
+    }
+    if(btn){ btn.disabled = true; btn.textContent = '확인 중'; }
+    apNickState('중복을 확인하고 있어요…');
+    apiFetch('api/leaders/check-nickname?nickname=' + encodeURIComponent(nick), { cache: 'no-store' })
+      .then(function(r){
+        if(!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function(d){
+        if(btn) btn.disabled = false;
+        if(d && d.available){
+          apNickOK = { value: nick, checked: true };
+          apNickState('✓ 사용할 수 있는 닉네임이에요 · 고객 화면엔 이 이름만 보여요', 'ok');
+          if(btn) btn.textContent = '확인 완료';
+        }else{
+          apNickOK = { value: '', checked: false };
+          apNickState((d && d.reason) || '이 닉네임은 쓸 수 없어요 · 다른 닉네임으로 확인해 주세요', 'err');
+          if(btn) btn.textContent = '다시 확인';
+        }
+      })
+      .catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = '다시 확인'; }
+        apNickOK = { value: '', checked: false };
+        apNickState('지금은 중복 확인이 닿지 않아요 · 잠시 뒤 [중복 확인]을 다시 눌러 주세요', 'err');
+      });
+  }
+
+  /* 🪪 신청서 필수 검증 — 닉네임(중복 확인 통과) + 주특기 3가지 이상.
+     공개 웹은 submitApplication 앞에서 공식 폼으로 넘어가므로, 누를 때 여기서 먼저 막습니다. */
+  function leaderApplyGate(){
+    var nick = apNickNow();
+    var el = document.getElementById('apNick');
+    if(!nick){
+      toast('활동 닉네임을 적어 주세요 (고객 화면에 보이는 이름)');
+      if(el) el.focus();
+      return false;
+    }
+    var err = leaderNickError(nick);
+    if(err){
+      apNickState(err, 'err');
+      toast(err);
+      if(el) el.focus();
+      return false;
+    }
+    if(!apNickOK.checked || apNickOK.value !== nick){
+      apNickState('닉네임 [중복 확인]을 먼저 눌러 주세요', 'err');
+      toast('닉네임 [중복 확인]을 먼저 눌러 주세요');
+      var btn = document.getElementById('apNickCheck');
+      if(btn) btn.focus();
+      return false;
+    }
+    var n = apCatsCount();
+    if(n < LEADER_CATS_MIN){
+      toast('주특기 분야를 최소 ' + LEADER_CATS_MIN + '개 이상 선택해 주세요');
+      var box = document.getElementById('apCats');
+      if(box){ try{ box.scrollIntoView({ block: 'center' }); }catch(e){} }
+      return false;
+    }
+    if(n > LEADER_CATS_MAX){
+      toast('주특기 분야는 최대 ' + LEADER_CATS_MAX + '개까지만 선택할 수 있어요');
+      return false;
+    }
+    return true;
+  }
 
   /* 반장 등록 필수 7항목 (대표자 승인 검증 체크리스트와 동일) */
   var LEADER_STEPS = [
@@ -17327,6 +17504,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return {
       status: (v.status === 'approved' || v.status === '승인') ? 'approved' : 'pending',
       name: String(v.name || ''),
+      nickname: String(v.nickname || ''),
       phone: String(v.phone || ''),
       emergency: String(v.emergency || ''),
       area: String(v.area || ''),
@@ -17387,8 +17565,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '반장은 신분증으로 생년월일을 확인합니다. 만 19세 미만(미성년자)은 지원할 수 없고, 확인되지 않으면 승인되지 않아요.' +
         '</span></div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">① 필수 정보 · 4가지만 적어 주세요</div>' +
+          '<div class="ap-lbl">① 필수 정보 · 5가지만 적어 주세요</div>' +
           '<div class="ap-row"><label for="apName">이름</label><input id="apName" class="inp" type="text" autocomplete="name" placeholder="예: 김철수"></div>' +
+          '<div class="ap-nick">' +
+            '<div class="ap-nick-head"><label for="apNick">활동 닉네임</label><span class="ap-nick-req">필수</span></div>' +
+            '<div class="ap-nick-box">' +
+              '<input id="apNick" class="inp" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 덕소해결사" aria-describedby="apNickState">' +
+              '<button type="button" class="ap-nick-btn" id="apNickCheck">중복 확인</button>' +
+            '</div>' +
+            '<p class="ap-nick-state" id="apNickState" aria-live="polite">고객 화면엔 실명 대신 닉네임만 공개 · 2~8자 한글·영문·숫자</p>' +
+          '</div>' +
           '<div class="ap-row"><label for="apPhone">휴대폰</label><input id="apPhone" class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="본인 명의 010-0000-0000"></div>' +
           '<div class="ap-row"><label for="apArea">활동 동네</label><input id="apArea" class="inp" type="text" placeholder="예: 덕소 1권역 (와부읍)"></div>' +
           '<div class="ap-row"><label for="apGear">장비·자격증</label><input id="apGear" class="inp" type="text" placeholder="예: 전동드릴·유리창 스퀴지 / 없음"></div>' +
@@ -17398,8 +17584,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '</div></div>' +
         '</div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">② 선택 정보 — 주특기 · 사업자 (나중에 채워도 돼요)</div>' +
-          '<div class="ap-q"><div class="ap-lbl">가능한 분야 (여러 개 선택 · 선택)</div><div class="chips" id="apCats">' +
+          '<div class="ap-lbl">② 주특기(최대 3개) · 사업자</div>' +
+          '<div class="ap-q"><div class="ap-lbl ap-lbl-must"><span>주특기 분야 (최대 3개까지 선택 · 필수)</span><em class="ap-cnt short" id="apCatsCount">0 / 3개</em></div><div class="chips" id="apCats">' +
             LEADER_CATS.map(function(c){ return '<button type="button" class="chip" data-cat-pick="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
           '</div></div>' +
           '<label class="ad-check" id="apBizWrap"><input type="checkbox" id="apBiz"><span>사업자 보유 (없으면 체크하지 않아요)</span></label>' +
@@ -17443,6 +17629,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<div class="apcard">' +
         '<div class="ap-sum">' +
           '<div><span>이름</span><b>' + esc(L.name || '-') + '</b></div>' +
+          '<div><span>활동 닉네임</span><b>' + esc(L.nickname || '-') + '</b></div>' +
           '<div><span>성별</span><b>' + (L.gender === 'female' ? '👩 여성 반장' : (L.gender === 'male' ? '👨 남성 반장' : '-')) + '</b></div>' +
           '<div><span>휴대폰</span><b>' + esc(L.phone ? fmtPhone(L.phone) : '-') + '</b></div>' +
           '<div><span>활동 동네</span><b>' + esc(L.area || '-') + '</b></div>' +
@@ -17452,6 +17639,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div><span>약정·개인정보 동의</span><b>' + agreed + '</b></div>' +
         '</div>' +
         '<p class="apf-note" style="margin-top:9px">' + files + '</p>' +
+        (L.nickname ? '' :
+          '<p class="apf-note" style="margin-top:9px">활동 닉네임이 아직 없어요 — 고객 화면엔 성씨(예: 김반장)로 표시돼요. ' +
+          '닉네임을 정하려면 아래 <b>신청 취소</b> 뒤 다시 신청해 주세요.</p>') +
         '<ul class="ap-check">' + list + '</ul>' +
         '<p class="ap-note">승인 전에는 미션 배정·수락이 열리지 않아요. 운영 관리 화면에서 <b>승인(정식 등록)</b>을 누르면 바로 활동할 수 있습니다.</p>' +
         '<button type="button" class="ap-cancel" id="apCancel">신청 취소</button>' +
@@ -17502,6 +17692,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var digits = function(s){ return String(s || '').replace(/[^0-9]/g, ''); };
     var name = val('apName'), phone = digits(val('apPhone'));
     var area = val('apArea'), gear = val('apGear');
+    /* 🪪 닉네임(중복 확인 통과) · 주특기 3가지 이상은 필수입니다. */
+    if(!leaderApplyGate()) return;
     var gEl = document.querySelector('#apGender .chip.on');
     var gender = gEl ? gEl.getAttribute('data-gender') : '';
     var adultOk = !!(document.getElementById('apAdult') && document.getElementById('apAdult').checked);
@@ -17529,10 +17721,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var cats = $$('#apCats .chip.on').map(function(b){ return b.getAttribute('data-cat-pick'); }).join(', ');
+    var nickname = apNickNow();
     var bizEl = document.getElementById('apBiz');
     saveLeader({
       status: 'pending',
       name: name,
+      nickname: nickname,
       phone: phone,
       area: area,
       gear: gear,
@@ -17575,7 +17769,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var pick = t.closest('[data-cat-pick]');
-    if(pick){ pick.classList.toggle('on'); return; }
+    if(pick){
+      /* 🙌 주특기는 최대 3가지 — 이미 3개를 골랐으면 4번째는 선택되지 않게 막습니다(해제는 언제나 가능). */
+      if(!pick.classList.contains('on') && $$('#apCats .chip.on').length >= LEADER_CATS_MAX){
+        toast('주특기는 최대 ' + LEADER_CATS_MAX + '개까지만 선택할 수 있어요');
+        apCatsCount();
+        return;
+      }
+      pick.classList.toggle('on');
+      apCatsCount();
+      return;
+    }
+    if(t.closest('#apNickCheck')){ checkNickname(); return; }
     if(t.closest('#apCancel')){
       del('wb.leader');
       renderLeaderGate();
@@ -17583,7 +17788,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       toast('신청을 취소했어요');
       return;
     }
-    if(t.closest('#apSubmit')) submitApplication();
+    if(t.closest('#apSubmit')){
+      /* 공개 웹은 submitApplication 첫줄에서 공식 폼으로 넘어가므로, 누를 때 여기서 먼저 검증합니다. */
+      if(!leaderApplyGate()) return;
+      submitApplication();
+    }
+  });
+
+  /* 🪪 닉네임을 고치면 이전 중복 확인 통과 상태를 지우고 다시 확인하게 합니다. */
+  $('#leaderGate').addEventListener('input', function(e){
+    var t = e.target;
+    if(!t || t.id !== 'apNick') return;
+    var v = String(t.value || '').trim();
+    if(apNickOK.checked || apNickOK.value){ apNickReset(); }
+    if(!v){ apNickReset(); return; }
+    var err = leaderNickError(v);
+    if(err){ apNickState(err, 'err'); }
+    else { apNickState(v + ' · [중복 확인]을 눌러 주세요'); }
   });
 
   $('#leaderGate').addEventListener('change', function(e){
@@ -17633,6 +17854,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<span class="ad-time">' + (L.ts ? kdate(new Date(L.ts)) : '-') + '</span></div>' +
       '<div class="ap-sum">' +
         '<div><span>이름</span><b>' + esc(L.name || '-') + '</b></div>' +
+        '<div><span>활동 닉네임</span><b>' + esc(L.nickname || '-') + '</b></div>' +
         '<div><span>성별</span><b>' + (L.gender === 'female' ? '👩 여성 반장' : (L.gender === 'male' ? '👨 남성 반장' : '-')) + '</b></div>' +
         '<div><span>휴대폰</span><b>' + esc(L.phone ? fmtPhone(L.phone) : '-') + '</b></div>' +
         '<div><span>활동 동네</span><b>' + esc(L.area || '-') + '</b></div>' +
@@ -20646,6 +20868,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     for (var i = 0; i < picked.length; i++) cats.push(picked[i].getAttribute('data-cat-pick'));
     return {
       name: val('apName'),
+      nickname: val('apNick'),
       phone: val('apPhone'),
       area: val('apArea'),
       gear: val('apGear'),
@@ -20664,7 +20887,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function leaderUrl(v){
     var pairs = [];
     pairs.push(['usp', 'pp_url']);
-    if (v.name) pairs.push([LEADER_FORM.entry.name, v.name]);
+    /* 🪪 활동 닉네임 — 공식 폼에 닉네임 칸이 없어 '성함' 칸에 함께 적어 보냅니다.
+       (그래야 접수 뒤 대표자가 중복을 확인하고 바로 위촉할 수 있습니다.) */
+    if (v.name) pairs.push([LEADER_FORM.entry.name, v.name + (v.nickname ? ' (닉네임: ' + v.nickname + ')' : '')]);
     if (v.phone) pairs.push([LEADER_FORM.entry.phone, fmtPhone(v.phone)]);
     if (v.area) pairs.push([LEADER_FORM.entry.area, leaderAreaOption(v.area)]);
     if (v.gender && LEADER_FORM.genderOpt[v.gender]) pairs.push([LEADER_FORM.entry.gender, LEADER_FORM.genderOpt[v.gender]]);
@@ -20676,22 +20901,38 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return LEADER_FORM.view + '?' + encodeParams(pairs);
   }
 
+  /* 🪪 활동 닉네임 규칙은 페이지(mini-apps/woori-banjang/index.html leaderNickError)가 원본입니다.
+     페이지가 깔아 둔 함수가 있으면 그것을 쓰고, 없을 때만 아래 최소 검사를 씁니다. */
+  function leaderNickError(v){
+    if (typeof window.wbwNickError === 'function') return window.wbwNickError(v);
+    var n = String(v == null ? '' : v).trim();
+    if (!n) return '활동 닉네임을 적어 주세요';
+    if (n.length < 2 || n.length > 8) return '닉네임은 2~8자로 정해 주세요';
+    if (!/^[가-힣a-zA-Z0-9]+$/.test(n)) return '닉네임은 한글·영문·숫자만 쓸 수 있어요 (특수문자·공백 불가)';
+    return '';
+  }
+
   function leaderSubmit(){
     var v = leaderValues();
+    var nerr = leaderNickError(v.nickname);
+    if (nerr){ toast(nerr); var ne = document.getElementById('apNick'); if (ne) ne.focus(); return; }
+    if (!v.cats.length){ toast('주특기 분야를 최소 1개 이상 선택해 주세요'); return; }
+    if (v.cats.length > 3){ toast('주특기 분야는 최대 3개까지만 선택할 수 있어요'); return; }
     if (digits(v.phone).length < 10){ toast('본인 명의 휴대폰 번호를 확인해 주세요'); return; }
     if (!v.name){ toast('이름을 적어 주세요'); return; }
     if (!v.area){ toast('활동 동네(와부읍 내 권역)를 적어 주세요'); return; }
     if (!v.gender){ toast('성별을 골라 주세요 (고객 희망 반장 매칭에 사용)'); return; }
 
-    var rows = [['성함', escapeHTML(v.name)], ['연락처', escapeHTML(fmtPhone(v.phone))], ['활동 지역', escapeHTML(leaderAreaOption(v.area))]];
-    if (v.cats.length) rows.push(['자신 있는 분야', escapeHTML(v.cats.join(', '))]);
+    var rows = [['성함', escapeHTML(v.name)], ['활동 닉네임', escapeHTML(v.nickname)],
+                ['연락처', escapeHTML(fmtPhone(v.phone))], ['활동 지역', escapeHTML(leaderAreaOption(v.area))]];
+    if (v.cats.length) rows.push(['주특기 분야', escapeHTML(v.cats.join(', '))]);
 
     modal({
       icon: '🛠️',
       title: '1기 반장 지원서 제출',
       text: '반장 지원은 <b>공식 지원 폼</b>으로 접수됩니다.<br>적어 주신 내용을 미리 채워서 열어 드릴게요.',
       rows: rows,
-      note: '신분증·통장 사본·프로필 사진은 1기 대면 면접 때 직접 확인합니다.',
+      note: '닉네임 중복은 접수 뒤 대표자가 한 번 더 확인합니다. 신분증·통장 사본·프로필 사진은 1기 대면 면접 때 직접 확인합니다.',
       actions: [
         { label: '공식 지원 폼으로 제출하기', kind: 'primary', fn: function(){
             var url = leaderUrl(v);
