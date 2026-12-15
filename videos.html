@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko" data-base="https://wooribanjang.kr/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="우리동네반장 10개 분야 15초 애니메이션 10편. 🏠 고객용 1~5편(맡기는 편)과 🪪 반장용 6~10편(하는 편)을 한 화면에서. 보고 바로 1탭 신청, 30분 9,900원부터.">
+<meta name="theme-color" content="#1F5140">
+<title>🎬 우리동네반장 10편 애니메이션 | 15초로 보는 10개 분야</title>
+<link rel="canonical" href="https://wooribanjang.kr/videos.html">
+<meta property="og:title" content="🎬 우리동네반장 10편 애니메이션">
+<meta property="og:description" content="🏠 고객용 1~5편 · 🪪 반장용 6~10편 — 15초 애니메이션 10편을 보고 바로 1탭 신청. 30분 9,900원부터.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wooribanjang.kr/videos.html">
+<meta property="og:image" content="https://wooribanjang.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="우리동네반장 — 동네 반장이 30분 만에 도와드려요. 30분 9,900원부터.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎬 우리동네반장 10편 애니메이션">
+<meta name="twitter:description" content="고객용 1~5편 · 반장용 6~10편. 15초로 보고 바로 1탭 신청.">
+<meta name="twitter:image" content="https://wooribanjang.kr/og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  /* 65세 이상 손님 기준 — 큰 글씨·큰 버튼 (허브·신청 화면과 같은 색·같은 결) */
+  :root{
+    --paper:#FFFDF7; --paper-2:#F3EDDE; --ink:#141F2E; --ink-2:#2B3A4E;
+    --muted:#5C574D; --line:#E2DAC6; --green:#1B4B3B; --green-2:#27624F;
+    --green-soft:#E7F0E8; --seal:#A93A26; --gold:#C6A15B; --stage:#0E141A;
+    --font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --shadow:0 2px 6px rgba(22,36,56,.07), 0 12px 26px -18px rgba(22,36,56,.4);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--font);
+    font-size:17px; line-height:1.5;
+    -webkit-text-size-adjust:100%; word-break:keep-all;
+    padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));
+  }
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:520px; margin:0 auto; padding:0 16px}
+
+  /* ---------- 머리 ---------- */
+  header{
+    display:flex; align-items:center; gap:10px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 0 0;
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{width:42px; height:42px; border-radius:12px; background:#fff; border:1px solid var(--line)}
+  .brand b{display:block; font-size:19px; letter-spacing:-.03em; line-height:1.2}
+  .brand span{display:block; font-size:13px; font-weight:800; color:var(--muted); letter-spacing:-.01em; margin-top:2px}
+  .homeback{
+    margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+    min-height:44px; padding:0 13px; border-radius:12px;
+    border:1.5px solid var(--line); background:#fff; color:var(--ink-2);
+    font-size:14.5px; font-weight:900; letter-spacing:-.02em;
+  }
+  .homeback:active{background:var(--paper-2)}
+
+  /* ---------- 필터 (전체 10편 · 고객용 · 반장용) ---------- */
+  .bar{display:block; margin:12px 0 0}
+  .filters{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px}
+  .chip{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    min-height:56px; padding:6px 4px; border-radius:14px;
+    border:1.5px solid #D8CFB8; background:#fff; color:var(--ink-2);
+    font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.03em;
+    cursor:pointer; line-height:1.2; white-space:nowrap;
+  }
+  .chip .c1{display:block}
+  .chip .c2{display:block; font-size:12px; font-weight:800; opacity:.9; letter-spacing:-.01em}
+  .chip:active{background:var(--paper-2)}
+  .chip.on{background:var(--green); border-color:var(--green); color:#fff}
+  .chip:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+
+  .cont{
+    flex:0 0 auto; margin-left:auto; display:inline-flex; align-items:center; gap:5px;
+    min-height:42px; padding:0 12px; border-radius:999px;
+    border:1.5px solid var(--gold); background:linear-gradient(180deg,#FFF7E4,#FDEFD3);
+    color:#7A5C22; font-size:14px; font-weight:900; letter-spacing:-.03em; cursor:pointer;
+    white-space:nowrap;
+  }
+  .cont .pp{font-size:11px; line-height:1}
+  .cont.on{background:var(--seal); border-color:var(--seal); color:#fff}
+  .cont:focus-visible{outline:3px solid var(--seal); outline-offset:2px}
+
+  /* ---------- 플레이어 상단 배지 (지금 보는 편의 버전) ---------- */
+  .vbar{display:flex; align-items:center; gap:8px; margin:10px 0 7px; min-height:42px}
+  .vbadge{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+    font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1;
+    border-radius:8px; padding:7px 9px; border:1.5px solid;
+  }
+  .vbadge.cust{color:var(--green); background:var(--green-soft); border-color:#C9DECD}
+  .vbadge.lead{color:#7A5C22; background:#FFF7E4; border-color:#E4CFA2}
+  .vnow{
+    min-width:0; font-size:13px; font-weight:900; color:var(--muted); letter-spacing:-.02em;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+
+  /* ---------- 플레이어 ---------- */
+  .stage{
+    margin:0; background:var(--stage); border-radius:18px; overflow:hidden;
+    box-shadow:0 3px 10px rgba(22,36,56,.14), 0 18px 30px -22px rgba(22,36,56,.7);
+    line-height:0; scroll-margin-top:10px;
+  }
+  .vid{
+    display:block; width:100%; height:auto; aspect-ratio:9/16;
+    background:#000; object-fit:contain;
+  }
+
+  /* ---------- 지금 보는 편 ---------- */
+  .now{margin:13px 0 0}
+  .now .ln1{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .epno{
+    flex:0 0 auto; font-size:13px; font-weight:900; letter-spacing:.02em;
+    color:var(--green); background:var(--green-soft); border:1px solid #D3E3D6;
+    border-radius:8px; padding:3px 9px;
+  }
+  .series{font-size:13px; font-weight:900; color:var(--muted)}
+  .epTitle{
+    margin:7px 0 0; font-size:24px; font-weight:900; letter-spacing:-.04em; line-height:1.25;
+  }
+  .epCat{margin:5px 0 0; font-size:15.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.02em}
+  .epCat b{color:var(--seal); font-weight:900}
+
+  /* ---------- 영상 바로 아래 — 1탭 유입 (맡기기 + 반장 지원 함께) ---------- */
+  .apply{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:66px; margin:12px 0 0; padding:11px 14px; border-radius:16px;
+    background:linear-gradient(180deg,#23634E,#1B4B3B); color:#fff; text-align:center;
+    box-shadow:0 2px 6px rgba(22,36,56,.14), 0 14px 24px -18px rgba(22,36,56,.75);
+    border:1.6px solid #16402F;
+  }
+  .apply:active{transform:scale(.994); background:#16402F}
+  .apply .ab{display:block; font-size:18.5px; font-weight:900; letter-spacing:-.03em; line-height:1.3}
+  .apply .as{display:block; margin-top:3px; font-size:13.5px; font-weight:800; color:#DCEBE2; letter-spacing:-.02em}
+  .apply:focus-visible{outline:3px solid var(--green); outline-offset:3px}
+
+  .row2{display:flex; gap:8px; margin:8px 0 0}
+  .ghost{
+    flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:54px; padding:0 10px; border-radius:14px;
+    border:1.5px solid var(--line); background:#fff; color:var(--ink-2);
+    font-family:inherit; font-size:15.5px; font-weight:900; letter-spacing:-.03em; cursor:pointer;
+  }
+  .ghost:active{background:var(--paper-2)}
+  .ghost.lead{border-color:var(--gold); background:linear-gradient(180deg,#FFF7E4,#FDEFD3); color:#6F5320}
+  .ghost:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+
+  .nav2{display:flex; gap:8px; margin:8px 0 0}
+  .navbtn{
+    flex:1 1 0; min-height:46px; border-radius:12px;
+    border:1.5px dashed var(--line); background:none; color:var(--muted);
+    font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+  }
+  .navbtn:active{background:var(--paper-2)}
+  .navbtn[disabled]{opacity:.4; cursor:default}
+
+  /* ---------- 10편 목록 ---------- */
+  .listHead{
+    display:flex; align-items:baseline; gap:8px; margin:22px 0 0;
+    font-size:18px; font-weight:900; letter-spacing:-.03em; color:var(--green);
+  }
+  .listHead small{font-size:13px; font-weight:800; color:var(--muted); letter-spacing:-.01em}
+  ul.eps{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
+  .epitem{
+    display:flex; align-items:center; gap:11px; width:100%; padding:8px 11px 8px 8px;
+    border-radius:15px; border:1.5px solid var(--line); background:#fff;
+    text-align:left; cursor:pointer; font-family:inherit; color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .epitem:active{background:#FCFAF3}
+  .epitem[aria-current="true"]{border-color:var(--green); background:var(--green-soft)}
+  .epitem .th{
+    flex:0 0 auto; width:52px; height:93px; border-radius:10px; object-fit:cover;
+    background:#0E141A; display:block;
+  }
+  .epitem .tx{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:3px}
+  .epitem .no{display:flex; align-items:center; gap:5px; font-size:12.5px; font-weight:900; color:var(--muted); letter-spacing:.01em}
+  .eb{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:3px;
+    font-size:11px; font-weight:900; letter-spacing:-.02em; line-height:1;
+    border-radius:6px; padding:4px 6px; border:1px solid;
+  }
+  .eb.cust{color:var(--green); background:var(--green-soft); border-color:#C9DECD}
+  .eb.lead{color:#7A5C22; background:#FFF7E4; border-color:#E4CFA2}
+  .epitem .nm{font-size:16.5px; font-weight:900; letter-spacing:-.03em; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .epitem .ct{font-size:13.5px; font-weight:800; color:var(--muted); letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .epitem .pl{flex:0 0 auto; font-size:12px; font-weight:900; color:var(--green); background:#fff; border:1px solid #D3E3D6; border-radius:999px; padding:4px 8px}
+  .epitem[aria-current="true"] .pl{background:var(--green); border-color:var(--green); color:#fff}
+  li[hidden]{display:none}
+
+  /* ---------- 홍보용 링크 (배포) ---------- */
+  .share2{margin:16px 0 0; border:1.5px dashed var(--line); border-radius:15px; background:#fff; padding:12px 13px}
+  .share2 b{display:block; font-size:14px; font-weight:900; color:var(--ink-2); letter-spacing:-.02em}
+  .share2 p{margin:3px 0 0; font-size:12.5px; font-weight:800; color:var(--muted); line-height:1.5}
+  .share2 .btns{display:flex; gap:6px; margin:9px 0 0; flex-wrap:wrap}
+  .share2 button{
+    flex:1 1 96px; min-height:46px; border-radius:11px; border:1.5px solid var(--line);
+    background:var(--paper-2); color:var(--ink-2); font-size:13.5px; font-weight:900;
+    letter-spacing:-.03em; cursor:pointer;
+  }
+  .share2 button:active{background:#E7DFCB}
+  .share2 button:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+
+  /* ---------- 안내 ---------- */
+  .trust{margin:20px 0 0; border-top:1.5px solid var(--line); padding-top:14px}
+  .trust .steps{display:flex; gap:6px; list-style:none; margin:0; padding:0}
+  .trust .steps li{
+    flex:1 1 0; text-align:center; font-size:12.5px; font-weight:900; color:var(--green-2);
+    background:var(--green-soft); border-radius:11px; padding:9px 4px; letter-spacing:-.03em;
+  }
+  .trust .steps i{display:block; font-style:normal; font-size:17px; margin-bottom:2px}
+  .trust .fine{margin:11px 0 0; font-size:13px; font-weight:700; line-height:1.6; color:var(--muted)}
+  .trust .fine b{color:var(--ink-2)}
+
+  footer{
+    margin:20px 0 0; padding-top:14px; border-top:1.5px solid var(--line);
+    font-size:13px; font-weight:800; line-height:1.7; color:var(--muted); text-align:center;
+  }
+
+  /* ---------- 복사 알림 ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(8px);
+    max-width:calc(100vw - 32px); padding:12px 16px; border-radius:13px;
+    background:#141F2E; color:#fff; font-size:15px; font-weight:900; letter-spacing:-.02em;
+    box-shadow:0 8px 24px -10px rgba(0,0,0,.6); opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease; z-index:50; text-align:center; line-height:1.4;
+  }
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    .toast{transition:none}
+  }
+  @media (max-width:359px){
+    .brand b{font-size:18px}
+    .epTitle{font-size:22px}
+    .apply .ab{font-size:17.5px}
+    .ghost{font-size:14.5px}
+    .chip{font-size:13.5px}
+    .chip .c2{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="우리동네반장 로고" width="42" height="42">
+      <div>
+        <b>우리동네반장</b>
+        <span>10편 애니메이션 · 와부읍</span>
+      </div>
+    </div>
+    <a class="homeback" href="hub.html"><span aria-hidden="true">🏠</span> 전체 메뉴</a>
+  </header>
+
+  <!-- 필터 — 기본은 '전체 10편'(고객용+반장용이 한 화면에) -->
+  <div class="bar">
+    <div class="filters" role="group" aria-label="편 골라 보기">
+      <button type="button" class="chip on" data-filter="all" aria-pressed="true"><span class="c1">전체</span><span class="c2">10편</span></button>
+      <button type="button" class="chip" data-filter="customer" aria-pressed="false"><span class="c1">🏠 고객용</span><span class="c2">1~5편</span></button>
+      <button type="button" class="chip" data-filter="leader" aria-pressed="false"><span class="c1">🪪 반장용</span><span class="c2">6~10편</span></button>
+    </div>
+  </div>
+
+  <!-- 플레이어 바로 위 — 지금 보는 편이 고객용인지 반장용인지 크게 표시 -->
+  <div class="vbar">
+    <span class="vbadge cust" id="vBadge">🏠 고객용 1~5편</span>
+    <button type="button" class="cont" id="contBtn" aria-pressed="false"><span class="pp" aria-hidden="true">▶</span> <span id="contLabel">1~10편 연속</span></button>
+  </div>
+
+  <div class="stage" id="stage">
+    <video id="vid" class="vid" controls playsinline preload="metadata"
+           poster="videos/ep01.jpg" src="videos/ep01.mp4"
+           aria-label="우리동네반장 애니메이션 1편 — 배추 뽑기"></video>
+  </div>
+
+  <div class="now">
+    <div class="ln1">
+      <span class="epno" id="epNo">01편</span>
+      <span class="series" id="epSeries">🏠 고객용 · 1~5편 · 15초</span>
+    </div>
+    <h1 class="epTitle" id="epTitle">배추 뽑기</h1>
+    <p class="epCat" id="epCat"><span aria-hidden="true">🌾</span> 농촌·텃밭 일손 · <b>30분 9,900원</b></p>
+  </div>
+
+  <!-- 영상 바로 아래 — 이 일 바로 맡기기 + 반장 지원하기 (항상 함께) -->
+  <a class="apply" id="applyBtn" href="https://wooribanjang.kr/?cat=farm">
+    <span class="ab" id="applyLabel">🌾 농촌·텃밭 일손 이 일 바로 맡기기</span>
+    <span class="as" id="applySub">30분 9,900원 · 앱 설치 없이 1분</span>
+  </a>
+
+  <div class="row2">
+    <a class="ghost lead" id="leaderBtn" href="https://wooribanjang.kr/?go=leader"><span aria-hidden="true">🙋</span> 반장 지원하기</a>
+    <button type="button" class="ghost" id="shareBtn"><span aria-hidden="true">🔗</span> 링크 복사</button>
+  </div>
+
+  <div class="nav2">
+    <button type="button" class="navbtn" id="prevBtn">◀ 이전 편</button>
+    <button type="button" class="navbtn" id="nextBtn">다음 편 ▶</button>
+  </div>
+
+  <h2 class="listHead">10편 한 번에 보기 <small id="listCount">10편</small></h2>
+  <ul class="eps" id="epsGrid"></ul>
+
+  <div class="share2">
+    <b>🔗 홍보용 링크 (배포할 때 쓰세요)</b>
+    <p>기본 주소는 <b>10편 전체</b>가 열립니다. 고객에게는 <b>고객용</b>, 반장 모집에는 <b>반장용</b> 주소를 보내면 그 편들만 모아 열립니다.</p>
+    <div class="btns">
+      <button type="button" data-copytab="all">🎬 전체 10편</button>
+      <button type="button" data-copytab="customer">🏠 고객용</button>
+      <button type="button" data-copytab="leader">🪪 반장용</button>
+    </div>
+  </div>
+
+  <section class="trust">
+    <ul class="steps">
+      <li><i aria-hidden="true">📝</i>미션 등록</li>
+      <li><i aria-hidden="true">🙋</i>반장 배정</li>
+      <li><i aria-hidden="true">🔒</i>안심 결제</li>
+      <li><i aria-hidden="true">✅</i>완료·정산</li>
+    </ul>
+    <p class="fine">
+      작업 <b>시작 전에는 100% 전액 환불</b>, 착수 후에는 30분 단위 실사용 공제예요.
+      결제는 담당자가 내용을 확인한 뒤 신청서에 적어 주신 연락처로 안내드립니다.
+      신청 정보는 접수를 위해 <b>Google LLC(미국)</b>의 구글 폼으로 전송됩니다.
+    </p>
+  </section>
+
+  <footer>
+    우리동네반장 · 와부읍 1기 · 대표 권관호<br>
+    문의: 화면 안 고객센터 (10:00~21:00)
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 10편 — 분야 키(cat)는 신청 화면(index.html)의 ?cat= 키와 **같은 값**이어야 합니다.
+     farm·clean·errand·cook·phone·repair·study·care·pet·etc
+     (취미·운동은 화면 키 hobby 가 아니라 내부 키 care 로 넘어갑니다) */
+  var EPS = [
+    { n:1,  series:'customer', title:'배추 뽑기',        cat:'farm',   ico:'🌾', name:'농촌·텃밭 일손',       price:'30분 9,900원' },
+    { n:2,  series:'customer', title:'유리창 청소',      cat:'clean',  ico:'🧹', name:'집안일·청소',         price:'30분 9,900원' },
+    { n:3,  series:'customer', title:'장보기·약국',      cat:'errand', ico:'🛍️', name:'생활 심부름',         price:'30분 9,900원' },
+    { n:4,  series:'customer', title:'반찬 만들기',      cat:'cook',   ico:'🍳', name:'반찬·집밥',           price:'30분 9,900원' },
+    { n:5,  series:'customer', title:'와이파이·폰 안내', cat:'phone',  ico:'🧓', name:'어르신·스마트폰 도움',  price:'30분 9,900원' },
+    { n:6,  series:'leader',   title:'가구 이동·조립',   cat:'repair', ico:'🔧', name:'조립·간단 수리',       price:'30분 9,900원' },
+    { n:7,  series:'leader',   title:'숙제 보조',        cat:'study',  ico:'📚', name:'자녀학습·등하원',      price:'30분 9,900원' },
+    { n:8,  series:'leader',   title:'산책·배드민턴',    cat:'care',   ico:'🏸', name:'취미·운동 동행',       price:'30분 9,900원' },
+    { n:9,  series:'leader',   title:'반려·화분 돌봄',   cat:'pet',    ico:'🐶', name:'반려·화분·돌봄',       price:'30분 9,900원' },
+    { n:10, series:'leader',   title:'무엇이든',         cat:'etc',    ico:'💬', name:'기타·직접 요청',       price:'금액 직접 적기' }
+  ];
+  /* 필터별 재생 범위 — 연속 재생은 이 범위 안에서만 이어집니다 */
+  var RANGES = {
+    all:      { first:1, last:10 },
+    customer: { first:1, last:5  },
+    leader:   { first:6, last:10 }
+  };
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var CONT_KEY = 'wb.videos.cont';
+
+  function $(s){ return document.querySelector(s); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function ep(n){ return EPS[n - 1]; }
+  function ver(e){ return e.series === 'customer' ? '🏠 고객용' : '🪪 반장용'; }
+  function verRange(e){ return e.series === 'customer' ? '1~5편' : '6~10편'; }
+
+  var vid       = $('#vid'),
+      stage     = $('#stage'),
+      vBadge    = $('#vBadge'),
+      epNoEl    = $('#epNo'),
+      epSeries  = $('#epSeries'),
+      epTitle   = $('#epTitle'),
+      epCat     = $('#epCat'),
+      applyBtn  = $('#applyBtn'),
+      applyLbl  = $('#applyLabel'),
+      applySub  = $('#applySub'),
+      shareBtn  = $('#shareBtn'),
+      grid      = $('#epsGrid'),
+      listCount = $('#listCount'),
+      contBtn   = $('#contBtn'),
+      contLabel = $('#contLabel'),
+      prevBtn   = $('#prevBtn'),
+      nextBtn   = $('#nextBtn'),
+      toastEl   = $('#toast');
+
+  var filter = 'all', cur = 1, cont = false, toastTimer = 0;
+
+  /* ---------- 복사 알림 ---------- */
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ---------- 주소 (?tab=customer|leader 로 골라 보기 · ?ep=1~10 바로 열기) ---------- */
+  function filterFromUrl(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var t = String(q.get('tab') || '').toLowerCase();
+      if(t === 'customer' || t === 'leader') return t;
+      if(t === 'all') return 'all';
+      var e = parseInt(q.get('ep'), 10);
+      if(e >= 6 && e <= 10) return 'leader';
+      if(e >= 1 && e <= 5) return 'customer';
+    }catch(err){}
+    return 'all';
+  }
+  function epFromUrl(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var v = parseInt(q.get('ep'), 10);
+      if(v >= 1 && v <= EPS.length) return v;
+    }catch(err){}
+    try{
+      var m = String(location.hash || '').match(/ep[=\-]?(\d{1,2})/i);
+      if(m){ var h = parseInt(m[1], 10); if(h >= 1 && h <= EPS.length) return h; }
+    }catch(err){}
+    return 0;   /* 0 = 1편부터 */
+  }
+  function allUrl(){ return BASE + 'videos.html'; }
+  function filterUrl(f){
+    return f === 'all' ? allUrl() : BASE + 'videos.html?tab=' + f;
+  }
+  function putUrl(){
+    try{
+      var u = new URL(location.href);
+      if(filter === 'all') u.searchParams.delete('tab');
+      else u.searchParams.set('tab', filter);
+      u.searchParams.delete('ep');
+      var qs = u.searchParams.toString();
+      history.replaceState(null, '', u.pathname + (qs ? '?' + qs : ''));
+    }catch(err){}
+  }
+
+  /* ---------- 편 고르기 ---------- */
+  function select(n, autoplay){
+    n = Math.max(1, Math.min(EPS.length, parseInt(n, 10) || 1));
+    var e = ep(n);
+    if(!e) return;
+    var sameSrc = (cur === n) && vid && String(vid.getAttribute('src') || '').indexOf('ep' + pad(n) + '.mp4') > -1;
+    cur = n;
+
+    if(vid){
+      var src = 'videos/ep' + pad(n) + '.mp4';
+      if(!sameSrc || vid.error){
+        vid.poster = 'videos/ep' + pad(n) + '.jpg';
+        vid.setAttribute('src', src);
+        vid.setAttribute('aria-label', '우리동네반장 애니메이션 ' + n + '편 — ' + e.title);
+        try{ vid.load(); }catch(err){}
+      }
+      if(autoplay){
+        var p = vid.play();
+        if(p && typeof p.catch === 'function'){
+          p.catch(function(){ toast('▶ 재생 버튼을 한 번 눌러 주세요'); });
+        }
+      }
+    }
+
+    /* 플레이어 위 배지 — 고객용/반장용을 한눈에 */
+    if(vBadge){
+      vBadge.className = 'vbadge ' + (e.series === 'customer' ? 'cust' : 'lead');
+      vBadge.textContent = ver(e) + ' ' + verRange(e);
+    }
+    if(epNoEl) epNoEl.textContent = pad(n) + '편';
+    if(epSeries) epSeries.textContent = ver(e) + ' · ' + verRange(e) + ' · 15초';
+    if(epTitle) epTitle.textContent = e.title;
+    if(epCat) epCat.innerHTML = '<span aria-hidden="true">' + e.ico + '</span> ' + e.name +
+                                ' · <b>' + e.price + '</b>';
+
+    /* 영상 아래 1탭 버튼 — 이 일 바로 맡기기 */
+    if(applyBtn){
+      applyBtn.setAttribute('href', BASE + '?cat=' + e.cat);
+      applyBtn.setAttribute('aria-label', e.name + ' 이 일 바로 맡기기 — 30분 9,900원');
+    }
+    if(applyLbl) applyLbl.textContent = e.ico + ' ' + e.name + ' 이 일 바로 맡기기';
+    if(applySub) applySub.textContent = (e.cat === 'etc' ? '금액 직접 적기 · ' : '30분 9,900원 · ') + '앱 설치 없이 1분';
+
+    var r = RANGES[filter];
+    if(prevBtn) prevBtn.disabled = (n <= r.first);
+    if(nextBtn) nextBtn.disabled = (n >= r.last);
+    markGrid();
+  }
+
+  /* ---------- 10편 목록 ---------- */
+  function buildGrid(){
+    if(!grid) return;
+    var html = '';
+    for(var i = 0; i < EPS.length; i++){
+      var e = EPS[i];
+      html += '<li>' +
+        '<button type="button" class="epitem" data-ep="' + e.n + '" data-series="' + e.series + '" aria-current="false">' +
+          '<img class="th" src="videos/ep' + pad(e.n) + '.jpg" alt="" width="52" height="93" loading="lazy">' +
+          '<span class="tx">' +
+            '<span class="no"><span class="eb ' + (e.series === 'customer' ? 'cust' : 'lead') + '">' +
+              ver(e) + '</span> ' + pad(e.n) + '편</span>' +
+            '<span class="nm">' + e.title + '</span>' +
+            '<span class="ct">' + e.ico + ' ' + e.name + '</span>' +
+          '</span>' +
+          '<span class="pl" aria-hidden="true">보기</span>' +
+        '</button></li>';
+    }
+    grid.innerHTML = html;
+  }
+  function markGrid(){
+    if(!grid) return;
+    var items = grid.querySelectorAll('.epitem');
+    for(var i = 0; i < items.length; i++){
+      var on = (parseInt(items[i].getAttribute('data-ep'), 10) === cur);
+      items[i].setAttribute('aria-current', on ? 'true' : 'false');
+      var pl = items[i].querySelector('.pl');
+      if(pl) pl.textContent = on ? '보는 중' : '보기';
+    }
+  }
+  function applyFilter(){
+    if(!grid) return;
+    var shown = 0;
+    var items = grid.querySelectorAll('.epitem');
+    for(var i = 0; i < items.length; i++){
+      var show = (filter === 'all' || items[i].getAttribute('data-series') === filter);
+      items[i].parentNode.hidden = !show;
+      if(show) shown++;
+    }
+    if(listCount) listCount.textContent = shown + '편';
+    if(contLabel){
+      var r = RANGES[filter];
+      contLabel.textContent = r.first + '~' + r.last + '편 연속';
+    }
+    var chips = document.querySelectorAll('.chip');
+    for(var j = 0; j < chips.length; j++){
+      var on = chips[j].getAttribute('data-filter') === filter;
+      chips[j].classList.toggle('on', on);
+      chips[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ---------- 연속 재생 (지금 고른 범위 안에서) ---------- */
+  function setCont(on, quiet){
+    cont = !!on;
+    if(contBtn){
+      contBtn.classList.toggle('on', cont);
+      contBtn.setAttribute('aria-pressed', cont ? 'true' : 'false');
+      var pp = contBtn.querySelector('.pp');
+      if(pp) pp.textContent = cont ? '❚❚' : '▶';
+    }
+    try{ localStorage.setItem(CONT_KEY, cont ? '1' : '0'); }catch(err){}
+    if(!quiet){
+      var r = RANGES[filter];
+      toast(cont ? ('▶ ' + r.first + '~' + r.last + '편 연속 재생을 켰어요') : '연속 재생을 껐어요');
+    }
+    if(cont && !quiet) select(RANGES[filter].first, true);
+  }
+
+  /* ---------- 링크 복사 ---------- */
+  function copyText(t, okMsg){
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? okMsg : '주소창의 주소를 길게 눌러 복사해 주세요');
+      }catch(err){ toast('주소창의 주소를 길게 눌러 복사해 주세요'); }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, fallback);
+      } else fallback();
+    }catch(err){ fallback(); }
+  }
+
+  /* ---------- 연결 ---------- */
+  buildGrid();
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+
+    var chip = t.closest('.chip');
+    if(chip){
+      filter = chip.getAttribute('data-filter') || 'all';
+      applyFilter();
+      putUrl();
+      var r = RANGES[filter];
+      if(cur < r.first || cur > r.last) select(r.first, false);
+      else { if(prevBtn) prevBtn.disabled = (cur <= r.first);
+             if(nextBtn) nextBtn.disabled = (cur >= r.last); }
+      return;
+    }
+
+    var item = t.closest('.epitem');
+    if(item){
+      select(parseInt(item.getAttribute('data-ep'), 10), false);
+      if(stage && typeof stage.scrollIntoView === 'function'){
+        stage.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+      return;
+    }
+
+    var cb = t.closest('[data-copytab]');
+    if(cb){
+      var which = cb.getAttribute('data-copytab');
+      var name = which === 'leader' ? '🪪 반장용' : (which === 'customer' ? '🏠 고객용' : '🎬 전체 10편');
+      copyText(filterUrl(which), name + ' 링크를 복사했어요 — 카톡에 붙여넣으세요');
+      return;
+    }
+  });
+
+  if(contBtn) contBtn.addEventListener('click', function(){ setCont(!cont, false); });
+  if(shareBtn) shareBtn.addEventListener('click', function(){
+    copyText(allUrl(), '🔗 10편 전체 링크를 복사했어요 — 카톡에 붙여넣으세요');
+  });
+  if(prevBtn) prevBtn.addEventListener('click', function(){ if(cur > RANGES[filter].first) select(cur - 1, true); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ if(cur < RANGES[filter].last) select(cur + 1, true); });
+
+  if(vid) vid.addEventListener('ended', function(){
+    if(!cont) return;
+    var r = RANGES[filter];
+    if(cur < r.last) select(cur + 1, true);
+    else toast('🎬 ' + r.first + '~' + r.last + '편을 모두 봤어요 — 마음에 드는 분야를 눌러 맡기세요');
+  });
+  if(vid) vid.addEventListener('error', function(){
+    toast('영상을 불러오지 못했어요 — 잠시 뒤 다시 눌러 주세요');
+  });
+
+  try{ cont = (localStorage.getItem(CONT_KEY) === '1'); }catch(err){ cont = false; }
+  setCont(cont, true);
+
+  filter = filterFromUrl();
+  applyFilter();
+  select(epFromUrl() || RANGES[filter].first, false);
+})();
+</script>
+</body>
+</html>

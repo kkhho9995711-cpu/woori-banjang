@@ -20873,6 +20873,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     try{ aiOpenMaster(cat); }catch(e){ try{ setMode('masters'); }catch(e2){} }
     return true;
   }
+  /* 🪪 ?go=leader · #leader — 영상 페이지의 '반장 지원하기' 버튼이 반장 지원 화면을 바로 엽니다.
+     (광고·숏폼에서 '반장 모집' 링크로 들어온 사람이 탭을 다시 찾지 않게) */
+  function wbwLeaderRoute(){
+    var p = entryParams();
+    var h = String(location.hash || '').replace(/^#/, '').replace(/^\//, '').toLowerCase();
+    if(String(p.go || '').toLowerCase() !== 'leader' && h !== 'leader') return false;
+    try{ document.documentElement.setAttribute('data-entry-go', 'leader'); }catch(e){}
+    try{ setMode('leader'); renderLeaderGate(); }
+    catch(e){ try{ setMode('leader'); }catch(e2){} }
+    return true;
+  }
 
   /* ---------------- boot ---------------- */
   /* 기본 시작 화면은 '진행 중인 미션'(첫 번째 탭). 같은 세션 안에서 탭을 옮겼다면 그 탭을 이어서 연다. */
@@ -20901,7 +20912,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   bootStep('admin', function(){ renderAdmin(); renderMasters(); renderMasterAdmin(); });
   bootStep('mine', function(){ renderMyMissions(); });
   setMode(savedMode, true);
-  bootStep('entry', function(){ if(!wbwEntryRoute()) wbwMasterRoute(); });   /* ?cat= 직통 · ?go=master */
+  bootStep('entry', function(){ if(!wbwEntryRoute() && !wbwMasterRoute()) wbwLeaderRoute(); });   /* ?cat= 직통 · ?go=master · ?go=leader */
   bootStep('cta', function(){ updateCta(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
