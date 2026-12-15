@@ -1872,6 +1872,23 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .sv-price-wrap[hidden]{display:none}
 .sv-priceq{margin-top:11px}
 .sv-priceq .sv-qlbl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* ⏱ 직접 금액 제안 — 예상 소요 시간(30분~12시간 · 30분 단위) */
+.sv-negodur{margin-top:11px}
+.sv-negodur-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sv-negodur-chips .sv-chip{padding:9px 6px;text-align:center;font-size:12px;white-space:nowrap}
+.sv-negodur-sel{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}
+.sv-negodur-select{
+  flex:1 1 auto;min-width:0;border:1.5px solid var(--line);border-radius:12px;
+  background-color:var(--paper-2);color:var(--ink);padding:11px 34px 11px 12px;
+  font-family:inherit;font-size:15px;font-weight:800;outline:none;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M3 5.5L7 9.5L11 5.5' fill='none' stroke='%236B7B73' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.sv-negodur-select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(44,107,84,.12)}
+@media (max-width:359px){
+  .sv-negodur-chips .sv-chip{font-size:11px;padding:8px 4px}
+}
 .sv-opt{
   font-size:9.5px;font-weight:800;color:#8A6A24;letter-spacing:0;
   background:rgba(198,161,91,.16);border:1px solid rgba(198,161,91,.45);
@@ -2674,6 +2691,76 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   .lgr-name{font-size:13px}
   .lgr-note-inp{font-size:12px}
 }
+/* ---------- 🛡️ 반장 제재(3단계) · 사후 신고 판정 (2026-12-16) ---------- */
+.lgr-sbadge{
+  display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;vertical-align:middle;
+  font-size:10.5px;font-weight:900;line-height:1.5;white-space:nowrap;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+}
+.lgr-sbadge.s1{color:#8A5B12;background:rgba(198,161,91,.18);border-color:rgba(198,161,91,.5)}
+.lgr-sbadge.s2{color:#8A4A18;background:rgba(214,116,60,.16);border-color:rgba(214,116,60,.45)}
+.lgr-sbadge.s3{color:#9A2A2A;background:rgba(190,60,60,.14);border-color:rgba(190,60,60,.45)}
+@media (prefers-color-scheme: dark){
+  .lgr-sbadge.s1{color:#E0C489}
+  .lgr-sbadge.s2{color:#F0B48A}
+  .lgr-sbadge.s3{color:#F0A0A0}
+}
+.lgr-sanc{
+  margin-top:9px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--paper-2);min-width:0;
+}
+.lgr-sanc.on.s1{border-style:solid;border-color:rgba(198,161,91,.55);background:rgba(198,161,91,.09)}
+.lgr-sanc.on.s2{border-style:solid;border-color:rgba(214,116,60,.5);background:rgba(214,116,60,.09)}
+.lgr-sanc.on.s3{border-style:solid;border-color:rgba(190,60,60,.5);background:rgba(190,60,60,.09)}
+.lgr-sanc-top{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lgr-sanc-t{font-size:12.5px;line-height:1.45;font-weight:800;color:var(--ink);word-break:keep-all}
+.lgr-sanc-t b{font-weight:900}
+.lgr-sanc-r{font-size:11px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.lgr-sanc-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.lgr-sanc-b{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:10px;padding:9px 6px;font-family:inherit;font-size:12px;font-weight:900;
+  line-height:1.3;cursor:pointer;word-break:keep-all;
+}
+.lgr-sanc-b.on{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.lgr-sanc-b.rel{grid-column:1 / -1;color:var(--ink-2)}
+.lgr-sanc-b.rel:disabled{opacity:.45;cursor:default}
+.lgr-sanc-b:active{transform:scale(.97)}
+@media (max-width:359px){ .lgr-sanc-b{font-size:11px;padding:8px 5px} }
+/* 사후 신고 판정 버튼 */
+.cl-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.cl-btn{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;
+  padding:11px 6px;font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.3;
+  cursor:pointer;word-break:keep-all;
+}
+.cl-btn.ok{border-color:rgba(190,60,60,.5);background:rgba(190,60,60,.1);color:#9A2A2A}
+.cl-btn.no{border-color:var(--line);color:var(--ink-2)}
+.cl-btn:active{transform:scale(.97)}
+.cl-hint{margin:6px 2px 0;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.cl-done{margin-top:6px;font-weight:900}
+.cl-done.ok{color:#9A2A2A}
+.cl-done.no{color:var(--muted)}
+@media (prefers-color-scheme: dark){
+  .cl-btn.ok{color:#F0A0A0}
+  .cl-done.ok{color:#F0A0A0}
+}
+/* 🛡️ 미션 도전하기 맨 위 제재 안내 배너 */
+.lsanc{
+  display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:12px 13px;
+  border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  box-shadow:var(--shadow);min-width:0;
+}
+.lsanc[hidden]{display:none}
+.lsanc.s1{border-color:rgba(198,161,91,.6);background:rgba(198,161,91,.13)}
+.lsanc.s2{border-color:rgba(214,116,60,.55);background:rgba(214,116,60,.13)}
+.lsanc.s3{border-color:rgba(190,60,60,.55);background:rgba(190,60,60,.13)}
+.lsanc-ico{flex:0 0 auto;font-size:18px;line-height:1.2}
+.lsanc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lsanc-t{font-family:var(--font-display);font-size:14.5px;line-height:1.35;font-weight:900;color:var(--ink)}
+.lsanc-p{font-style:normal;font-size:11.5px;font-weight:800;color:#9A2A2A;margin-left:4px}
+.lsanc-b{font-size:12px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.lsanc-r{font-size:11px;color:var(--muted)}
+@media (prefers-color-scheme: dark){ .lsanc-p{color:#F0A0A0} }
 /* ==================================================================
    2026-12 개편 · 읽기 편한 큰 글씨 / 3단 단순화 / 접이식 / 플로팅 버튼
    (50~70대 기준: 본문·입력 16~17px, 제목·주요 버튼 17~19px, 보조 13px 이상)
@@ -6229,6 +6316,10 @@ body.wbm-lock{overflow:hidden}
     <!-- ============ 미션 도전하기 ============ -->
     <section class="panel" id="panel-leader" role="tabpanel" aria-label="미션 도전하기" hidden>
 
+      <!-- 🛡️ 제재 상태 안내 배너(2026-12-16) — 주의·7일 정지·해촉이면 맨 위에 바로 보입니다.
+           값은 기기 저장값이 아니라 서버(api/me → leader.sanction) 기록입니다. -->
+      <div class="lsanc" id="leaderSanction" role="status" aria-live="polite" hidden></div>
+
       <!-- 상단 안내는 기본 접힘 — 1기 30명 특혜 · 4등급 승급표 · 품질 보호 기준 -->
       <details class="fold fold-batch" id="batchFold">
         <summary class="fold-sum">
@@ -6251,14 +6342,13 @@ body.wbm-lock{overflow:hidden}
           </div>
           <p class="bc-guide-p"><b>동네 매너온도</b>는 36.5℃에서 시작해 완료 1건에 +0.1℃, 매우 만족(5점) 후기 1건에 +0.05℃(최대 +1.0℃)씩 쌓여요. 지금 내 온도는 <b id="bcGuideTemp">🌡️ 36.5℃</b>이고, <b>활동이 뜸해도 내려가지 않아요.</b></p>
           <p class="bc-guide-p">등급은 잘한 활동을 쌓아 보여 주는 <b>우수 활동 배지</b>예요. 등급이 낮아도 정산금이 깎이거나 불이익을 받지 않아요.</p>
-          <p class="bc-sub-h">🛡️ 품질 보호 조정 — 대표자가 사실을 확인한 귀책 클레임만</p>
+          <p class="bc-sub-h">🛡️ 품질 보호 3단계 — 대표자가 사실을 확인한 유효 클레임만</p>
           <div class="bc-ql">
-            <div class="bc-ql-r q1"><span class="bc-ql-k">경미</span><span class="bc-ql-d">1일 기본 미션 전환</span><em>단순 지각 · 연락 지연</em></div>
-            <div class="bc-ql-r q2"><span class="bc-ql-k">보통</span><span class="bc-ql-d">7일 기본 미션 전환</span><em>무단 불참(노쇼) · 작업 미흡</em></div>
-            <div class="bc-ql-r q3"><span class="bc-ql-k">중대</span><span class="bc-ql-d">1개월(30일) 매칭 제한</span><em>고객 분쟁 · 규정 위반</em></div>
-            <div class="bc-ql-r q4"><span class="bc-ql-k">치명</span><span class="bc-ql-d">위촉 해지 (영구 제외)</span><em>직거래 유도 · 폭언·범죄 · 개인정보 유출</em></div>
+            <div class="bc-ql-r q1"><span class="bc-ql-k">1차</span><span class="bc-ql-d">⚠️ 주의 · 매너온도 -1.5℃</span><em>지각 · 연락 지연</em></div>
+            <div class="bc-ql-r q2"><span class="bc-ql-k">2차</span><span class="bc-ql-d">⏸️ 7일 정지 · 온도 -3.0℃ · 7일간 새 미션 수락 정지</span><em>무단 불참(노쇼) · 작업 미흡</em></div>
+            <div class="bc-ql-r q4"><span class="bc-ql-k">3차</span><span class="bc-ql-d">🚫 해촉 (영구 제외) · 수락 영구 차단</span><em>고객 분쟁 · 규정 위반 · 직거래 유도 · 폭언·범죄 · 개인정보 유출</em></div>
           </div>
-          <p class="bc-guide-p">기간이 끝나면 자동으로 풀리고, 조정 때문에 등급이 낮아지지는 않아요. 사유와 기간은 앱·문자로 먼저 알려 드리고 <b>7일 안에 소명</b>할 수 있어요.</p>
+          <p class="bc-guide-p">신고가 들어오면 대표자가 사실을 확인한 뒤에만 단계가 올라가고, 무혐의면 제재 없이 닫혀요. 2차 정지는 기간이 끝나면 자동으로 풀리고, 이미 맡은 미션은 그대로 진행할 수 있어요. 사유와 기간은 앱·문자로 먼저 알려 드리고 <b>7일 안에 소명</b>할 수 있어요.</p>
           <p class="bc-guide-p">1기 잠정 기준 · 31번째 반장부터 정식 적용하고, 1기 실적이 쌓이면 다시 맞춰요.</p>
         </div>
       </details>
@@ -9495,15 +9585,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       meBusy = false; meAt = Date.now();
       var was = ME.approved, wasOwner = ME.owner, wasKnown = ME.known;
       var wasScore = JSON.stringify((ME.card && ME.card.score) || null);
+      var wasSanc = JSON.stringify((ME.card && ME.card.sanction) || null);
       ME.known = true;
       ME.owner = !!(d && d.owner);
       ME.approved = !!(d && d.leader && d.leader.approved);
       ME.name = (d && d.leader && d.leader.name) || '';
       /* 🪪 내 캐릭터 프로필·대면 확인 배지(내 화면용) — 내 명함을 그릴 때 씁니다. */
       ME.card = (d && d.leader) || null;
-      /* 🌡️ 서버 점수(완료·후기·매너온도)가 바뀌면 명함을 바로 다시 그립니다. */
+      /* 🛡️ 서버 점수(완료·후기·매너온도)가 바뀌면 명함을 바로 다시 그립니다. */
       if(JSON.stringify((ME.card && ME.card.score) || null) !== wasScore){
         try{ paintProfile(); }catch(e){}
+      }
+      /* 🛡️ 제재(주의·7일 정지·해촉)가 바뀌면 맨 위 배너와 미션 피드의 수락 버튼을 다시 그립니다. */
+      if(JSON.stringify((ME.card && ME.card.sanction) || null) !== wasSanc){
+        try{ paintSanctionBanner(); }catch(e){}
+        try{ renderFeed(); }catch(e){}
       }
       /* 다른 기기에서도 승인 반장이면 신청서 대신 승인 화면이 열리도록 기기 저장값을 맞춥니다. */
       var synced = syncLeaderFromServer(d);
@@ -10190,17 +10286,54 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   var CLAIM_LABEL_ADM = { refund: '환불 요청', damage: '파손·배상', delay: '지연·노쇼', call: '전화 상담' };
+  /* 🛡️ 3단계 제재 표기 — 반장 명단·신고 카드·배너가 같은 말을 쓸니다. */
+  var SANCTION_STEPS = [
+    { s: 1, ico: '⚠️', label: '1차 주의', desc: '매너온도 -1.5℃ · 주의 배지' },
+    { s: 2, ico: '⏸️', label: '2차 7일 정지', desc: '7일간 새 미션 수락 정지 · 온도 -3.0℃' },
+    { s: 3, ico: '🚫', label: '3차 해촉', desc: '영구 해촉 · 수락 영구 차단' }
+  ];
+  var SANCTION_LABEL_CL = { 0: '', 1: '⚠️ 1차 주의', 2: '⏸️ 2차 7일 정지', 3: '🚫 3차 해촉' };
+  function sanctionOf(L){ return (L && L.sanction) ? L.sanction : {}; }
+  function sanctionBadgeHTML(L){
+    var st = sanctionOf(L);
+    var stage = Number(st.stage || 0);
+    if(!stage) return '';
+    var step = SANCTION_STEPS[stage - 1] || SANCTION_STEPS[0];
+    var extra = (stage === 2 && st.block && st.left) ? ' · ' + st.left + ' 남음'
+      : ((stage === 2 && st.expired) ? ' · 기간 종료' : '');
+    return '<span class="lgr-sbadge s' + stage + '" title="' + esc(st.reason || step.desc) + '">' +
+      step.ico + ' ' + esc(step.label) + esc(extra) + '</span>';
+  }
+
   function claimHTML(c){
-    return '<div class="ibx-card fresh" data-card="' + esc(c.id) + '">' +
-      '<div class="ibx-top">' +
+    var decided = String(c.decision || '');
+    var stage = Number(c.sanction_stage || 0);
+    var cls = 'ibx-card' + (decided ? ' closed' : ' fresh');
+    var head = '<div class="ibx-top">' +
         '<span class="ibx-badge">' + esc(CLAIM_LABEL_ADM[c.kind] || '신고') + '</span>' +
         '<span class="ibx-time">' + esc(srvStamp(c.created_at)) + '</span>' +
-      '</div>' +
-      '<span class="ibx-t">' + esc(String(c.text || '').slice(0, 90)) + '</span>' +
+      '</div>';
+    var body = '<span class="ibx-t">' + esc(String(c.text || '').slice(0, 90)) + '</span>' +
       '<p class="ibx-li">📄 ' + (c.order_id ? esc(orderNo(c.order_id)) : '접수번호 없음') +
-        (c.phone ? ' · ☎ ' + esc(fmtPhone(c.phone)) : '') + '</p>' +
-      '<p class="ibx-claim">🛡️ 고객에게 연락해 처리해 주세요 · 접수번호 ' + esc(orderNo(c.id)) + '</p>' +
-    '</div>';
+        (c.phone ? ' · ☎ ' + esc(fmtPhone(c.phone)) : '') + '</p>';
+    var acts;
+    if(decided === 'valid'){
+      acts = '<p class="ibx-claim cl-done ok">✅ 유효 클레임 확정' +
+        (c.leader_name ? ' · ' + esc(c.leader_name) + '님' : '') +
+        (stage ? ' → ' + esc(SANCTION_LABEL_CL[stage] || (stage + '차')) : '') +
+        (c.decided_at ? ' · ' + esc(srvStamp(c.decided_at)) : '') + '</p>';
+    } else if(decided === 'rejected'){
+      acts = '<p class="ibx-claim cl-done no">⚪ 무혐의(기각) · 제재 없음' +
+        (c.decided_at ? ' · ' + esc(srvStamp(c.decided_at)) : '') + '</p>';
+    } else {
+      acts = '<p class="ibx-claim">🛡️ 사실을 확인한 뒤 판정해 주세요 · 접수번호 ' + esc(orderNo(c.id)) + '</p>' +
+        '<div class="cl-acts">' +
+          '<button type="button" class="cl-btn ok" data-claimok="' + esc(c.id) + '">✅ 유효 클레임 확정</button>' +
+          '<button type="button" class="cl-btn no" data-claimno="' + esc(c.id) + '">⚪ 무혐의(기각)</button>' +
+        '</div>' +
+        '<p class="cl-hint">확정하면 그 미션 반장이 <b>1차 주의 → 2차 7일 정지 → 3차 해촉</b> 순서로 올라가고, 기각하면 제재 없이 닫혀요.</p>';
+    }
+    return '<div class="' + cls + '" data-card="' + esc(c.id) + '">' + head + body + acts + '</div>';
   }
 
   /* 💬 CS 상담·수정 접수 카드(대표자 운영 탭) — 긴급도 · 대표님 승인 대기 · 확인/처리완료 */
@@ -10351,7 +10484,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 명단은 평소 접힌 아코디언(<details>). 펼치면 이름·닉네임 검색창이 있고,
        각 반장 행을 누를 때만 상세(캐릭터 등록/변경·프리셋, 한줄평 저장, 상태 변경)가 펼쳐집니다.
      · 10초 자동 새로고침 때 검색어·펼친 행이 지워지지 않도록, 목록 서명(sig)이 바뀔 때만 다시 그립니다. */
-  var LGR = { q: '', open: '', sig: null, rejSig: null, armLink: '' };
+  var LGR = { q: '', open: '', sig: null, rejSig: null, armLink: '', armSan: '', armClaim: '' };
 
   /* 한줄평 — 대표자가 남긴 admin_note, 없으면 주특기 요약. */
   function lgrNoteOf(L){
@@ -10371,10 +10504,48 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function lgrSigOf(list){
     return list.map(function(L){
+      var st = sanctionOf(L);
       return [L.id, L.status, L.name || '', L.nickname || '', L.phone || '', L.admin_note || '',
         L.avatar || '', L.avatar_photo ? 1 : 0, L.avatar_ref || '', L.verified_face ? 1 : 0,
-        L.cats || '', L.linked ? 1 : 0, L.created_at || ''].join('~');
+        L.cats || '', L.linked ? 1 : 0, L.created_at || '',
+        'st' + Number(st.stage || 0), st.until || '', st.penalty || 0, L.claimed_n || 0].join('~');
     }).join('|');
+  }
+
+  /* 🛡️ 반장 상세의 제재 버튼 — 1·2·3단계 직접 적용 + 제재 해제(한 번 더 누르면 실행).
+     클레임 없이도(중대 사고 시) 바로 적용할 수 있고, 지금 단계는 칩으로 보입니다. */
+  function sanctionBoxHTML(L){
+    var st = sanctionOf(L);
+    var stage = Number(st.stage || 0);
+    var now = stage ? (SANCTION_STEPS[stage - 1] || SANCTION_STEPS[0]) : null;
+    var h = '<div class="lgr-sanc' + (stage ? ' on s' + stage : '') + '">';
+    h += '<div class="lgr-sanc-top">' +
+      '<span class="lgr-sanc-t">🛡️ 제재 ' + (stage
+        ? '<b>' + esc(now.ico + ' ' + now.label) + '</b>'
+          + (stage === 2 && st.until ? ' · 해제 예정 ' + esc(String(st.until).slice(0, 10)) : '')
+          + (stage === 2 && st.left ? ' (' + esc(st.left) + ' 남음)' : '')
+          + (st.penalty ? ' · 온도 -' + Number(st.penalty).toFixed(1) + '℃' : '')
+        : '<b>없음</b>') + '</span>' +
+      (st.reason ? '<span class="lgr-sanc-r">사유 · ' + esc(st.reason) + '</span>' : '') +
+    '</div>';
+    if(L.status !== '승인'){
+      return h + '<p class="lgr-hint">승인된 반장에게만 제재를 적용할 수 있어요.</p></div>';
+    }
+    h += '<div class="lgr-sanc-btns">';
+    SANCTION_STEPS.forEach(function(step){
+      h += '<button type="button" class="lgr-sanc-b' + (step.s === stage ? ' on' : '') + '"' +
+        ' data-lgsanction="' + step.s + '" data-lgsid="' + esc(L.id) + '"' +
+        ' aria-pressed="' + (step.s === stage ? 'true' : 'false') + '"' +
+        ' title="' + esc(step.desc) + '">' + step.ico + ' ' + esc(step.label) + '</button>';
+    });
+    h += '<button type="button" class="lgr-sanc-b rel" data-lgsanction="0" data-lgsid="' + esc(L.id) + '"' +
+      (stage ? '' : ' disabled') + '>✅ 제재 해제</button>';
+    h += '</div>';
+    h += '<p class="lgr-hint">누르면 한 번 더 확인한 뒤 적용돼요 · 1차 주의(온도 -1.5℃) → 2차 7일 정지(온도 -3.0℃) → 3차 해촉(영구)</p>';
+    if(Number(L.claimed_n || 0) > 0){
+      h += '<p class="lgr-hint">📄 유효 클레임 확정 ' + Number(L.claimed_n) + '건으로 올라간 단계예요.</p>';
+    }
+    return h + '</div>';
   }
 
   /* 승인된 반장 한 행 — 간략 정보(캐릭터 + 이름(닉네임) + 폰번호 + 한줄평)만. 상세는 눌렀을 때만. */
@@ -10387,7 +10558,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<button type="button" class="lgr-main" data-lgtog="' + esc(L.id) + '" aria-expanded="false">' +
         wbAvatarBox({ size: 'mid', key: lgrAvKey(L), ref: L.avatar_ref || '', alt: nm + ' 캐릭터 프로필' }) +
         '<span class="lgr-txt">' +
-          '<span class="lgr-name">' + esc(nm) + (nk ? ' <em>(' + esc(nk) + ')</em>' : '') + '</span>' +
+          '<span class="lgr-name">' + esc(nm) + (nk ? ' <em>(' + esc(nk) + ')</em>' : '') + sanctionBadgeHTML(L) + '</span>' +
           '<span class="lgr-meta">☎ ' + esc(L.phone ? fmtPhone(L.phone) : '연락처 없음') +
             (L.verified_face ? ' · ✅ 신원 확인' : '') + '</span>' +
           '<span class="lgr-ln' + (note ? ' set' : '') + '">' + esc(lgrNoteOf(L)) + '</span>' +
@@ -10403,6 +10574,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '</div>' +
         (src ? '<p class="lgr-hint">📝 원본 메모 · ' + esc(src) + '</p>' : '') +
         '<div class="ibx-chips">' + leaderChipsHTML(L) + '</div>' +
+        sanctionBoxHTML(L) +
         '<button type="button" class="ibx-av-btn ghost" data-lglink="' + esc(L.id) + '" style="margin-top:7px">' +
           '📲 이 지원서를 내 기기와 연결</button>' +
         '<p class="lgr-hint">' + (L.linked ? '지금 어느 기기와 연결돼 있어요.' : '연결된 기기가 없어 그 폰에서 신청서가 다시 보일 수 있어요.') +
@@ -10490,6 +10662,69 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ? rejected.map(rejectedRowHTML).join('')
         : '<div class="lgr-empty">반려된 지원서가 없어요.</div>';
     }
+  }
+
+  /* 🛡️ 사후 안심 센터 신고 판정 — 유효 클레임 확정(valid) / 무혐의(기각, rejected).
+     되돌릴 수 없는 판정이므로 한 번 더 눌러야 서버로 갑니다. */
+  function decideClaim(id, decision, btn){
+    if(!id) return;
+    var armKey = id + ':' + decision;
+    if(LGR.armClaim !== armKey){
+      LGR.armClaim = armKey;
+      if(btn) btn.textContent = decision === 'valid' ? '⚠️ 한 번 더 · 제재 적용' : '⚪ 한 번 더 · 기각';
+      toast(decision === 'valid'
+        ? '한 번 더 누르면 유효 클레임으로 확정하고 그 반장 단계를 올려요'
+        : '한 번 더 누르면 무혐의(기각)로 닫아요');
+      return;
+    }
+    LGR.armClaim = '';
+    srvPostP('admin/claims/' + encodeURIComponent(id) + '/decide', { decision: decision }).then(function(r){
+      if(r && r.ok && r.data && r.data.claim){
+        var cl = r.data.claim;
+        (SRV.claims || []).forEach(function(x, i){ if(x && x.id === cl.id) SRV.claims[i] = cl; });
+        if(r.data.leader){
+          var Ld = r.data.leader, hit = false;
+          SRV.leaders = (SRV.leaders || []).map(function(x){ if(x && x.id === Ld.id){ hit = true; return Ld; } return x; });
+          if(!hit) SRV.leaders.push(Ld);
+        }
+        LGR.sig = null;
+        renderInbox();
+        toast(r.data.message || '신고를 처리했어요');
+        return;
+      }
+      LGR.armClaim = '';
+      renderInbox();
+      toast((r && r.data && r.data.error) || '신고를 처리하지 못했어요');
+    }, function(){ LGR.armClaim = ''; toast('서버에 연결되지 않았어요'); });
+  }
+
+  /* 🛡️ 승인 명단 — 1·2·3단계 제재 직접 적용 / 제재 해제(0). 한 번 더 눌러야 실행됩니다. */
+  function applyLeaderSanction(id, stage, btn){
+    if(!id) return;
+    stage = Number(stage) || 0;
+    var step = stage ? (SANCTION_STEPS[stage - 1] || SANCTION_STEPS[0]) : { ico: '✅', label: '제재 해제' };
+    if(LGR.armSan !== id + ':' + stage){
+      LGR.armSan = id + ':' + stage;
+      if(btn) btn.textContent = '한 번 더 · ' + step.label;
+      toast('한 번 더 누르면 ' + step.label + '를 적용해요' + (stage === 3 ? ' · 수락이 영구 차단됩니다' : ''));
+      return;
+    }
+    LGR.armSan = '';
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/sanction', { stage: stage }).then(function(r){
+      if(r && r.ok && r.data && r.data.leader){
+        var Ld = r.data.leader, hit = false;
+        SRV.leaders = (SRV.leaders || []).map(function(x){ if(x && x.id === Ld.id){ hit = true; return Ld; } return x; });
+        if(!hit) SRV.leaders.push(Ld);
+        LGR.sig = null;
+        renderInbox();
+        toast(r.data.message || '제재 상태를 저장했어요');
+        loadMe(true);
+        return;
+      }
+      LGR.sig = null;
+      renderInbox();
+      toast((r && r.data && r.data.error) || '제재 상태를 저장하지 못했어요');
+    }, function(){ toast('서버에 연결되지 않았어요'); });
   }
 
   /* 한줄평 저장 — 대표자 전용 라우트(admin/leaders/<id>/note). */
@@ -10797,6 +11032,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if((b = t.closest('[data-paydone]'))){ confirmPayDone(b.getAttribute('data-paydone'), b); return; }
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
+      /* 🛡️ 사후 안심 센터 신고 판정 — 유효 클레임 확정 / 무혐의(기각) */
+      if((b = t.closest('[data-claimok]'))){ decideClaim(b.getAttribute('data-claimok'), 'valid', b); return; }
+      if((b = t.closest('[data-claimno]'))){ decideClaim(b.getAttribute('data-claimno'), 'rejected', b); return; }
+      /* 🛡️ 승인 명단 — 1·2·3단계 제재 직접 적용 / 제재 해제 */
+      if((b = t.closest('[data-lgsanction]'))){
+        applyLeaderSanction(b.getAttribute('data-lgsid'), b.getAttribute('data-lgsanction'), b);
+        return;
+      }
       /* ✅ 승인 명단 — 행 펼치기/접기 */
       if((b = t.closest('[data-lgtog]'))){
         var lidT = b.getAttribute('data-lgtog');
@@ -10872,6 +11115,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     { k:'60',  label:'1시간 기본' },
     { k:'neg', label:'직접 금액 제안(협의)' }
   ];
+
+  /* ⏱ 직접 금액 제안(협의) — 예상 소요 시간 (2026-12-16 관호님 확정)
+     · 기본 30분 · 최대 12시간(하루 근무 12시간 = 일당 기준) · 30분 단위 24단계
+     · 접수할 때 '예상 4시간 · 직접 금액' 으로 서버에 저장되어
+       배민식 동시간대 중복 차단이 끝나는 시각까지 계산합니다. */
+  var NEGO_MIN = 30, NEGO_MAX = 720, NEGO_STEP = 30;
+  var NEGO_CHIPS = [30, 60, 120, 240, 480, 720];
+  var negoDur = NEGO_MIN;
+  function negoDurText(m){
+    var v = Math.max(NEGO_MIN, Math.min(NEGO_MAX, Math.round((Number(m) || NEGO_MIN) / NEGO_STEP) * NEGO_STEP));
+    var h = Math.floor(v / 60), r = v % 60;
+    if(!h) return r + '분';
+    return h + '시간' + (r ? ' ' + r + '분' : '');
+  }
+  function negoDurList(){
+    var out = [];
+    for(var v = NEGO_MIN; v <= NEGO_MAX; v += NEGO_STEP) out.push(v);
+    return out;
+  }
 
   /* 2026-12-11 관호님 최종 확정: 전 업종 30분 시작가 9,900원 · 1시간 18,900원
      + ⚡ 10분 미만 초간단 전용 6,000원 (정말 10분 안에 끝나는 4가지 일만) */
@@ -11014,7 +11276,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function baseMinOf(o){
     var d = String((o && (o.dur || o.duration)) || '');
     if(!d) return null;
-    if(d.indexOf('미정') >= 0 || d.indexOf('직접 제안') >= 0) return null;
+    if(d.indexOf('미정') >= 0) return null;
+    if(d.indexOf('직접') >= 0 && d.indexOf('예상') < 0) return null;
     var h = d.match(/(\d+)\s*시간/);
     var m = d.match(/(\d+)\s*분/);
     if(h) return Number(h[1]) * 60 + (m ? Number(m[1]) : 0);   /* 1시간 30분 → 90분 */
@@ -12350,7 +12613,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var neg = isEtc || hasProposal() || curDur === 'neg';
-    catTxt.textContent = c.ico + ' ' + c.name + ' · ' + (neg ? '금액 협의' : durLabel(curDur));
+    catTxt.textContent = c.ico + ' ' + c.name + ' · ' +
+      (curDur === 'neg' ? ('예상 ' + negoDurText(negoDur) + ' · 금액 협의') : (neg ? '금액 협의' : durLabel(curDur)));
     if(isEtc && !hasProposal()){
       priceTxt.textContent = '희망 금액을 적어 주세요';
       priceTxt.classList.remove('on');
@@ -12393,6 +12657,29 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         priceBoxHTML('예: 18000 · 비워 두면 기본가 적용') +
         '<p class="sv-price-hint">적은 금액이 예상 금액에 바로 반영되고, 접수하면 협의 가격으로 전달돼요.</p>' +
       '</div>';
+  }
+
+  /* ⏱ 직접 금액 제안(협의)의 예상 소요 시간 고르기 — 희망 금액 바로 위.
+     빠른 접(30분·1시간·2시간·4시간·8시간·12시간) + 단계 선택기(30분~12시간, 30분 단위 24단계). */
+  function negoDurHTML(){
+    var cur = Math.max(NEGO_MIN, Math.min(NEGO_MAX, Number(negoDur) || NEGO_MIN));
+    var h = '<div class="sv-q sv-negodur">';
+    h += '<div class="sv-qlbl">예상 소요 시간 <span class="sv-opt">기본 30분 · 최대 12시간</span></div>';
+    h += '<div class="sv-chips sv-negodur-chips" role="group" aria-label="예상 소요 시간 빠른 선택">';
+    NEGO_CHIPS.forEach(function(v){
+      h += '<button type="button" class="sv-chip sv-nego-chip' + (cur === v ? ' on' : '') + '"' +
+        ' data-negodur="' + v + '" aria-pressed="' + (cur === v ? 'true' : 'false') + '">' + esc(negoDurText(v)) + '</button>';
+    });
+    h += '</div>';
+    h += '<div class="sv-negodur-sel">' +
+      '<select id="negoDurSel" class="sv-negodur-select" aria-label="예상 소요 시간 30분부터 12시간까지 30분 단위로 고르기">';
+    negoDurList().forEach(function(v){
+      h += '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>예상 ' + esc(negoDurText(v)) + '</option>';
+    });
+    h += '</select></div>';
+    h += '<p class="sv-price-hint">하루 근무 12시간(일당) 기준 · 30분 단위로 고를 수 있어요. 반장님은 이 시간을 보고 금액을 정해요.</p>';
+    h += '</div>';
+    return h;
   }
 
   function etcSurveyHTML(){
@@ -12461,6 +12748,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         inner + '</button>';
     });
     html += '</div></div>';
+    /* ⏱ 직접 금액 제안(협의) — 희망 금액 바로 위에 예상 소요 시간(30분~12시간) */
+    if(curDur === 'neg') html += negoDurHTML();
     html += '<div class="sv-q sv-priceq">' + priceFoldHTML() + '</div>';
     html += '<div class="sv-q"><div class="sv-qlbl">세부 작업 선택</div><div class="sv-chips">';
     sv.subs.forEach(function(s){
@@ -12513,6 +12802,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       return;
     }
+    /* ⏱ 직접 금액 제안(협의) — 예상 소요 시간 빠른 접(30분·1시간·2·4·8·12시간) */
+    var nd = e.target.closest ? e.target.closest('[data-negodur]') : null;
+    if(nd){
+      var nv = Number(nd.getAttribute('data-negodur'));
+      if(nv >= NEGO_MIN && nv <= NEGO_MAX){
+        negoDur = nv;
+        renderSurvey();
+        updateCta();
+      }
+      return;
+    }
     var b = e.target.closest ? e.target.closest('.sv-chip') : null;
     var mb = e.target.closest ? e.target.closest('[data-microtask]') : null;
     if(mb){
@@ -12560,6 +12860,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       updateCta();
     });
   })();
+
+  /* ⏱ 예상 소요 시간 단계 선택기(select) — 30분~12시간, 30분 단위 */
+  $('#surveySlot').addEventListener('change', function(e){
+    var t = e.target;
+    if(!t || t.id !== 'negoDurSel') return;
+    var v = Number(String(t.value || '').replace(/[^0-9]/g, ''));
+    if(!(v >= NEGO_MIN && v <= NEGO_MAX)) return;
+    negoDur = v;
+    renderSurvey();
+    updateCta();
+  });
 
   $('#surveySlot').addEventListener('input', function(e){
     var t = e.target;
@@ -12831,13 +13142,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       label = '직접 요청 · 협의' + (etcDur.trim() ? ' · 예상 ' + etcDur.trim() : '');
     } else if(hasProposal()){
       base = customPrice;
-      label = (curDur === 'neg' ? '직접 제안' : durLabel(curDur) + ' 기준') + ' · 협의';
+      label = (curDur === 'neg' ? '예상 ' + negoDurText(negoDur) + ' · 직접 제안' : durLabel(curDur) + ' 기준') + ' · 협의';
     } else if(curDur === 'neg'){
       el.textContent = '희망가를 적어 주세요';
       el.classList.remove('on');
       el.classList.remove('nego');
       if(bg) bg.hidden = true;
-      if(dl) dl.textContent = '직접 제안(협의)';
+      if(dl) dl.textContent = '예상 ' + negoDurText(negoDur) + ' · 직접 제안(협의)';
       return;
     } else {
       base = priceOf(curCat, curDur);
@@ -14864,7 +15175,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 소요 시간(분) — 서버 `_reserved_min` 과 같은 규칙('미정'·'직접 제안'은 계산하지 않음) */
   function ovlReserved(m){
     var dur = String((m && (m.dur || m.duration)) || '');
-    if(!dur || dur.indexOf('미정') >= 0 || dur.indexOf('직접') >= 0) return 0;
+    if(!dur || dur.indexOf('미정') >= 0) return 0;
+    /* '직접'만 있고 '예상'이 없는 예전 주문은 소요를 모름 — 막지 않습니다.
+       '예상 4시간 · 직접 금액'(직접 금액 제안)은 정확히 계산합니다. */
+    if(dur.indexOf('직접') >= 0 && dur.indexOf('예상') < 0) return 0;
     var h = /(\d+)\s*시간/.exec(dur), mi = /(\d+)\s*분/.exec(dur);
     if(!h && !mi) return 0;
     return (h ? Number(h[1]) * 60 : 0) + (mi ? Number(mi[1]) : 0) +
@@ -14938,11 +15252,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var doneShots = proofOf(m.id, 'done');
 
     if(st === 'new'){
-      /* 🔐 대표자 승인을 마친 반장만 수락할 수 있습니다(서버도 같은 기준으로 403). */
+      /* 🔐 대표자 승인을 마친 반장만 수락할 수 있습니다(서버도 같은 기준으로 403).
+         🛡️ 2차 정지 기간 내·3차 해촉이면 수락 버튼 대신 사유를 보여 줍니다(서버도 403). */
+      var sMe = sanctionMe();
       if(ME.owner || ME.approved){
-        action = ovlHit
-          ? '<button type="button" class="act act-ovl" data-act="accept" data-mid="' + esc(m.id) + '" data-ovl="' + esc(ovlHit.mission.id) + '">⏱ 같은 시간대 진행 중 · 완료 후 수락</button>'
-          : '<button type="button" class="act act-1" data-act="accept" data-mid="' + esc(m.id) + '">내가 갈게요 (수락)</button>';
+        if(sMe && sMe.block){
+          action = '<button type="button" class="act act-gate" data-sancblock="1">' +
+            (Number(sMe.stage) === 3 ? '🚫 해촉 · 미션을 수락할 수 없어요'
+              : '⏸️ 7일 정지 중' + (sMe.left ? ' · ' + esc(sMe.left) + ' 남음' : '') + ' · 수락할 수 없어요') +
+            '</button>';
+        } else {
+          action = ovlHit
+            ? '<button type="button" class="act act-ovl" data-act="accept" data-mid="' + esc(m.id) + '" data-ovl="' + esc(ovlHit.mission.id) + '">⏱ 같은 시간대 진행 중 · 완료 후 수락</button>'
+            : '<button type="button" class="act act-1" data-act="accept" data-mid="' + esc(m.id) + '">내가 갈게요 (수락)</button>';
+        }
       } else {
         action = '<button type="button" class="act act-gate" data-leadergate="1">🛠️ 반장 승인 후 수락할 수 있어요</button>';
       }
@@ -15158,6 +15481,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         loadMe(true);
         return;
       }
+      /* 🛡️ 2차 정지 기간 내·3차 해촉은 수락을 먼저 막고 사유를 알려 줍니다(서버도 403). */
+      var sAcc = sanctionMe();
+      if(sAcc && sAcc.block){
+        toast(Number(sAcc.stage) === 3
+          ? '위촉이 해지(해촉)되어 미션을 수락할 수 없어요'
+          : ('2차 7일 정지 중이에요 · ' + (sAcc.left ? sAcc.left + ' 뒤에 다시' : '정지 기간이 끝난 뒤') + ' 수락할 수 있어요'));
+        return;
+      }
       /* ⏱ 같은 시간대에 진행 중인 내 미션이 있으면 수락하지 않고 사유를 알려 줍니다(서버도 409). */
       var ovlNow = null;
       missionList().forEach(function(x){ if(x && x.id === id) ovlNow = x; });
@@ -15350,6 +15681,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(creEditBtn){ creEdit[creEditBtn.getAttribute('data-crevedit')] = true; renderFeed(); return; }
     var b = t.closest('[data-act]');
     if(!b){
+      /* 🛡️ 제재(정지·해촉) 중에는 수락 버튼 대신 이유를 알려 줍니다. */
+      var sbHit = t.closest('[data-sancblock]');
+      if(sbHit){
+        var sst = sanctionMe();
+        toast(sst.stage === 3
+          ? '위촉이 해지(해촉)되어 미션을 수락할 수 없어요 · 대표자에게 문의해 주세요'
+          : ('2차 7일 정지 중이에요 · ' + (sst.left ? sst.left + ' 남음' : '정지 기간') + ' 뒤에 다시 수락할 수 있어요'));
+        return;
+      }
       var gate = t.closest('[data-leadergate]');
       if(gate){ toast('🛠️ 반장 등록 신청 후 대표자 승인을 받으면 수락할 수 있어요'); goLeader(); return; }
       return;
@@ -15730,7 +16070,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       dur: isMicro ? '10분 미만 · 초간단'
         : (isEtc
           ? ((etcDur.trim() ? '예상 ' + etcDur.trim() : '소요 시간 미정') + ' · 협의')
-          : ((curDur === 'neg' ? '직접 제안' : durLabel(curDur)) + (nego ? ' · 협의' : ''))),
+          : (curDur === 'neg'
+            /* ⏱ 직접 금액 제안 — 예상 소요 시간(30분~12시간)을 그대로 저장해
+               중복 차단이 끝나는 시각을 계산합니다. */
+            ? ('예상 ' + negoDurText(negoDur) + ' · 직접 금액')
+            : (durLabel(curDur) + (nego ? ' · 협의' : '')))),
       slot: kdate(selDate) + ' ' + selTime,
       dateKey: ymd(selDate),
       time: selTime,
@@ -15901,9 +16245,51 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var happy = happyReviewCount();
     var starBonus = Math.min(1, happy * 0.05);
     var t = TEMP_START + n * 0.1 + starBonus;
+    /* 🛡️ 대표자가 확정한 유효 클레임으로 차감된 온도는 서버 점수(score.temp)에 이미 반영돼 있어요.
+       서버 값이 있으면 그대로 쓰고, 없으면(로그아웃·오프라인) 화면 계산값을 씁니다. */
+    var svTemp = Number((ME.card && ME.card.score && ME.card.score.temp) || 0);
+    if(svTemp > 0) t = svTemp;
     return { temp: Math.round(Math.min(99, t) * 10) / 10, done: n, reviews: rs.count, avg: rs.avg, happy: happy };
   }
   function tempText(t){ return '🌡️ ' + (Number(t) || TEMP_START).toFixed(1) + '℃'; }
+
+  /* 🛡️ 내 제재 상태(서버 api/me → leader.sanction) — 배너·수락 잠금의 기준입니다. */
+  function sanctionMe(){
+    return (ME.card && ME.card.sanction && typeof ME.card.sanction === 'object') ? ME.card.sanction : {};
+  }
+  function paintSanctionBanner(){
+    var el = $('#leaderSanction');
+    if(!el) return;
+    var st = sanctionMe();
+    var stage = Number(st.stage || 0);
+    if(!stage){
+      el.hidden = true;
+      el.innerHTML = '';
+      el.className = 'lsanc';
+      return;
+    }
+    var step = SANCTION_STEPS[stage - 1] || SANCTION_STEPS[0];
+    var body;
+    if(stage === 3){
+      body = '미션을 <b>수락할 수 없어요</b>. 진행 전·배정된 미션의 회수와 정산은 대표자가 안내해 드려요.';
+    } else if(stage === 2 && st.block){
+      body = '<b>' + esc(st.left || '정지 기간') + ' 남았어요</b>' +
+        (st.until ? ' (해제 예정 ' + esc(String(st.until).slice(0, 10)) + ')' : '') +
+        ' · 지나면 <b>새 미션 수락이 자동으로</b> 열려요. 이미 맡은 미션은 그대로 진행할 수 있어요.';
+    } else if(stage === 2){
+      body = '2차 정지 <b>기간이 끝났어요</b> · 새 미션을 다시 수락할 수 있어요.';
+    } else {
+      body = '대표자가 확인한 유효 클레임으로 <b>주의(1차)</b> 단계예요. 다음 클레임이 확정되면 <b>7일 수락 정지</b>가 돼요.';
+    }
+    el.className = 'lsanc s' + stage;
+    el.hidden = false;
+    el.innerHTML = '<span class="lsanc-ico" aria-hidden="true">' + step.ico + '</span>' +
+      '<span class="lsanc-txt"><b class="lsanc-t">' + esc(step.label) + '</b>' +
+        (st.penalty ? ' <em class="lsanc-p">매너온도 -' + Number(st.penalty).toFixed(1) + '℃</em>' : '') +
+        '<span class="lsanc-b">' + body +
+          (st.reason ? '<br><span class="lsanc-r">사유 · ' + esc(st.reason) + '</span>' : '') +
+        '</span></span>';
+  }
   function splitTags(s){
     return String(s || '').split(/[,·\/]/).map(function(x){ return x.trim(); })
       .filter(function(x){ return x.length > 0; });
@@ -18926,6 +19312,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var approved = !!(L && L.status === 'approved');
     act.hidden = !approved;
     gate.hidden = approved;
+    try{ paintSanctionBanner(); }catch(e){}
     if(approved){
       /* 승인된 반장은 도전 탭의 배정·수락 목록으로 바로 이어집니다(지도는 첫 화면 맨 위). */
       gate.innerHTML = '';
