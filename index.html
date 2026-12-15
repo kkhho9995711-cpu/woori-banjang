@@ -10926,9 +10926,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(p) p.hidden = wide ? false : (k !== m);
     });
     syncSocarShell(m, wide);
-    /* 우측 하단 플로팅 '＋ 맡기기' — 미션 주기·내 미션·마스터·운영 탭과 넓은 화면에서는 숨깁니다(카드 버튼과 겹침 방지) */
+    /* 우측 하단 플로팅 '＋ 맡기기' — 미션 주기·내 미션·반장 도전·마스터·운영 탭과 넓은 화면에서는 숨깁니다(카드 버튼과 겹침 방지).
+       F-1(2026-12-15): 승인 반장 '미션 도전하기' 탭의 `01 🎁 소개 리워드` 카드 맨 아래
+       '카톡 반장 초대 문구 복사' 버튼 오른쪽을 이 버튼이 덮어(390px 2,281px²·360px 2,260px²)
+       오탭 위험이 있었으므로 반장 탭에서도 숨깁니다. 탭 4개로 이동할 수 있어 효용이 낮습니다. */
     var fab = document.getElementById('fabBan');
-    if(fab) fab.hidden = wide || (m === 'customer') || (m === 'my') || (m === 'admin') || (m === 'masters');
+    if(fab) fab.hidden = wide || (m === 'customer') || (m === 'my') || (m === 'leader') || (m === 'admin') || (m === 'masters');
     try{ sessionStorage.setItem('wb.mode', m); }catch(e){}
     if(m === 'admin' || wide) loadAdmin(true);
     if(m === 'masters'){ msDirty = true; renderMasters(); refreshServer(true); }
