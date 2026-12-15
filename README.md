@@ -59,6 +59,22 @@ python3 web/test_web.py <주소> <이름>     # 손님 흐름 전체 검증 (TES
 bash web/deploy.sh                   # 사이트 폴더 전체를 GitHub Pages로 배포
 ```
 
+### 영상처럼 큰 파일을 새로 올릴 때 (중요)
+
+영상 10편(합 89.5MB)을 한 커밋으로 밀면 이 작업장의 git 경로가 **HTTP 413(Request body too large)** 로 막습니다
+(2026-12-15 실측). 그때는 아래처럼 **두 편씩 나눠 커밋·푸시**하면 그대로 올라갑니다.
+
+```bash
+cd web/deploy
+git add index.html hub.html videos.html logo.png og-image.png icon-192.png icon-512.png manifest.webmanifest _redirects
+git commit -m "화면 갱신" && git push origin main
+for pair in "01 02" "03 04" "05 06" "07 08" "09 10"; do
+  a=${pair% *}; b=${pair#* }
+  git add videos/ep${a}.mp4 videos/ep${a}.jpg videos/ep${b}.mp4 videos/ep${b}.jpg
+  git commit -m "영상 ${a}~${b}편" && git push origin main
+done
+```
+
 ## 구글 폼 연결점
 
 - 폼: `1ID6UwhU8Ni5ylZkV1Xm8v4qkWFvKu_Fj1YBlbHSo2hI`
