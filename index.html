@@ -3046,15 +3046,35 @@ body{ font-size:16px; line-height:1.62; }
   background:var(--green-soft); font-size:17px; line-height:1;
 }
 .op-h{ flex:1; min-width:0; }
-.op-h h3{
-  margin:0; font-family:var(--font-display); font-size:16px; line-height:1.35; color:var(--ink);
+
+/* 접힌 채로도 지금 기준이 보이는 한 줄 머리 — 누르면 펼쳐지고 다시 누르면 접힙니다. */
+.op-fold{ padding:0; overflow:hidden; }
+.op-fold > summary.op-head{
+  display:flex; gap:10px; align-items:center; margin:0; padding:12px 13px;
+  min-height:56px; cursor:pointer; list-style:none;
 }
-.op-h h3 em{
+.op-fold > summary.op-head::-webkit-details-marker{ display:none; }
+.op-fold > summary.op-head:active{ background:var(--paper-2); }
+.op-fold[open] > summary.op-head{ border-bottom:1px solid var(--line); align-items:flex-start; }
+.op-mark{
+  flex:0 0 auto; font-size:13px; line-height:1; margin-top:2px;
+  color:var(--green); transition:transform .18s;
+}
+.op-fold[open] .op-mark{ transform:rotate(90deg); }
+.op-h{ display:flex; flex-direction:column; gap:2px; }
+.op-ttl{
+  font-family:var(--font-display); font-size:15.5px; line-height:1.35; font-weight:900;
+  color:var(--ink); letter-spacing:-.02em; word-break:keep-all;
+}
+.op-ttl em{
   font-style:normal; font-size:10.5px; font-weight:900; color:var(--green);
   background:var(--green-soft); border-radius:6px; padding:2px 6px; margin-left:4px; vertical-align:2px;
 }
-.op-h p{ margin:4px 0 0; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
-.op-h p b{ color:var(--ink-2); }
+.op-s{ font-size:11.5px; line-height:1.4; font-weight:800; color:var(--muted); word-break:keep-all; }
+.op-fold[open] .op-s{ display:none; }
+.op-body{ padding:10px 14px 13px; }
+.op-sub{ margin:0 0 6px; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.op-sub b{ color:var(--ink-2); }
 .op-row{
   display:flex; align-items:center; justify-content:space-between; gap:10px;
   padding:9px 0; border-top:1px dashed var(--line);
@@ -6454,15 +6474,19 @@ body.wbm-lock{overflow:hidden}
         </div>
       </div>
 
-      <!-- ⚙️ 운영 기준 직접 수정(터치 설정) — 대표자가 여기서 누르면 반장 등록·공지가 바로 바뀝니다 -->
-      <section class="op-card" id="opsPolicyCard" aria-label="운영 기준 직접 수정">
-        <div class="op-head">
+      <!-- ⚙️ 운영 기준 직접 수정(터치 설정) — 기본은 '접힘'. 한 줄 머리를 누르면 펼쳐지고 다시 누르면 접힙니다.
+           (늘 펼쳐 두면 운영 화면이 길어져 신청서 확인이 밀리므로, 지금 기준은 머리 한 줄에만 요약해 둡니다.) -->
+      <details class="op-card op-fold" id="opsPolicyCard" aria-label="운영 기준 직접 수정">
+        <summary class="op-head" id="opsPolicyHead">
+          <span class="op-mark" aria-hidden="true">▸</span>
           <span class="op-ico" aria-hidden="true">⚙️</span>
-          <div class="op-h">
-            <h3>운영 기준 직접 수정 <em>터치 설정</em></h3>
-            <p>바꾸고 <b>[저장 후 바로 적용]</b>을 누르면 <b>반장 등록 화면·고객 공지</b>가 모든 기기에서 지금 바로 바뀝니다.</p>
-          </div>
-        </div>
+          <span class="op-h">
+            <span class="op-ttl">운영 기준 직접 수정 <em>터치 설정</em></span>
+            <span class="op-s" id="opSum">주특기 3개 · 1인1가입 켜짐</span>
+          </span>
+        </summary>
+        <div class="op-body">
+          <p class="op-sub">바꾸고 <b>[저장 후 바로 적용]</b>을 누르면 <b>반장 등록 화면·고객 공지</b>가 모든 기기에서 지금 바로 바뀝니다.</p>
 
         <div class="op-row">
           <span class="op-lbl">주특기 최대 개수<em>반장이 고를 수 있는 분야 수 (1~5개)</em></span>
@@ -6514,8 +6538,9 @@ body.wbm-lock{overflow:hidden}
 
         <p class="op-state" id="opState" aria-live="polite">운영 기준을 불러오고 있어요…</p>
         <button type="button" class="op-save" id="opSave">저장 후 바로 적용</button>
-        <p class="op-note">기준표(<b>qa/requirements_registry.json</b>)의 기본값과 달라지면 위에 <b>‘기본값과 다름’</b>으로 표시됩니다. 기존 접수·주문·지원서 값은 건드리지 않아요.</p>
-      </section>
+        <p class="op-note">기준표(<b>qa/requirements_registry.json</b>)의 기본값과 달라지면 <b>‘기본값과 다름’</b>으로 표시됩니다. 기존 접수·주문·지원서 값은 건드리지 않아요.</p>
+        </div>
+      </details>
 
       <div class="sec-head"><span class="sec-no">01</span><h3>📋 신청서 확인</h3></div>
       <p class="sec-sub">신분증과 정산계좌 예금주가 같은지 확인한 뒤 승인해 주세요. 승인 전에는 배정·수락이 막혀 있습니다.</p>
@@ -9444,7 +9469,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   setInterval(function(){
     if(document.hidden) return;
     if(typeof WBW !== 'undefined' && WBW && WBW.offline) return;   /* 공개 웹에는 백엔드가 없습니다 */
-    refreshServer(true).then(function(ok){ if(ok) renderMyMissions(); });
+    /* 📵 바로 앞 새로고침이 아직 돌고 있으면 null 이 돌아옵니다(중복 요청 방지).
+       그때 .then 을 부르면 'null.then' 오류가 나므로 있는지 확인하고 붙입니다. */
+    var poke = refreshServer(true);
+    if(poke && typeof poke.then === 'function'){
+      poke.then(function(ok){ if(ok) renderMyMissions(); });
+    }
   }, 10000);
 
   /* ---------------- 🔒 운영 탭 · 대표자 전용 잠금 ----------------     운영 탭을 열 때마다 api/admin/state 를 부릅니다. 앱이 붙이는 X-User-Role 이
@@ -9725,7 +9755,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     };
   }
 
-  /* 서버(또는 오프라인 기기)가 받아 준 신청서를 기기에 남기고 대기 화면으로 넘깁니다. */
+  /* 서버(또는 오프라인 기기)가 받아 준 신청서를 기기에 남기고 대기 화면으로 넘깁니다.
+     📵 이 화면은 구글 설문지로 넘어가지 않습니다 — 지원서는 서버(POST api/leaders)에 저장되고
+     바로 아래 '접수 대기 중 · 신청 취소' 화면으로 바뀝니다. (구글 설문지는 백엔드가 없는
+     일반폰 웹에서만 씁니다 — web/patch/standalone.js 의 leaderSubmit) */
   function apAcceptLeader(draft, srvId, msg){
     var patch = {};
     for(var k in draft){ if(draft.hasOwnProperty(k)) patch[k] = draft[k]; }
@@ -9733,8 +9766,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     saveLeader(patch);
     renderLeaderGate();
     renderAdmin();
-    toast(msg || '접수 완료 · 대표자 확인 후 바로 승인됩니다');
-  }
+    /* 신청서는 길어서 아래쪽에서 [반장 등록 신청하기]를 누릅니다. 대기 화면은 짧아지므로
+       위로 올려 주지 않으면 화면이 바닥에 붙어 '접수 완료' 머리를 놓칩니다. */
+    try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} }
+    toast(msg || '접수 완료 · 대표자 확인 후 바로 승인됩니다');  }
 
   /* 접수 중 두 번 눌리지 않게 버튼을 잠깁니다. */
   var apBusy = false;
@@ -17611,7 +17646,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      app.py POLICY_DEFAULTS(= qa/requirements_registry.json)와 같은 값입니다. */
   var POLICY_BASE = { nick_min: NICK_MIN, nick_max: NICK_MAX,
                       cat_min: LEADER_CATS_MIN, cat_max: LEADER_CATS_MAX,
-                      phone_unique: true, forbidden_words: [], notice_banner: '' };
+                      phone_unique: true, forbidden_words: NICK_BAD_WORDS.slice(),
+                      notice_banner: '' };
   var POLICY = null;        /* 서버가 준(또는 마지막으로 받은) 운영 기준 */
   var POLICY_EDIT = null;   /* 운영 탭에서 편집 중인 초안 — [저장]을 눌러야 적용 */
   var policyDirty = false;  /* 초안을 손보았는가 — 다른 기기에서 온 값이 초안을 덮지 않게 */
@@ -17939,6 +17975,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<p class="ap-note">성인 확인과 두 필수 동의를 모두 체크해야 신청서가 접수됩니다.<br><b>시범 기간(1기)에는 플랫폼 단체 배상보험이 없어, 미션 중 본인 과실로 생긴 대물·대인 피해는 반장님이 직접 배상</b>합니다(약정서 제7조).<br>신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
         '</div>' +
         '<button type="button" class="btn-call" id="apSubmit">반장 등록 신청하기</button>' +
+        '<p class="ap-note ap-web-back" id="apWebBack">📄 다음 화면(구글 설문지)에서 <b>제출</b>을 누른 뒤 왼쪽 위 <b>✕</b>나 폰의 <b>뒤로가기</b>를 누르면 이 화면으로 돌아옵니다.</p>' +
       '</div>' +
       '<p class="rw-note">' + PROMO + '</p>';
   }
@@ -18016,7 +18053,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function submitApplication(){
     /* 공개 웹 빌드: 반장 지원은 공식 지원 폼으로 넘깁니다(사진은 대면 확인). */
-    if(window.WBW && window.WBW.leaderSubmit){ window.WBW.leaderSubmit(); return; }
+    if(window.WBW && window.WBW.leaderSubmit && window.WBW.offline){ window.WBW.leaderSubmit(); return; }
     var val = function(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
     var digits = function(s){ return String(s || '').replace(/[^0-9]/g, ''); };
     var name = val('apName'), phone = digits(val('apPhone'));
@@ -20150,7 +20187,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     if(p.phone_unique !== POLICY_BASE.phone_unique) d.push('번호 중복 차단 ' + (p.phone_unique ? '켜짐' : '꺼짐'));
     if(p.notice_banner) d.push('공지 있음');
-    if((p.forbidden_words || []).length) d.push('추가 금칙어 ' + p.forbidden_words.length + '개');
+    /* 금칙어는 기본 목록(NICK_BAD_WORDS)과 '다른 것'만 셉니다 — 기본 단어를 세어 '추가'로 잘못 보고하지 않게. */
+    var extra = (p.forbidden_words || []).filter(function(w){
+      return POLICY_BASE.forbidden_words.indexOf(w) < 0;
+    });
+    if(extra.length) d.push('추가 금칙어 ' + extra.length + '개');
     return d;
   }
   function policySummary(){
@@ -20173,6 +20214,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(mine !== cur) d.push('금칙어 ' + (p.forbidden_words || []).length + '개');
     if((p.notice_banner || '') !== live.notice_banner) d.push(p.notice_banner ? '공지 바꿈' : '공지 지움');
     return d;
+  }
+  /* 접힌 머리 한 줄 요약 — 펼치지 않아도 지금 적용 중인 기준이 보이게. */
+  function opFoldLine(){
+    var p = policyNow();
+    var s = '주특기 ' + p.cat_max + '개 · 1인1가입 ' + (p.phone_unique ? '켜짐' : '꺼짐');
+    if(p.notice_banner) s += ' · 공지 있음';
+    return s;
   }
   function opState(msg, kind){
     var el = document.getElementById('opState');
@@ -20212,6 +20260,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     lockBtn('opNickMaxPlus', p.nick_max >= 12);
     var n = document.getElementById('opNotice');
     if(n && document.activeElement !== n) n.value = p.notice_banner || '';
+    var sum = document.getElementById('opSum');
+    if(sum) sum.textContent = opFoldLine();
     paintPolicyWords();
   }
   /* 기준을 반장 등록 화면·공지·운영 카드에 한 번에 반영(입력 중인 칸은 건드리지 않음) */
@@ -20583,6 +20633,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 .wbw-btn.primary{ background:var(--btn-bg); color:var(--btn-fg); border-color:transparent; }
 .wbw-btn.kakao{ background:#FEE500; color:#3B1E1E; border-color:transparent; }
 .wbw-btn:active{ transform:translateY(1px); }
+
+/* ============================================================
+   📄 반장 지원 = 구글 설문지 — 제출 뒤 돌아오는 길 안내
+   (버튼 아래 한 줄 · 설문지를 열었다 돌아온 뒤 다시 보이는 안내)
+   ============================================================ */
+.ap-web-back{
+  margin:8px 2px 0; padding:9px 11px; border-radius:12px;
+  border:1px dashed var(--line); background:var(--paper-2);
+  font-size:12px; line-height:1.55; color:var(--muted); text-align:left; word-break:keep-all;
+}
+.ap-web-back b{ color:var(--ink-2); }
+.wbw-back{
+  margin:10px 0 0; padding:9px 11px; border-radius:12px;
+  border:1px solid rgba(44,107,84,.35); background:var(--green-soft);
+  font-size:12px; line-height:1.55; color:var(--green); text-align:left; word-break:keep-all;
+}
+.wbw-back b{ color:var(--green); }
 
 /* ============================================================
    🔗 링크 복사 줄 — 분야를 고른 화면(①→② 사이)에 붙습니다.
@@ -21539,18 +21606,41 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     modal({
       icon: '🛠️',
       title: '1기 반장 지원서 제출',
-      text: '반장 지원은 <b>공식 지원 폼</b>으로 접수됩니다.<br>적어 주신 내용을 미리 채워서 열어 드릴게요.',
+      text: '반장 지원은 <b>공식 지원 폼(구글 설문지)</b>으로 접수됩니다.<br>적어 주신 내용을 미리 채워서 열어 드릴게요.'
+          + '<br><br><b>📄 제출을 마친 뒤 왼쪽 위 ✕나 폰의 뒤로가기를 누르면 이 화면으로 돌아옵니다.</b>',
       rows: rows,
       note: '닉네임 중복은 접수 뒤 대표자가 한 번 더 확인합니다. 신분증·통장 사본·프로필 사진은 1기 대면 면접 때 직접 확인합니다.',
       actions: [
         { label: '공식 지원 폼으로 제출하기', kind: 'primary', fn: function(){
             var url = leaderUrl(v);
             closeModal();
+            /* 📄 설문지를 열었다는 표시를 남겨 두면, 폰의 뒤로가기로 돌아왔을 때
+               '제출을 마쳤다면 이 화면으로 돌아오면 됩니다' 안내를 다시 보여 줄 수 있습니다. */
+            try{ sessionStorage.setItem('wbw.leaderFormOpened', '1'); }catch(e){}
             window.location.href = url;
           } },
         { label: '취소', fn: closeModal }
       ]
     });
+  }
+
+  /* ---------- 10-b. 📄 구글 설문지를 열었다 돌아온 손님 안내 ----------
+     설문지를 열 때 sessionStorage 에 표시를 남깁니다. 제출을 마치고 왼쪽 위 ✕·뒤로가기로
+     돌아오면, 이 화면이 '제출은 설문지에 기록되고 확인은 대표자가 한다'는 한 줄을 보여 줍니다.
+     (신청서 화면은 다시 그려질 수 있어서 그릴 때마다(GET) 아래에서 한 번 더 붙입니다.) */
+  function paintLeaderBackNote(){
+    var gate = document.getElementById('leaderGate');
+    var btn = document.getElementById('apSubmit');
+    if (!gate || !btn || gate.querySelector('#wbwLeaderBack')) return;
+    var opened = '';
+    try { opened = sessionStorage.getItem('wbw.leaderFormOpened') || ''; } catch(e){}
+    if (!opened) return;
+    var p = document.createElement('p');
+    p.id = 'wbwLeaderBack';
+    p.className = 'wbw-back';
+    p.setAttribute('role', 'status');
+    p.innerHTML = '📄 구글 설문지 화면을 여섰어요 — <b>제출</b>을 마췤다면 이 화면으로 돌아오셨울 거예요. 접수 확인은 대표자가 합니다.';
+    btn.parentNode.insertBefore(p, btn.nextSibling);
   }
 
   /* ---------- 11. 영수증의 결제 안내(공개 웹용 문구) ---------- */
@@ -21643,9 +21733,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if (catsBox) new MutationObserver(paintCopyLabel).observe(catsBox, { attributes: true, subtree: true, attributeFilter: ['class', 'aria-pressed'] });
       var msBox = document.getElementById('microSlot');
       if (msBox) new MutationObserver(paintCopyLabel).observe(msBox, { attributes: true, attributeFilter: ['hidden'] });
+      /* 신청서(반장 지원) 화면이 새로 그려질 때마다 '돌아오기' 안내를 다시 붙입니다. */
+      var gateBox = document.getElementById('leaderGate');
+      if (gateBox){
+        new MutationObserver(paintLeaderBackNote)
+          .observe(gateBox, { childList: true, subtree: true });
+        paintLeaderBackNote();
+      }
     }
     paintCopyLabel();
   } catch(e){}
+
+  /* 폰의 뒤로가기로 설문지에서 돌아온 경우(bfcache)에도 안내를 다시 붙입니다. */
+  window.addEventListener('pageshow', function(){ setTimeout(paintLeaderBackNote, 60); });
 
   window.WBW = {
     offline: true,
