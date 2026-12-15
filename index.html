@@ -1773,6 +1773,15 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .act-3{background:linear-gradient(160deg,var(--green-2),var(--btn-bg));color:var(--btn-fg)}
 /* 🔐 반장 승인 전 — 수락 대신 '승인 안내' 버튼(눌리면 반장 등록 화면으로) */
 .act-gate{background:rgba(198,161,91,.2);color:#7A5A20;border:1px dashed rgba(198,161,91,.7)}
+/* ⏱ 배민식 동시간대 중복 — 지금 맡은 미션의 시간대와 겹쳐 수락할 수 없는 카드 */
+.act-ovl{background:rgba(120,120,130,.14);color:var(--ink-2);border:1px dashed rgba(120,120,130,.55)}
+@media (prefers-color-scheme: dark){ .act-ovl{color:#CFCBC0} }
+.m-ovl{
+  margin:8px 0 0;padding:8px 10px;border-radius:10px;
+  background:rgba(198,161,91,.14);color:#7A5A20;
+  font-size:12px;line-height:1.5;letter-spacing:-.01em;
+}
+@media (prefers-color-scheme: dark){ .m-ovl{color:#E0C489} }
 @media (prefers-color-scheme: dark){ .act-gate{color:#E0C489} }
 @media (prefers-color-scheme: dark){ .act-2{color:#F8F2E3} }
 .settle-done{
@@ -9485,12 +9494,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).then(function(d){
       meBusy = false; meAt = Date.now();
       var was = ME.approved, wasOwner = ME.owner, wasKnown = ME.known;
+      var wasScore = JSON.stringify((ME.card && ME.card.score) || null);
       ME.known = true;
       ME.owner = !!(d && d.owner);
       ME.approved = !!(d && d.leader && d.leader.approved);
       ME.name = (d && d.leader && d.leader.name) || '';
       /* 🪪 내 캐릭터 프로필·대면 확인 배지(내 화면용) — 내 명함을 그릴 때 씁니다. */
       ME.card = (d && d.leader) || null;
+      /* 🌡️ 서버 점수(완료·후기·매너온도)가 바뀌면 명함을 바로 다시 그립니다. */
+      if(JSON.stringify((ME.card && ME.card.score) || null) !== wasScore){
+        try{ paintProfile(); }catch(e){}
+      }
       /* 다른 기기에서도 승인 반장이면 신청서 대신 승인 화면이 열리도록 기기 저장값을 맞춥니다. */
       var synced = syncLeaderFromServer(d);
       if(ME.approved !== was || ME.owner !== wasOwner || synced || !wasKnown){
@@ -14770,6 +14784,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       extraMin: Number(r.extra_minutes || 0),
       extraPrice: Number(r.extra_price || 0),
       leader: r.leader || '',
+      /* 🙋 서버가 '내 반장 키'로 배정한 미션 — 다른 폰에서 수락했어도 내 진행 중 미션으로 봅니다. */
+      assignedMe: !!r.assigned_me,
       payStatus: r.pay_status || 'none',
       /* ⏱ 완료 시각·자동 정산 확정 — 서버 값을 그대로 씁니다(기기 시계와 무관하게 같은 안내). */
       doneAt: r.done_at ? (Date.parse(String(r.done_at)) || 0) : 0,
@@ -14825,12 +14841,87 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   var mOpen = {};   /* 상세 보기를 펼쳐 둔 반장 미션 카드 */
+
+  /* ================= ⏱ 배민식 동시간대 중복 차단 =================
+     서버(app.py `_overlap_guard`)와 **같은 계산식**으로 미리 보여 줍니다.
+     · 내가 지금 맡아 진행 중인 미션('수락함·이동 중·현장 도착')의 실제 시간대
+       [시작, 시작+소요)와 새 미션이 겹치면 수락 버튼에 안내를 붙이고, 눌러도 사유를 알려 줍니다.
+     · 진행 중인 미션을 완수('확인 대기')하면 다시 그려지면서 바로 수락할 수 있게 풀립니다.
+     · 이동 여유(30분)는 두지 않습니다 — 실제로 겹치는 시간만 봅니다. */
+  var OVL_MSG = '같은 시간대에 진행 중인 미션({title} · {slot})이 있어요. 완료 후 다음 미션을 수락할 수 있어요';
+  function ovlDay(v){
+    var m = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(v == null ? '' : v));
+    if(!m) return '';
+    return m[1] + '-' + pad2(Number(m[2])) + '-' + pad2(Number(m[3]));
+  }
+  function ovlMin(v){
+    var m = /^\s*(\d{1,2})\s*:\s*(\d{2})/.exec(String(v == null ? '' : v));
+    if(!m) return null;
+    var h = Number(m[1]), mi = Number(m[2]);
+    if(h > 23 || mi > 59) return null;
+    return h * 60 + mi;
+  }
+  /* 소요 시간(분) — 서버 `_reserved_min` 과 같은 규칙('미정'·'직접 제안'은 계산하지 않음) */
+  function ovlReserved(m){
+    var dur = String((m && (m.dur || m.duration)) || '');
+    if(!dur || dur.indexOf('미정') >= 0 || dur.indexOf('직접') >= 0) return 0;
+    var h = /(\d+)\s*시간/.exec(dur), mi = /(\d+)\s*분/.exec(dur);
+    if(!h && !mi) return 0;
+    return (h ? Number(h[1]) * 60 : 0) + (mi ? Number(mi[1]) : 0) +
+           Math.max(0, Number((m && m.extraMin) || 0) || 0);
+  }
+  function ovlWin(m){
+    var day = ovlDay(m && m.dateKey), start = ovlMin(m && m.time), len = ovlReserved(m);
+    if(!day || start === null || !len) return null;
+    return { day: day, start: start, end: start + len };
+  }
+  function ovlSlot(w){
+    var e = Math.min(w.end, 24 * 60);
+    return pad2(Math.floor(w.start / 60)) + ':' + pad2(w.start % 60) + '~' +
+           pad2(Math.floor(e / 60)) + ':' + pad2(e % 60);
+  }
+  /* 이 기기에서 내가 맡아 '진행 중'인 미션 — 이 폰에서 수락한 것 또는 서버가 내 반장키로 배정한 것 */
+  function myActiveMissions(){
+    var out = [];
+    missionList().forEach(function(x){
+      var st = statusOf(x.id);
+      if(st !== 'accepted' && st !== 'moving' && st !== 'arrived') return;
+      if(!get('wb.status.' + x.id, null) && !x.assignedMe) return;
+      out.push(x);
+    });
+    return out;
+  }
+  function ovlConflict(m){
+    var w = ovlWin(m);
+    if(!w) return null;
+    var hit = null, hitWin = null;
+    myActiveMissions().forEach(function(x){
+      if(!x || x.id === m.id) return;
+      var w2 = ovlWin(x);
+      if(!w2 || w2.day !== w.day) return;
+      if(w.start < w2.end && w2.start < w.end){
+        if(!hit || w2.start < hitWin.start){ hit = x; hitWin = w2; }
+      }
+    });
+    return hit ? { mission: hit, win: hitWin } : null;
+  }
+  function ovlMsg(hit){
+    var m = hit.mission;
+    return OVL_MSG.replace('{title}', String(m.task || m.title || '미션'))
+                  .replace('{slot}', ovlSlot(hit.win));
+  }
+
   function cardHTML(m){
     var st = statusOf(m.id);
     var set = settleOf(m);
     var fee = set.pay;
     var boardOn = shareShow(m.id);
     var open = mOpen.hasOwnProperty(m.id) ? !!mOpen[m.id] : boardOn;
+    /* ⏱ 배민식 동시간대 중복 차단 — 수락 전 카드에서 진행 중인 내 미션과 겹치는지 먼저 봅니다. */
+    var ovlHit = (st === 'new') ? ovlConflict(m) : null;
+    var ovlHTML = ovlHit
+      ? '<p class="m-ovl">⏱ ' + esc(ovlMsg(ovlHit)) + '</p>'
+      : '';
 
     var track = (st === 'cancelled') ? '' : '<div class="track">' +
       STEPS.map(function(){ return '<i></i>'; }).join('') + '</div><div class="plabels">' +
@@ -14849,7 +14940,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(st === 'new'){
       /* 🔐 대표자 승인을 마친 반장만 수락할 수 있습니다(서버도 같은 기준으로 403). */
       if(ME.owner || ME.approved){
-        action = '<button type="button" class="act act-1" data-act="accept" data-mid="' + esc(m.id) + '">내가 갈게요 (수락)</button>';
+        action = ovlHit
+          ? '<button type="button" class="act act-ovl" data-act="accept" data-mid="' + esc(m.id) + '" data-ovl="' + esc(ovlHit.mission.id) + '">⏱ 같은 시간대 진행 중 · 완료 후 수락</button>'
+          : '<button type="button" class="act act-1" data-act="accept" data-mid="' + esc(m.id) + '">내가 갈게요 (수락)</button>';
       } else {
         action = '<button type="button" class="act act-gate" data-leadergate="1">🛠️ 반장 승인 후 수락할 수 있어요</button>';
       }
@@ -14978,6 +15071,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       distHTML(m) +
       (m.pref && m.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(m.pref)) + '</div>' : '') +
       workLineHTML(m, st) +
+      ovlHTML +
       summary +
       '<div class="m-more" data-mmore="' + esc(m.id) + '"' + (open ? '' : ' hidden') + '>' +
         (boardOn
@@ -15062,6 +15156,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         toast('🛠️ 반장 등록·승인 뒤에 미션을 수락할 수 있어요');
         goLeader();
         loadMe(true);
+        return;
+      }
+      /* ⏱ 같은 시간대에 진행 중인 내 미션이 있으면 수락하지 않고 사유를 알려 줍니다(서버도 409). */
+      var ovlNow = null;
+      missionList().forEach(function(x){ if(x && x.id === id) ovlNow = x; });
+      var ovlHitNow = ovlNow ? ovlConflict(ovlNow) : null;
+      if(ovlHitNow){
+        toast(ovlMsg(ovlHitNow));
+        var ovlCard = document.querySelector('.mission[data-id="' +
+          (window.CSS && CSS.escape ? CSS.escape(ovlHitNow.mission.id) : ovlHitNow.mission.id) + '"]');
+        if(ovlCard){ try{ ovlCard.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
         return;
       }
       setOrderField(id, { acceptedAt: now });
@@ -15746,7 +15851,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var s = statusOf(m.id);
       if(s === 'done' || s === 'confirmed') n++;
     });
-    return n;
+    /* 🌡️ 서버가 센 완료 건수가 더 많으면 그 값을 씁니다 — 폰을 바꾸거나 저장값을 지워도 점수가 줄지 않습니다. */
+    var sv = (ME.card && ME.card.score) ? Number(ME.card.score.done || 0) : 0;
+    return Math.max(n, sv);
   }
   /* 4등급 성장 트랙 · 동네 매너온도 (확정 기준: 3건→5건→15건 · 31번째 반장부터 정식 적용) */
   var TEMP_START = 36.5;
@@ -15783,7 +15890,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var v = get(k, null);
       if(v && Number(v.stars) >= 4.5) c++;
     });
-    return c;
+    /* 🌡️ 고객이 다른 폰에서 남긴 별점은 서버에 쌓입니다 — 서버 수가 더 크면 그 값을 씁니다. */
+    var sv = (ME.card && ME.card.score) ? Number(ME.card.score.happy || 0) : 0;
+    return Math.max(c, sv);
   }
   /* 매너온도: 36.5℃ + 완료 1건×0.1℃ + 매우 만족 후기 1건×0.05℃(최대 +1.0℃) · 내려가지 않음 */
   function mannersOf(){
@@ -18244,7 +18353,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var inp = document.getElementById('revIn_' + id);
     var text = inp ? String(inp.value || '').trim() : '';
     set('wb.review.' + id, { stars: stars, text: text.slice(0, 60), ts: Date.now() });
-    srvPost('reviews', { id: 'r_' + id, kind: 'customer', order_id: id, stars: stars, text: text.slice(0, 60), created_at: new Date().toISOString() })
+    /* 🌡️ 서버는 주문에 기록된 반장에게 이 별점을 붙입니다 — 화면도 이름을 함께 보내 둡니다. */
+    var led = orderOf(id) || {};
+    srvPost('reviews', { id: 'r_' + id, kind: 'customer', order_id: id, stars: stars, text: text.slice(0, 60),
+                         leader: led.leader || '', created_at: new Date().toISOString() })
       .then(function(res){ if(res && res.ok) SRV.ok = true; }).catch(function(){});
     setOrderField(id, { confirmedAt: Date.now() });
     set('wb.status.' + id, 'confirmed');
