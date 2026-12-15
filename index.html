@@ -10817,7 +10817,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ? SRV.claims.map(claimHTML).join('')
         : '<div class="ibx-empty">아직 사후 신고가 없어요.<br>고객이 카드의 🛡️ 사후 안심 센터에서 환불·파손·지연을 남기면 여기에 쌓입니다.</div>';
     }
-    if(n5) n5.textContent = SRV.claims.length;
+    /* 🛡️ 숫자는 '아직 판정하지 않은 신고'만 — 처리한 신고는 '무혐의 포함 기록으로 카드에 남깁니다. */
+    if(n5) n5.textContent = (SRV.claims || []).filter(function(x){ return x && !x.decision; }).length;
 
     /* 💬 CS 상담·수정 접수함 */
     var kn = $('#ibxCsN');
