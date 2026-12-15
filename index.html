@@ -3998,6 +3998,92 @@ body{ font-size:16px; line-height:1.62; }
 .eq-chip:active{transform:scale(.99)}
 .eq-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .eq-memo{margin-top:7px}
+
+/* ---------- 📷 사진 · 기본 정보(필수) — 수리·짐이동(생활 심부름)·청소에서만 펼쳐집니다 ----------
+   값싼 9,900원으로 무거운 짐·대량 쓰레기를 떠넘기는 일을 막으려고, 반장님이 수락 전에
+   짐 크기·계단·양을 한눈에 알 수 있는 최소 정보를 필수로 받습니다. */
+.spec-block{
+  margin:14px 0 4px;padding:13px 12px 12px;border-radius:16px;min-width:0;
+  border:1.5px solid rgba(44,107,84,.42);background:var(--green-soft);
+}
+.spec-block[hidden]{display:none}
+.spec-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.spec-req{
+  flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-.02em;
+  color:#fff;background:var(--green);border-radius:999px;padding:3px 9px;
+}
+.spec-head h3{margin:0;font-size:15px;line-height:1.35;color:var(--ink);letter-spacing:-.03em}
+.spec-lead{margin:0 0 10px;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.spec-q{margin:0 0 10px;min-width:0}
+.spec-q:last-of-type{margin-bottom:8px}
+.spec-lbl{display:flex;align-items:baseline;gap:5px;margin:0 2px 6px;font-size:12.5px;font-weight:900;color:var(--ink)}
+.spec-lbl em{font-style:normal;font-size:10px;font-weight:900;color:var(--seal)}
+.spec-chips{display:flex;flex-wrap:wrap;gap:6px}
+.spec-chip{
+  flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink-2);border-radius:12px;padding:9px 6px;
+  font-size:12px;font-weight:900;letter-spacing:-.03em;line-height:1.3;
+  text-align:center;white-space:normal;word-break:keep-all;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.spec-chip small{display:block;margin-top:2px;font-size:9.5px;font-weight:800;opacity:.72;letter-spacing:-.02em}
+.spec-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.spec-chip.on small{opacity:.92}
+.spec-chip.miss{border-color:var(--seal);box-shadow:0 0 0 2px rgba(180,67,47,.18)}
+.spec-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.spec-note{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.spec-note b{color:var(--ink)}
+.spec-warn{margin:8px 0 0;font-size:11.5px;font-weight:900;color:var(--seal);line-height:1.5;word-break:keep-all}
+.spec-warn[hidden]{display:none}
+.field.miss .upload{border-color:var(--seal);border-style:solid;box-shadow:0 0 0 2px rgba(180,67,47,.14)}
+.label .hint.req{color:var(--seal);font-weight:900}
+.cta-note.spec-cta{margin-top:2px;border:0;padding-top:0;color:var(--seal);font-weight:900}
+.cta-note.spec-cta[hidden]{display:none}
+.cta-note.spec-cta.ok{color:var(--green)}
+/* 반장 카드 맨 위 — 고객이 올린 사진 + [부피 · 엘리베이터 · 수량] 뱃지 */
+.m-job{margin:9px 0 2px;min-width:0}
+.m-shots{display:flex;gap:6px;min-width:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.m-shots::-webkit-scrollbar{display:none}
+.m-shot{
+  flex:0 0 auto;width:126px;height:94px;padding:0;overflow:hidden;position:relative;
+  border:1px solid var(--line);border-radius:11px;background:var(--paper-2);cursor:zoom-in;
+}
+.m-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.m-shot em{
+  position:absolute;right:4px;bottom:4px;font-style:normal;font-size:9px;font-weight:900;
+  color:#fff;background:rgba(12,20,16,.62);border-radius:999px;padding:1px 5px;
+}
+.m-shots .m-shot-n{
+  flex:0 0 auto;align-self:center;font-size:10.5px;font-weight:800;color:var(--muted);
+  padding:0 2px;white-space:nowrap;
+}
+.m-specs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-width:0}
+.m-spec{
+  display:inline-flex;align-items:baseline;gap:4px;font-size:11px;font-weight:900;letter-spacing:-.03em;
+  color:#1F5140;background:var(--green-soft);border:1px solid rgba(44,107,84,.38);
+  border-radius:999px;padding:3px 9px;word-break:keep-all;
+}
+.m-spec b{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:0}
+.m-spec-warn{font-size:10.5px;font-weight:800;color:var(--seal);align-self:center}
+/* 사진 크게 보기 */
+.shotzoom{
+  position:fixed;inset:0;z-index:9999;background:rgba(8,12,10,.94);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.shotzoom[hidden]{display:none}
+.shotzoom img{max-width:100%;max-height:86vh;border-radius:12px;display:block;background:#111}
+.shotzoom .sz-x{
+  position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;
+  width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.18);
+  color:#fff;font-size:18px;font-weight:900;cursor:pointer;
+}
+.shotzoom .sz-n{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 16px);left:0;right:0;text-align:center;color:#E8EFEA;font-size:12px;font-weight:800}
+@media (prefers-color-scheme: dark){
+  .spec-block{background:rgba(53,122,96,.18);border-color:rgba(126,196,166,.44)}
+  .spec-chip{background:var(--paper)}
+  .spec-chip.on{background:#2F6B55;border-color:#2F6B55;color:#fff}
+  .m-spec{color:#A9E0C6;background:rgba(53,122,96,.24);border-color:rgba(126,196,166,.42)}
+}
 .eq-memo[hidden]{display:none}
 .eq-memo .inp{font-size:14px;font-weight:700}
 
@@ -5395,6 +5481,51 @@ body.wbm-lock{overflow:hidden}
         <!-- ⚡ 10분 미만 초간단 전용 4가지 일 — 접히지 않고 바로 보입니다. -->
         <div class="micro-wrap" id="microSlot" hidden></div>
 
+        <!-- ===== 📷 사진 · 기본 정보 (필수) =====
+             🧹 청소 · 🔧 조립·간단 수리 · 🛍️ 생활 심부름(짐·분리수거)을 고르면 자동으로 펼쳐집니다.
+             값싼 9,900원으로 무거운 짐·대량 쓰레기를 떠넘기는 일을 막으려고, 반장님이 수락 전에
+             짐 크기·계단·양을 미리 알 수 있는 최소 정보를 필수로 받습니다. -->
+        <div class="spec-block" id="specBlock" hidden aria-labelledby="specHeadT">
+          <div class="spec-head">
+            <span class="spec-req">필수</span>
+            <h3 id="specHeadT">사진과 기본 정보를 먼저 알려 주세요</h3>
+          </div>
+          <p class="spec-lead">현장 사진 1장과 아래 3가지만 고르면 반장님이 <b>수락 전에</b> 짐 크기·계단·양을 미리 알고 와요. 이게 없으면 헛걸음과 추가 요구가 생깁니다.</p>
+
+          <!-- 사진 첨부 칸은 이 자리로 옮겨 옵니다(청소·수리·심부름을 고를 때). -->
+          <div id="specPhotoSlot"></div>
+
+          <div class="spec-q">
+            <div class="spec-lbl">무게·부피 <em>필수</em></div>
+            <div class="spec-chips" id="specVolChips" role="group" aria-label="무게·부피 선택">
+              <button type="button" class="spec-chip" data-sv="volume" data-svv="가벼움(혼자 가능)" aria-pressed="false">가벼움<small>혼자 가능</small></button>
+              <button type="button" class="spec-chip" data-sv="volume" data-svv="중간(10~20kg·상자 2~3개)" aria-pressed="false">중간<small>10~20kg · 상자 2~3개</small></button>
+              <button type="button" class="spec-chip" data-sv="volume" data-svv="크고 무거움(2인·도구 필요)" aria-pressed="false">크고 무거움<small>2인 · 도구 필요</small></button>
+            </div>
+          </div>
+
+          <div class="spec-q">
+            <div class="spec-lbl">엘리베이터·층수 <em>필수</em></div>
+            <div class="spec-chips" id="specElevChips" role="group" aria-label="엘리베이터·층수 선택">
+              <button type="button" class="spec-chip" data-sv="elevator" data-svv="1층·엘리베이터 있음" aria-pressed="false">1층·엘리베이터<small>있음</small></button>
+              <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 2~3층" aria-pressed="false">계단<small>2~3층</small></button>
+              <button type="button" class="spec-chip" data-sv="elevator" data-svv="계단 4층 이상" aria-pressed="false">계단<small>4층 이상</small></button>
+            </div>
+          </div>
+
+          <div class="spec-q">
+            <div class="spec-lbl">수량·분량 <em>필수</em></div>
+            <div class="spec-chips" id="specQtyChips" role="group" aria-label="수량·분량 선택">
+              <button type="button" class="spec-chip" data-sv="qty" data-svv="소량(1~2개)" aria-pressed="false">소량<small>1~2개</small></button>
+              <button type="button" class="spec-chip" data-sv="qty" data-svv="보통(3~5개)" aria-pressed="false">보통<small>3~5개</small></button>
+              <button type="button" class="spec-chip" data-sv="qty" data-svv="많음(6개 이상)" aria-pressed="false">많음<small>6개 이상</small></button>
+            </div>
+          </div>
+
+          <p class="spec-warn" id="specWarn" hidden aria-live="polite"></p>
+          <p class="spec-note">📷 <b>사진·기본 정보와 실제 현장이 크게 다를 경우 반장님이 현장 거절 또는 합의 취소할 수 있습니다.</b></p>
+        </div>
+
       <!-- ===== ③ 언제·어디서 ===== -->
       <div class="step" id="step2">
         <div class="sec-head"><span class="sec-no">③</span><h3>언제·어디서 하나요?</h3></div>
@@ -5581,8 +5712,10 @@ body.wbm-lock{overflow:hidden}
         <p class="pick-hint">🙋 혼자 사는 여성·주부 고객은 여성 반장님을, 힘쓰는 작업은 남성 반장님을 골라 요청할 수 있어요. 희망은 배정 때 우선 반영되고, 해당 반장님이 없으면 상관없음으로 안내드려요.</p>
       </div>
 
-      <div class="field">
-        <div class="label">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
+      <!-- 사진 첨부 — 청소·수리·심부름에서는 위 ‘📷 사진 · 기본 정보(필수)’ 자리로 자동으로 옮겨 갑니다. -->
+      <div id="photoHome"></div>
+      <div class="field" id="photoField">
+        <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
         <label class="upload" id="uploadBox">
           <input type="file" id="photo" accept="image/*" multiple>
           <span class="up-ico" aria-hidden="true">📷</span>
@@ -5645,6 +5778,8 @@ body.wbm-lock{overflow:hidden}
         <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정 전문 보기</button>
         <p class="cta-note" style="border:0;padding-top:0;margin-top:2px">접수 내용(이름·휴대폰번호·동네·만남 위치·요청)은 접수와 응답 시트 보관을 위해 <b style="color:var(--ink-2)">Google LLC(미국 서버)</b>로 이전됩니다 · <button type="button" class="cta-legal" data-legal="privacySheet" style="margin:0;font-size:10.5px">개인정보처리방침</button></p>
         <div class="guard-card" id="guardWarn" role="alert" hidden></div>
+        <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
+        <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
         <button type="button" class="btn-call" id="submit">반장님 부르기</button>
       </div>
 
@@ -9218,6 +9353,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       equipment: o.equipment || '',
       equipment_note: o.equipmentNote || '',
       neighbor_ok: o.neighborOk ? 1 : 0,
+      /* 📷 사진 · 기본 정보(부피·엘리베이터·수량) — 반장님이 수락 전에 보는 값 */
+      photos: Array.isArray(o.photoList) ? o.photoList.slice(0, 4) : [],
+      photo_n: Number(o.photos || 0) || (Array.isArray(o.photoList) ? o.photoList.length : 0),
+      work_bulk: (o.spec && o.spec.volume) || '',
+      work_elevator: (o.spec && o.spec.elevator) || '',
+      work_qty: (o.spec && o.spec.qty) || '',
       /* 📍 고객이 고른 만날 위치 — 상세 주소(addr)는 당사자에게만, 만남 유형은 공개 피드에도 */
       /* 상세 주소에는 고객이 적은 동·호수(detail)까지 붙여 서버에 남깁니다 —
          반장이 수락한 뒤 카드에서 바로 길찾기로 이어지게 하기 위함입니다. */
@@ -10315,6 +10456,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var FLAGS = { 'new':'접수', 'accepted':'수락함', 'moving':'이동 중', 'arrived':'현장 도착', 'done':'고객 확인 대기', 'confirmed':'확인 완료', 'cancelled':'취소됨' };
 
   var curCat = null, curSub = null, curAns = {}, curDur = '30', customPrice = null, photos = [], photoUrls = [];
+  /* 📷 사진 · 기본 정보(필수) — 청소·수리·생활 심부름에서만 받습니다.
+     photoList = 반장님 카드에 그대로 보여 줄 작은 사진(data: 주소) · 반장님이 없는 폰에서도 보입니다. */
+  var specVol = '', specElev = '', specQty = '', photoList = [];
   var curSubCustom = '', etcTask = '', etcDur = '';
   /* 인기 미션 칩이 채워 주는 요청 제목 · 진행 방식(1회성 / 매주 정기 희망) */
   var quickTitle = '', recurrence = 'once', recurDays = [];
@@ -11038,6 +11182,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!inp) return;
     inp.addEventListener('input', function(){
       quickTitle = String(inp.value || '').slice(0, 40);
+      paintSpec();
     });
   })();
 
@@ -11504,6 +11649,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(t.id === 'etcTask'){
       etcTask = t.value;
       if(t.classList) t.classList.toggle('filled', !!etcTask.trim());
+      paintSpec();
       return;
     }
     if(t.id === 'etcDur'){
@@ -11660,6 +11806,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     clearQuickTitle();
     paintPick();
     renderSurvey();
+    paintSpec();
     updateCta();
     openReq(srcEl || $('#microEntry'));
   }
@@ -11673,6 +11820,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSub = sub;
       paintPick();
       renderSurvey();
+      paintSpec();
       updateCta();
       openReq(srcEl);
       return;
@@ -11687,6 +11835,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     applySubAns();
     paintPick();
     renderSurvey();
+    paintSpec();
     updateCta();
     openReq(srcEl);
     /* 기타·직접 요청은 작업 내용과 금액을 적어야 하므로 ② 단계로 안내합니다
@@ -12361,7 +12510,289 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       box.classList.add('filled');
       $('#upTxt').textContent = '사진 ' + files.length + '장 첨부됨 · 다시 선택';
     }
+    /* 📷 반장님이 다른 폰에서도 볼 수 있게, 고른 사진을 작은 JPEG로 한 번 더 담아 둡니다. */
+    photoList = [];
+    paintSpec();
+    shrinkPhotos(files, function(list){ photoList = list; paintSpec(); });
   });
+
+  /* ---------------- 📷 사진 · 기본 정보(필수) ----------------
+     🧹 청소 · 🔧 조립·간단 수리 · 🛍️ 생활 심부름은 9,900원으로 무거운 짐·대량 쓰레기를
+     떠넘기기 쉬운 분야입니다. 그래서 이 세 분야에서는 사진 1장과 무게·부피, 엘리베이터·층수,
+     수량·분량을 **필수**로 받고, 반장님 미션 카드 맨 위에 사진과 뱃지로 크게 보여 드립니다.
+     (⚡ 6,000원 초간단·학습·동행 등 나머지 분야는 지금처럼 선택 사항입니다.) */
+  var SPEC_CATS = { clean: 1, repair: 1, errand: 1 };
+  /* 기타·직접 요청에 ‘짐 옮기기·대량 쓰레기’가 적히면 같은 기준으로 받습니다. */
+  var SPEC_WORDS = /(옮겨|옮기|옮김|운반|이사|짐|무거|대량|폐기|쓰레기|분리수거|대청소)/;
+  var SPEC_LABEL = { volume:'무게·부피', elevator:'엘리베이터·층수', qty:'수량·분량' };
+  var SPEC_SHOT_MAX = 4;
+  var SHOT_OF = {};   /* 미션 id → 고객 첨부 사진 목록(크게 보기) */
+
+  function specVal(k){
+    return k === 'volume' ? specVol : (k === 'elevator' ? specElev : (k === 'qty' ? specQty : ''));
+  }
+  function specSet(k, v){
+    if(k === 'volume') specVol = v;
+    else if(k === 'elevator') specElev = v;
+    else if(k === 'qty') specQty = v;
+  }
+  function specNeeded(k){
+    k = k || curCat;
+    if(!k || k === 'micro') return false;
+    if(SPEC_CATS[k]) return true;
+    if(k === 'etc') return SPEC_WORDS.test([etcTask, curSubCustom, quickTitle, curSub].join(' '));
+    return false;
+  }
+  function specState(){ return { volume: specVol, elevator: specElev, qty: specQty }; }
+  function specMissing(){
+    var miss = [];
+    if(!photos.length && !photoList.length) miss.push('photo');
+    if(!specVol) miss.push('volume');
+    if(!specElev) miss.push('elevator');
+    if(!specQty) miss.push('qty');
+    return miss;
+  }
+  function specMissText(miss){
+    return miss.map(function(k){ return k === 'photo' ? '사진 1장' : SPEC_LABEL[k]; }).join(' · ');
+  }
+
+  /* 사진을 반장님 카드에 그대로 보여 줄 수 있게 작은 JPEG(data: 주소)로 줄입니다(긴 변 480px).
+     캔버스를 쓸 수 없는 화면에서는 줄이지 않고 사진 장수만 남깁니다(카드에 ‘사진 N장’). */
+  function shrinkPhotos(files, cb){
+    var out = [], i = 0;
+    var list = Array.prototype.slice.call(files || []).slice(0, SPEC_SHOT_MAX);
+    function next(){
+      if(i >= list.length){ cb(out); return; }
+      var f = list[i++];
+      if(!f || !/^image\//.test(String(f.type || ''))){ next(); return; }
+      var url = null;
+      try{ url = URL.createObjectURL(f); }catch(e){ url = null; }
+      if(!url){ next(); return; }
+      var img = new Image();
+      img.onload = function(){
+        var data = '';
+        try{
+          var nw = img.naturalWidth || img.width || 1, nh = img.naturalHeight || img.height || 1;
+          var sc = Math.min(1, 480 / Math.max(nw, nh));
+          var cw = Math.max(1, Math.round(nw * sc)), ch = Math.max(1, Math.round(nh * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var g = cv.getContext('2d');
+          if(g){
+            g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch);
+            g.drawImage(img, 0, 0, cw, ch);
+            data = cv.toDataURL('image/jpeg', 0.5);
+          }
+        }catch(e){ data = ''; }
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        if(data && data.length > 40) out.push(data);
+        next();
+      };
+      img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} next(); };
+      img.src = url;
+    }
+    next();
+  }
+
+  /* 기기 저장(localStorage)이 넘치지 않게 사진은 앞에서부터 담습니다(보통 2~3장). */
+  function photoListForSave(){
+    var out = [], total = 0;
+    for(var i = 0; i < photoList.length && i < SPEC_SHOT_MAX; i++){
+      var s = String(photoList[i] || '');
+      if(!s) continue;
+      if(total + s.length > 160000) break;
+      out.push(s); total += s.length;
+    }
+    return out;
+  }
+
+  /* 사진 칸은 필수 분야일 때만 위 ‘📷 사진 · 기본 정보’ 자리로 옮겼다가, 다른 분야에서는
+     접힌 ‘추가 옵션’으로 그대로 돌려놓습니다(손님이 두 번 찾지 않게). */
+  function paintSpec(){
+    var need = specNeeded();
+    var box = $('#specBlock'), slot = $('#specPhotoSlot'), home = $('#photoHome'), pf = $('#photoField');
+    if(box) box.hidden = !need;
+    if(pf && slot && home){
+      if(need){
+        if(pf.parentNode !== slot) slot.appendChild(pf);
+      } else if(pf.parentNode !== home.parentNode || pf.previousElementSibling !== home){
+        home.parentNode.insertBefore(pf, home.nextSibling);
+      }
+    }
+    var lb = $('#photoLabel');
+    if(lb){
+      lb.innerHTML = need
+        ? '사진 첨부 <span class="hint req">(필수 · 최소 1장 · 최대 4장)</span>'
+        : '사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span>';
+    }
+    $$('#specBlock [data-sv]').forEach(function(b){
+      var on = specVal(b.getAttribute('data-sv')) === b.getAttribute('data-svv');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(on) b.classList.remove('miss');
+    });
+    if(!need){
+      if(pf) pf.classList.remove('miss');
+      var w = $('#specWarn');
+      if(w){ w.hidden = true; w.innerHTML = ''; }
+    }
+    paintSpecCta();
+  }
+
+  function paintSpecCta(){
+    var el = $('#specCta');
+    if(!el) return;
+    if(!specNeeded()){ el.hidden = true; el.innerHTML = ''; el.classList.remove('ok'); return; }
+    var miss = specMissing();
+    el.hidden = false;
+    if(!miss.length){
+      el.classList.add('ok');
+      el.innerHTML = '✅ 사진 1장 · 기본 정보 3가지 모두 확인했어요';
+      return;
+    }
+    el.classList.remove('ok');
+    el.innerHTML = '📷 필수 — ' + esc(specMissText(miss)) + ' 을(를) 아직 고르지 않았어요';
+  }
+
+  /* 빠진 항목을 그 자리에서 빨갛게 표시합니다(누르면 바로 고칠 수 있게). */
+  function specWarnMissing(miss){
+    var w = $('#specWarn');
+    if(w){
+      w.hidden = false;
+      w.innerHTML = '❗ 아직 <b>' + esc(specMissText(miss)) + '</b> 을(를) 고르지 않았어요 · 위에서 눌러 주세요';
+    }
+    var pfl = $('#photoField');
+    if(pfl) pfl.classList.toggle('miss', miss.indexOf('photo') >= 0);
+    ['volume', 'elevator', 'qty'].forEach(function(k){
+      $$('#specBlock [data-sv="' + k + '"]').forEach(function(b){
+        b.classList.toggle('miss', miss.indexOf(k) >= 0);
+      });
+    });
+  }
+
+  function specClear(){
+    specVol = ''; specElev = ''; specQty = '';
+    photoList = [];
+    var w = $('#specWarn');
+    if(w){ w.hidden = true; w.innerHTML = ''; }
+    var pfl = $('#photoField');
+    if(pfl) pfl.classList.remove('miss');
+    $$('#specBlock [data-sv]').forEach(function(b){
+      b.classList.remove('miss'); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  /* 반장님 카드 · 내 미션 카드 맨 위 — 고객 사진 + [부피 · 엘리베이터 · 수량] 뱃지 */
+  function specOfJob(m){
+    var s = (m && m.spec) || {};
+    return {
+      volume: s.volume || (m && m.work_bulk) || '',
+      elevator: s.elevator || (m && m.work_elevator) || '',
+      qty: s.qty || (m && m.work_qty) || ''
+    };
+  }
+  function shotsOfJob(m){
+    var l = (m && Array.isArray(m.photoList)) ? m.photoList
+          : ((m && Array.isArray(m.photo_urls)) ? m.photo_urls : []);
+    return l.filter(function(u){ return !!u; }).slice(0, SPEC_SHOT_MAX);
+  }
+  function jobHTML(m){
+    if(!m || !m.id) return '';
+    var shots = shotsOfJob(m), sp = specOfJob(m);
+    var specs = [];
+    if(sp.volume) specs.push('<span class="m-spec"><b>부피</b> ' + esc(sp.volume) + '</span>');
+    if(sp.elevator) specs.push('<span class="m-spec"><b>엘리베이터</b> ' + esc(sp.elevator) + '</span>');
+    if(sp.qty) specs.push('<span class="m-spec"><b>수량</b> ' + esc(sp.qty) + '</span>');
+    var nShot = Number(m.photos || m.photo_n || 0) || shots.length;
+    if(!shots.length && nShot > 0) specs.push('<span class="m-spec"><b>사진</b> ' + nShot + '장</span>');
+    if(!shots.length && !specs.length) return '';
+    SHOT_OF[m.id] = shots;
+    var html = '';
+    if(shots.length){
+      html += '<div class="m-shots" role="group" aria-label="고객이 올린 사진 ' + shots.length + '장">' +
+        shots.map(function(u, i){
+          return '<button type="button" class="m-shot" data-shot="' + esc(m.id) + '" data-i="' + i + '" ' +
+            'aria-label="고객이 올린 사진 ' + (i + 1) + '번 크게 보기">' +
+            '<img src="' + esc(u) + '" alt="고객이 올린 사진 ' + (i + 1) + '"><em>' + (i + 1) + '</em></button>';
+        }).join('') +
+        (nShot > shots.length ? '<span class="m-shot-n">사진 ' + nShot + '장</span>' : '') +
+        '</div>';
+    }
+    if(specs.length) html += '<div class="m-specs">' + specs.join('') + '</div>';
+    return '<div class="m-job">' + html + '</div>';
+  }
+
+  /* 영수증·미션 카드에 쓰는 한 줄 — ‘부피 … · 엘리베이터 … · 수량 …’ */
+  function specLineHTML(o){
+    var sp = specOfJob(o || {});
+    var a = [];
+    if(sp.volume) a.push('부피 ' + sp.volume);
+    if(sp.elevator) a.push('엘리베이터 ' + sp.elevator);
+    if(sp.qty) a.push('수량 ' + sp.qty);
+    return a.length ? '<br><span>📦 ' + esc(a.join(' · ')) + '</span>' : '';
+  }
+
+  /* 📷 사진 크게 보기 — 카드의 사진을 누르면 화면을 덮는 큰 사진이 열리고, 탭하면 닫힙니다. */
+  (function bindShotZoom(){
+    function close(){
+      var ov = document.getElementById('shotZoom');
+      if(!ov) return;
+      ov.hidden = true;
+      document.body.style.overflow = '';
+    }
+    function open(list, i){
+      var ov = document.getElementById('shotZoom');
+      if(!ov){
+        ov = document.createElement('div');
+        ov.id = 'shotZoom';
+        ov.className = 'shotzoom';
+        ov.hidden = true;
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.setAttribute('aria-label', '고객 첨부 사진 크게 보기');
+        ov.innerHTML = '<button type="button" class="sz-x" aria-label="사진 닫기">✕</button>' +
+          '<img alt="고객 첨부 사진"><p class="sz-n"></p>';
+        document.body.appendChild(ov);
+        ov.addEventListener('click', close);
+      }
+      var img = ov.querySelector('img');
+      if(img) img.src = list[i] || list[0] || '';
+      var n = ov.querySelector('.sz-n');
+      if(n) n.textContent = (list.length > 1 ? ((i + 1) + ' / ' + list.length + ' · ') : '') + '탭하면 닫혀요';
+      ov.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var x = ov.querySelector('.sz-x');
+      if(x && x.focus){ try{ x.focus({ preventScroll:true }); }catch(e){ try{ x.focus(); }catch(e2){} } }
+    }
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+    document.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-shot]') : null;
+      if(!b) return;
+      var list = SHOT_OF[b.getAttribute('data-shot')] || [];
+      if(!list.length) return;
+      e.preventDefault();
+      open(list, Number(b.getAttribute('data-i') || 0) || 0);
+    });
+  })();
+
+  /* 필수 칩 고르기 · 처음 화면에서 사진 칸 자리 잡기 */
+  (function bindSpecBlock(){
+    var box = $('#specBlock');
+    if(box) box.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-sv]') : null;
+      if(!b) return;
+      var k = b.getAttribute('data-sv'), v = b.getAttribute('data-svv');
+      specSet(k, specVal(k) === v ? '' : v);
+      paintSpec();
+      var w = $('#specWarn');
+      if(w && !w.hidden){
+        var m2 = specMissing();
+        if(m2.length) specWarnMissing(m2);
+        else { w.hidden = true; w.innerHTML = ''; }
+      }
+    });
+    paintSpec();
+  })();
 
   /* ================= 🚩 와부읍 생활권 깃발 지도 · 가까운 순 =================
      · 거리는 '동네(권역) 중심점'하고만 계산합니다. 고객 상세 주소는 계산에도,
@@ -13425,6 +13856,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       meetPoint: r.meet_point || '',
       equipment: r.equipment || '',
       equipmentNote: r.equipment_note || '',
+      /* 📷 고객이 올린 사진·기본 정보 — 서버가 내려 준 값 그대로(다른 폰의 반장도 같은 카드를 봅니다). */
+      photoList: Array.isArray(r.photo_urls) ? r.photo_urls : [],
+      photos: Number(r.photo_n || 0) || 0,
+      spec: { volume: r.work_bulk || '', elevator: r.work_elevator || '', qty: r.work_qty || '' },
       boost: Number(r.boost_won || 0),
       boostCount: Number(r.boost_count || 0),
       extraMin: Number(r.extra_minutes || 0),
@@ -13634,6 +14069,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<span class="m-flag">' + FLAGS[st] + '</span>' +
       '</div>' +
       '<h3 class="m-title">' + esc(m.task) + '</h3>' +
+      jobHTML(m) +
       distHTML(m) +
       (m.pref && m.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(m.pref)) + '</div>' : '') +
       workLineHTML(m, st) +
@@ -14087,6 +14523,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<button type="button" data-rcopy>복사</button></div>' +
       '<div class="r-body"><b>' + esc(o.area) + '</b> · ' + esc(o.task) + '<br>' +
         '<span>📅 ' + esc(o.slot) + (o.dur ? ' · ' + esc(o.dur) : '') + (o.photos ? ' · 사진 ' + o.photos + '장' : '') + '</span>' +
+        specLineHTML(o) +
         (o.addr ? '<span><br>📍 ' + esc(o.addr) + (o.meetLabel ? ' · 🤝 ' + esc(o.meetLabel) : '') +
           (o.meetNote ? ' · ' + esc(o.meetNote) : '') + '</span>' : '') +
         (o.pref && o.pref !== 'any' ? '<br><span>🙋 희망 반장: ' + esc(prefLabel(o.pref)) + '</span>' : '') +
@@ -14110,6 +14547,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var first = $('.cat');
       if(first) first.focus();
       return;
+    }
+    /* 📷 청소·수리·생활 심부름 — 사진 1장과 [무게·부피 · 엘리베이터·층수 · 수량·분량]이
+       하나라도 비면 접수하지 않고, 빠진 칸을 그 자리에서 알려 줍니다. */
+    if(specNeeded(curCat)){
+      var specMissNow = specMissing();
+      if(specMissNow.length){
+        specWarnMissing(specMissNow);
+        toast('📷 ' + specMissText(specMissNow) + ' 을(를) 먼저 골라 주세요');
+        var sb = $('#specBlock');
+        if(sb){
+          if(typeof scrollToEl === 'function') scrollToEl(sb);
+          else { try{ sb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+        }
+        return;
+      }
     }
     var isEtc = (curCat === 'etc');
     var area = areaText();
@@ -14269,6 +14721,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       phone: phone,
       memo: memo,
       photos: photos.length,
+      /* 📷 고객이 올린 현장 사진(작은 JPEG) — 반장님 카드 맨 위에 그대로 보입니다. */
+      photoList: photoListForSave(),
+      /* 📦 무게·부피 / 엘리베이터·층수 / 수량·분량 — 청소·수리·심부름에서만 필수 */
+      spec: specState(),
       ts: Date.now()
     };
 
@@ -14328,9 +14784,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     clearEq();
     clearPreviews();
     photos = [];
+    photoList = [];
+    specClear();
     $('#photo').value = '';
     $('#uploadBox').classList.remove('filled');
     $('#upTxt').textContent = '사진 올리기';
+    paintSpec();
     paintRefer();
     renderMyMissions();
     updateCta();
@@ -16362,6 +16821,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       manner +
       '<span class="mym-flag' + flagCls + '">' + flagTxt + '</span></div>' +
       '<h3 class="mym-title">' + esc(o.task) + '</h3>' +
+      jobHTML(o) +
       leaderStatHTML(o.leader) +
       (o.pref && o.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(o.pref)) + '</div>' : '') +
       safeBarHTML(o, st);
@@ -19838,6 +20298,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (meet) L.push('[만남] ' + meet + (o.meetNote ? ' · ' + o.meetNote : ''));
     if (o.survey) L.push('[추가 답변] ' + o.survey);
     if (o.equipment) L.push('[준비물·장비] ' + o.equipment + (o.equipmentNote ? ' · ' + o.equipmentNote : ''));
+    /* 📷 수리·짐이동·청소 — 무게·부피 / 엘리베이터·층수 / 수량·분량을 접수 글에도 그대로 남깁니다. */
+    var sp = o.spec || {};
+    var specBits = [];
+    if (sp.volume) specBits.push('부피: ' + sp.volume);
+    if (sp.elevator) specBits.push('엘리베이터: ' + sp.elevator);
+    if (sp.qty) specBits.push('수량: ' + sp.qty);
+    if (specBits.length) L.push('[기본 정보] ' + specBits.join(' · ') + (o.photos ? ' · 사진 ' + o.photos + '장' : ''));
     if (o.prefLabel && o.pref && o.pref !== 'any') L.push('[희망 반장] ' + o.prefLabel);
     if (o.recur === 'weekly') L.push('[정기 희망] 매주 ' + (o.recurDays || '요일 미정') + ' · 결제는 매회 시작 전 1회');
     if (o.memo) L.push('[메모] ' + o.memo);
@@ -19874,6 +20341,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     rows.push(['분야', escapeHTML(String(o.cat || '기타').replace(/^⚡ /, ''))]);
     if (o.task) rows.push(['요청', escapeHTML(String(o.task).slice(0, 40))]);
     if (o.slot) rows.push(['희망 일시', escapeHTML(String(o.slot) + (o.dur ? ' · ' + o.dur : ''))]);
+    var sp = o.spec || {};
+    var specBits = [];
+    if (sp.volume) specBits.push('부피 ' + sp.volume);
+    if (sp.elevator) specBits.push('엘리베이터 ' + sp.elevator);
+    if (sp.qty) specBits.push('수량 ' + sp.qty);
+    if (specBits.length) rows.push(['기본 정보', escapeHTML(specBits.join(' · '))]);
+    if (o.photos) rows.push(['사진', o.photos + '장 첨부']);
     rows.push(['동네', escapeHTML(zoneOption(o))]);
     var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
     if (amt > 0) rows.push(['금액', won(amt) + '원 (현장 확인 후 결제)']);
