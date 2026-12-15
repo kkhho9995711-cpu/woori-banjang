@@ -4428,6 +4428,50 @@ body{ font-size:16px; line-height:1.62; }
 .ml-tags .lt-t{font-weight:800;color:var(--ink-2)}
 .ml-tag{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--green-soft);color:var(--green);border:1px solid rgba(44,107,84,.3)}
 
+/* 🪪 반장 캐릭터 프로필 (2026-12-15) — 실물 사진 대신 고객에게 보이는 그림 + 대면 확인 배지 */
+.bc-avline{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.wav{display:block;width:100%;height:100%;border-radius:50%}
+.avbox{display:inline-block;border-radius:50%;overflow:hidden;background:#fff;border:1.5px solid rgba(44,107,84,.26);flex:none;line-height:0}
+.avbox img,.avbox .av-fb{display:block;width:100%;height:100%;object-fit:cover}
+.avbox.big{width:54px;height:54px;box-shadow:0 3px 10px -6px rgba(22,36,56,.7)}
+.avbox.mid{width:44px;height:44px}
+.avbox.sm{width:34px;height:34px}
+.avbox.xs{width:26px;height:26px;border-width:1px}
+.ml-card{display:flex;align-items:center;gap:9px;margin:9px 0 0;padding:8px 10px;border-radius:14px;background:var(--paper-2);border:1px solid var(--line)}
+.ml-card .ml-main{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.ml-card .ml-name{font-size:11.5px;font-weight:900;color:var(--ink)}
+.ml-card .ml-stat{font-size:10px}
+.ml-ver{display:inline-block;font-size:9.5px;font-weight:900;color:var(--green);background:var(--green-soft);border:1px solid rgba(44,107,84,.32);border-radius:999px;padding:1.5px 7px;white-space:nowrap;line-height:1.5}
+.ml-ver.wait{color:var(--muted);background:transparent;border-color:var(--line)}
+.ml-cap{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+/* 신청서 · 운영 탭 — 캐릭터 고르기 */
+.av-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:2px}
+@media (min-width:430px){ .av-grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+.av-pick{display:block;padding:5px 5px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;min-width:0}
+.av-pick .avbox{width:100%;height:auto;aspect-ratio:1/1;border:0;background:transparent;border-radius:50%}
+.av-pick .av-t{display:block;font-size:9px;font-weight:800;color:var(--muted);text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-pick.on{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px rgba(44,107,84,.14)}
+.av-pick.on .av-t{color:var(--green)}
+.av-pick:active{transform:scale(.97)}
+.av-note{font-size:10px;line-height:1.55;color:var(--muted);margin:0 2px 8px;word-break:keep-all}
+.av-note b{color:var(--ink-2);font-weight:900}
+/* 운영 탭 신청서 카드 — 캐릭터 미리보기 + 등록/변경 */
+.ibx-av{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px;border-radius:12px;background:var(--paper);border:1px dashed var(--line)}
+.ibx-av-main{min-width:0;flex:1}
+.ibx-av-t{display:block;font-size:10px;font-weight:900;color:var(--ink-2)}
+.ibx-av-note{display:block;font-size:9.5px;line-height:1.5;color:var(--muted);margin-top:2px;word-break:keep-all}
+.ibx-av-acts{display:flex;flex-direction:column;gap:5px;margin-top:6px;align-items:stretch}
+.ibx-av-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;border:1px solid rgba(44,107,84,.45);background:var(--paper);color:var(--green);border-radius:11px;padding:6px 8px;font-size:9.5px;font-weight:900;cursor:pointer;line-height:1.3;text-align:center}
+.ibx-av-btn input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ibx-av-btn.solid{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.ibx-av-btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line);font-weight:800}
+.ibx-av-btn:active{transform:scale(.96)}
+.ibx-av-presets{display:none;gap:5px;margin-top:6px;flex-wrap:wrap}
+.ibx-av-presets.on{display:flex}
+.ibx-av-presets .av-pick{padding:2px;border-radius:10px}
+.ibx-av-presets .av-pick .avbox{width:32px;height:32px;aspect-ratio:auto}
+.ibx-av-presets .av-pick .av-t{display:none}
+
 /* 📋 카드 요약줄 + 상세 보기 */
 .mym-sum{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}
 .mym-sum .m-price{font-size:17px}
@@ -6165,6 +6209,8 @@ body.wbm-lock{overflow:hidden}
           <div class="bc-who">
             <input id="pfName" class="bc-name" type="text" value="김철수 · 청소·수리 반장" aria-label="반장 이름과 주특기" autocomplete="off">
             <div class="bc-sub">와부읍 1기 · 우리동네반장</div>
+            <!-- 🪪 고객에게 보이는 내 캐릭터 프로필 + ✅ 대표자 대면·신원 확인 완료 배지 -->
+            <div class="bc-avline" id="bcAvLine" hidden></div>
           </div>
         </div>
         <div class="bc-tags">
@@ -6929,6 +6975,7 @@ body.wbm-lock{overflow:hidden}
       <h4>4. 개인정보의 제3자 제공</h4>
       <ul>
         <li><b>반장에게</b> 미션 수행을 위해 이름, 연락처, 주소(동·호수까지), 요청 내용, 현장 사진을 전달합니다.</li>
+        <li><b>고객에게</b> 배정된 반장님의 활동 닉네임과 <b>캐릭터 프로필·✅ 대표자 대면·신원 확인 완료 배지</b>를 보여 드립니다. <b>실물 사진은 고객 화면에 공개하지 않습니다.</b></li>
         <li>법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우</li>
         <li>그 밖의 경우에는 동의 없이 제공하지 않습니다.</li>
       </ul>
@@ -7368,7 +7415,7 @@ body.wbm-lock{overflow:hidden}
         <li>신분증 사본 1부 — 주민등록번호 뒷자리는 마스킹하여 제출한다. 세무상 원천징수 신고 등 법령상 필요한 경우에만 전체 번호를 요구한다.</li>
         <li>본인 명의 정산 통장 사본 1부 — 예금주가 을 본인과 일치하여야 한다.</li>
         <li>본인 명의 휴대폰 번호</li>
-        <li>정면 프로필 사진 1장 — 모자·선글라스 없이 얼굴이 확인되는 사진</li>
+        <li>정면 프로필 사진 1장 — 모자·선글라스 없이 얼굴이 확인되는 사진 <b>(대표자 대면 확인용 · 고객 화면 미공개)</b></li>
         <li>실제 활동 동네 — 남양주시 와부읍 내 권역</li>
         <li>보유 장비·자격증·사업자 여부 — 없는 경우 “없음”으로 확인</li>
         <li>위촉 약정서 동의, 개인정보 수집·이용 동의, 가정 방문 결격사유 본인 서약</li>
@@ -7459,7 +7506,7 @@ body.wbm-lock{overflow:hidden}
         <li><b>6. 활동 가능 분야, 자격·경력 사항</b> — 수행 가능한 미션 매칭, 반장 명함과 배지 표시 <em>(위촉 종료일부터 3년)</em></li>
         <li><b>7. 정산 계좌정보</b>(은행·계좌번호·예금주) — 정산금 지급, 예금주 본인 확인 <em>(위촉 종료일부터 5년)</em></li>
         <li><b>8. 신분증 사본</b>(주민등록번호 뒷자리 마스킹) — 본인 확인, 성년 확인, 위촉 서류 확인 <em>(위촉 종료일부터 5년)</em></li>
-        <li><b>9. 프로필 사진</b> — 고객에게 표시되는 반장 명함 <em>(위촉 종료 시까지)</em></li>
+        <li><b>9. 프로필 사진</b> — 대표자 <b>대면 신원·얼굴 확인</b>용. 고객 화면에는 실물 사진 대신 <b>캐릭터 프로필</b>과 ✅ 대면·신원 확인 완료 배지만 공개 <em>(위촉 종료 시까지)</em></li>
         <li><b>10. 작업 전·후 사진과 완료 기록</b> — 완료 확인, 정산 근거, 파손·분쟁 대응 <em>(완료일부터 1년)</em></li>
         <li><b>11. (선택) 자기소개, 보유 장비·차량 여부</b> — 매칭 참고, 작업 가능 여부 판단 <em>(위촉 종료일부터 3년)</em></li>
         <li><b>12. 지원서·심사 자료</b>(위촉 미선정 지원자) — 반장 위촉 심사(서류·면접), 선정 결과 안내 <em>(심사 종료 후 30일 이내 지체 없이 파기)</em></li>
@@ -7477,7 +7524,7 @@ body.wbm-lock{overflow:hidden}
 
       <h4 class="ap-doc-h">제5조 【필수】 개인정보의 제3자 제공 동의</h4>
       <ul class="ap-doc-dash">
-        <li><b>미션이 배정된 고객</b> — 반장 닉네임 또는 성씨(예: 김 반장), 성별, 매너온도·경력 배지, 안내 전용 최소 연락 수단 <em>(미션 완료 후 30일 이내 파기)</em></li>
+        <li><b>미션이 배정된 고객</b> — 반장 닉네임 또는 성씨(예: 김 반장), 성별, <b>캐릭터 프로필·대면·신원 확인 완료 배지</b>, 매너온도·경력 배지, 안내 전용 최소 연락 수단 <em>(미션 완료 후 30일 이내 파기)</em></li>
         <li><b>보험회사·보험대리점·중개사</b>(단체 배상책임보험 가입 시) — 성명, 생년월일, 성별, 연락처, 활동 분야, 위촉 기간 <em>(보험 계약 종료 후 관계 법령이 정한 기간)</em></li>
         <li><b>세무 대리인·세무사</b>(선정 시) — 성명, 주민등록번호, 소득 금액, 계좌 정보 <em>(위촉 종료일부터 5년)</em></li>
         <li><b>수사기관 등 법령상 요청 기관</b> — 법령이 정한 범위와 기간</li>
@@ -7513,7 +7560,7 @@ body.wbm-lock{overflow:hidden}
         <li><b>위촉 미선정 지원자 정보(지원서·심사 자료) — 심사 종료 후 30일 이내 파기</b></li>
         <li>작업 전·후 사진 — 완료일부터 1년 · 접속 기록 — 6개월 이상</li>
       </ul>
-      <p class="ap-doc-p">파기 사유가 생기면 개인정보 보호책임자의 승인을 받아 파기하고, 전자 파일은 복구할 수 없는 방법으로 삭제하며 종이 문서는 분쇄·소각합니다. 위촉이 종료되면 반장 명함과 프로필 사진은 고객 화면에서 즉시 비공개 처리합니다.</p>
+      <p class="ap-doc-p">파기 사유가 생기면 개인정보 보호책임자의 승인을 받아 파기하고, 전자 파일은 복구할 수 없는 방법으로 삭제하며 종이 문서는 분쇄·소각합니다. 위촉이 종료되면 반장 명함·캐릭터 프로필과 프로필 사진은 고객 화면에서 즉시 비공개 처리합니다.</p>
 
       <h4 class="ap-doc-h">제12조 (무범죄 및 성실 수행 본인 서약)</h4>
       <p class="ap-doc-p">회사는 「형의 실효 등에 관한 법률」 제6조에 따라 범죄경력조회서 등 별도 증명서를 요구하지 않습니다. 이에 갈음하여 반장님이 아래와 같이 본인 서약합니다.</p>
@@ -9210,7 +9257,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var SRV = { ok:false, tried:false, admin:false, orders:[], adminOrders:[], leaders:[], reviews:[], masters:[], mastersAdmin:[], claims:[], cs:[] };
   /* 🙋 나의 자격 — 대표자·승인 반장 여부(서버 GET api/me). '수락' 버튼을 여는 기준입니다.
      화면에서 숨기기만 하면 요청을 직접 만들 수 있으므로, 서버도 같은 기준으로 403 을 돌려줍니다. */
-  var ME = { known:false, owner:false, approved:false, name:'' }, meBusy = false, meAt = 0;
+  var ME = { known:false, owner:false, approved:false, name:'', card:null }, meBusy = false, meAt = 0;
 
   /* 📲 다른 폰·새 창에서도 승인 상태 유지 — 서버(api/me)가 이 기기(X-User)를 승인 반장으로
      알고 있으면, 기기 저장(wb.leader)에 이름·분야·'승인'을 채워 반장 등록 신청서 대신
@@ -9230,6 +9277,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(ln.nickname && !raw.nickname) raw.nickname = String(ln.nickname);
     if(ln.cats && !raw.cats) raw.cats = String(ln.cats);
     if(ln.area && !raw.area) raw.area = String(ln.area);
+    /* 🪪 새 기기에서도 내 명함이 같은 캐릭터·배지로 보이게 서버 값을 따릅니다. */
+    raw.avatar = String(ln.avatar || raw.avatar || '');
+    raw.avatarPhoto = !!ln.avatar_photo;
+    raw.avatarRef = String(ln.avatar_ref || '');
+    raw.verified = !!ln.verified_face;
     if(!raw.approvedTs) raw.approvedTs = Date.now();
     if(JSON.stringify(raw) === before) return false;
     set('wb.leader', raw);
@@ -9253,6 +9305,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ME.owner = !!(d && d.owner);
       ME.approved = !!(d && d.leader && d.leader.approved);
       ME.name = (d && d.leader && d.leader.name) || '';
+      /* 🪪 내 캐릭터 프로필·대면 확인 배지(내 화면용) — 내 명함을 그릴 때 씁니다. */
+      ME.card = (d && d.leader) || null;
       /* 다른 기기에서도 승인 반장이면 신청서 대신 승인 화면이 열리도록 기기 저장값을 맞춥니다. */
       var synced = syncLeaderFromServer(d);
       if(ME.approved !== was || ME.owner !== wasOwner || synced || !wasKnown){
@@ -9751,7 +9805,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       agreed_privacy: !!(L.agree && L.agree.privacy),
       agreed_at: L.agreedAt ? new Date(Number(L.agreedAt)).toISOString() : '',
       status: '접수',
-      created_at: L.ts ? new Date(Number(L.ts)).toISOString() : ''
+      created_at: L.ts ? new Date(Number(L.ts)).toISOString() : '',
+      /* 🪪 고객에게 보일 캐릭터 프로필(프리셋 키) — 서버가 그대로 저장합니다. */
+      avatar: (L.avatar && WB_AV[L.avatar]) ? L.avatar : ''
     };
   }
 
@@ -10035,6 +10091,34 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var chips = SRV_LEADER.map(function(s){
       return '<button type="button" class="ibx-chip' + (s === st ? ' on' : '') + '" data-lrst="' + esc(s) + '" data-lrid="' + esc(L.id) + '">' + esc(s) + '</button>';
     }).join('');
+    /* 🪪 캐릭터 프로필 미리보기 + 등록/변경 — 실물 사진은 고객에게 나가지 않습니다.
+       대표자가 대면 미팅에서 확인한 뒤 바꾼 캐릭터 PNG·JPG를 올리면 고객 화면이 바로 바뀝니다. */
+    var avPicked = (L.avatar && WB_AV[L.avatar]) ? L.avatar : '';
+    var avKey = avPicked || (L.gender === 'female' ? 'p2' : 'p1');
+    var avRef = L.avatar_ref || '';
+    var avOk = !!L.verified_face;
+    var avPresets = AVATAR_KEYS.map(function(k){
+      return '<button type="button" class="av-pick' + (k === avPicked ? ' on' : '') + '" data-lavkey="' + k + '"' +
+        ' data-lavid="' + esc(L.id) + '" aria-label="' + esc(WB_AV[k].t) + ' 캐릭터로 바꾸기">' +
+        '<span class="avbox">' + wbAvatarSVG(k) + '</span></button>';
+    }).join('');
+    var avBlock =
+      '<div class="ibx-av">' +
+        wbAvatarBox({ size: 'mid', key: avKey, ref: avRef, alt: (L.nickname || L.name || '반장') + ' 캐릭터 프로필' }) +
+        '<div class="ibx-av-main">' +
+          '<span class="ibx-av-t">🪪 고객에게 보이는 캐릭터 프로필</span>' +
+          avBadgeHTML(avOk) +
+          '<span class="ibx-av-note">' + (avOk
+            ? '승인됨 · 고객 화면에 이 캐릭터와 ✅ 배지가 함께 나갑니다.'
+            : '승인하면 이 캐릭터 옆에 ✅ 대표자 대면·신원 확인 완료 배지가 붙습니다.') +
+            (avPicked || avOk ? '' : ' 아직 고른 캐릭터가 없어 기본 캐릭터로 보입니다.') + '</span>' +
+          '<span class="ibx-av-acts">' +
+            '<label class="ibx-av-btn solid"><input type="file" accept="image/png,image/jpeg" data-lavatar="' + esc(L.id) + '">📷 캐릭터 이미지 등록/변경</label>' +
+            '<button type="button" class="ibx-av-btn ghost" data-lavopen="' + esc(L.id) + '">프리셋에서 고르기</button>' +
+          '</span>' +
+          '<div class="ibx-av-presets" data-lavset="' + esc(L.id) + '">' + avPresets + '</div>' +
+        '</div>' +
+      '</div>';
     return '<div class="ibx-card' + (st === '승인' ? '' : (st === '반려' ? ' closed' : ' fresh')) + '" data-card="' + esc(L.id) + '">' +
       '<div class="ibx-top">' +
         '<span class="ibx-badge' + (st === '승인' ? ' ok' : (st === '반려' ? ' no' : '')) + '">' + esc(st) + '</span>' +
@@ -10044,6 +10128,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<span class="ibx-t">' + esc(L.name || '이름 없음') +
         (L.nickname ? ' · 닉네임 ' + esc(L.nickname) : '') +
         (L.biz ? ' · 사업자' : '') + '</span>' +
+      avBlock +
       '<p class="ibx-li">' + who.map(esc).join(' · ') + '</p>' +
       '<p class="ibx-li">' + (L.area ? '📍 ' + esc(L.area) : '📍 활동 동네 미기재') + (L.gear ? ' · 🧰 ' + esc(L.gear) : '') + '</p>' +
       (L.cats ? '<p class="ibx-li">🙌 ' + esc(L.cats) + '</p>' : '') +
@@ -10144,6 +10229,61 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
+  /* 🪪 대표자 — 반장의 캐릭터 프로필 등록·교체(프리셋 키 또는 캐릭터로 바꾼 작은 그림). */
+  function saveLeaderAvatar(id, value, cb){
+    if(!id) return;
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/avatar', { avatar: value }).then(function(r){
+      if(r && r.ok && r.data && r.data.leader){
+        var L = r.data.leader;
+        SRV.leaders = (SRV.leaders || []).map(function(x){
+          return (x && x.id === id) ? L : x;
+        });
+        renderInbox();
+        renderFeed();
+        toast('캐릭터 프로필을 저장했어요 · 고객 화면에 바로 반영됩니다');
+        if(cb) cb(true);
+        return;
+      }
+      toast((r && r.data && r.data.error) || '캐릭터를 저장하지 못했어요 · 잠시 뒤 다시');
+      if(cb) cb(false);
+    }, function(){ toast('서버에 연결되지 않았어요'); if(cb) cb(false); });
+  }
+
+  /* 대표자가 고른 그림(PNG·JPG)을 320px로 줄여 data URL로 — 실물 사진 그대로가 아니라
+     캐릭터로 바꾼 그림을 올리는 자리입니다(서버도 90KB 이하 작은 그림만 받습니다). */
+  function leaderAvatarFile(file, cb){
+    if(!file) return;
+    if(!/^image\/(png|jpeg|jpg|webp)$/i.test(String(file.type || ''))){
+      toast('PNG·JPG 그림만 올릴 수 있어요');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var max = 320;
+          var w = img.width || max, h = img.height || max;
+          var r = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * r)), ch = Math.max(1, Math.round(h * r));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#FFFDF7';
+          cx.fillRect(0, 0, cw, ch);
+          cx.drawImage(img, 0, 0, cw, ch);
+          var url = cv.toDataURL('image/jpeg', 0.82);
+          if(url.length > 110000) url = cv.toDataURL('image/jpeg', 0.6);
+          cb(url);
+        }catch(e){ toast('그림을 읽지 못했어요 · PNG·JPG로 다시 올려 주세요'); }
+      };
+      img.onerror = function(){ toast('그림 파일이 아니에요 · PNG·JPG로 다시 올려 주세요'); };
+      img.src = String(reader.result || '');
+    };
+    reader.onerror = function(){ toast('파일을 읽지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+
   function changeLeaderStatus(id, status, btn){
     srvPost('leaders/' + encodeURIComponent(id) + '/status', { status: status }).then(function(res){
       if(res && res.ok && res.leader){
@@ -10239,11 +10379,36 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if((b = t.closest('[data-paydone]'))){ confirmPayDone(b.getAttribute('data-paydone'), b); return; }
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
+      /* 🪪 캐릭터 프로필 — 프리셋 고르기 열기/닫기, 고른 프리셋 저장 */
+      if((b = t.closest('[data-lavopen]'))){
+        var lid0 = b.getAttribute('data-lavopen');
+        var set0 = t.closest('.ibx-av') ? t.closest('.ibx-av').querySelector('[data-lavset]') : null;
+        if(set0) set0.classList.toggle('on');
+        return;
+      }
+      if((b = t.closest('[data-lavkey]'))){
+        toast('캐릭터를 바꾸고 있어요…');
+        saveLeaderAvatar(b.getAttribute('data-lavid'), b.getAttribute('data-lavkey'));
+        return;
+      }
       if((b = t.closest('[data-csst]'))){ changeCsStatus(b.getAttribute('data-csid'), b.getAttribute('data-csst')); return; }
       if((b = t.closest('[data-csap]'))){ changeCsApproval(b.getAttribute('data-csid'), b.getAttribute('data-csap')); return; }
       if(t.closest('#inboxRefresh')){ toast('접수함을 다시 불러오는 중…'); loadAdmin(); return; }
       if(t.closest('#csvBtn')){ exportCsv(); return; }
       if(t.closest('#adminRetry')){ toast('대표자 확인 중…'); loadAdmin(); return; }
+    });
+    /* 🪪 캐릭터 이미지 파일 고르기 — 대표자가 캐릭터로 바꾼 PNG·JPG를 올립니다. */
+    box.addEventListener('change', function(e){
+      var t = e.target;
+      if(!t || !t.getAttribute) return;
+      var lid = t.getAttribute('data-lavatar');
+      if(!lid) return;
+      var f = (t.files && t.files[0]) || null;
+      leaderAvatarFile(f, function(url){
+        toast('캐릭터를 올리고 있어요…');
+        saveLeaderAvatar(lid, url);
+      });
+      try{ t.value = ''; }catch(e2){}
     });
   })();
 
@@ -15230,6 +15395,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var tag = $('#pfBizTag');
     if(tag) tag.hidden = !p.biz;
 
+    /* 🪪 내 캐릭터 프로필 — 고객에게 보이는 그림과 ✅ 대면·신원 확인 완료 배지를 내 명함에도. */
+    var avLine = $('#bcAvLine');
+    if(avLine){
+      var mi = myAvatarInfo();
+      if(mi.key || mi.photo || mi.verified){
+        avLine.hidden = false;
+        avLine.innerHTML = wbAvatarBox({ size: 'sm', key: mi.key, ref: mi.photo ? mi.ref : '', alt: '내 캐릭터 프로필' }) +
+          avBadgeHTML(!!mi.verified);
+      } else {
+        avLine.hidden = true;
+        avLine.innerHTML = '';
+      }
+    }
+
     var growBox = $('#bcGrow'), profBox = $('#bcProf');
     if(growBox) growBox.hidden = isPro;
     if(profBox) profBox.hidden = !isPro;
@@ -16997,6 +17176,115 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }, function(){ rollback(''); });
   }
 
+  /* ================= 🪪 반장 캐릭터 프로필 (2026-12-15 관호님 승인) =================
+     고객 화면에는 반장님의 **실물 사진 대신 따뜻한 2D 캐릭터**만 보이고, 그 옆에
+     ✅ '대표자 대면·신원 확인 완료' 배지가 붙습니다.
+       · 기본 프리셋 6종(p1~p6)은 이 페이지 안의 SVG — 인터넷이 없어도 그려집니다.
+       · 대표자가 실물 사진을 애니메이션 캐릭터로 바꿔 등록하면 서버가 그 그림을 줍니다
+         (GET api/avatar/<지원서 id>). 그림이 없거나 못 받으면 프리셋으로 대신 그립니다.
+     대표자만 신청서 카드·운영 탭에서 등록·교체할 수 있고, 지원자는 신청할 때 프리셋을 고릅니다. */
+  var AVATAR_KEYS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
+  var AV_BADGE = '✅ 대표자 대면·신원 확인 완료';
+  var AV_BADGE_WAIT = '⏳ 대면·신원 확인 대기';
+  var WB_AV = {
+    p1: { t: '든든한 남성 반장', bg: '#E3EFE5', skin: '#F0C6A2', shirt: '#1F5140',
+      hair: '<path d="M28 42 Q29.5 21 50 21 Q70.5 21 72 42 Q66 31 50 31 Q34 31 28 42 Z" fill="#2B2A2E"/>'
+          + '<path d="M28 42 q2-4 4-6 l0 9 q-2 0-4-3z" fill="#2B2A2E"/>'
+          + '<path d="M72 42 q-2-4-4-6 l0 9 q2 0 4-3z" fill="#2B2A2E"/>',
+      addon: '' },
+    p2: { t: '다정한 여성 반장', bg: '#F7E7E0', skin: '#F4CFB0', shirt: '#2C6B54',
+      hair: '<ellipse cx="30" cy="50" rx="5.2" ry="10" fill="#4A342B"/>'
+          + '<ellipse cx="70" cy="50" rx="5.2" ry="10" fill="#4A342B"/>'
+          + '<path d="M27 47 Q26 20 50 20 Q74 20 73 47 Q70 30 50 30 Q30 30 27 47 Z" fill="#4A342B"/>'
+          + '<path d="M31 32 Q50 24 69 32" stroke="#5E4335" stroke-width="1.4" fill="none" opacity=".7"/>',
+      addon: '' },
+    p3: { t: '젊은 남성 반장', bg: '#E6EDF6', skin: '#EBBE97', shirt: '#1B2C46',
+      hair: '<path d="M28 40 Q28 23 50 23 Q72 23 72 40 Z" fill="#2E3A46"/>'
+          + '<rect x="30" y="37" width="48" height="5.4" rx="2.7" fill="#26313B"/>'
+          + '<rect x="30" y="37" width="48" height="2" rx="1" fill="#3C4956" opacity=".8"/>',
+      addon: '' },
+    p4: { t: '발랄한 여성 반장', bg: '#FBF0DC', skin: '#F6D3B6', shirt: '#1F5140',
+      hair: '<path d="M67 38 q10-4 9 8 q-1 9-6 12 q3-12-3-20z" fill="#3A2A22"/>'
+          + '<path d="M28 44 Q28 21 50 21 Q72 21 72 44 Q66 32 50 32 Q34 32 28 44 Z" fill="#3A2A22"/>'
+          + '<path d="M36 26 Q50 20 64 26" stroke="#4A372C" stroke-width="1.4" fill="none" opacity=".6"/>',
+      addon: '' },
+    p5: { t: '노련한 남성 반장', bg: '#EDEAE2', skin: '#E6BB93', shirt: '#2E3A46',
+      hair: '<path d="M28 41 Q29 22 50 22 Q71 22 72 41 Q64 32 50 32 Q36 32 28 41 Z" fill="#8C8C8C"/>'
+          + '<path d="M45.5 56 q4.5-2.6 9 0" stroke="#9A9A9A" stroke-width="2.3" fill="none" stroke-linecap="round"/>',
+      addon: '<g stroke="#3A4450" stroke-width="1.6" fill="none" opacity=".92">'
+          + '<circle cx="43" cy="46" r="6.4"/><circle cx="57" cy="46" r="6.4"/>'
+          + '<path d="M49.4 46 h1.2"/><path d="M36.6 45 q-3-1-3.4-2.6"/><path d="M63.4 45 q3-1 3.4-2.6"/></g>' },
+    p6: { t: '포근한 여성 반장', bg: '#EAF0EE', skin: '#F2C9A8', shirt: '#2C6B54',
+      hair: '<path d="M27 45 Q26 20 50 20 Q74 20 73 45 Q70 31 50 31 Q30 31 27 45 Z" fill="#6E6357"/>'
+          + '<circle cx="31" cy="39" r="4.2" fill="#6E6357"/><circle cx="69" cy="39" r="4.2" fill="#6E6357"/>'
+          + '<circle cx="50" cy="24" r="3.4" fill="#6E6357"/>',
+      addon: '<circle cx="31.4" cy="52" r="2" fill="#FFFDF7" stroke="#C6A15B" stroke-width=".8"/>'
+          + '<circle cx="68.6" cy="52" r="2" fill="#FFFDF7" stroke="#C6A15B" stroke-width=".8"/>' }
+  };
+
+  /* 캐릭터 한 장 — 앞머리(모자)·얼굴·옷깃·명찰까지 같은 틀에서 그립니다. */
+  function wbAvatarSVG(key, cls){
+    var a = WB_AV[key] || WB_AV.p1;
+    return '<svg viewBox="0 0 100 100" class="wav ' + (cls || '') + '" role="img" aria-label="' + esc(a.t) + ' 캐릭터">' +
+      '<circle cx="50" cy="50" r="50" fill="' + a.bg + '"/>' +
+      '<circle cx="50" cy="48" r="42" fill="#FFFFFF" opacity=".38"/>' +
+      '<path d="M12 101 C16 79 31 68 50 68 C69 68 84 79 88 101 Z" fill="' + a.shirt + '"/>' +
+      '<path d="M50 68 L41 76 L50 84 L59 76 Z" fill="#FFFDF7" opacity=".95"/>' +
+      '<rect x="44.5" y="55" width="11" height="15" rx="5" fill="' + a.skin + '"/>' +
+      '<circle cx="30.6" cy="47" r="3.6" fill="' + a.skin + '"/>' +
+      '<circle cx="69.4" cy="47" r="3.6" fill="' + a.skin + '"/>' +
+      '<ellipse cx="50" cy="45" rx="19.6" ry="21" fill="' + a.skin + '"/>' +
+      '<ellipse cx="43" cy="46" rx="2.1" ry="2.6" fill="#2B2A2E"/>' +
+      '<ellipse cx="57" cy="46" rx="2.1" ry="2.6" fill="#2B2A2E"/>' +
+      '<circle cx="43.7" cy="45.2" r=".7" fill="#FFFFFF" opacity=".85"/>' +
+      '<circle cx="57.7" cy="45.2" r=".7" fill="#FFFFFF" opacity=".85"/>' +
+      '<ellipse cx="37.6" cy="52.4" rx="4.1" ry="2.5" fill="#E98D7D" opacity=".42"/>' +
+      '<ellipse cx="62.4" cy="52.4" rx="4.1" ry="2.5" fill="#E98D7D" opacity=".42"/>' +
+      '<path d="M45.6 53.4 q4.4 4.4 8.8 0" stroke="#8C5A4A" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+      a.hair +
+      (a.addon || '') +
+      '<circle cx="63.5" cy="85" r="3.1" fill="#C6A15B"/>' +
+      '<circle cx="63.5" cy="85" r="1.2" fill="#FFF6DF"/>' +
+      '</svg>';
+  }
+
+  /* 캐릭터 그림 한 칸 — 대표자가 등록한 그림이 있으면 그것을, 없으면 프리셋을 그립니다. */
+  function wbAvatarBox(opt){
+    var o = opt || {};
+    var size = o.size || 'mid';
+    var key = (o.key && WB_AV[o.key]) ? o.key : 'p1';
+    var alt = esc(o.alt || '반장 캐릭터 프로필');
+    var inner;
+    if(o.ref && !offlinePage()){
+      /* 그림을 못 받으면(승인 전·서버 없음) 프리셋으로 조용히 대신 그립니다. */
+      inner = '<img src="api/avatar/' + encodeURIComponent(o.ref) + '" alt="' + alt + '" loading="lazy"' +
+        ' onerror="this.style.display=\'none\';var s=this.nextElementSibling;if(s)s.style.display=\'block\';">' +
+        '<span class="av-fb" style="display:none">' + wbAvatarSVG(key) + '</span>';
+    } else {
+      inner = wbAvatarSVG(key);
+    }
+    return '<span class="avbox ' + size + '">' + inner + '</span>';
+  }
+
+  /* 대면·신원 확인 배지 — 승인된 반장만 ✅, 그 전에는 회색으로 사실대로. */
+  function avBadgeHTML(verified, extraCls){
+    return '<span class="ml-ver' + (verified ? '' : ' wait') + (extraCls ? ' ' + extraCls : '') + '">' +
+      (verified ? AV_BADGE : AV_BADGE_WAIT) + '</span>';
+  }
+
+  /* 내 명함·카드에 쓸 내 캐릭터 값 — 기기 저장값 → 서버(api/me) 순서로 찾습니다. */
+  function myAvatarInfo(){
+    var L = leaderOf() || {};
+    var me = ME.card || {};
+    var key = String(me.avatar || L.avatar || '');
+    return {
+      key: WB_AV[key] ? key : '',
+      photo: me.avatar_photo != null ? !!me.avatar_photo : !!L.avatarPhoto,
+      ref: String(me.avatar_ref || L.avatarRef || ''),
+      verified: (me.verified_face != null ? !!me.verified_face : !!L.verified)
+    };
+  }
+
   /* ---------- 🪪 반장 능력치 — 있는 값만 표기(신규 반장 0건 · 36.5℃) ----------
      완료 건수: 서버 공개 스냅샷 + 이 기기 주문 중 같은 반장 이름으로 '확인 완료'된 건만 셉니다.
      매너온도: 정해진 공식 그대로 36.5℃ + 완료 1건×0.1℃ (후기 보너스는 내 명함에서만).
@@ -17043,16 +17331,35 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     return [];
   }
-  /* 한 줄 뱃지 — ⭐ 원스타 · 완료 0건 · 36.5℃ */
+  /* 한 줄 능력치 — 🙋 이름 · ⭐등급 · 완료 N건 · 36.5℃ */
   function leaderStatHTML(name){
     var nm = String(name || '').trim();
     if(!nm) return '';
     var done = leaderDoneCount(nm), t = tierOf(done);
     var temp = (TEMP_START + done * 0.1).toFixed(1);
-    return '<div class="mym-leader">' +
-      '<span class="ml-name">🙋 ' + esc(nm) + '</span>' +
+    return '<span class="ml-name">🙋 ' + esc(nm) + '</span>' +
       '<span class="ml-stat"><span class="lt-tier">' + t.ico + ' ' + esc(t.label) + '</span>' +
-        ' · 완료 ' + done + '건 · 🌡️ ' + temp + '℃</span>' +
+        ' · 완료 ' + done + '건 · 🌡️ ' + temp + '℃</span>';
+  }
+
+  /* 🪪 고객 화면의 배정 반장 카드 — 캐릭터 프로필(크게·깔끔히) + ✅ 대면·신원 확인 배지 + 능력치.
+     · 서버가 준 배정 반장 캐릭터(leader_avatar·leader_photo·leader_ref)를 먼저 쓰고,
+       이 기기에만 있는 주문이면 기기 저장값으로 대신합니다.
+     · 실물 사진 대신 캐릭터만 — 배지는 대표자가 승인한 반장에게만 붙습니다. */
+  function leaderCardHTML(o){
+    var id = (o && o.id) || '';
+    var row = id ? srvRow(id) : null;
+    var name = (o && o.leader) || (row && row.leader) || '';
+    var key = (row && row.leader_avatar) || (o && o.leaderAvatar) || '';
+    var ref = (row && row.leader_ref) || (o && o.leaderRef) || '';
+    var ok = !!((row && row.leader_verified) || (o && o.leaderVerified));
+    if(!name && !key && !ref) return '';
+    return '<div class="ml-card">' +
+      wbAvatarBox({ size: 'big', key: key, ref: ref, alt: (name || '반장') + ' 캐릭터 프로필' }) +
+      '<span class="ml-main">' +
+        (leaderStatHTML(name) || '<span class="ml-name">🙋 동네 반장</span>') +
+        avBadgeHTML(ok) +
+      '</span>' +
       '</div>';
   }
   function leaderTagsHTML(name){
@@ -17143,7 +17450,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<span class="mym-flag' + flagCls + '">' + flagTxt + '</span></div>' +
       '<h3 class="mym-title">' + esc(o.task) + '</h3>' +
       jobHTML(o) +
-      leaderStatHTML(o.leader) +
+      leaderCardHTML(o) +
       (o.pref && o.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(o.pref)) + '</div>' : '') +
       safeBarHTML(o, st);
 
@@ -17877,6 +18184,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       biz: !!v.biz,
       gender: String(v.gender || ''),
       cats: String(v.cats || ''),
+      /* 🪪 고객에게 보일 캐릭터 프로필 — 프리셋 키와 대표자가 올린 그림·확인 배지 상태. */
+      avatar: String(v.avatar || ''),
+      avatarPhoto: !!v.avatarPhoto,
+      avatarRef: String(v.avatarRef || ''),
+      verified: !!v.verified,
       files: { id: !!(v.idFile || f.id), bank: !!(v.bankFile || f.bank), photo: !!(v.photoFile || f.photo) },
       agree: { contract: !!(v.agreeContract || a.contract), privacy: !!(v.agreePrivacy || a.privacy), declare: !!(v.agreeDeclare || a.declare) },
       adult: !!v.adult,
@@ -17894,6 +18206,44 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   var apFiles = { id: false, bank: false, photo: false };
+
+  /* 🪪 고객에게 보일 캐릭터 프로필 고르기 — 신청서에서 고른 프리셋 키(p1~p6).
+     성별을 먼저 고르면 그에 맞는 프리셋을 기본으로 보여 주고, 직접 누르면 그 선택이 남습니다. */
+  var apAvatarPick = '';
+  function apGenderNow(){
+    var g = document.querySelector('#apGender .chip.on');
+    return g ? String(g.getAttribute('data-gender') || '') : '';
+  }
+  function apAvatarKey(){
+    if(apAvatarPick && WB_AV[apAvatarPick]) return apAvatarPick;
+    return apGenderNow() === 'female' ? 'p2' : 'p1';
+  }
+  function apAvatarPaint(){
+    var box = document.getElementById('apAvatar');
+    if(!box) return;
+    var cur = apAvatarKey();
+    Array.prototype.forEach.call(box.querySelectorAll('[data-avatar]'), function(b){
+      var on = b.getAttribute('data-avatar') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function apAvatarPickerHTML(){
+    var cur = apAvatarKey();
+    var cards = AVATAR_KEYS.map(function(k){
+      var on = (k === cur);
+      return '<button type="button" class="av-pick' + (on ? ' on' : '') + '" data-avatar="' + k + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(WB_AV[k].t) + ' 캐릭터 고르기">' +
+        '<span class="avbox">' + wbAvatarSVG(k) + '</span>' +
+        '<span class="av-t">' + esc(String(WB_AV[k].t).replace(' 반장', '')) + '</span></button>';
+    }).join('');
+    return '<div class="ap-sec">' +
+      '<div class="ap-lbl">② 고객에게 보일 캐릭터 프로필</div>' +
+      '<p class="av-note">고객님께는 <b>실물 사진 대신 따뜻한 캐릭터 프로필</b>로 공개됩니다. ' +
+        '신원·얼굴 확인은 <b>대표자 대면 미팅</b> 때 진행하고, 승인되면 프로필 옆에 <b>' + AV_BADGE + '</b> 배지가 붙어요.</p>' +
+      '<div class="av-grid" id="apAvatar" role="group" aria-label="고객에게 보일 캐릭터 프로필 고르기">' + cards + '</div>' +
+      '</div>';
+  }
 
   function apFileRow(inputId, wrapId, ico, title, stateId){
     return '<label class="apfile" id="' + wrapId + '">' +
@@ -17948,8 +18298,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
             '<button type="button" class="chip" data-gender="male">👨 남성 반장</button>' +
           '</div></div>' +
         '</div>' +
+        apAvatarPickerHTML() +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">② 주특기(최대 ' + catMax() + '개) · 사업자</div>' +
+          '<div class="ap-lbl">③ 주특기(최대 ' + catMax() + '개) · 사업자</div>' +
           '<div class="ap-q"><div class="ap-lbl ap-lbl-must"><span id="apCatsLbl">주특기 분야 (최대 ' + catMax() + '개까지 선택 · 필수)</span><em class="ap-cnt short" id="apCatsCount">0 / ' + catMax() + '개</em></div><div class="chips" id="apCats">' +
             LEADER_CATS.map(function(c){ return '<button type="button" class="chip" data-cat-pick="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
           '</div></div>' +
@@ -17962,7 +18313,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           apFileRow('apBankFile', 'apBankWrap', '🏦', '2. 본인 명의 정산 통장 사본', 'apBankState') +
           '<p class="apf-note">예금주가 신청인 이름과 같아야 해요.</p>' +
           apFileRow('apPhotoFile', 'apPhotoWrap', '📷', '4. 정면 프로필 사진 1장', 'apPhotoState') +
-          '<p class="apf-note">모자·선글라스 없이 얼굴이 보이는 사진으로 올려 주세요.</p>' +
+          '<p class="apf-note">모자·선글라스 없이 얼굴이 보이는 사진으로 올려 주세요. 대표자가 <b>대면 확인</b>할 때 쓰고, <b>고객 화면에는 공개되지 않아요</b>(위에서 고른 캐릭터로 보입니다).</p>' +
           '<p class="apf-note">3번(본인 명의 휴대폰), 5번(활동 동네), 6번(장비·자격·사업자)은 위 기본 정보로 확인해요.</p>' +
         '</div>' +
         '<div class="ap-sec">' +
@@ -17993,6 +18344,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<div class="sec-head"><span class="sec-no">01</span><h3>⏳ 대표자 승인을 기다리고 있어요</h3></div>' +
       '<p class="ap-done-note">✅ 접수가 완료됐어요! 대표자 확인(신분증·통장 등 본인 확인) 후 문제없으면 바로 활동이 승인됩니다.</p>' +
       '<div class="apcard">' +
+        '<div class="ml-card" style="margin-top:0">' +
+          wbAvatarBox({ size: 'big', key: L.avatar, ref: L.avatarRef, alt: '내 캐릭터 프로필' }) +
+          '<span class="ml-main">' +
+            '<span class="ml-name">🪪 ' + esc(L.nickname || L.name || '반장') + ' 캐릭터 프로필</span>' +
+            avBadgeHTML(!!L.verified) +
+            '<span class="ml-cap">고객님께는 이 캐릭터로 보여요 · 실물 사진은 공개되지 않아요</span>' +
+          '</span>' +
+        '</div>' +
         '<div class="ap-sum">' +
           '<div><span>이름</span><b>' + esc(L.name || '-') + '</b></div>' +
           '<div><span>활동 닉네임</span><b>' + esc(L.nickname || '-') + '</b></div>' +
@@ -18099,6 +18458,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       biz: !!(bizEl && bizEl.checked),
       gender: gender,
       cats: cats,
+      /* 🪪 고객에게 보일 캐릭터 프로필 — 고르지 않았으면 성별에 맞는 기본 프리셋. */
+      avatar: apAvatarKey(),
+      avatarPhoto: false,
+      avatarRef: '',
+      verified: false,
       files: { id: true, bank: true, photo: true },
       agree: { contract: true, privacy: true, declare: true },
       agreedAt: Date.now(),
@@ -18161,6 +18525,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var g = t.closest('[data-gender]');
     if(g){
       $$('#apGender .chip').forEach(function(b){ b.classList.toggle('on', b === g); });
+      /* 성별을 고르면 어울리는 캐릭터를 기본으로 보여 줍니다(직접 고른 적이 없을 때만). */
+      apAvatarPaint();
+      return;
+    }
+    /* 🪪 캐릭터 프로필 고르기 — 누른 그림이 그대로 고객 화면에 나갑니다. */
+    var av = t.closest('[data-avatar]');
+    if(av){
+      var k = String(av.getAttribute('data-avatar') || '');
+      if(WB_AV[k]){ apAvatarPick = k; apAvatarPaint(); }
       return;
     }
     var pick = t.closest('[data-cat-pick]');
