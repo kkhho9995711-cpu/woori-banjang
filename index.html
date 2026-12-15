@@ -18344,6 +18344,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var v = get(k, null);
       if(v && Number(v.stars) > 0){ n++; sum += Number(v.stars); }
     });
+    /* 🌡️ 고객이 다른 폰에서 남긴 별점은 서버에 쌓입니다 — 서버 후기가 더 많으면 그 값을 씁니다. */
+    var sv = (ME.card && ME.card.score) ? ME.card.score : null;
+    if(sv && Number(sv.reviews || 0) > n){
+      return { count: Number(sv.reviews), avg: Number(sv.avg) || 0, server: true };
+    }
     return { count: n, avg: n ? Math.round(sum / n * 10) / 10 : 0 };
   }
 
