@@ -10703,10 +10703,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!id) return;
     stage = Number(stage) || 0;
     var step = stage ? (SANCTION_STEPS[stage - 1] || SANCTION_STEPS[0]) : { ico: '✅', label: '제재 해제' };
+    var cur = 0;
+    (SRV.leaders || []).forEach(function(x){ if(x && x.id === id) cur = Number(sanctionOf(x).stage || 0); });
+    var down = stage > 0 && cur > stage;
     if(LGR.armSan !== id + ':' + stage){
       LGR.armSan = id + ':' + stage;
       if(btn) btn.textContent = '한 번 더 · ' + step.label;
-      toast('한 번 더 누르면 ' + step.label + '를 적용해요' + (stage === 3 ? ' · 수락이 영구 차단됩니다' : ''));
+      toast('한 번 더 누르면 ' + step.label + '를 적용해요'
+        + (stage === 3 ? ' · 수락이 영구 차단됩니다' : '')
+        + (down ? ' · 지금(' + cur + '차)보다 낮은 단계로 내려가요' : ''));
       return;
     }
     LGR.armSan = '';
