@@ -4358,6 +4358,11 @@ body{ font-size:16px; line-height:1.62; }
 .agree-nb{margin:9px 0 0}
 .agree-nb span b{color:var(--ink)}
 
+/* 🛡️ 시범 기간 배상보험 미적용 안내 — 필수 체크. 작은 글씨에 묻히지 않게 테두리로 한 줄만 도드라지게 */
+.agree-ins{margin:11px 0 0;padding:7px 9px;border:1px solid rgba(198,161,91,.45);
+  background:rgba(198,161,91,.09);border-radius:9px;font-size:11.5px;color:var(--ink-2)}
+.agree-ins span b{color:var(--ink)}
+
 @media (prefers-color-scheme:dark){
   .msn{border-color:rgba(217,188,128,.45);background:rgba(217,188,128,.13)}
   .msn-go{background:rgba(111,199,158,.14);border-color:rgba(111,199,158,.55);color:#9FD6BB}
@@ -5900,6 +5905,10 @@ body.wbm-lock{overflow:hidden}
           <input type="checkbox" id="agree">
           <span><b>고위험 작업(외창·고소·전기배선) 제외</b>, <b>20만 원 이상 고가품 사전 안내</b>, <b>취소·환불 기준</b>(작업 시작 전 100% 전액 환불, 작업 착수 후 30분 단위 실사용 공제), <b>개인정보 수집·이용 및 국외 이전</b>(Google LLC · 미국) 안내를 확인하고 동의합니다</span>
         </label>
+        <label class="agree agree-ins" id="insRow">
+          <input type="checkbox" id="insOk">
+          <span><b>🛡️ 시범 기간 배상보험 미적용</b> — 1기 시범 기간에는 단체 배상보험이 없어 <b>반장님 본인 과실로 생긴 손해는 반장님이 직접 배상</b>합니다. <b>안내를 확인했습니다</b></span>
+        </label>
         <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정 전문 보기</button>
         <p class="cta-note" style="border:0;padding-top:0;margin-top:2px">접수 내용(이름·휴대폰번호·동네·만남 위치·요청)은 접수와 응답 시트 보관을 위해 <b style="color:var(--ink-2)">Google LLC(미국 서버)</b>로 이전됩니다 · <button type="button" class="cta-legal" data-legal="privacySheet" style="margin:0;font-size:10.5px">개인정보처리방침</button></p>
         <div class="guard-card" id="guardWarn" role="alert" hidden></div>
@@ -6749,7 +6758,7 @@ body.wbm-lock{overflow:hidden}
       <h3 id="termsTitle">이용약관</h3>
       <button type="button" class="legal-x" data-close="termsSheet" aria-label="닫기">✕</button>
     </div>
-    <p class="legal-meta">시행일 2026. 12. 10. · <b>v1.5</b> (개정 2026. 12. 15.) · 1기 파일럿 운영 기준 <span class="lm">(전 연령 10개 분야 개편 — 자녀학습·등하원 1번·어르신·스마트폰 도움 통합·학원법 분리 유지)</span></p>
+    <p class="legal-meta">시행일 2026. 12. 10. · <b>v1.6</b> (개정 2026. 12. 15.) · 1기 파일럿 운영 기준 <span class="lm">(시범 기간 단체 배상보험 미적용 · 반장 직접 배상 명시)</span></p>
     <div class="legal-body">
       <h4>제1조 (목적)</h4>
       <p>이 약관은 창업공간(이하 “회사”)이 운영하는 우리동네반장(이하 “서비스”)에서 회사와 이용자(고객·반장) 사이의 서비스 이용 조건과 절차, 권리와 의무를 정하는 것을 목적으로 합니다.</p>
@@ -6826,10 +6835,12 @@ body.wbm-lock{overflow:hidden}
         <li>금지행위가 확인되면 이용을 제한하거나 계약을 해지할 수 있습니다.</li>
       </ol>
 
-      <h4>제11조 (손해배상과 책임의 범위)</h4>
+      <h4>제11조 (손해배상 및 시범 기간 안내)</h4>
       <ol>
-        <li>회사 또는 반장의 고의·과실로 고객에게 손해가 생기면 관련 법령과 이 약관에 따라 배상합니다.</li>
-        <li>파손·사고가 생기면 회사가 사실을 확인한 뒤 반장과 함께 보상 절차를 진행하며, 보상 기준은 해당 미션 결제금액을 한도로 합니다.</li>
+        <li>회사는 고객과 반장 사이의 거래를 연결하는 통신판매중개자이며, 미션 수행에 관한 계약의 당사자는 고객과 반장입니다.</li>
+        <li>반장의 고의·과실로 고객에게 손해가 생기면 그 손해는 거래 당사자인 <b>반장이 직접 배상</b>합니다. 회사는 파손·사고의 사실관계를 확인하고, 반장과 고객 사이의 보상 절차와 분쟁 조정, 고객 상담(CS)을 지원합니다.</li>
+        <li><b>시범 기간(1기)에는 회사의 단체 배상책임보험이 적용되지 않습니다.</b> 회사는 1기 시범 기간 동안 플랫폼 차원의 배상책임보험에 가입하지 않았으며, 고객은 미션을 접수하기 전에 이 사실을 확인합니다. 시범 기간 중 발생한 손해는 제2항에 따라 반장이 직접 배상합니다.</li>
+        <li>회사는 사업 규모가 커지면 전 분야 배상책임보험 가입을 추진하며, 가입 시 적용 시점과 보장 내용을 시행일 7일 전에 화면에 공지합니다.</li>
         <li>고객이 미리 알리지 않은 고가품, 외창(창문 바깥) 작업, 차량 이사, 구조 변경이 필요한 공사는 서비스 대상에서 제외됩니다.</li>
         <li>회사의 책임은 관련 법령이 정하는 범위를 따르며, 이 약관은 법령상 고객의 권리를 제한하지 않습니다.</li>
       </ol>
@@ -7199,18 +7210,18 @@ body.wbm-lock{overflow:hidden}
   <div class="ap-doc" id="apDocContract">
     <button type="button" class="ap-doc-btn" id="apDocContractBtn" aria-expanded="false" aria-controls="apDocContractBody">
       <span class="ap-doc-ico" aria-hidden="true">📜</span>
-      <span class="ap-doc-t">위촉·정산 약정서 전문 펼쳐보기<em>v1.4 · 제1조~제10조의2 · 별지 단가·정산·취소 기준</em></span>
+      <span class="ap-doc-t">위촉·정산 약정서 전문 펼쳐보기<em>v1.6 · 제1조~제10조의2 · 별지 단가·정산·취소 기준</em></span>
       <span class="ap-doc-ar" aria-hidden="true">▼</span>
     </button>
     <div class="ap-doc-body" id="apDocContractBody" hidden>
-      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>출발 전 100% 환불</span><span>작업 시작 전 100% 환불(노쇼 포함)</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>4등급 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span></div>
+      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>출발 전 100% 환불</span><span>작업 시작 전 100% 환불(노쇼 포함)</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>4등급 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
 
       <p class="ap-doc-p"><b>[계약서] 와부읍 1기 반장님 위촉 및 정산 약정서</b></p>
       <p class="ap-doc-p">우리동네반장(이하 “갑”)과 남양주시 와부읍 1기 반장으로 위촉되는 자(이하 “을”)는, 을이 갑의 플랫폼에서 가정·생활 밀착 미션을 수행하고 그 대가를 정산받는 데 필요한 사항을 아래와 같이 약정한다.</p>
       <ul class="ap-doc-dash">
-        <li><b>문서명</b> — 반장님 위촉 및 정산 약정서 (와부읍 1기) · <b>v1.4</b></li>
+        <li><b>문서명</b> — 반장님 위촉 및 정산 약정서 (와부읍 1기) · <b>v1.6</b></li>
         <li><b>대상 지역</b> — 남양주시 와부읍 1기 (모집 시작 2026년 12월 10일)</li>
-        <li><b>작성일</b> — 2026년 12월 9일 · <b>개정일 2026년 12월 15일 (v1.5)</b> (10개 분야·전 분야 30분 9,900원·1시간 18,900원·10분 미만 초간단 6,000원·금액 올리기·3대 안전 원칙·<b>전 연령 10개 분야 개편(📚 자녀학습·등하원 1번·🧓 어르신·스마트폰 도움 통합) 및 학원법 분리 유지</b> 반영)</li>
+        <li><b>작성일</b> — 2026년 12월 9일 · <b>개정일 2026년 12월 15일 (v1.6)</b> (시범 기간 배상보험 미적용 고지·반장 직접 배상 명시 / 2026년 12월 15일 (v1.5) — 10개 분야·전 분야 30분 9,900원·1시간 18,900원·10분 미만 초간단 6,000원·금액 올리기·3대 안전 원칙·<b>전 연령 10개 분야 개편(📚 자녀학습·등하원 1번·🧓 어르신·스마트폰 도움 통합) 및 학원법 분리 유지</b> 반영)</li>
         <li><b>적용 수수료</b> — 전 분야 기본 15% (오픈 한시 10%: 2026-12-10 ~ 2027-02-28 완료 건 · 조기 종료될 수 있음)</li>
       </ul>
 
@@ -7311,9 +7322,11 @@ body.wbm-lock{overflow:hidden}
         <li>그 밖에 위험도가 높다고 판단되는 작업</li>
       </ul>
       <ol class="ap-doc-ol num" start="2" style="counter-reset:apn 1">
-        <li>을은 작업 중 고의 또는 중과실로 발생한 파손·손해에 대해 책임을 진다. 통상적인 사용에 따른 마모·노후로 인한 손상은 제외한다.</li>
+        <li>을은 작업 중 <b>고의 또는 과실</b>로 고객 또는 제3자에게 발생한 <b>대물·대인 피해</b>에 대해 책임을 진다. 통상적인 사용에 따른 마모·노후로 인한 손상은 제외한다.</li>
         <li>고객이 사전에 알리지 않은 현장 상태나 위험 요소로 발생한 사고는 고객과 협의해 처리한다.</li>
-        <li>갑은 사고 대비 보장 방안을 별도로 마련해 안내한다. 보장 내용과 적용 시점은 별도 안내문에 따른다.</li>
+        <li><b>시범 기간(1기)에는 갑의 플랫폼 단체 배상책임보험이 가입되어 있지 않다.</b> 갑은 위촉 전에 이 사실을 을에게 고지하고, 을은 이를 확인한다. 갑은 고객에게도 미션 접수 전에 같은 사실을 고지한다.</li>
+        <li>미션 수행 중 을의 고의·과실로 고객 또는 제3자에게 대물·대인 피해가 발생하면, 그 손해는 거래 당사자인 <b>을이 직접 배상</b>한다. 갑은 사실관계 확인과 고객과의 분쟁 조정, 고객 상담(CS)을 지원한다.</li>
+        <li>갑은 사업 규모가 커지면 전 분야 배상책임보험 가입을 추진하고, 가입하는 경우 적용 시점과 보장 내용을 별도 안내문으로 알린다.</li>
         <li>을은 안전사고 예방을 위해 작업 전 현장 위험 요소를 확인하고, 위험이 있다고 판단되면 작업을 중단하고 갑에게 알린다.</li>
       </ol>
 
@@ -9562,6 +9575,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       equipment: o.equipment || '',
       equipment_note: o.equipmentNote || '',
       neighbor_ok: o.neighborOk ? 1 : 0,
+      insurance_ok: o.insOk ? 1 : 0,
       /* 📷 사진 · 기본 정보(부피·엘리베이터·수량) — 반장님이 수락 전에 보는 값 */
       photos: Array.isArray(o.photoList) ? o.photoList.slice(0, 4) : [],
       photo_n: Number(o.photos || 0) || (Array.isArray(o.photoList) ? o.photoList.length : 0),
@@ -9799,6 +9813,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           equipment: o.equipment || '',
           equipment_note: o.equipmentNote || '',
           neighbor_ok: o.neighborOk ? 1 : 0,
+          insurance_ok: o.insOk ? 1 : 0,
           pay_status: (function(){
             var p = payOf(id);
             return (p.status === 'done' || p.status === 'waiting') ? p.status : 'none';
@@ -14899,6 +14914,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       try{ $('#agreeRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
+    if(!$('#insOk').checked){
+      toast('시범 기간 배상보험 미적용 안내를 확인해야 접수할 수 있어요');
+      try{ $('#insRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+      return;
+    }
     /* 📞 연락처는 필수입니다 — 반장님이 전화할 수 없는 주문은 받지 않아요(P-08). */
     if(!phoneOk($('#phone').value)){
       phoneErr(true);
@@ -14972,6 +14992,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       equipment: eqText(),
       equipmentNote: eqPick.length ? eqMemo.trim() : '',
       neighborOk: true,
+      /* 🛡️ 시범 기간 배상보험 미적용 안내 확인(필수) — 접수 전 체크 */
+      insOk: true,
       negotiated: isMicro ? false : !!(nego || isEtc),
       dur: isMicro ? '10분 미만 · 초간단'
         : (isEtc
@@ -15043,6 +15065,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     $('#phone').value = '';
     $('#memo').value = '';
     $('#agree').checked = false;
+    $('#insOk').checked = false;
     $('#nbOk').checked = false;
     clearEq();
     clearPreviews();
@@ -17910,10 +17933,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="ap-lbl">동의 · 서약 — 전문을 펼쳐 읽고 체크해 주세요</div>' +
           adultConsent() +
           docTpl('tplApContract') +
-          apConsent('apContract', '<b>[필수]</b> 위촉·정산 약정서 전문을 확인하고 동의합니다') +
+          apConsent('apContract', '<b>[필수]</b> 위촉·정산 약정서 전문(제7조 시범 기간 배상보험 미적용·반장 직접 배상 포함)을 확인하고 동의합니다') +
           docTpl('tplApPrivacy') +
           apConsent('apPrivacy', '<b>[필수]</b> 개인정보 수집·이용 및 성인·무범죄 서약에 동의합니다') +
-          '<p class="ap-note">성인 확인과 두 필수 동의를 모두 체크해야 신청서가 접수됩니다.<br>신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
+          '<p class="ap-note">성인 확인과 두 필수 동의를 모두 체크해야 신청서가 접수됩니다.<br><b>시범 기간(1기)에는 플랫폼 단체 배상보험이 없어, 미션 중 본인 과실로 생긴 대물·대인 피해는 반장님이 직접 배상</b>합니다(약정서 제7조).<br>신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
         '</div>' +
         '<button type="button" class="btn-call" id="apSubmit">반장 등록 신청하기</button>' +
       '</div>' +
@@ -21115,6 +21138,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (o.recur === 'weekly') L.push('[정기 희망] 매주 ' + (o.recurDays || '요일 미정') + ' · 결제는 매회 시작 전 1회');
     if (o.memo) L.push('[메모] ' + o.memo);
     if (o.photos) L.push('[사진] ' + o.photos + '장 첨부(기기 저장) · 전화로 확인');
+    /* 🛡️ 시범 기간 배상보험 미적용 — 접수 전에 고객이 확인한 사실을 응답 시트에도 남깁니다. */
+    if (o.insOk !== false) L.push('[안내확인] 시범 기간 배상보험 미적용(반장 본인 과실 시 직접 배상) 고지 확인');
     L.push('[접수번호] ' + id);
     L.push('[접수시각] ' + ymdhms(new Date()));
     L.push('[접수경로] 우리동네반장 웹');
