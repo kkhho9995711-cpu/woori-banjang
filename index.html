@@ -3035,6 +3035,97 @@ body{ font-size:16px; line-height:1.62; }
 .adm-lock-note{ margin:14px 0 0; font-size:11.5px; line-height:1.55; color:var(--muted); }
 #adminBody[hidden]{ display:none; }
 
+/* ---------- ⚙️ 운영 기준 직접 수정 (터치 설정) ---------- */
+.op-card{
+  margin:0 0 14px; padding:15px 14px 13px; border-radius:18px; background:var(--paper);
+  border:1.5px solid rgba(44,107,84,.35); box-shadow:var(--shadow);
+}
+.op-head{ display:flex; gap:10px; align-items:flex-start; margin:0 0 4px; }
+.op-ico{
+  flex:0 0 auto; width:34px; height:34px; border-radius:11px; display:grid; place-items:center;
+  background:var(--green-soft); font-size:17px; line-height:1;
+}
+.op-h{ flex:1; min-width:0; }
+.op-h h3{
+  margin:0; font-family:var(--font-display); font-size:16px; line-height:1.35; color:var(--ink);
+}
+.op-h h3 em{
+  font-style:normal; font-size:10.5px; font-weight:900; color:var(--green);
+  background:var(--green-soft); border-radius:6px; padding:2px 6px; margin-left:4px; vertical-align:2px;
+}
+.op-h p{ margin:4px 0 0; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.op-h p b{ color:var(--ink-2); }
+.op-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 0; border-top:1px dashed var(--line);
+}
+.op-row.col{ display:block; }
+.op-lbl{ font-size:12.5px; font-weight:800; color:var(--ink-2); line-height:1.4; min-width:0; }
+.op-lbl em{ font-style:normal; display:block; font-size:10.5px; font-weight:700; color:var(--muted); margin-top:2px; }
+.op-step{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.op-step-b{
+  width:38px; height:38px; border-radius:11px; border:1.5px solid var(--line);
+  background:var(--paper-2); color:var(--ink); font-size:17px; font-weight:900; line-height:1;
+  cursor:pointer; font-family:inherit;
+}
+.op-step-b:active{ transform:scale(.95); }
+.op-step-b[disabled]{ opacity:.3; }
+.op-step-v{
+  min-width:32px; text-align:center; font-size:16px; font-weight:900; color:var(--green);
+  font-variant-numeric:tabular-nums;
+}
+.op-sw{
+  display:flex; align-items:center; gap:7px; flex:0 0 auto; border:1.5px solid var(--line);
+  background:var(--paper-2); border-radius:999px; padding:5px 11px 5px 6px; cursor:pointer;
+  min-height:38px; font-family:inherit;
+}
+.op-sw i{ display:block; width:25px; height:25px; border-radius:50%; background:var(--muted); transition:background .15s; }
+.op-sw span{ font-size:11px; font-weight:900; color:var(--muted); white-space:nowrap; }
+.op-sw[aria-checked="true"]{ border-color:rgba(44,107,84,.5); background:var(--green-soft); }
+.op-sw[aria-checked="true"] i{ background:var(--green); }
+.op-sw[aria-checked="true"] span{ color:var(--green); }
+.op-word-add{ display:flex; gap:6px; margin:8px 0 6px; }
+.op-word-add .inp{ flex:1; min-width:0; }
+.op-word-btn{
+  flex:0 0 auto; min-height:42px; padding:0 14px; border-radius:11px;
+  border:1.5px solid rgba(44,107,84,.5); background:var(--green-soft); color:var(--green);
+  font-size:12.5px; font-weight:900; cursor:pointer; font-family:inherit;
+}
+.op-word-btn:active{ transform:scale(.97); }
+.op-words{ display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 0; }
+.op-word{
+  display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--paper-2);
+  color:var(--ink-2); border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:800;
+  cursor:pointer; min-height:32px; font-family:inherit;
+}
+.op-word b{ font-size:12.5px; color:var(--seal); font-weight:900; }
+.op-words .empty{ margin:0; font-size:11.5px; color:var(--muted); }
+.op-state{
+  margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--paper-2);
+  font-size:11.5px; font-weight:800; line-height:1.55; color:var(--muted); word-break:keep-all;
+}
+.op-state.ok{ background:var(--green-soft); color:var(--green); }
+.op-state.err{ background:rgba(176,64,48,.1); color:#8E2F21; }
+.op-save{
+  width:100%; margin:10px 0 0; min-height:46px; border:0; border-radius:13px;
+  background:var(--btn-bg); color:var(--btn-fg); font-size:14px; font-weight:900;
+  cursor:pointer; font-family:inherit;
+}
+.op-save:active{ transform:scale(.99); }
+.op-save[disabled]{ opacity:.55; }
+.op-note{ margin:9px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
+
+/* ---------- 📢 상단 한 줄 공지 ---------- */
+.wb-notice{
+  display:flex; gap:8px; align-items:flex-start; margin:0 0 11px; padding:10px 12px;
+  border-radius:13px; background:linear-gradient(180deg,rgba(198,161,91,.22),rgba(198,161,91,.1));
+  border:1px solid rgba(198,161,91,.55);
+}
+.wb-notice[hidden]{ display:none; }
+.wb-notice .wn-ico{ flex:0 0 auto; font-size:13px; line-height:1.5; }
+.wb-notice .wn-t{ flex:1; min-width:0; font-size:12.5px; font-weight:800; line-height:1.5; color:#6B4E1C; word-break:keep-all; }
+@media (prefers-color-scheme: dark){ .wb-notice .wn-t{ color:#E7CF9B; } }
+
 /* ---------- 사업자 정보 · 약관 푸터 ---------- */
 .bizfoot{
   margin:26px 0 0;
@@ -5354,6 +5445,12 @@ body.wbm-lock{overflow:hidden}
     <!-- ============ 미션 주기 ============ -->
     <section class="panel" id="panel-customer" role="tabpanel" aria-label="미션 주기" hidden>
 
+      <!-- 📢 상단 한 줄 공지 — 대표자가 운영 탭에서 적으면 모든 기기 고객 화면 맨 위에 보입니다 -->
+      <div class="wb-notice" id="noticeBanner" role="status" hidden>
+        <span class="wn-ico" aria-hidden="true">📢</span>
+        <span class="wn-t" id="noticeText"></span>
+      </div>
+
       <!-- ① 슬림 4단계 안심 스트립 — 돈이 언제 나가고 어떻게 돌려받는지만 한 줄로 -->
       <div class="flow-strip" role="list" aria-label="이용 흐름 4단계 · 미션 등록 → 반장 배정 → 안심 선결제(시작 전 100% 환불) → 완료·당일 정산">
         <div class="fs-i" role="listitem"><i class="fs-n" aria-hidden="true">📝</i><b>미션 등록</b><em>9,900원부터</em></div>
@@ -6347,6 +6444,69 @@ body.wbm-lock{overflow:hidden}
           신분증·계좌 확인 후 승인
         </div>
       </div>
+
+      <!-- ⚙️ 운영 기준 직접 수정(터치 설정) — 대표자가 여기서 누르면 반장 등록·공지가 바로 바뀝니다 -->
+      <section class="op-card" id="opsPolicyCard" aria-label="운영 기준 직접 수정">
+        <div class="op-head">
+          <span class="op-ico" aria-hidden="true">⚙️</span>
+          <div class="op-h">
+            <h3>운영 기준 직접 수정 <em>터치 설정</em></h3>
+            <p>바꾸고 <b>[저장 후 바로 적용]</b>을 누르면 <b>반장 등록 화면·고객 공지</b>가 모든 기기에서 지금 바로 바뀝니다.</p>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">주특기 최대 개수<em>반장이 고를 수 있는 분야 수 (1~5개)</em></span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opCatMinus" aria-label="주특기 최대 개수 줄이기">−</button>
+            <b class="op-step-v" id="opCatVal" aria-live="polite">3</b>
+            <button type="button" class="op-step-b" id="opCatPlus" aria-label="주특기 최대 개수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">닉네임 최소 글자수</span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opNickMinMinus" aria-label="닉네임 최소 글자수 줄이기">−</button>
+            <b class="op-step-v" id="opNickMinVal" aria-live="polite">2</b>
+            <button type="button" class="op-step-b" id="opNickMinPlus" aria-label="닉네임 최소 글자수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">닉네임 최대 글자수</span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opNickMaxMinus" aria-label="닉네임 최대 글자수 줄이기">−</button>
+            <b class="op-step-v" id="opNickMaxVal" aria-live="polite">8</b>
+            <button type="button" class="op-step-b" id="opNickMaxPlus" aria-label="닉네임 최대 글자수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">휴대폰 1인 1가입 중복 차단<em>같은 번호로 두 번 가입하지 못하게</em></span>
+          <button type="button" class="op-sw" id="opPhoneSw" role="switch" aria-checked="true">
+            <i aria-hidden="true"></i><span id="opPhoneSwT">켜짐</span>
+          </button>
+        </div>
+
+        <div class="op-row col">
+          <span class="op-lbl">추가 금칙어<em>닉네임에 쓰지 못하게 할 말 · 누르면 지워집니다</em></span>
+          <div class="op-word-add">
+            <input id="opWordInp" class="inp" type="text" maxlength="12" autocomplete="off" placeholder="예: 바가지" aria-label="추가할 금칙어">
+            <button type="button" class="op-word-btn" id="opWordAdd">추가</button>
+          </div>
+          <div class="op-words" id="opWords"></div>
+        </div>
+
+        <div class="op-row col">
+          <span class="op-lbl">상단 한 줄 공지<em>비우면 고객 화면에서 사라집니다</em></span>
+          <input id="opNotice" class="inp" type="text" maxlength="80" autocomplete="off" placeholder="예: 12/20(토) 오전 미션은 마감했어요">
+        </div>
+
+        <p class="op-state" id="opState" aria-live="polite">운영 기준을 불러오고 있어요…</p>
+        <button type="button" class="op-save" id="opSave">저장 후 바로 적용</button>
+        <p class="op-note">기준표(<b>qa/requirements_registry.json</b>)의 기본값과 달라지면 위에 <b>‘기본값과 다름’</b>으로 표시됩니다. 기존 접수·주문·지원서 값은 건드리지 않아요.</p>
+      </section>
 
       <div class="sec-head"><span class="sec-no">01</span><h3>📋 신청서 확인</h3></div>
       <p class="sec-sub">신분증과 정산계좌 예금주가 같은지 확인한 뒤 승인해 주세요. 승인 전에는 배정·수락이 막혀 있습니다.</p>
@@ -9077,6 +9237,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        대표자 전용 목록(leaders·reviews)은 여기서 건드리지 않습니다. */
     SRV.orders = Array.isArray(d.orders) ? d.orders : [];
     SRV_IDX = null;
+    /* ⚙️ 운영 기준(주특기 수·닉네임 글자수·금칙어·공지)도 공개 응답에 함께 옵니다 —
+       첫 화면부터 알맞은 제한과 공지가 보이도록 바로 받아 둡니다. */
+    if(d.policy && typeof d.policy === 'object'){ POLICY = d.policy; set(POLICY_CACHE_KEY, POLICY); }
     /* 공개 응답의 마스터는 승인·게시된 업체만 담깁니다(pending 신청서는 들어오지 않음). */
     SRV.masters = Array.isArray(d.masters) ? d.masters : [];
     SRV.ok = true;
@@ -10538,6 +10701,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }, function(){});
     }, function(){});
   }
+
+  /* ⚙️ 운영 기준(터치 설정) — 공개 웹(백엔드 없음)은 빌드할 때 이 자리에 마지막 운영 기준을 박습니다.
+     (web/build.py → web/policy_baked.json) 앱은 서버 api/policy 에서 바로 읽습니다. */
+  var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "source": "default", "updated_at": ""};
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -17414,10 +17581,84 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
                         'tlqkf', 'wlfkf', 'qudtls', 'qkek'];
   var NICK_HINT = '고객 화면엔 실명 대신 닉네임만 공개 · 2~8자 한글·영문·숫자';
 
+  /* ================= ⚙️ 운영 기준 (터치 설정) =================
+     대표자가 운영 관리 탭에서 바꾼 값은 서버(kv 표 'wb.policy')에 저장되고,
+     api/policy 로 모든 기기·일반폰 웹이 같은 값을 읽습니다.
+     POLICY_BASE 는 서버에 한 번도 닿지 못했을 때 쓰는 기본값이며
+     app.py POLICY_DEFAULTS(= qa/requirements_registry.json)와 같은 값입니다. */
+  var POLICY_BASE = { nick_min: NICK_MIN, nick_max: NICK_MAX,
+                      cat_min: LEADER_CATS_MIN, cat_max: LEADER_CATS_MAX,
+                      phone_unique: true, forbidden_words: [], notice_banner: '' };
+  var POLICY = null;        /* 서버가 준(또는 마지막으로 받은) 운영 기준 */
+  var POLICY_EDIT = null;   /* 운영 탭에서 편집 중인 초안 — [저장]을 눌러야 적용 */
+  var POLICY_CACHE_KEY = 'wb.policy.cache';
+
+  function polInt(v, def, lo, hi){
+    var n = parseInt(v, 10);
+    if(!isFinite(n)) n = def;
+    n = Math.round(n);
+    return n < lo ? lo : (n > hi ? hi : n);
+  }
+  function polBool(v, def){
+    if(v === true || v === false) return v;
+    var s = String(v == null ? '' : v).toLowerCase();
+    if(s === '1' || s === 'true' || s === 'on' || s === 'yes' || s === 'y') return true;
+    if(s === '0' || s === 'false' || s === 'off' || s === 'no' || s === 'n') return false;
+    return def;
+  }
+  /* 지금 적용 중인 기준 — 서버 값 → 기기 저장(마지막으로 받은 값) → 빌드에 박아 둔 값 → 기본값 */
+  function policyRaw(){
+    if(POLICY && typeof POLICY === 'object') return POLICY;
+    var cached = get(POLICY_CACHE_KEY, null);
+    if(cached && typeof cached === 'object') return cached;
+    if(typeof POLICY_BAKED !== 'undefined' && POLICY_BAKED) return POLICY_BAKED;
+    return null;
+  }
+  function policyNow(){
+    var raw = policyRaw() || {};
+    var out = {
+      nick_min: polInt(raw.nick_min, POLICY_BASE.nick_min, 2, 8),
+      nick_max: polInt(raw.nick_max, POLICY_BASE.nick_max, 2, 12),
+      cat_min: polInt(raw.cat_min, POLICY_BASE.cat_min, 0, 5),
+      cat_max: polInt(raw.cat_max, POLICY_BASE.cat_max, 1, 5),
+      phone_unique: polBool(raw.phone_unique, POLICY_BASE.phone_unique),
+      forbidden_words: [],
+      notice_banner: ''
+    };
+    var words = raw.forbidden_words;
+    var push = function(w){
+      w = String(w == null ? '' : w).trim().slice(0, 12);
+      if(w && out.forbidden_words.indexOf(w) < 0 && out.forbidden_words.length < 60) out.forbidden_words.push(w);
+    };
+    if(Object.prototype.toString.call(words) === '[object Array]') words.forEach(push);
+    else if(typeof words === 'string') words.split(/[,\n\/]/).forEach(push);
+    out.notice_banner = String(raw.notice_banner == null ? '' : raw.notice_banner)
+      .replace(/\s+/g, ' ').trim().slice(0, 80);
+    if(out.nick_min > out.nick_max) out.nick_min = out.nick_max;
+    if(out.cat_min > out.cat_max) out.cat_min = out.cat_max;
+    return out;
+  }
+  function catMax(){ return policyNow().cat_max; }
+  function catMin(){ return policyNow().cat_min; }
+  function nickHint(){
+    var p = policyNow();
+    return '고객 화면엔 실명 대신 닉네임만 공개 · ' + p.nick_min + '~' + p.nick_max + '자 한글·영문·숫자';
+  }
+  /* 금칙어 — 서버가 준 목록(대표자가 지운 말은 빠짐)이 있으면 그것만, 없으면 기본 목록 */
+  function nickBadWords(){
+    var raw = policyRaw();
+    var has = raw && (Object.prototype.toString.call(raw.forbidden_words) === '[object Array]'
+                      || typeof raw.forbidden_words === 'string');
+    return has ? policyNow().forbidden_words.slice() : NICK_BAD_WORDS.slice();
+  }
+
   function leaderNickError(v){
     var n = String(v == null ? '' : v).trim();
     if(!n) return '활동 닉네임을 적어 주세요';
-    if(n.length < NICK_MIN || n.length > NICK_MAX) return '닉네임은 2~8자로 정해 주세요';
+    var pol = policyNow();
+    if(n.length < pol.nick_min || n.length > pol.nick_max){
+      return '닉네임은 ' + pol.nick_min + '~' + pol.nick_max + '자로 정해 주세요';
+    }
     if(!/^[가-힣a-zA-Z0-9]+$/.test(n)) return '닉네임은 한글·영문·숫자만 쓸 수 있어요 (특수문자·공백 불가)';
     if(/^01[016789]/.test(n)) return '전화번호는 닉네임으로 쓸 수 없어요';
     if(/^[0-9]+$/.test(n)) return '숫자만으로는 닉네임을 정할 수 없어요';
@@ -17425,8 +17666,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     for(var i = 0; i < NICK_ROLE_WORDS.length; i++){
       if(low.indexOf(NICK_ROLE_WORDS[i]) >= 0) return '대표자·관리자를 사칭하는 말은 닉네임으로 쓸 수 없어요';
     }
-    for(var j = 0; j < NICK_BAD_WORDS.length; j++){
-      if(low.indexOf(NICK_BAD_WORDS[j]) >= 0) return '사용할 수 없는 단어가 들어 있어요 · 다른 닉네임으로 확인해 주세요';
+    var bad = nickBadWords();
+    for(var j = 0; j < bad.length; j++){
+      if(low.indexOf(String(bad[j]).toLowerCase()) >= 0) return '사용할 수 없는 단어가 들어 있어요 · 다른 닉네임으로 확인해 주세요';
     }
     return '';
   }
@@ -17444,7 +17686,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function apNickReset(msg, kind){
     apNickOK = { value: '', checked: false };
-    apNickState(msg || NICK_HINT, kind || '');
+    apNickState(msg || nickHint(), kind || '');
     var btn = document.getElementById('apNickCheck');
     if(btn){ btn.disabled = false; btn.textContent = '중복 확인'; }
   }
@@ -17456,8 +17698,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var n = $$('#apCats .chip.on').length;
     var el = document.getElementById('apCatsCount');
     if(el){
-      el.textContent = n + ' / ' + LEADER_CATS_MAX + '개';
-      el.className = 'ap-cnt' + (n >= LEADER_CATS_MIN ? ' ok' : ' short');
+      el.textContent = n + ' / ' + catMax() + '개';
+      el.className = 'ap-cnt' + (n >= catMin() ? ' ok' : ' short');
     }
     return n;
   }
@@ -17533,14 +17775,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return false;
     }
     var n = apCatsCount();
-    if(n < LEADER_CATS_MIN){
-      toast('주특기 분야를 최소 ' + LEADER_CATS_MIN + '개 이상 선택해 주세요');
+    if(n < catMin()){
+      toast('주특기 분야를 최소 ' + catMin() + '개 이상 선택해 주세요');
       var box = document.getElementById('apCats');
       if(box){ try{ box.scrollIntoView({ block: 'center' }); }catch(e){} }
       return false;
     }
-    if(n > LEADER_CATS_MAX){
-      toast('주특기 분야는 최대 ' + LEADER_CATS_MAX + '개까지만 선택할 수 있어요');
+    if(n > catMax()){
+      toast('주특기 분야는 최대 ' + catMax() + '개까지만 선택할 수 있어요');
       return false;
     }
     return true;
@@ -17633,10 +17875,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="ap-nick">' +
             '<div class="ap-nick-head"><label for="apNick">활동 닉네임</label><span class="ap-nick-req">필수</span></div>' +
             '<div class="ap-nick-box">' +
-              '<input id="apNick" class="inp" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 덕소해결사" aria-describedby="apNickState">' +
+              '<input id="apNick" class="inp" type="text" maxlength="' + policyNow().nick_max + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 덕소해결사" aria-describedby="apNickState">' +
               '<button type="button" class="ap-nick-btn" id="apNickCheck">중복 확인</button>' +
             '</div>' +
-            '<p class="ap-nick-state" id="apNickState" aria-live="polite">고객 화면엔 실명 대신 닉네임만 공개 · 2~8자 한글·영문·숫자</p>' +
+            '<p class="ap-nick-state" id="apNickState" aria-live="polite">' + esc(nickHint()) + '</p>' +
           '</div>' +
           '<div class="ap-row"><label for="apPhone">휴대폰</label><input id="apPhone" class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="본인 명의 010-0000-0000"></div>' +
           '<div class="ap-row"><label for="apArea">활동 동네</label><input id="apArea" class="inp" type="text" placeholder="예: 덕소 1권역 (와부읍)"></div>' +
@@ -17647,8 +17889,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '</div></div>' +
         '</div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">② 주특기(최대 3개) · 사업자</div>' +
-          '<div class="ap-q"><div class="ap-lbl ap-lbl-must"><span>주특기 분야 (최대 3개까지 선택 · 필수)</span><em class="ap-cnt short" id="apCatsCount">0 / 3개</em></div><div class="chips" id="apCats">' +
+          '<div class="ap-lbl">② 주특기(최대 ' + catMax() + '개) · 사업자</div>' +
+          '<div class="ap-q"><div class="ap-lbl ap-lbl-must"><span id="apCatsLbl">주특기 분야 (최대 ' + catMax() + '개까지 선택 · 필수)</span><em class="ap-cnt short" id="apCatsCount">0 / ' + catMax() + '개</em></div><div class="chips" id="apCats">' +
             LEADER_CATS.map(function(c){ return '<button type="button" class="chip" data-cat-pick="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
           '</div></div>' +
           '<label class="ad-check" id="apBizWrap"><input type="checkbox" id="apBiz"><span>사업자 보유 (없으면 체크하지 않아요)</span></label>' +
@@ -17862,9 +18104,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var pick = t.closest('[data-cat-pick]');
     if(pick){
-      /* 🙌 주특기는 최대 3가지 — 이미 3개를 골랐으면 4번째는 선택되지 않게 막습니다(해제는 언제나 가능). */
-      if(!pick.classList.contains('on') && $$('#apCats .chip.on').length >= LEADER_CATS_MAX){
-        toast('주특기는 최대 ' + LEADER_CATS_MAX + '개까지만 선택할 수 있어요');
+      /* 🙌 주특기는 '지금 적용 중인 최대 개수'(대표자가 운영 탭에서 바꿈)까지 — 넘으면 막고, 해제는 언제나 가능. */
+      if(!pick.classList.contains('on') && $$('#apCats .chip.on').length >= catMax()){
+        toast('주특기는 최대 ' + catMax() + '개까지만 선택할 수 있어요');
         apCatsCount();
         return;
       }
@@ -19854,6 +20096,238 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
+  /* ================= ⚙️ 운영 기준 · 화면 반영 =================
+     서버(api/policy)나 기기 저장에서 온 기준을 반장 등록 화면·상단 공지·운영 카드에 바로 칩니다.
+     버튼을 눌러 [저장 후 바로 적용]을 누르면 POST api/admin/policy 로 대표자(owner)만 저장합니다. */
+  function lockBtn(id, off){
+    var b = document.getElementById(id);
+    if(!b) return;
+    if(off) b.setAttribute('disabled', 'disabled'); else b.removeAttribute('disabled');
+  }
+  function paintNotice(){
+    var box = document.getElementById('noticeBanner');
+    if(!box) return;
+    var txt = policyNow().notice_banner || '';
+    var t = document.getElementById('noticeText');
+    if(t) t.textContent = txt;
+    box.hidden = !txt;
+  }
+  function policyEditNow(){
+    if(!POLICY_EDIT || typeof POLICY_EDIT !== 'object') POLICY_EDIT = policyNow();
+    var p = POLICY_EDIT;
+    if(Object.prototype.toString.call(p.forbidden_words) !== '[object Array]') p.forbidden_words = [];
+    return p;
+  }
+  function policyDiffList(p){
+    var d = [];
+    if(p.cat_max !== POLICY_BASE.cat_max) d.push('주특기 최대 ' + p.cat_max + '개');
+    if(p.nick_min !== POLICY_BASE.nick_min || p.nick_max !== POLICY_BASE.nick_max){
+      d.push('닉네임 ' + p.nick_min + '~' + p.nick_max + '자');
+    }
+    if(p.phone_unique !== POLICY_BASE.phone_unique) d.push('번호 중복 차단 ' + (p.phone_unique ? '켜짐' : '꺼짐'));
+    if(p.notice_banner) d.push('공지 있음');
+    if((p.forbidden_words || []).length) d.push('추가 금칙어 ' + p.forbidden_words.length + '개');
+    return d;
+  }
+  function policySummary(){
+    var p = policyNow();
+    var line = '지금 적용 중 · 주특기 최대 ' + p.cat_max + '개 · 닉네임 ' + p.nick_min + '~' + p.nick_max
+             + '자 · 번호 중복 차단 ' + (p.phone_unique ? '켜짐' : '꺼짐');
+    var d = policyDiffList(p);
+    if(d.length) line += ' · 기준표 기본값과 다름 (' + d.join(' · ') + ')';
+    return line;
+  }
+  function opState(msg, kind){
+    var el = document.getElementById('opState');
+    if(!el) return;
+    el.textContent = msg || policySummary();
+    el.className = 'op-state' + (kind ? ' ' + kind : '');
+  }
+  function paintPolicyWords(){
+    var box = document.getElementById('opWords');
+    if(!box) return;
+    var words = policyEditNow().forbidden_words || [];
+    if(!words.length){
+      box.innerHTML = '<p class="empty">추가한 금칙어가 없어요 · 기본 비속어는 그대로 막고 있습니다</p>';
+      return;
+    }
+    box.innerHTML = words.map(function(w){
+      var t = esc(String(w));
+      return '<button type="button" class="op-word" data-opword="' + t + '" aria-label="' + t + ' 금칙어 지우기">'
+           + '<span>' + t + '</span><b aria-hidden="true">×</b></button>';
+    }).join('');
+  }
+  function paintPolicyCard(){
+    var p = policyEditNow();
+    var put = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = String(v); };
+    put('opCatVal', p.cat_max);
+    put('opNickMinVal', p.nick_min);
+    put('opNickMaxVal', p.nick_max);
+    var sw = document.getElementById('opPhoneSw');
+    if(sw) sw.setAttribute('aria-checked', p.phone_unique ? 'true' : 'false');
+    var swt = document.getElementById('opPhoneSwT');
+    if(swt) swt.textContent = p.phone_unique ? '켜짐 · 1인 1가입' : '꺼짐 · 여러 명 허용';
+    lockBtn('opCatMinus', p.cat_max <= 1);
+    lockBtn('opCatPlus', p.cat_max >= 5);
+    lockBtn('opNickMinMinus', p.nick_min <= 2);
+    lockBtn('opNickMinPlus', p.nick_min >= p.nick_max);
+    lockBtn('opNickMaxMinus', p.nick_max <= p.nick_min);
+    lockBtn('opNickMaxPlus', p.nick_max >= 12);
+    var n = document.getElementById('opNotice');
+    if(n && document.activeElement !== n) n.value = p.notice_banner || '';
+    paintPolicyWords();
+  }
+  /* 기준을 반장 등록 화면·공지·운영 카드에 한 번에 반영(입력 중인 칸은 건드리지 않음) */
+  function applyPolicyUI(){
+    var p = policyNow();
+    var lbl = document.getElementById('apCatsLbl');
+    if(lbl) lbl.textContent = '주특기 분야 (최대 ' + p.cat_max + '개까지 선택 · 필수)';
+    var cnt = document.getElementById('apCatsCount');
+    if(cnt){
+      var on = $$('#apCats .chip.on').length;
+      cnt.textContent = on + ' / ' + p.cat_max + '개';
+      cnt.className = 'ap-cnt' + (on >= p.cat_min ? ' ok' : ' short');
+    }
+    var nick = document.getElementById('apNick');
+    if(nick) nick.setAttribute('maxlength', String(p.nick_max));
+    if(!apNickOK.checked && document.activeElement !== document.getElementById('apNick')){
+      apNickState(nickHint(), '');
+    }
+    paintNotice();
+    paintPolicyCard();
+  }
+
+  var policyBusy = false;
+  function loadPolicy(quiet){
+    if(policyBusy) return null;
+    if(offlinePage()){ applyPolicyUI(); return null; }
+    policyBusy = true;
+    return apiFetch('api/policy', { cache: 'no-store' }).then(function(r){
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(d){
+      policyBusy = false;
+      if(!d || !d.policy || typeof d.policy !== 'object') throw new Error('bad payload');
+      POLICY = d.policy;
+      set(POLICY_CACHE_KEY, POLICY);
+      POLICY_EDIT = policyNow();
+      applyPolicyUI();
+      opState();
+      return true;
+    }).catch(function(){
+      policyBusy = false;
+      applyPolicyUI();
+      opState('서버에 닿지 않아 마지막으로 받은 기준으로 보여요 · 저장은 서버가 살아있을 때 됩니다', 'err');
+      return false;
+    });
+  }
+
+  /* 편집 — 초안(POLICY_EDIT)만 바뀌고, [저장]을 눌러야 실제로 적용됩니다. */
+  function policyEdit(fn){
+    var p = policyEditNow();
+    try{ fn(p); }catch(err){}
+    if(p.nick_min > p.nick_max) p.nick_min = p.nick_max;
+    if(p.cat_min > p.cat_max) p.cat_min = p.cat_max;
+    POLICY_EDIT = p;
+    paintPolicyCard();
+    opState('저장을 눌러야 실제로 적용됩니다 · 바꼄 값: ' + (policyDiffList(p).join(' · ') || '없음'), '');
+  }
+  function addPolicyWord(){
+    var inp = document.getElementById('opWordInp');
+    if(!inp) return;
+    var p = policyEditNow();
+    var w = String(inp.value || '').trim().slice(0, 12);
+    if(!w){ toast('막을 단어를 적어 주세요'); inp.focus(); return; }
+    var list = p.forbidden_words || [];
+    for(var i = 0; i < list.length; i++){
+      if(String(list[i]).toLowerCase() === w.toLowerCase()){ toast('이미 넣은 금칙어예요'); inp.value = ''; return; }
+    }
+    if(list.length >= 60){ toast('금칙어는 60개까지 넣을 수 있어요'); return; }
+    p.forbidden_words = list.concat([w]);
+    POLICY_EDIT = p;
+    inp.value = '';
+    paintPolicyCard();
+    opState('저장을 눌러야 실제로 적용됩니다', '');
+    inp.focus();
+  }
+  function savePolicy(){
+    if(offlinePage()){
+      toast('일반 폰 웹에서는 기준을 저장할 수 없어요 · 피클 앱 운영 탭에서 바꿔 주세요');
+      return;
+    }
+    var p = policyEditNow();
+    var body = {
+      nick_min: p.nick_min, nick_max: p.nick_max,
+      cat_min: p.cat_min, cat_max: p.cat_max,
+      phone_unique: !!p.phone_unique,
+      forbidden_words: (p.forbidden_words || []).slice(0, 60),
+      notice_banner: p.notice_banner || ''
+    };
+    var btn = document.getElementById('opSave');
+    if(btn){ btn.disabled = true; btn.textContent = '저장하고 있어요…'; }
+    opState('저장하고 있어요…');
+    srvPostP('admin/policy', body).then(function(r){
+      if(btn){ btn.disabled = false; btn.textContent = '저장 후 바로 적용'; }
+      if(r.status === 403){
+        opState('대표자(관호님) 계정에서만 저장할 수 있어요', 'err');
+        toast('🔒 대표자 전용 설정이에요');
+        return;
+      }
+      if(!r.ok || !r.data || !r.data.policy){
+        var why = (r.data && r.data.error) || '저장하지 못했어요 · 잠시 뒤 다시 눌러 주세요';
+        opState(why, 'err');
+        toast(why);
+        return;
+      }
+      POLICY = r.data.policy;
+      set(POLICY_CACHE_KEY, POLICY);
+      POLICY_EDIT = policyNow();
+      applyPolicyUI();
+      var d = new Date();
+      var hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      opState('✅ ' + hh + ' 저장 완료 · 지금 바로 적용됐어요 · ' + policySummary(), 'ok');
+      toast('저장했어요 · 반장 등록 화면과 공지가 바로 바뀌었어요');
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '저장 후 바로 적용'; }
+      opState('서버에 닿지 않았어요 · 잠시 뒤 다시 눌러 주세요(이 기기 값은 그대로예요)', 'err');
+      toast('저장하지 못했어요 · 서버 연결을 확인해 주세요');
+    });
+  }
+
+  function opClick(id, fn){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', fn);
+  }
+  opClick('opCatMinus', function(){ policyEdit(function(p){ p.cat_max = Math.max(1, p.cat_max - 1); }); });
+  opClick('opCatPlus', function(){ policyEdit(function(p){ p.cat_max = Math.min(5, p.cat_max + 1); }); });
+  opClick('opNickMinMinus', function(){ policyEdit(function(p){ p.nick_min = Math.max(2, p.nick_min - 1); }); });
+  opClick('opNickMinPlus', function(){ policyEdit(function(p){ p.nick_min = Math.min(p.nick_max, p.nick_min + 1); }); });
+  opClick('opNickMaxMinus', function(){ policyEdit(function(p){ p.nick_max = Math.max(p.nick_min, p.nick_max - 1); }); });
+  opClick('opNickMaxPlus', function(){ policyEdit(function(p){ p.nick_max = Math.min(12, p.nick_max + 1); }); });
+  opClick('opPhoneSw', function(){ policyEdit(function(p){ p.phone_unique = !p.phone_unique; }); });
+  opClick('opWordAdd', addPolicyWord);
+  opClick('opSave', savePolicy);
+  (function(){
+    var box = document.getElementById('opWords');
+    if(box) box.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-opword]') : null;
+      if(!b) return;
+      var w = b.getAttribute('data-opword') || '';
+      policyEdit(function(p){
+        p.forbidden_words = (p.forbidden_words || []).filter(function(x){ return String(x) !== w; });
+      });
+    });
+    var ninp = document.getElementById('opNotice');
+    if(ninp) ninp.addEventListener('input', function(){
+      policyEditNow().notice_banner = String(ninp.value || '').replace(/\s+/g, ' ').slice(0, 80);
+      opState('저장을 눌러야 실제로 적용됩니다', '');
+    });
+    var winp = document.getElementById('opWordInp');
+    if(winp) winp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); addPolicyWord(); }
+    });
+  })();
+
   /* ==================================================================
      광고·전단·카톡 유입용 — 분야 직통 주소 (?cat= / #cat=)
      · ?cat=clean, #cat=clean  → 🧹 집안일·청소 신청 화면으로 바로
@@ -19955,6 +20429,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else refreshServer(true);
   });
   bootStep('server', function(){ paintServer(SRV.ok); renderInbox(); loadMe(true); });
+  bootStep('policy', function(){ applyPolicyUI(); loadPolicy(true); });
   bootStep('feed', function(){ renderFeed(); });
   bootStep('profile', function(){ fillProfile(); renderPicker(); paintRefer(); paintPref(); paintRec(); paintQuickTitle(); });
   bootStep('leader', function(){ renderLeaderGate(); });
