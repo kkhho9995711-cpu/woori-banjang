@@ -2570,6 +2570,101 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   .ibx-sync{gap:6px}
   .ibx-sync-btn{font-size:10.5px;padding:9px 5px}
 }
+
+/* ---------- ✅ 승인된 반장 명단 · 🗂️ 반려된 지원서 (2026-12-15) ----------
+   대기함(접수)과 분리된 접이식 카드. 펼치면 검색창 + 간략 카드, 카드를 누를 때만 상세가 펼쳐집니다. */
+.ibx-gh-em{
+  font-style:normal;font-size:9.5px;font-weight:900;color:var(--muted);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:2px;
+}
+.lgr{
+  margin:0 0 12px;border:1px solid var(--line);border-radius:18px;
+  background:var(--paper);box-shadow:var(--shadow);overflow:hidden;
+}
+.lgr > .lgr-head{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:13px 13px;min-height:58px;cursor:pointer;list-style:none;
+  background:linear-gradient(90deg,rgba(44,107,84,.07),var(--paper-2));
+}
+.lgr > .lgr-head::-webkit-details-marker{display:none}
+.lgr[open] > .lgr-head{border-bottom:1px solid var(--line)}
+.lgr-mark{flex:0 0 auto;font-size:12px;color:var(--green);transition:transform .18s}
+.lgr[open] .lgr-mark{transform:rotate(90deg)}
+.lgr-ht{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;text-align:left}
+.lgr-ttl{font-family:var(--font-display);font-size:16px;line-height:1.3;font-weight:900;color:var(--ink);word-break:keep-all}
+.lgr-sub{font-size:11.5px;line-height:1.35;color:var(--muted);word-break:keep-all}
+.lgr-n{
+  flex:0 0 auto;font-size:12px;font-weight:900;color:var(--green);white-space:nowrap;
+  background:var(--green-soft);border:1px solid rgba(44,107,84,.28);border-radius:999px;padding:2px 9px;
+}
+.lgr.lgr-rej > .lgr-head{background:linear-gradient(90deg,rgba(198,161,91,.13),var(--paper-2))}
+.lgr.lgr-rej .lgr-ttl{font-size:13.5px}
+.lgr.lgr-rej .lgr-mark{color:#8A6A24}
+.lgr.lgr-rej .lgr-n{color:#8A6A24;background:rgba(198,161,91,.16);border-color:rgba(198,161,91,.45)}
+@media (prefers-color-scheme: dark){
+  .lgr.lgr-rej .lgr-mark,.lgr.lgr-rej .lgr-n{color:#E0C489}
+}
+.lgr-body{padding:12px 13px 14px;min-width:0}
+.lgr-search{
+  display:flex;align-items:center;gap:7px;padding:9px 11px;
+  border:1.5px solid var(--line);background:var(--paper-2);border-radius:12px;
+}
+.lgr-search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px rgba(44,107,84,.12)}
+.lgr-q-ico{flex:0 0 auto;font-size:13px;line-height:1}
+.lgr-search input{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font-family:inherit;font-size:16px;line-height:1.4;outline:none;-webkit-appearance:none;appearance:none;
+}
+.lgr-search input::-webkit-search-cancel-button{display:none}
+.lgr-q-x{
+  flex:0 0 auto;border:0;background:var(--line);color:var(--ink-2);
+  width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;line-height:1;cursor:pointer;
+}
+.lgr-hint{margin:7px 2px 0;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.lgr-row{
+  margin-top:9px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper-2);overflow:hidden;min-width:0;
+}
+.lgr-row.on{border-color:rgba(44,107,84,.45);box-shadow:0 0 0 2px rgba(44,107,84,.09)}
+.lgr-main{
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:9px 10px;
+  border:0;background:transparent;text-align:left;font-family:inherit;cursor:pointer;
+}
+.lgr-main > .avbox{flex:0 0 auto}
+.lgr-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.lgr-name{font-size:15px;line-height:1.35;font-weight:900;color:var(--ink);word-break:keep-all}
+.lgr-name em{font-style:normal;font-weight:800;color:var(--green)}
+.lgr-meta{font-size:11.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
+.lgr-meta b{font-weight:900}
+.lgr-ln{
+  display:block;font-size:12.5px;line-height:1.45;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;
+}
+.lgr-ln.set{color:var(--ink-2)}
+.lgr-more{flex:0 0 auto;font-size:10px;color:var(--muted);transition:transform .18s}
+.lgr-row.on .lgr-more{transform:rotate(180deg)}
+.lgr-detail{padding:10px 10px 12px;border-top:1px dashed var(--line);background:var(--paper);min-width:0}
+.lgr-note-row{display:flex;align-items:center;gap:6px;margin-top:8px}
+.lgr-note-inp{
+  flex:1;min-width:0;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);
+  border-radius:10px;padding:9px 10px;font-family:inherit;font-size:14px;line-height:1.4;outline:none;
+}
+.lgr-note-inp:focus{border-color:var(--green)}
+.lgr-note-save{
+  flex:0 0 auto;border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg);
+  border-radius:10px;padding:9px 12px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap;
+}
+.lgr-note-save:active{transform:scale(.96)}
+.lgr-empty{
+  margin-top:9px;padding:14px 10px;border:1px dashed var(--line);border-radius:12px;
+  text-align:center;font-size:12px;line-height:1.6;color:var(--muted);word-break:keep-all;
+}
+@media (max-width:359px){
+  .lgr-body{padding:11px 11px 12px}
+  .lgr-ttl{font-size:14px}
+  .lgr-name{font-size:13px}
+  .lgr-note-inp{font-size:12px}
+}
 /* ==================================================================
    2026-12 개편 · 읽기 편한 큰 글씨 / 3단 단순화 / 접이식 / 플로팅 버튼
    (50~70대 기준: 본문·입력 16~17px, 제목·주요 버튼 17~19px, 보조 13px 이상)
@@ -6481,7 +6576,7 @@ body.wbm-lock{overflow:hidden}
             <button type="button" class="ibx-refresh" id="inboxRefresh">🔄 새로고침</button>
           </div>
         </div>
-        <p class="ibx-sub">고객이 접수한 미션 · 반장 지원서가 서버(SQLite)에 쌓여요. 여기서 바로 상태를 바꾸면 접수 내역에 반영됩니다.</p>
+        <p class="ibx-sub">고객이 접수한 미션과 <b>승인 대기 지원서</b>가 서버(SQLite)에 쌓여요. <b>승인·반려</b>를 누르면 대기함에서 바로 사라지고, 승인된 분은 아래 <b>✅ 승인된 반장 명단</b>에 남습니다.</p>
         <div class="ibx-sync">
           <a class="ibx-sync-btn" href="prompt:우리동네반장 미니앱 실시간 접수함 내역을 구글 시트에 동기화해 줘.">📊 구글 시트 동기화</a>
           <button type="button" class="ibx-sync-btn ghost" id="csvBtn">📥 CSV 내보내기</button>
@@ -6492,8 +6587,8 @@ body.wbm-lock{overflow:hidden}
           <div class="ibx-gh"><span>🛎️ 신규 미션 접수</span><b id="ibxOrderN">0</b></div>
           <div id="ibxOrders"></div>
         </div>
-        <div class="ibx-g">
-          <div class="ibx-gh"><span>🪪 반장 지원서</span><b id="ibxLeaderN">0</b></div>
+        <div class="ibx-g" id="ibxLeaderPending">
+          <div class="ibx-gh"><span>🪪 반장 지원서 <em class="ibx-gh-em">승인 대기함</em></span><b id="ibxLeaderN">0</b></div>
           <div id="ibxLeaders"></div>
         </div>
         <div class="ibx-g">
@@ -6506,6 +6601,45 @@ body.wbm-lock{overflow:hidden}
           <div id="ibxCs"></div>
         </div>
       </section>
+
+      <!-- ✅ 승인된 반장 명단 (2026-12-15) — 승인 대기함과 분리. 평소엔 접힌 아코디언이고,
+           펼치면 이름·닉네임 검색 + 간략 카드(캐릭터·이름(닉네임)·폰번호·한줄평)가 나옵니다.
+           카드를 눌렀을 때만 상세(캐릭터 등록/변경·프리셋, 한줄평 저장, 상태 변경)가 펼쳐집니다. -->
+      <details class="lgr" id="lgrApproved" aria-label="승인된 반장 명단">
+        <summary class="lgr-head" id="lgrHead">
+          <span class="lgr-mark" aria-hidden="true">▸</span>
+          <span class="lgr-ht">
+            <span class="lgr-ttl">✅ 승인된 반장 명단</span>
+            <span class="lgr-sub" id="lgrSub">펼치면 이름·닉네임으로 찾을 수 있어요</span>
+          </span>
+          <b class="lgr-n" id="lgrCount">0명</b>
+        </summary>
+        <div class="lgr-body">
+          <div class="lgr-search">
+            <span class="lgr-q-ico" aria-hidden="true">🔍</span>
+            <input id="lgrQ" type="search" autocomplete="off" enterkeyhint="search"
+                   placeholder="이름·닉네임으로 찾기" aria-label="승인된 반장 이름·닉네임 검색">
+            <button type="button" class="lgr-q-x" id="lgrQClear" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <p class="lgr-hint" id="lgrHint" aria-live="polite">카드를 누르면 상세(캐릭터·한줄평·상태)가 펼쳐져요.</p>
+          <div id="lgrList"></div>
+        </div>
+      </details>
+
+      <!-- 🗂️ 반려된 지원서 — 필요할 때만 맨 아래 작은 접힘으로 확인(대기함·승인 명단은 깔끔히 분리) -->
+      <details class="lgr lgr-rej" id="lgrRejected" aria-label="반려된 지원서">
+        <summary class="lgr-head" id="lgrRejHead">
+          <span class="lgr-mark" aria-hidden="true">▸</span>
+          <span class="lgr-ht">
+            <span class="lgr-ttl">🗂️ 반려된 지원서</span>
+            <span class="lgr-sub">필요할 때만 펼쳐 보세요</span>
+          </span>
+          <b class="lgr-n" id="lgrRejCount">0건</b>
+        </summary>
+        <div class="lgr-body">
+          <div id="lgrRejList"></div>
+        </div>
+      </details>
 
       <div class="pat" aria-hidden="true">대표자 확인 · 반장 등록 승인</div>
 
@@ -9265,26 +9399,76 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 새 기기(저장값 없음): 빈 값에서 시작 — 신청서가 뜨지 않습니다.
      · 이미 있는 신청서·명함 값: 지우지 않고 빈 칸만 서버 값으로 채원니다.
      · 대표자 기기(owner)는 운영 탭의 승인/취소 작업을 덮지 않도록 건드리지 않습니다. */
+  /* 📲 다른 폰·새 창에서도 승인 상태 유지 — 서버(api/me·my_leader)가 이 기기(X-User)의 지원서를
+     '접수' 또는 '승인'으로 알고 있으면, 기기 저장(wb.leader)이 비어 있어도 그 값으로 채워
+     신청서 대신 **대기 카드**(접수)나 **승인된 반장 화면**(승인)이 바로 열리게 합니다.
+     · 2026-12-15 수정: 예전에는 대표자(owner) 기기를 건너뛰어, 서버에 승인된 지원서가 있어도
+       관호님 폰에서 '1기 반장 등록 신청서'가 다시 떴습니다. 이제 owner 도 같은 기준으로 맞춥니다.
+     · 이 기기에 이미 **다른 사람**의 지원서가 적혀 있으면(이름이 다름) 덮어쓰지 않습니다. */
   function syncLeaderFromServer(d){
-    var ln = d && d.leader;
-    if(!ln || ln.approved !== true || !!(d && d.owner)) return false;
+    var ln = (d && d.my_leader) || null;
+    var legacy = (d && d.leader) || null;
+    var status = String((ln && ln.status) || (legacy && legacy.approved ? '승인' : ''));
+    if(status !== '접수' && status !== '승인') return false;
+    var src = ln || {
+      name: (legacy && legacy.name) || '', nickname: (legacy && legacy.nickname) || '',
+      cats: (legacy && legacy.cats) || '', area: (legacy && legacy.area) || '',
+      avatar: (legacy && legacy.avatar) || '', avatar_photo: !!(legacy && legacy.avatar_photo),
+      avatar_ref: (legacy && legacy.avatar_ref) || '', verified_face: !!(legacy && legacy.verified_face),
+      status: '승인'
+    };
     var raw = get('wb.leader', null);
-    if(!raw || typeof raw !== 'object') raw = {};
-    var before = JSON.stringify(raw);
-    raw.status = '승인';
-    if(ln.name) raw.name = String(ln.name);
-    /* 🪪 활동 닉네임 — 새 기기에서도 신청 요약에 같은 닉네임이 보입니다. */
-    if(ln.nickname && !raw.nickname) raw.nickname = String(ln.nickname);
-    if(ln.cats && !raw.cats) raw.cats = String(ln.cats);
-    if(ln.area && !raw.area) raw.area = String(ln.area);
-    /* 🪪 새 기기에서도 내 명함이 같은 캐릭터·배지로 보이게 서버 값을 따릅니다. */
-    raw.avatar = String(ln.avatar || raw.avatar || '');
-    raw.avatarPhoto = !!ln.avatar_photo;
-    raw.avatarRef = String(ln.avatar_ref || '');
-    raw.verified = !!ln.verified_face;
-    if(!raw.approvedTs) raw.approvedTs = Date.now();
-    if(JSON.stringify(raw) === before) return false;
-    set('wb.leader', raw);
+    var had = (raw && typeof raw === 'object') ? raw : {};
+    var before = JSON.stringify(had);
+    var aNm = String(had.name || '').trim(), bNm = String(src.name || '').trim();
+    if(aNm && bNm && aNm !== bNm) return false;
+    var out = {};
+    for(var k in had){ if(Object.prototype.hasOwnProperty.call(had, k)) out[k] = had[k]; }
+    if(src.name) out.name = String(src.name);
+    if(src.nickname) out.nickname = String(src.nickname);
+    if(src.phone) out.phone = String(src.phone);
+    if(src.cats) out.cats = String(src.cats);
+    if(src.area) out.area = String(src.area);
+    if(src.gear) out.gear = String(src.gear);
+    if(typeof src.biz === 'boolean') out.biz = src.biz;
+    if(src.gender) out.gender = String(src.gender);
+    /* 서버에서 받아 온 기록 — 운영 탭 01 신청서 확인이 '가짜 승인/취소' 버튼을 만들지 않도록 표시. */
+    out.fromServer = true;
+    out.avatar = String(src.avatar || out.avatar || '');
+    out.avatarPhoto = !!src.avatar_photo;
+    out.avatarRef = String(src.avatar_ref || '');
+    out.verified = !!src.verified_face;
+    if(status === '승인'){
+      out.status = 'approved';
+      if(!out.approvedTs) out.approvedTs = Date.now();
+    } else {
+      out.status = 'pending';
+      if(!out.ts){
+        var t0 = Date.parse(String(src.created_at || ''));
+        out.ts = (t0 && !isNaN(t0)) ? t0 : Date.now();
+      }
+      if(typeof src.adult === 'boolean') out.adult = src.adult;
+      if(src.files && typeof src.files === 'object'){
+        out.files = {
+          id: !!((had.files && had.files.id) || src.files.id),
+          bank: !!((had.files && had.files.bank) || src.files.bank),
+          photo: !!((had.files && had.files.photo) || src.files.photo)
+        };
+      }
+      if(src.agree && typeof src.agree === 'object'){
+        out.agree = {
+          contract: !!((had.agree && had.agree.contract) || src.agree.contract),
+          privacy: !!((had.agree && had.agree.privacy) || src.agree.privacy),
+          declare: !!(had.agree && had.agree.declare)
+        };
+      }
+      if(src.agreed_at && !out.agreedAt){
+        var t1 = Date.parse(String(src.agreed_at));
+        if(t1 && !isNaN(t1)) out.agreedAt = t1;
+      }
+    }
+    if(JSON.stringify(out) === before) return false;
+    set('wb.leader', out);
     return true;
   }
 
@@ -10076,23 +10260,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }, function(){ toast('서버에 연결하지 못했어요'); });
   }
 
-  function inboxLeaderHTML(L){    var st = L.status || '접수';
-    var files = {}, agree = {};
-    try{ files = JSON.parse(L.files || '{}') || {}; }catch(e){ files = {}; }
-    try{ agree = JSON.parse(L.agree || '{}') || {}; }catch(e){ agree = {}; }
-    var who = [];
-    if(L.gender === 'female') who.push('👩 여성');
-    else if(L.gender === 'male') who.push('👨 남성');
-    who.push('☎ ' + (L.phone ? fmtPhone(L.phone) : '연락처 없음'));
-    if(L.emergency) who.push('비상 ' + fmtPhone(L.emergency));
-    var doc = '서류 ' + (files.id ? '🪪✓' : '🪪—') + ' ' + (files.bank ? '🏦✓' : '🏦—') + ' ' + (files.photo ? '📷✓' : '📷—') +
-      ' · 동의 ' + ((agree.contract && agree.privacy) ? '✓' : '—') +
-      (L.agreed_at ? ' (' + esc(srvStamp(L.agreed_at)) + ')' : '');
-    var chips = SRV_LEADER.map(function(s){
-      return '<button type="button" class="ibx-chip' + (s === st ? ' on' : '') + '" data-lrst="' + esc(s) + '" data-lrid="' + esc(L.id) + '">' + esc(s) + '</button>';
-    }).join('');
-    /* 🪪 캐릭터 프로필 미리보기 + 등록/변경 — 실물 사진은 고객에게 나가지 않습니다.
-       대표자가 대면 미팅에서 확인한 뒤 바꾼 캐릭터 PNG·JPG를 올리면 고객 화면이 바로 바뀝니다. */
+  /* 🪪 캐릭터 프로필 블록 — 대기함 카드와 승인 명단 상세가 같은 모양을 씁니다.
+     실물 사진은 고객에게 나가지 않습니다. 대표자가 대면 미팅에서 확인한 뒤 바꾼
+     캐릭터 PNG·JPG를 올리면 고객 화면이 바로 바뀝니다. */
+  function leaderAvHTML(L){
     var avPicked = (L.avatar && WB_AV[L.avatar]) ? L.avatar : '';
     var avKey = avPicked || (L.gender === 'female' ? 'p2' : 'p1');
     var avRef = L.avatar_ref || '';
@@ -10102,8 +10273,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ' data-lavid="' + esc(L.id) + '" aria-label="' + esc(WB_AV[k].t) + ' 캐릭터로 바꾸기">' +
         '<span class="avbox">' + wbAvatarSVG(k) + '</span></button>';
     }).join('');
-    var avBlock =
-      '<div class="ibx-av">' +
+    return '<div class="ibx-av">' +
         wbAvatarBox({ size: 'mid', key: avKey, ref: avRef, alt: (L.nickname || L.name || '반장') + ' 캐릭터 프로필' }) +
         '<div class="ibx-av-main">' +
           '<span class="ibx-av-t">🪪 고객에게 보이는 캐릭터 프로필</span>' +
@@ -10119,6 +10289,31 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="ibx-av-presets" data-lavset="' + esc(L.id) + '">' + avPresets + '</div>' +
         '</div>' +
       '</div>';
+  }
+
+  /* 상태 칩(승인/접수/반려) — 대기함 카드와 승인 명단 상세가 함께 씁니다. */
+  function leaderChipsHTML(L){
+    var st = L.status || '접수';
+    return SRV_LEADER.map(function(s){
+      return '<button type="button" class="ibx-chip' + (s === st ? ' on' : '') + '" data-lrst="' + esc(s) +
+        '" data-lrid="' + esc(L.id) + '">' + esc(s) + '</button>';
+    }).join('');
+  }
+
+  function inboxLeaderHTML(L){    var st = L.status || '접수';
+    var files = {}, agree = {};
+    try{ files = JSON.parse(L.files || '{}') || {}; }catch(e){ files = {}; }
+    try{ agree = JSON.parse(L.agree || '{}') || {}; }catch(e){ agree = {}; }
+    var who = [];
+    if(L.gender === 'female') who.push('👩 여성');
+    else if(L.gender === 'male') who.push('👨 남성');
+    who.push('☎ ' + (L.phone ? fmtPhone(L.phone) : '연락처 없음'));
+    if(L.emergency) who.push('비상 ' + fmtPhone(L.emergency));
+    var doc = '서류 ' + (files.id ? '🪪✓' : '🪪—') + ' ' + (files.bank ? '🏦✓' : '🏦—') + ' ' + (files.photo ? '📷✓' : '📷—') +
+      ' · 동의 ' + ((agree.contract && agree.privacy) ? '✓' : '—') +
+      (L.agreed_at ? ' (' + esc(srvStamp(L.agreed_at)) + ')' : '');
+    var chips = leaderChipsHTML(L);
+    var avBlock = leaderAvHTML(L);
     return '<div class="ibx-card' + (st === '승인' ? '' : (st === '반려' ? ' closed' : ' fresh')) + '" data-card="' + esc(L.id) + '">' +
       '<div class="ibx-top">' +
         '<span class="ibx-badge' + (st === '승인' ? ' ok' : (st === '반려' ? ' no' : '')) + '">' + esc(st) + '</span>' +
@@ -10137,6 +10332,195 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '</div>';
   }
 
+  /* ============ ✅ 승인된 반장 명단 · 🗂️ 반려된 지원서 (2026-12-15) ============
+     · 대기함에는 '접수'만 남기고, 승인된 분은 이 명단으로, 반려는 맨 아래 작은 접힘으로 분리합니다.
+     · 명단은 평소 접힌 아코디언(<details>). 펼치면 이름·닉네임 검색창이 있고,
+       각 반장 행을 누를 때만 상세(캐릭터 등록/변경·프리셋, 한줄평 저장, 상태 변경)가 펼쳐집니다.
+     · 10초 자동 새로고침 때 검색어·펼친 행이 지워지지 않도록, 목록 서명(sig)이 바뀔 때만 다시 그립니다. */
+  var LGR = { q: '', open: '', sig: null, rejSig: null, armLink: '' };
+
+  /* 한줄평 — 대표자가 남긴 admin_note, 없으면 주특기 요약. */
+  function lgrNoteOf(L){
+    var note = String(L.admin_note || '').trim();
+    if(note) return note;
+    var cats = String(L.cats || '').split(',').map(function(s){ return String(s || '').trim(); }).filter(Boolean);
+    if(!cats.length) return '한줄평을 남겨 보세요';
+    return '주특기 · ' + cats.slice(0, 2).join(' · ') + (cats.length > 2 ? ' 외 ' + (cats.length - 2) : '');
+  }
+  function lgrAvKey(L){
+    var av = String(L.avatar || '');
+    if(av && WB_AV[av]) return av;
+    return String(L.gender || '') === 'female' ? 'p2' : 'p1';
+  }
+  function lgrHay(L){
+    return (String(L.name || '') + ' ' + String(L.nickname || '')).toLowerCase();
+  }
+  function lgrSigOf(list){
+    return list.map(function(L){
+      return [L.id, L.status, L.name || '', L.nickname || '', L.phone || '', L.admin_note || '',
+        L.avatar || '', L.avatar_photo ? 1 : 0, L.avatar_ref || '', L.verified_face ? 1 : 0,
+        L.cats || '', L.linked ? 1 : 0, L.created_at || ''].join('~');
+    }).join('|');
+  }
+
+  /* 승인된 반장 한 행 — 간략 정보(캐릭터 + 이름(닉네임) + 폰번호 + 한줄평)만. 상세는 눌렀을 때만. */
+  function approvedRowHTML(L){
+    var nm = String(L.name || '이름 없음');
+    var nk = String(L.nickname || '');
+    var note = String(L.admin_note || '').trim();
+    var src = String(L.note || '').trim();
+    return '<div class="lgr-row" data-lgid="' + esc(L.id) + '" data-hay="' + esc(lgrHay(L)) + '">' +
+      '<button type="button" class="lgr-main" data-lgtog="' + esc(L.id) + '" aria-expanded="false">' +
+        wbAvatarBox({ size: 'mid', key: lgrAvKey(L), ref: L.avatar_ref || '', alt: nm + ' 캐릭터 프로필' }) +
+        '<span class="lgr-txt">' +
+          '<span class="lgr-name">' + esc(nm) + (nk ? ' <em>(' + esc(nk) + ')</em>' : '') + '</span>' +
+          '<span class="lgr-meta">☎ ' + esc(L.phone ? fmtPhone(L.phone) : '연락처 없음') +
+            (L.verified_face ? ' · ✅ 신원 확인' : '') + '</span>' +
+          '<span class="lgr-ln' + (note ? ' set' : '') + '">' + esc(lgrNoteOf(L)) + '</span>' +
+        '</span>' +
+        '<span class="lgr-more" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="lgr-detail" hidden>' +
+        leaderAvHTML(L) +
+        '<div class="lgr-note-row">' +
+          '<input class="lgr-note-inp" type="text" maxlength="60" value="' + esc(note) + '"' +
+            ' placeholder="한줄평 (예: 유리창 청소 최고)" aria-label="' + esc(nm) + ' 한줄평" autocomplete="off">' +
+          '<button type="button" class="lgr-note-save" data-lgnote="' + esc(L.id) + '">저장</button>' +
+        '</div>' +
+        (src ? '<p class="lgr-hint">📝 원본 메모 · ' + esc(src) + '</p>' : '') +
+        '<div class="ibx-chips">' + leaderChipsHTML(L) + '</div>' +
+        '<button type="button" class="ibx-av-btn ghost" data-lglink="' + esc(L.id) + '" style="margin-top:7px">' +
+          '📲 이 지원서를 내 기기와 연결</button>' +
+        '<p class="lgr-hint">' + (L.linked ? '지금 어느 기기와 연결돼 있어요.' : '연결된 기기가 없어 그 폰에서 신청서가 다시 보일 수 있어요.') +
+          ' 이 버튼은 대표자 화면에만 있어요.</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* 반려된 지원서 — 목록은 작게, 다시 살릴 때만 상태 칩을 누릅니다. */
+  function rejectedRowHTML(L){
+    var nm = String(L.name || '이름 없음');
+    var nk = String(L.nickname || '');
+    return '<div class="lgr-row" data-lgid="' + esc(L.id) + '">' +
+      '<div class="lgr-main" style="cursor:default">' +
+        '<span class="lgr-txt">' +
+          '<span class="lgr-name">' + esc(nm) + (nk ? ' <em>(' + esc(nk) + ')</em>' : '') + '</span>' +
+          '<span class="lgr-meta">☎ ' + esc(L.phone ? fmtPhone(L.phone) : '연락처 없음') +
+            ' · 접수 ' + esc(srvStamp(L.created_at) || '-') + '</span>' +
+        '</span>' +
+      '</div>' +
+      '<div style="padding:0 10px 10px">' +
+        '<div class="ibx-chips" style="margin-top:0">' + leaderChipsHTML(L) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* 검색어·펼친 행을 지금 화면에 반영합니다(다시 그리지 않아 입력 중인 글자가 살아 있습니다). */
+  function applyLgrFilter(){
+    var q = String(LGR.q || '').trim().toLowerCase();
+    var rows = $$('#lgrList .lgr-row');
+    var shown = 0;
+    rows.forEach(function(row){
+      var hay = String(row.getAttribute('data-hay') || '');
+      var ok = !q || hay.indexOf(q) >= 0;
+      row.hidden = !ok;
+      if(ok) shown++;
+      var on = !row.hasAttribute('data-lgid') ? false : (row.getAttribute('data-lgid') === LGR.open);
+      row.classList.toggle('on', on);
+      var d = row.querySelector('.lgr-detail');
+      if(d) d.hidden = !on;
+      var b = row.querySelector('.lgr-main');
+      if(b && b.tagName === 'BUTTON') b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    var hint = $('#lgrHint');
+    if(hint){
+      if(!rows.length) hint.textContent = '카드를 누르면 상세(캐릭터·한줄평·상태)가 펼쳐져요.';
+      else if(q) hint.textContent = shown
+        ? ('🔍 ' + rows.length + '명 중 ' + shown + '명 찾았어요')
+        : ('🔍 ‘' + String(LGR.q || '').trim() + '’ — 이름·닉네임으로 찾지 못했어요');
+      else hint.textContent = '카드를 누르면 상세(캐릭터·한줄평·상태)가 펼쳐져요.';
+    }
+    var x = $('#lgrQClear');
+    if(x) x.hidden = !String(LGR.q || '').length;
+  }
+
+  function renderLeaderRoster(){
+    var list = $('#lgrList');
+    if(!list) return;
+    var all = SRV.leaders || [];
+    var approved = all.filter(function(x){ return x && x.status === '승인'; });
+    var rejected = all.filter(function(x){ return x && x.status === '반려'; });
+    var cnt = $('#lgrCount'); if(cnt) cnt.textContent = approved.length + '명';
+    var rc = $('#lgrRejCount'); if(rc) rc.textContent = rejected.length + '건';
+    var sub = $('#lgrSub');
+    if(sub) sub.textContent = approved.length
+      ? '이름·닉네임으로 찾기 · 카드를 누르면 상세'
+      : '아직 승인된 반장이 없어요';
+
+    var sig = lgrSigOf(approved);
+    if(sig !== LGR.sig || !list.getAttribute('data-built')){
+      LGR.sig = sig;
+      list.setAttribute('data-built', '1');
+      list.innerHTML = approved.length
+        ? approved.map(approvedRowHTML).join('')
+        : '<div class="lgr-empty">아직 승인된 반장이 없어요.<br>대기함에서 <b>승인</b>을 누르면 이 명단으로 넘어옵니다.</div>';
+      if(LGR.q && $('#lgrQ') && $('#lgrQ').value !== LGR.q) $('#lgrQ').value = LGR.q;
+      applyLgrFilter();
+    }
+    var rl = $('#lgrRejList');
+    var rsig = lgrSigOf(rejected);
+    if(rl && (rsig !== LGR.rejSig || !rl.getAttribute('data-built'))){
+      LGR.rejSig = rsig;
+      rl.setAttribute('data-built', '1');
+      rl.innerHTML = rejected.length
+        ? rejected.map(rejectedRowHTML).join('')
+        : '<div class="lgr-empty">반려된 지원서가 없어요.</div>';
+    }
+  }
+
+  /* 한줄평 저장 — 대표자 전용 라우트(admin/leaders/<id>/note). */
+  function saveLeaderNote(id, btn){
+    if(!id) return;
+    var row = (btn && btn.closest) ? btn.closest('.lgr-row') : null;
+    var inp = row ? row.querySelector('.lgr-note-inp') : null;
+    var val = inp ? String(inp.value || '').trim() : '';
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/note', { note: val }).then(function(r){
+      if(r && r.ok && r.data && r.data.leader){
+        var L = r.data.leader;
+        SRV.leaders = (SRV.leaders || []).map(function(x){ return (x && x.id === id) ? L : x; });
+        LGR.sig = null;
+        renderInbox();
+        toast(val ? '한줄평을 저장했어요' : '한줄평을 지웠어요');
+        return;
+      }
+      toast((r && r.data && r.data.error) || '한줄평을 저장하지 못했어요');
+    }, function(){ toast('서버에 연결되지 않았어요'); });
+  }
+
+  /* 이 지원서를 지금 기기와 연결 — 두 번 눌러야 실행됩니다(구글 폼에서 옮긴 지원서 대비). */
+  function linkLeaderDevice(id, btn){
+    if(!id) return;
+    if(LGR.armLink !== id){
+      LGR.armLink = id;
+      if(btn) btn.textContent = '📲 한 번 더 누르면 연결돼요';
+      toast('한 번 더 누르면 이 지원서가 지금 기기와 연결돼요');
+      return;
+    }
+    LGR.armLink = '';
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/link', { on: true }).then(function(r){
+      if(r && r.ok && r.data && r.data.leader){
+        var L = r.data.leader;
+        SRV.leaders = (SRV.leaders || []).map(function(x){ return (x && x.id === id) ? L : x; });
+        LGR.sig = null;
+        renderInbox();
+        loadMe(true);
+        toast('이 지원서를 지금 기기와 연결했어요 · 미션 도전하기가 바로 열립니다');
+        return;
+      }
+      toast((r && r.data && r.data.error) || '기기 연결을 저장하지 못했어요');
+    }, function(){ toast('서버에 연결되지 않았어요'); });
+  }
+
   function renderInbox(){
     var oBox = $('#ibxOrders'), rBox = $('#ibxLeaders'), cBox = $('#ibxClaims'), kBox = $('#ibxCs');
     if(!oBox || !rBox) return;
@@ -10146,6 +10530,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       oBox.innerHTML = ''; rBox.innerHTML = '';
       if(cBox) cBox.innerHTML = '';
       if(kBox) kBox.innerHTML = '';
+      var lgl = $('#lgrList'), lgrj = $('#lgrRejList');
+      if(lgl) lgl.innerHTML = '';
+      if(lgrj) lgrj.innerHTML = '';
+      ['#lgrCount', '#lgrRejCount'].forEach(function(sel){ var n = $(sel); if(n) n.textContent = '0'; });
+      LGR.sig = null; LGR.rejSig = null; LGR.open = '';
       ['#ibxOrderN', '#ibxLeaderN', '#ibxClaimN', '#ibxCsN'].forEach(function(sel){
         var n = $(sel); if(n) n.textContent = '0';
       });
@@ -10162,15 +10551,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     oBox.innerHTML = orders.length
       ? orders.map(inboxOrderHTML).join('')
       : '<div class="ibx-empty">아직 접수된 미션이 없어요.<br>고객이 ‘반장님 부르기’로 접수하면 여기에 바로 쌓입니다.</div>';
-    /* 신청을 취소한 지원서('취소')는 대표자 확인 목록·숫자에서 뺍니다 — 기록은 서버 표에 남아 있습니다. */
-    var openLeaders = SRV.leaders.filter(function(x){ return (x && x.status || '접수') !== '취소'; });
-    rBox.innerHTML = openLeaders.length
-      ? openLeaders.map(inboxLeaderHTML).join('')
-      : '<div class="ibx-empty">아직 반장 지원서가 없어요.<br>미션 도전하기 화면의 ‘반장 등록 신청’으로 접수됩니다.</div>';
+    /* 🪪 대기함에는 '접수'만 — 승인된 분은 아래 ✅ 승인된 반장 명단, 반려는 맨 아래 작은 접힘으로
+       분리했습니다(2026-12-15). '취소'(본인이 신청 취소)는 어느 목록에도 넣지 않습니다
+       — 기록은 서버 표에 남아 있습니다. */
+    var pendingLeaders = SRV.leaders.filter(function(x){ return (x && (x.status || '접수')) === '접수'; });
+    rBox.innerHTML = pendingLeaders.length
+      ? pendingLeaders.map(inboxLeaderHTML).join('')
+      : '<div class="ibx-empty">승인 대기 중인 지원서가 없어요</div>';
+    renderLeaderRoster();
 
     var n1 = $('#ibxOrderN'), n3 = $('#ibxLeaderN'), n5 = $('#ibxClaimN');
     if(n1) n1.textContent = orders.length;
-    if(n3) n3.textContent = openLeaders.length;
+    if(n3) n3.textContent = pendingLeaders.length;
     if(cBox){
       cBox.innerHTML = SRV.claims.length
         ? SRV.claims.map(claimHTML).join('')
@@ -10298,6 +10690,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
             renderFeed();
           }
         }
+        /* 기다리지 않고 바로 화면에 반영 — 승인·반려를 누르면 대기함에서 즉시 사라지고
+           승인된 분은 아래 ✅ 승인된 반장 명단으로 넘어갑니다(서버 응답의 행으로 교체). */
+        var hitL = false;
+        SRV.leaders = (SRV.leaders || []).map(function(x){
+          if(x && x.id === res.leader.id){ hitL = true; return res.leader; }
+          return x;
+        });
+        if(!hitL) SRV.leaders.push(res.leader);
+        LGR.sig = null; LGR.rejSig = null;
+        if(LGR.open === res.leader.id) LGR.open = '';
+        renderInbox();
         toast('반장 지원서 → ' + status);
         afterChange(null);
       } else {
@@ -10358,7 +10761,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   (function bindInbox(){
-    var box = $('#inbox');
+    /* 2026-12-15 — 승인 명단·반려 접힘은 접수함 밖(운영 탭 안)이라, 위임을 adminBody 로 넓혔습니다. */
+    var box = $('#adminBody') || $('#inbox');
     if(!box) return;
     box.addEventListener('click', function(e){
       var t = e.target;
@@ -10379,6 +10783,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if((b = t.closest('[data-paydone]'))){ confirmPayDone(b.getAttribute('data-paydone'), b); return; }
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
+      /* ✅ 승인 명단 — 행 펼치기/접기 */
+      if((b = t.closest('[data-lgtog]'))){
+        var lidT = b.getAttribute('data-lgtog');
+        LGR.open = (LGR.open === lidT) ? '' : lidT;
+        applyLgrFilter();
+        return;
+      }
+      /* 한줄평 저장 · 이 지원서를 내 기기와 연결 · 검색어 지우기 */
+      if((b = t.closest('[data-lgnote]'))){ saveLeaderNote(b.getAttribute('data-lgnote'), b); return; }
+      if((b = t.closest('[data-lglink]'))){ linkLeaderDevice(b.getAttribute('data-lglink'), b); return; }
+      if(t.closest('#lgrQClear')){
+        LGR.q = '';
+        var qi = $('#lgrQ'); if(qi){ qi.value = ''; try{ qi.focus(); }catch(e){} }
+        applyLgrFilter();
+        return;
+      }
       /* 🪪 캐릭터 프로필 — 프리셋 고르기 열기/닫기, 고른 프리셋 저장 */
       if((b = t.closest('[data-lavopen]'))){
         var lid0 = b.getAttribute('data-lavopen');
@@ -10396,6 +10816,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(t.closest('#inboxRefresh')){ toast('접수함을 다시 불러오는 중…'); loadAdmin(); return; }
       if(t.closest('#csvBtn')){ exportCsv(); return; }
       if(t.closest('#adminRetry')){ toast('대표자 확인 중…'); loadAdmin(); return; }
+    });
+    /* 🔍 승인 명단 검색 — 이름·닉네임 일부만 입력해도 바로 걸러집니다(다시 그리지 않아 글자가 살아 있음). */
+    box.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t || t.id !== 'lgrQ') return;
+      LGR.q = String(t.value || '');
+      applyLgrFilter();
     });
     /* 🪪 캐릭터 이미지 파일 고르기 — 대표자가 캐릭터로 바꾼 PNG·JPG를 올립니다. */
     box.addEventListener('change', function(e){
@@ -18195,7 +18622,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       agreedAt: Number(v.agreedAt || 0),
       chk: chk,
       ts: Number(v.ts || 0),
-      approvedTs: Number(v.approvedTs || 0)
+      approvedTs: Number(v.approvedTs || 0),
+      /* 이 기기에서 낸 지원서가 아니라 서버(api/me)에서 받아 온 기록인지. */
+      fromServer: !!v.fromServer
     };
   }
   function saveLeader(patch){
@@ -18632,7 +19061,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(L.status === 'approved'){
       box.innerHTML = head +
         '<p class="ap-note">승인 ' + (L.approvedTs ? kdate(new Date(L.approvedTs)) : '') + ' · 반장님이 활동·배정을 받을 수 있습니다.</p>' +
-        '<button type="button" class="ap-cancel" data-admin="revoke">승인 취소(대기로 되돌리기)</button>' +
+        /* 서버에서 받아 온 기록이면 여기서 상태를 바꾸면 서버와 어긋나므로, 관리 위치를 알려 줍니다. */
+        (L.fromServer
+          ? '<p class="ap-note">이 기록은 <b>서버에 승인된 지원서</b>예요 · 상태 변경은 위 <b>✅ 승인된 반장 명단</b>에서 해 주세요.</p>'
+          : '<button type="button" class="ap-cancel" data-admin="revoke">승인 취소(대기로 되돌리기)</button>') +
         '</div>';
       return;
     }
@@ -18643,8 +19075,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).join('');
     var ready = LEADER_STEPS.every(function(st){ return !!L.chk[st.k]; });
     box.innerHTML = head + rows +
-      '<button type="button" class="btn-approve" id="adApprove"' + (ready ? '' : ' disabled') + '>승인 (정식 등록)</button>' +
-      '<p class="ap-note">7개 항목을 모두 확인해야 승인할 수 있어요. 승인하면 미션 도전하기 화면의 배정·수락이 열립니다.</p>' +
+      (L.fromServer
+        ? '<p class="ap-note">이 지원서는 <b>서버로 접수</b>됐어요 · 위 <b>🪪 반장 지원서(승인 대기함)</b>에서 <b>승인·반려</b>해 주세요.</p>'
+        : ('<button type="button" class="btn-approve" id="adApprove"' + (ready ? '' : ' disabled') + '>승인 (정식 등록)</button>' +
+           '<p class="ap-note">7개 항목을 모두 확인해야 승인할 수 있어요. 승인하면 미션 도전하기 화면의 배정·수락이 열립니다.</p>')) +
       '</div>';
   }
 
