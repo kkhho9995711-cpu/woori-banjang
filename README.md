@@ -17,6 +17,11 @@
 | 인스타 프로필·전단 1장 | `/hub.html` (또는 `/?hub=1`) | 분야 10개 + ⚡6,000원 초간단 바로 신청 + 🤖 AI 도우미(분야·요금 안내) 허브 (전화·카톡 버튼 없음) |
 | 분야 11종 | `?cat=micro·clean·cook·errand·hobby·pet·study·phone·repair·farm·etc` | 각 분야 신청 화면 |
 | 해시 형태도 가능 | `/#cat=clean` | 위와 같음 |
+| 10편 영상 (기본) | `/videos.html` | 🎬 **10편 애니메이션 전체** (고객용 1~5편 + 반장용 6~10편) + 영상 아래 '이 일 바로 맡기기'·'반장 지원하기' |
+| 고객 배포용 | `/videos.html?tab=customer` | 🏠 고객용 1~5편만 모아 열림 |
+| 반장 모집용 | `/videos.html?tab=leader` | 🪪 반장용 6~10편만 모아 열림 (주 버튼 = 반장 지원하기) |
+| 특정 편 바로 | `/videos.html?ep=2` (~10) | 그 편을 켜 두고 열림 (분야 버튼도 그 분야로) |
+| 반장 지원 바로 | `/?go=leader` (또는 `/#leader`) | 반장 등록 신청서 화면 |
 
 - `hobby`는 앱 내부 키 `care`(취미생활)로 자동 매핑됩니다(기존 저장 데이터 그대로).
 - 각 화면에 **🔗 링크 복사** 버튼이 있어 손님·반장이 카톡으로 그 분야 링크를 그대로 보낼 수 있습니다.
@@ -28,7 +33,10 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 페이지 전체(지도 데이터 포함, 약 1.7MB). 외부 라이브러리 없음 |
-| `hub.html` | 1페이지 진입 허브 — 신뢰 1줄 + ⚡6,000원 바로 신청 + 🤖 AI 도우미(말로 적으면 분야·요금 안내 → 기본 신청 화면) + 분야 10개 카드 + 분야별 링크 복사. 문의는 화면 안 고객센터 한 줄 |
+| `hub.html` | 1페이지 진입 허브 — 신뢰 1줄 + ⚡6,000원 바로 신청 + 🤖 AI 도우미(말로 적으면 분야·요금 안내 → 기본 신청 화면) + 🎬 10편 영상 입구 + 분야 10개 카드 + 분야별 링크 복사. 문의는 화면 안 고객센터 한 줄 |
+| `videos.html` | 🎬 10편 애니메이션 시청 + 바로 신청 페이지. 필터(전체 10편 / 🏠 고객용 / 1~10편 연속 재생) · 영상 아래 '이 일 바로 맡기기'(?cat=) + '반장 지원하기'(?go=leader) · 링크 복사 · ?ep=1~10 딥링크 · 카톡 미리보기(og:*) |
+| `videos/ep01~ep10.mp4` | 애니메이션 10편 (1080×1920 · 15초 · 한 편 8~11MB, 합 89.5MB — GitHub 100MB 제한 안쪽) |
+| `videos/ep01~ep10.jpg` | 각 편 첫 장면 포스터 (540px 폭, 합 0.5MB) |
 | `logo.png` | 머리말 로고 |
 | `og-image.png` | 카톡·문자 링크 미리보기 썸네일 1200×630 |
 | `icon-192.png` · `icon-512.png` | 홈 화면(PWA) 아이콘 |
@@ -42,9 +50,11 @@
 
 ```bash
 python3 web/make_assets.py           # og-image·아이콘 다시 만들 때만
-python3 web/build.py                 # web/site/* 생성 (허브·manifest·_redirects 포함)
+python3 web/sync_videos.py           # 애니 10편을 videos/ep01~ep10.mp4·jpg 로 맞출 때
+python3 web/build.py                 # web/site/* 생성 (허브·영상·manifest·_redirects 포함)
 python3 web/test_form_map.py         # 구글 폼 선택지 대조 (배포 전 필수)
 python3 web/test_entry.py <주소> <이름>   # ?cat= 직통·허브·링크 복사 검증
+python3 web/test_videos.py <주소>        # 영상 10편·?ep=·필터·맡기기/지원 버튼 검증 (390·360)
 python3 web/test_web.py <주소> <이름>     # 손님 흐름 전체 검증 (TEST_MOCK=1 이면 실제 전송 안 함)
 bash web/deploy.sh                   # 사이트 폴더 전체를 GitHub Pages로 배포
 ```
