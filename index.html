@@ -17591,6 +17591,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
                       phone_unique: true, forbidden_words: [], notice_banner: '' };
   var POLICY = null;        /* 서버가 준(또는 마지막으로 받은) 운영 기준 */
   var POLICY_EDIT = null;   /* 운영 탭에서 편집 중인 초안 — [저장]을 눌러야 적용 */
+  var policyDirty = false;  /* 초안을 손보았는가 — 다른 기기에서 온 값이 초안을 덮지 않게 */
   var POLICY_CACHE_KEY = 'wb.policy.cache';
 
   function polInt(v, def, lo, hi){
@@ -20210,7 +20211,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!d || !d.policy || typeof d.policy !== 'object') throw new Error('bad payload');
       POLICY = d.policy;
       set(POLICY_CACHE_KEY, POLICY);
-      POLICY_EDIT = policyNow();
+      /* 손보는 중인 초안이 없을 때만 이 기기의 초안을 새 값으로 맞춥니다. */
+      if(!policyDirty) POLICY_EDIT = policyNow();
       applyPolicyUI();
       opState();
       return true;
@@ -20229,6 +20231,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(p.nick_min > p.nick_max) p.nick_min = p.nick_max;
     if(p.cat_min > p.cat_max) p.cat_min = p.cat_max;
     POLICY_EDIT = p;
+    policyDirty = true;
     paintPolicyCard();
     opState('저장을 눌러야 실제로 적용됩니다 · 바꼄 값: ' + (policyDiffList(p).join(' · ') || '없음'), '');
   }
@@ -20245,6 +20248,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(list.length >= 60){ toast('금칙어는 60개까지 넣을 수 있어요'); return; }
     p.forbidden_words = list.concat([w]);
     POLICY_EDIT = p;
+    policyDirty = true;
     inp.value = '';
     paintPolicyCard();
     opState('저장을 눌러야 실제로 적용됩니다', '');
@@ -20281,6 +20285,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       POLICY = r.data.policy;
       set(POLICY_CACHE_KEY, POLICY);
+      policyDirty = false;
       POLICY_EDIT = policyNow();
       applyPolicyUI();
       var d = new Date();
@@ -20320,6 +20325,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var ninp = document.getElementById('opNotice');
     if(ninp) ninp.addEventListener('input', function(){
       policyEditNow().notice_banner = String(ninp.value || '').replace(/\s+/g, ' ').slice(0, 80);
+      policyDirty = true;
       opState('저장을 눌러야 실제로 적용됩니다', '');
     });
     var winp = document.getElementById('opWordInp');
@@ -20454,7 +20460,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* 탭 복귀·화면 복귀 시 최신 접수함 다시 불러오기 */
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden){ refreshServer(true); if(SRV.admin) loadAdmin(true); wkPaint(); }
+    if(!document.hidden){ refreshServer(true); loadPolicy(true); if(SRV.admin) loadAdmin(true); wkPaint(); }
   });
 })();
 </script>
