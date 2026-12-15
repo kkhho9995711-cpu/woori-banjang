@@ -20138,6 +20138,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(d.length) line += ' · 기준표 기본값과 다름 (' + d.join(' · ') + ')';
     return line;
   }
+  /* 지금 적용 중인 값과 견줘 무엇이 바뀔 것인가 — [저장] 전에 보여 줍니다. */
+  function policyLiveDiff(p){
+    var live = policyNow(), d = [];
+    if(p.cat_max !== live.cat_max) d.push('주특기 최대 ' + p.cat_max + '개');
+    if(p.nick_min !== live.nick_min || p.nick_max !== live.nick_max){
+      d.push('닉네임 ' + p.nick_min + '~' + p.nick_max + '자');
+    }
+    if(p.phone_unique !== live.phone_unique) d.push('번호 중복 차단 ' + (p.phone_unique ? '켜짐' : '꺼짐'));
+    var mine = (p.forbidden_words || []).join('|'), cur = (live.forbidden_words || []).join('|');
+    if(mine !== cur) d.push('금칙어 ' + (p.forbidden_words || []).length + '개');
+    if((p.notice_banner || '') !== live.notice_banner) d.push(p.notice_banner ? '공지 바꿈' : '공지 지움');
+    return d;
+  }
   function opState(msg, kind){
     var el = document.getElementById('opState');
     if(!el) return;
@@ -20233,7 +20246,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     POLICY_EDIT = p;
     policyDirty = true;
     paintPolicyCard();
-    opState('저장을 눌러야 실제로 적용됩니다 · 바꼄 값: ' + (policyDiffList(p).join(' · ') || '없음'), '');
+    opState('저장을 눌러야 실제로 적용됩니다 · 바뀔 값: ' + (policyLiveDiff(p).join(' · ') || '없음'), '');
   }
   function addPolicyWord(){
     var inp = document.getElementById('opWordInp');
