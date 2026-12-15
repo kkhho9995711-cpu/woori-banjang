@@ -10041,8 +10041,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function paintPush(){
     var a = $('#pushBar'), b = $('#pushBarAdmin');
+    /* 미션 도전하기 상단 카드는 승인된 반장(또는 대표자)에게만 — 승인 전 신청서 화면 위에
+       '반장 미선택' 안내가 겹쳐 보이면 무엇을 해야 하는지 헷갈립니다. */
+    var L = (typeof leaderOf === 'function') ? leaderOf() : null;
+    var canSee = !!(L && L.status === 'approved') || !!ME.owner || !!SRV.admin;
     if(a){
-      var h1 = pushHTML('leader');
+      var h1 = canSee ? pushHTML('leader') : '';
       a.innerHTML = h1; a.hidden = !h1;
     }
     if(b){
@@ -14152,7 +14156,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     el.hidden = false;
     if(!miss.length){
       el.classList.add('ok');
-      el.innerHTML = '✅ 사진 1장 · 기본 정보 3가지 모두 확인했어요';
+      el.innerHTML = '✅ 사진 1장 · 기본 정보 2가지 모두 확인했어요';
       return;
     }
     el.classList.remove('ok');
