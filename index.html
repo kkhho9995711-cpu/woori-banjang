@@ -2198,13 +2198,44 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .ap-nick-state.ok{color:var(--green);font-weight:800}
 .ap-nick-state.err{color:var(--seal);font-weight:800}
 /* 🙌 주특기 필수 — 라벨 + 실시간 카운터 */
-.ap-lbl-must{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.ap-cnt{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em}
+.ap-lbl-must{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.ap-cnt{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em}
 .ap-cnt.ok{color:var(--green)}
 .ap-cnt.short{color:var(--seal)}
 .ap-q{margin:11px 0 0}
 .ap-lbl{font-size:11px;font-weight:800;color:var(--ink-2);margin:0 2px 7px}
 .ap-note{margin:10px 0 0;font-size:10px;line-height:1.55;color:var(--muted);word-break:keep-all}
+/* ============ 🪪 반장 등록 7단계 단순화 (2026-12-16 1안) ============
+   · 주특기: 고르는 칩 → 반장이 직접 적는 1~3칸(2·3번은 선택)
+   · 서류: 신분증과 통장 사본을 나란히(사진 미리보기) · 통장 예금주·계좌도 함께
+   · 약정: 체크 1칸 + 전문 보기 버튼 1개 */
+.ap-cats3{display:flex;flex-direction:column;gap:7px;margin:0 0 4px}
+.ap-cat3{display:flex;align-items:center;gap:8px;min-width:0}
+.ap-cat3-n{
+  flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green);border:1.5px solid rgba(31,81,64,.28);
+  font-size:10.5px;font-weight:900;font-style:normal;
+}
+.ap-cat3.opt .ap-cat3-n{background:var(--paper-2,rgba(0,0,0,.03));color:var(--muted);border-color:var(--line)}
+.ap-cat3 .inp{flex:1 1 auto;min-width:0;padding:10px 11px;font-size:14px}
+.ap-cat3 .inp::placeholder{color:var(--muted);opacity:.85}
+.ap-docpair{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+.ap-docpair .apfile{margin:0}
+.apfile-prev{margin:7px 0 0;border:1.5px solid var(--line);border-radius:13px;overflow:hidden;background:var(--paper-2,rgba(0,0,0,.03))}
+.apfile-prev img{display:block;width:100%;height:92px;object-fit:cover}
+.apfile-prev-x{margin:0;padding:5px 8px;font-size:9.5px;font-weight:800;color:var(--muted);text-align:center}
+.ap-doc-open{
+  width:100%;margin:10px 0 0;padding:12px 12px;border-radius:13px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:900;text-align:left;
+  border:1.5px solid var(--line);background:var(--paper-2,rgba(0,0,0,.03));color:var(--ink-2);
+}
+.ap-doc-open.on{border-color:rgba(31,81,64,.4);background:var(--green-soft);color:var(--green)}
+.ap-doc-wrap{margin:8px 0 0}
+.ap-doc-wrap .ap-doc{margin:0 0 8px}
+.ap-sec-h{display:flex;align-items:baseline;gap:6px;margin:0 2px 8px}
+.ap-sec-h .ap-sec-n{font-size:10px;font-weight:900;color:var(--green);letter-spacing:.04em}
+.ap-sec-h .ap-sec-t{font-size:12.5px;font-weight:900;color:var(--ink-2)}
+.ap-ok-chip{flex:0 0 auto;font-size:9.5px;font-weight:900;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 7px}
+
 .ap-done-note{
   margin:12px 0 0;padding:11px 12px;border-radius:13px;
   border:1.5px solid rgba(31,81,64,.35);background:var(--green-soft);
@@ -2538,6 +2569,65 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 }
 .ibx-card.fresh{border-color:rgba(198,161,91,.6)}
 .ibx-card.closed{opacity:.82}
+/* 🪪 신분증 ↔ 통장 사본 대조 (2026-12-16 1안) — 대기함 카드 안에서 두 장을 나란히 놓고
+   예금주·이름을 확인한 뒤 '✅ 대조 확인 · 승인'을 누릅니다. */
+.ibx-doc{margin-top:9px;padding:9px;border-radius:12px;border:1.5px solid rgba(31,81,64,.22);background:var(--paper)}
+.ibx-doc.on{border-color:rgba(31,81,64,.45);background:var(--green-soft)}
+.ibx-doc-t{font-size:10.5px;font-weight:900;color:var(--green);letter-spacing:.01em;margin-bottom:7px}
+.ibx-doc-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.ibx-doc-pair figure{margin:0;min-width:0}
+.ibx-doc-pair figcaption{margin-top:4px;font-size:9.5px;font-weight:800;color:var(--muted);text-align:center}
+.ibx-doc-box{
+  height:96px;border-radius:9px;overflow:hidden;display:grid;place-items:center;
+  border:1px dashed var(--line);background:var(--paper-2);color:var(--muted);font-size:9.5px;text-align:center;padding:4px;
+}
+.ibx-doc-box img{display:block;width:100%;height:100%;object-fit:cover}
+.ibx-doc-b{margin:7px 1px 0;font-size:10px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.ibx-doc-b b{font-size:9px;color:var(--muted);letter-spacing:.02em;margin-right:2px}
+.ibx-doc-ok-btn{
+  width:100%;margin-top:8px;padding:11px;border-radius:11px;border:0;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;background:var(--green);
+}
+.ibx-doc-ok-btn[disabled]{opacity:.6}
+.ibx-doc-ok{margin:8px 0 0;font-size:10.5px;font-weight:900;color:var(--green);text-align:center}
+.ibx-doc-warn{margin:6px 1px 0;font-size:9.5px;font-weight:800;color:var(--seal);line-height:1.45}
+/* 💰 완료·정산 패널 — 고객·반장이 같은 시간·금액을 보고, 반장은 수수료·실수령·정산 상태를 봅니다 */
+.st{margin-top:9px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.st-t{font-size:12px;font-weight:900;color:var(--ink-2)}
+.st-badge{flex:0 0 auto;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.st-badge.wait{color:var(--seal);border-color:rgba(180,67,47,.3);background:rgba(180,67,47,.06)}
+.st-badge.paid{color:var(--green);border-color:rgba(31,81,64,.35);background:var(--green-soft)}
+.st-body{padding:4px 11px 8px}
+.st-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:11.5px;color:var(--ink-2)}
+.st-row:last-child{border-bottom:0}
+.st-row span{min-width:0;word-break:keep-all}
+.st-row span em{font-style:normal;font-size:9.5px;color:var(--muted)}
+.st-row b{flex:0 0 auto;font-weight:900}
+.st-row.fee b{color:var(--muted);font-weight:800}
+.st-row.net{padding-top:8px;margin-top:2px;border-top:1.5px solid var(--line);font-size:13px;color:var(--ink)}
+.st-row.net b{color:var(--seal);font-size:15px}
+.st-checks{padding:8px 11px 10px;border-top:1px solid var(--line);background:var(--paper-2)}
+.st-checks-t{display:block;font-size:10px;font-weight:900;color:var(--muted);margin-bottom:6px}
+.st-chips{display:flex;gap:6px;flex-wrap:wrap}
+.st-chip{flex:1 1 auto;min-width:0;padding:9px 8px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);font-family:inherit;font-size:11px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.st-chip.on{border-color:rgba(31,81,64,.45);background:var(--green-soft);color:var(--green)}
+.st-note{margin:6px 0 0;font-size:10px;color:var(--muted);line-height:1.45}
+.st-foot{margin:0;padding:8px 11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.st-foot.ok{color:var(--green);font-weight:800}
+/* ✅ 고객 확인 패널 — 이용 시간·금액·완료 내용을 확인하고 별점·만족도 체크 */
+.cf{margin-top:9px;border:1.5px solid rgba(198,161,91,.5);border-radius:14px;background:var(--paper);overflow:hidden}
+.cf-head{padding:10px 11px;background:rgba(198,161,91,.12);border-bottom:1px solid rgba(198,161,91,.3)}
+.cf-t{display:block;font-size:12px;font-weight:900;color:var(--ink)}
+.cf-s{display:block;margin-top:3px;font-size:10px;color:var(--ink-2);line-height:1.45}
+.cf-body{padding:8px 11px 10px}
+.cf-note{margin:2px 0 8px;padding:8px 10px;border-radius:10px;background:var(--paper-2);font-size:11px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.cf-note b{font-size:10px;color:var(--muted);display:block;margin-bottom:2px}
+.cf-feel{display:flex;gap:6px;margin:2px 0 9px;flex-wrap:wrap}
+.cf-feel button{flex:1 1 auto;min-width:0;padding:9px 6px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);font-family:inherit;font-size:11px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.cf-feel button.on{border-color:rgba(31,81,64,.45);background:var(--green-soft);color:var(--green)}
+.cf-go{width:100%;margin-top:8px;padding:13px;border-radius:12px;border:0;background:var(--green);color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+.cf-ok{margin:0;padding:9px 11px;border-top:1px solid var(--line);font-size:11px;font-weight:900;color:var(--green);background:var(--green-soft)}
 .ibx-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ibx-badge{
   font-size:9.5px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:2px 7px;
@@ -6955,6 +7045,12 @@ body.wbm-lock{overflow:hidden}
 
       <p class="footnote"><span>범죄경력조회서 등 추가 서류는 요구하지 않습니다.</span></p>
 
+      <!-- 💰 정산 관리 (2026-12-16 1안) — 고객 확인이 끝난 미션의 이용 시간·금액·수수료·실수령을
+           한 줄로 보고 [정산 완료]를 누르면 반장 화면의 정산 상태가 '정산 완료'로 바뀝니다. -->
+      <div class="sec-head"><span class="sec-no">01·B</span><h3>💰 정산 관리</h3><b class="ibx-n" id="settleN" style="margin-left:auto">0건</b></div>
+      <p class="sec-sub">고객 확인(완료 확인)이 끝난 미션의 <b>이용 시간 · 총 금액 · 수수료(15%) · 실수령</b>을 확인하고 <b>정산 완료</b>를 누르세요. 누르면 반장님 화면의 정산 상태가 바로 <b>정산 완료</b>로 바뀝니다.</p>
+      <div id="settleList" aria-live="polite"></div>
+
       <div class="sec-head"><span class="sec-no">02</span><h3>🏆 마스터 반장 관리</h3></div>
       <p class="sec-sub">입점 신청을 확인해 <b>승인·게시</b>하거나 <b>숨김</b>할 수 있어요. 승인 즉시 🏆 마스터 반장 탭에 게시되고, 대기 중인 신청서는 고객에게 보이지 않습니다. 카톡·사진으로 받은 가격표는 아래 ‘마스터 반장 직접 등록’으로 바로 올려 주세요.</p>
 
@@ -9792,8 +9888,29 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         renderLeaderGate();
         renderFeed();
       }
+      /* 🪪 승인되는 순간 — 대기 카드가 사라지고 고객 미션 목록으로 바로 넘어갑니다(새로고침 없이).
+         승인 전에는 10초마다 이 확인이 돌아, 대표자가 승인하면 다음 확인에서 화면이 바뀝니다. */
+      if(!was && ME.approved && wasKnown){
+        try{ leaderApprovedNow(); }catch(e){}
+      }
     }).catch(function(){ meBusy = false; ME.known = true; try{ renderLeaderGate(); }catch(e){} });
   }
+  /* ✅ 승인되는 순간의 화면 전환 — 신청서·대기 카드 없이 고객 미션 목록으로.
+     · 반장 탭으로 옮기고, 미션 목록(피드)까지 스크롤해 바로 고를 수 있게 합니다. */
+  function leaderApprovedNow(){
+    try{ setMode('leader'); }catch(e){}
+    try{ renderLeaderGate(); renderFeed(); }catch(e){}
+    setTimeout(function(){
+      var box = document.getElementById('feed');
+      var head = box ? box.previousElementSibling : null;
+      try{
+        if(head && head.scrollIntoView) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else if(box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }catch(e){}
+    }, 260);
+    toast('✅ 승인 완료 · 고객 미션이 열렸어요 · 골라서 수락하세요');
+  }
+
   var SRV_ORDER = ['모집 중', '배정 완료', '이동 중', '작업 중', '확인 대기', 'confirmed', '취소됨'];
   var SRV_LEADER = ['접수', '승인', '반려'];
   var SRV_LABEL = { '모집 중':'모집 중', '배정 완료':'배정 완료', '이동 중':'이동 중', '작업 중':'작업 중', '확인 대기':'확인 대기', 'confirmed':'✅ 확인 완료', '취소됨':'취소됨' };
@@ -10098,6 +10215,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(poke && typeof poke.then === 'function'){
       poke.then(function(ok){ if(ok){ renderMyMissions(); loadPush(); } });
     }
+    /* 🪪 승인 대기 중인 반장은 10초마다 승인 여부를 확인합니다 — 대표자가 누르면 이 화면이
+       새로고침 없이 바로 고객 미션 목록으로 바뀝니다(승인 뒤에는 이 확인을 멈춥니다). */
+    var Lnow = leaderOf();
+    if(Lnow && Lnow.status === 'pending'){ loadMe(true); }
   }, 10000);
 
   /* ---------------- 🔒 운영 탭 · 대표자 전용 잠금 ----------------     운영 탭을 열 때마다 api/admin/state 를 부릅니다. 앱이 붙이는 X-User-Role 이
@@ -10256,10 +10377,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     };
   }
 
-  function srvOrderStatus(id, status, leader, done){
+  function srvOrderStatus(id, status, leader, done, extra){
     var body = {};
     if(status) body.status = status;
     if(typeof leader === 'string') body.leader = leader;
+    /* 📝 완료 내용처럼 상태와 함께 보내야 하는 값 — 서버가 같은 요청에서 저장합니다. */
+    if(extra && typeof extra === 'object'){ for(var k in extra){ if(extra.hasOwnProperty(k)) body[k] = extra[k]; } }
     var path = 'orders/' + encodeURIComponent(id) + '/status';
     function fail(res){ if(done) done(null, (res && res.error) || ''); }
     srvPost(path, body).then(function(res){
@@ -10279,7 +10402,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }, function(){ fail(null); });
   }
 
-  function pushOrderStatus(id, onFail){
+  function pushOrderStatus(id, onFail, extra){
     var o = orderOf(id);
     var L = leaderOf();
     var row = srvRow(id);
@@ -10290,7 +10413,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(res){ SRV.ok = true; afterChange(res); return; }
       if(onFail){ onFail(err || ''); return; }
       if(err) toast(err);
-    });
+    }, extra);
   }
 
   function postOrder(id, o, cb){
@@ -10369,6 +10492,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       gear: L.gear,
       gender: L.gender,
       cats: L.cats,
+      /* 📸 대표자가 대조할 서류 — 신분증·통장 사진과 예금주·계좌. */
+      docs: L.docs || { id: '', bank: '', holder: L.bankHolder || '', account: L.bankAccount || '' },
+      bank_holder: L.bankHolder || '',
+      bank_account: L.bankAccount || '',
       biz: !!L.biz,
       adultConfirmed: !!L.adult,
       files: L.files,
@@ -10404,7 +10531,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function apBusySet(on){
     apBusy = !!on;
     var btn = document.getElementById('apSubmit');
-    if(btn){ btn.disabled = !!on; btn.textContent = on ? '접수 중…' : '반장 등록 신청하기'; }
+    if(btn){ btn.disabled = !!on; btn.textContent = on ? '접수 중…' : '반장 등록'; }
   }
 
   /* 신청 취소 — 서버에 ‘접수’ 지원서를 ‘취소’로 바꿔 번호를 풀고, 그 뒤에 기기 값을 지웁니다. */
@@ -10725,6 +10852,97 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).join('');
   }
 
+  /* 🪪 신분증 ↔ 통장 사본 대조 카드 — 대표자가 대기함에서 두 장을 나란히 보고 승인합니다.
+     사진은 GET api/admin/leaders/<id>/docs(대표자 전용)로 한 번만 받아 캐시합니다. */
+  var DOCS_CACHE = {}, DOCS_BUSY = {};
+  function ibxDocBlock(L){
+    if(!L || String(L.status || '접수') !== '접수') return '';
+    var d = L.docs || {};
+    var has = !!(d.has_id || d.has_bank);
+    var id = esc(L.id);
+    if(!has && !d.bank_holder && !d.bank_account){
+      return '<div class="ibx-doc" data-docblock="' + id + '">' +
+        '<div class="ibx-doc-t">🪪 신분증 · 통장 사본</div>' +
+        '<p class="ibx-doc-b">사진이 서버에 올라오지 않았어요 — 반장님께 다시 첨부를 부탁하거나, 종이 서류로 확인해 주세요.</p>' +
+        '<button type="button" class="ibx-doc-ok-btn" data-doccheck="' + id + '">✅ 대조 확인 · 승인 (서류 직접 확인)</button></div>';
+    }
+    var holder = esc(d.bank_holder || '-'), acct = esc(d.bank_account || '-');
+    var same = d.bank_holder && L.name &&
+      String(d.bank_holder).replace(/\s+/g, '') === String(L.name).replace(/\s+/g, '');
+    return '<div class="ibx-doc' + (d.checked ? ' on' : '') + '" data-docblock="' + id + '">' +
+      '<div class="ibx-doc-t">🪪 신분증 ↔ 🏦 통장 사본 대조' + (d.checked ? ' · ✅ 확인 완료' : '') + '</div>' +
+      '<div class="ibx-doc-pair">' +
+        '<figure><div class="ibx-doc-box" data-docimg="id">불러오는 중…</div><figcaption>신분증</figcaption></figure>' +
+        '<figure><div class="ibx-doc-box" data-docimg="bank">불러오는 중…</div><figcaption>통장 사본</figcaption></figure>' +
+      '</div>' +
+      '<p class="ibx-doc-b"><b>예금주</b> ' + holder + ' · <b>계좌</b> ' + acct + '<br>' +
+        '<b>신청인</b> ' + esc(L.name || '-') + (same ? ' · ✅ 이름 일치' : '') + '</p>' +
+      (d.checked
+        ? '<p class="ibx-doc-ok">✅ 대조 확인 완료' + (d.checked_at ? ' · ' + esc(srvStamp(d.checked_at)) : '') + '</p>'
+        : (same ? '' : '<p class="ibx-doc-warn">⚠️ 예금주와 신청인 이름이 달라요 — 통장 사본을 직접 확인한 뒤 눌러 주세요.</p>') +
+          '<button type="button" class="ibx-doc-ok-btn" data-doccheck="' + id + '">✅ 대조 확인 · 승인</button>') +
+      '</div>';
+  }
+
+  function ibxDocLoad(id){
+    var box = document.querySelector('[data-docblock="' + String(id).replace(/"/g, '') + '"]');
+    if(!box || DOCS_BUSY[id]) return;
+    var cached = DOCS_CACHE[id];
+    if(cached){ ibxDocPaint(id, cached); return; }
+    DOCS_BUSY[id] = true;
+    apiFetch('api/admin/leaders/' + encodeURIComponent(id) + '/docs', { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(d){
+        DOCS_BUSY[id] = false;
+        if(!d || !d.ok) return;
+        DOCS_CACHE[id] = d;
+        ibxDocPaint(id, d);
+      }).catch(function(){ DOCS_BUSY[id] = false; });
+  }
+
+  function ibxDocPaint(id, d){
+    var box = document.querySelector('[data-docblock="' + String(id).replace(/"/g, '') + '"]');
+    if(!box) return;
+    [['id', d.id_img], ['bank', d.bank_img]].forEach(function(pair){
+      var cell = box.querySelector('[data-docimg="' + pair[0] + '"]');
+      if(!cell) return;
+      if(pair[1]){
+        cell.innerHTML = '<img src="' + pair[1] + '" alt="' + (pair[0] === 'id' ? '신분증 사진' : '통장 사본') + '">';
+      } else {
+        cell.textContent = '사진 없음';
+      }
+    });
+  }
+
+  function ibxDocCheck(id, btn){
+    if(!id) return;
+    if(btn){ btn.disabled = true; btn.textContent = '대조 확인 중…'; }
+    srvPost('admin/leaders/' + encodeURIComponent(id) + '/doc-check', { approve: true }).then(function(res){
+      if(res && res.ok && res.leader){
+        if(res.leader.docs) DOCS_CACHE[id] = null;
+        SRV.leaders = (SRV.leaders || []).map(function(x){
+          if(x && x.id === res.leader.id){
+            var merged = res.leader;
+            merged.docs = res.docs || x.docs;
+            return merged;
+          }
+          return x;
+        });
+        LGR.sig = null; LGR.rejSig = null;
+        renderInbox(); loadAdmin(true, true);
+        toast(res.holder_ok
+          ? '✅ 대조 확인 · 승인 완료 · 이제 반장님이 미션을 받을 수 있어요'
+          : '✅ 대조 확인 · 승인 완료 (예금주 표기를 한 번 더 확인해 주세요)');
+      } else {
+        if(btn){ btn.disabled = false; btn.textContent = '✅ 대조 확인 · 승인'; }
+        toast(res && res.error ? res.error : '대조 확인을 저장하지 못했어요');
+      }
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = '✅ 대조 확인 · 승인'; }
+      toast('서버에 연결되지 않았어요');
+    });
+  }
+
   function inboxLeaderHTML(L){    var st = L.status || '접수';
     var files = {}, agree = {};
     try{ files = JSON.parse(L.files || '{}') || {}; }catch(e){ files = {}; }
@@ -10734,7 +10952,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else if(L.gender === 'male') who.push('👨 남성');
     who.push('☎ ' + (L.phone ? fmtPhone(L.phone) : '연락처 없음'));
     if(L.emergency) who.push('비상 ' + fmtPhone(L.emergency));
-    var doc = '서류 ' + (files.id ? '🪪✓' : '🪪—') + ' ' + (files.bank ? '🏦✓' : '🏦—') + ' ' + (files.photo ? '📷✓' : '📷—') +
+    var doc = '서류 ' + (files.id ? '🪪✓' : '🪪—') + ' ' + (files.bank ? '🏦✓' : '🏦—') +
       ' · 동의 ' + ((agree.contract && agree.privacy) ? '✓' : '—') +
       (L.agreed_at ? ' (' + esc(srvStamp(L.agreed_at)) + ')' : '');
     var chips = leaderChipsHTML(L);
@@ -10750,9 +10968,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         (L.biz ? ' · 사업자' : '') + '</span>' +
       avBlock +
       '<p class="ibx-li">' + who.map(esc).join(' · ') + '</p>' +
-      '<p class="ibx-li">' + (L.area ? '📍 ' + esc(L.area) : '📍 활동 동네 미기재') + (L.gear ? ' · 🧰 ' + esc(L.gear) : '') + '</p>' +
+      '<p class="ibx-li">' + (L.area ? '📍 ' + esc(L.area) : '📍 활동 동네 미기재') + '</p>' +
       (L.cats ? '<p class="ibx-li">🙌 ' + esc(L.cats) + '</p>' : '') +
       '<p class="ibx-li">' + doc + '</p>' +
+      ibxDocBlock(L) +
       '<div class="ibx-chips">' + chips + '</div>' +
     '</div>';
   }
@@ -11090,7 +11309,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     rBox.innerHTML = pendingLeaders.length
       ? pendingLeaders.map(inboxLeaderHTML).join('')
       : '<div class="ibx-empty">승인 대기 중인 지원서가 없어요</div>';
+    /* 🪪 신분증·통장 사본은 카드가 그려진 뒤에 한 장씩 받아 옵니다(대표자 전용). */
+    pendingLeaders.forEach(function(L){ ibxDocLoad(L.id); });
     renderLeaderRoster();
+    /* 💰 정산 관리 — 고객 확인이 끝난 미션 목록도 같이 다시 그립니다. */
+    try{ renderSettle(); }catch(e){}
 
     var n1 = $('#ibxOrderN'), n3 = $('#ibxLeaderN'), n5 = $('#ibxClaimN');
     if(n1) n1.textContent = orders.length;
@@ -11315,6 +11538,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       if((b = t.closest('[data-paydone]'))){ confirmPayDone(b.getAttribute('data-paydone'), b); return; }
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
+      if((b = t.closest('[data-doccheck]'))){ ibxDocCheck(b.getAttribute('data-doccheck'), b); return; }
+      if((b = t.closest('[data-settledo]'))){ settleDo(b.getAttribute('data-settledo'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
       /* 🛡️ 사후 안심 센터 신고 판정 — 유효 클레임 확정 / 무혐의(기각) */
       if((b = t.closest('[data-claimok]'))){ decideClaim(b.getAttribute('data-claimok'), 'valid', b); return; }
@@ -15379,6 +15604,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       payStatus: r.pay_status || 'none',
       /* ⏱ 완료 시각·자동 정산 확정 — 서버 값을 그대로 씁니다(기기 시계와 무관하게 같은 안내). */
       doneAt: r.done_at ? (Date.parse(String(r.done_at)) || 0) : 0,
+      /* 💰 완료·정산 — 이용 시간·총 금액·수수료·실수령·정산 상태를 서버 값 그대로 씁니다. */
+      doneNote: r.done_note || '',
+      leaderCheck: Array.isArray(r.leader_check) ? r.leader_check : [],
+      leaderCheckNote: r.leader_check_note || '',
+      confirmedAt: r.confirmed_at ? (Date.parse(String(r.confirmed_at)) || 0) : 0,
+      settleStatus: r.settle_status || '',
+      settleAt: r.settle_at ? (Date.parse(String(r.settle_at)) || 0) : 0,
+      usedMin: Number(r.used_minutes || 0) || 0,
+      settle: (r.settle && typeof r.settle === 'object') ? r.settle : null,
       autoConfirmed: !!r.auto_confirmed,
       autoConfirmAt: r.auto_confirm_at ? (Date.parse(String(r.auto_confirm_at)) || 0) : 0,
       startedAt: r.started_at ? (Date.parse(String(r.started_at)) || 0) : 0,
@@ -15504,6 +15738,114 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
                   .replace('{slot}', ovlSlot(hit.win));
   }
 
+  /* 🙌 반장 체크 저장 — 화면에 바로 반영하고 서버(orders/<id>/leader-check)에도 남깁니다. */
+  function leaderChecksOf(id){
+    var off = get('wb.lcheck.' + id, null);
+    if(off && Object.prototype.toString.call(off) === '[object Array]') return off.slice();
+    var row = srvRow((id || '')) || {};
+    var list = (row.leader_check || []).map(function(x){ return x && x.key ? x.key : ''; }).filter(Boolean);
+    return list;
+  }
+  function toggleLeaderCheck(id, key){
+    if(!id || !key) return;
+    var list = leaderChecksOf(id);
+    var i = list.indexOf(key);
+    if(i >= 0) list.splice(i, 1); else list.push(key);
+    set('wb.lcheck.' + id, list);
+    renderFeed();
+    srvPost('orders/' + encodeURIComponent(id) + '/leader-check', { checks: list }).then(function(res){
+      if(res && res.ok){ SRV.ok = true; toast('🙌 현장 체크 저장 · ' + (list.length ? list.length + '개' : '해제')); }
+      else { toast(res && res.error ? res.error : '체크를 저장하지 못했어요'); }
+    }, function(){ toast('기기에 적어 두었어요 · 서버 연결되면 다시 저장해 주세요'); });
+  }
+
+  /* ============ 💰 완료 · 정산 (2026-12-16 1안) ============
+     고객과 반장이 **같은 시간·같은 금액**을 보고, 반장은 수수료·실수령 예정액·정산 상태까지
+     한 화면에서 확인합니다. 숫자는 서버(settle)가 계산해 내려 준 값을 우선 씁니다. */
+  function settleInfoOf(m){
+    var id = (m && m.id) || '';
+    var row = srvRow(id) || {};
+    var s = (m && m.settle) || row.settle || null;
+    if(s && typeof s === 'object' && s.gross != null) return s;
+    /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — 1기 오픈 10%, 원천징수 3.3%. */
+    var price = Number((m && m.price) || 0) + Number((extOfOrder(m) || {}).price || 0) + Number(boostOf(m) || 0);
+    var coupon = Math.min(Number((m && m.coupon) || 0), Math.max(0, price));
+    var gross = Math.max(0, price - coupon);
+    var fee = Math.round(gross * 0.1);
+    var wh = Math.round(Math.max(0, gross - fee) * 0.033);
+    return { price: price, coupon: coupon, gross: gross, fee_rate: 10, fee_rate_base: 15,
+             promo: true, fee: fee, withholding: wh, net: Math.max(0, gross - fee - wh),
+             used_minutes: usedMinOf(m), status: '' };
+  }
+  function usedMinOf(m){
+    var row = srvRow((m && m.id) || '') || {};
+    if(row.used_minutes) return Number(row.used_minutes);
+    if(m && m.usedMin) return Number(m.usedMin);
+    var st = Number((m && m.startedAt) || 0);
+    var dn = Number((m && m.doneAt) || 0);
+    if(st && dn && dn > st) return Math.max(1, Math.round((dn - st) / 60000));
+    return Number((ovlReserved(m) || 0)) || 0;
+  }
+  function hmLabel(min){
+    var n = Math.max(0, Math.round(Number(min) || 0));
+    if(n < 60) return n + '분';
+    var h = Math.floor(n / 60), mm = n % 60;
+    return h + '시간' + (mm ? ' ' + mm + '분' : '');
+  }
+  function settleStatusOf(m){
+    var st = String((m && m.settleStatus) || (srvRow((m && m.id) || '') || {}).settle_status || '');
+    if(st) return st;
+    if(statusOf((m && m.id) || '') === 'confirmed'){
+      var at = Number((srvRow((m && m.id) || '') || {}).settle_at ? 1 : 0);
+      return at ? '정산 완료' : '정산 대기';
+    }
+    return '';
+  }
+  function settleRowHTML(label, value, cls){
+    return '<div class="st-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function settlePanelHTML(m, st, compact){
+    var s = settleInfoOf(m);
+    var done = (st === 'confirmed');
+    var ss = settleStatusOf(m);
+    var paid = (ss === '정산 완료');
+    var chk = leaderChecksOf((m && m.id) || '');
+    var picked = {};
+    (chk || []).forEach(function(x){ picked[(x && x.key) ? x.key : x] = true; });
+    var pct = Number(s.fee_rate || 10);
+    var head = '<div class="st-head">' +
+      '<span class="st-t">💰 ' + (done ? '정산 내역' : '완료 금액') + '</span>' +
+      '<span class="st-badge' + (paid ? ' paid' : (done ? ' wait' : '')) + '">' +
+        (paid ? '✅ 정산 완료' : (done ? '⏳ 정산 대기' : '고객 확인 대기')) + '</span></div>';
+    var body = '<div class="st-body">' +
+      settleRowHTML('⏱ 이용 시간', esc(hmLabel(usedMinOf(m)))) +
+      settleRowHTML('💳 고객 결제 총액', won(s.gross) + '원') +
+      (Number(s.coupon) ? settleRowHTML('🎟 쿠폰', '−' + won(s.coupon) + '원') : '') +
+      settleRowHTML('🏷 수수료 ' + (s.fee_rate_base || 15) + '%' +
+        (Number(s.fee_rate || 10) !== Number(s.fee_rate_base || 15) ? ' <em>(1기 오픈 ' + pct + '% 적용)</em>' : ''),
+        '−' + won(s.fee) + '원', 'fee') +
+      settleRowHTML('🏛 원천징수 3.3%', '−' + won(s.withholding) + '원', 'fee') +
+      settleRowHTML('<b>실수령 ' + (paid ? '금액' : '예정') + '</b>', '<b>' + won(s.net) + '원</b>', 'net') +
+      '</div>';
+    if(compact) return head + body;
+    var checks = '<div class="st-checks">' +
+      '<span class="st-checks-t">🙌 현장 체크 (반장)</span>' +
+      '<div class="st-chips">' +
+        [['ok', '👍 문제없이 완료'], ['time_fee', '⏱ 시간·금액 확인']].map(function(p){
+          return '<button type="button" class="st-chip' + (picked[p[0]] ? ' on' : '') + '" data-lcheck="' + p[0] +
+            '" data-mid="' + esc(m.id) + '" aria-pressed="' + (picked[p[0]] ? 'true' : 'false') + '">' + p[1] + '</button>';
+        }).join('') +
+      '</div>' +
+      ((m && m.leaderCheckNote) || (srvRow((m && m.id) || '') || {}).leader_check_note
+        ? '<p class="st-note">메모 · ' + esc((m && m.leaderCheckNote) || (srvRow((m && m.id) || '') || {}).leader_check_note) + '</p>' : '') +
+      '</div>';
+    var foot = paid
+      ? '<p class="st-foot ok">✅ 대표자가 정산을 마쳤어요' + (Number((m && m.settleAt) || 0) ? ' · ' + kdate(new Date(Number(m.settleAt))) : '') + '</p>'
+      : (done ? '<p class="st-foot">⏳ 대표자가 정산을 처리하면 <b>정산 완료</b>로 바뀝니다(완료 확인 즉시 당일 정산).</p>'
+              : '<p class="st-foot">고객이 이용 시간·금액을 확인하면 정산이 시작됩니다.</p>');
+    return head + body + checks + foot;
+  }
+
   function cardHTML(m){
     var st = statusOf(m.id);
     var set = settleOf(m);
@@ -15521,7 +15863,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       STEPS.map(function(s){ return '<span>' + s + '</span>'; }).join('') +
       '</div>';
 
-    var action = '', proofHTML = '', etaHTML = '';
+    var action = '', proofHTML = '', etaHTML = '', settleBlock = '';
     var thumbs = function(list, tiny){
       return '<div class="proof-thumbs' + (tiny ? ' tiny' : '') + '">' + list.map(function(u){
         return '<img src="' + u + '" alt="인증 사진">';
@@ -15575,18 +15917,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<span>' + (doneShots.length ? '완료 사진 다시 올리기' : '완료 사진 올리기 (전/후)') + '</span>' +
           '<span class="pu-hint">' + (doneShots.length ? doneShots.length + '장 첨부됨' : '카메라 · 앨범') + '</span>' +
         '</label>' + (doneShots.length ? thumbs(doneShots) : '') + '</div>';
+      /* 📝 완료 내용 — 고객이 확인 화면에서 그대로 봅니다(선택 · 짧게). */
+      proofHTML += '<input class="inp m-done-note" id="doneNote_' + esc(m.id) + '" type="text" maxlength="200" ' +
+        'autocomplete="off" placeholder="완료 내용 한 줄 (선택) · 예: 창틀까지 닦았어요" value="' + esc(m.doneNote || '') + '" aria-label="완료 내용">';
       action = '<button type="button" class="act act-3" data-act="finish" data-mid="' + esc(m.id) + '">미션 완수' + (doneShots.length ? ' (사진 ' + doneShots.length + '장)' : '') + '</button>' +
         '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기 (테스트)</button>';
     } else if(st === 'done'){
+      /* 📮 고객 확인 대기 — 반장도 이용 시간·금액·실수령 예정액을 미리 봅니다. */
       action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · ' + won(fee) + '원' : '📮 고객 확인 대기 · ' + won(fee) + '원') + '</div>' +
         (m.sample ? '' : '<div class="settle-auto">⏱ 고객이 확인하지 않아도 ' + autoConfirmLeftText(m) + '돼요</div>');
+      if(!m.sample) settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
         proofHTML = '<div class="proof"><div class="m-meta" style="margin:0">완료 사진 ' + doneShots.length + '장 · ' + (m.doneAt ? hm(m.doneAt) : '') + '</div>' + thumbs(doneShots) + '</div>';
       }
     } else if(st === 'cancelled'){
       action = '<div class="settle-done cnl-stop">🚫 고객이 취소한 미션 · 정산 없음</div>';
     } else {
+      /* ✅ 고객 확인 완료 — 이용 시간 · 총 금액 · 수수료(15%) · 실수령 · 정산 상태를 한눈에. */
       action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · ' : '✅ 정산 확정 · ') + won(fee) + '원</div>';
+      settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
         proofHTML = '<div class="proof"><div class="proof-thumbs">' + doneShots.map(function(u){
           return '<img src="' + u + '" alt="완료 인증 사진">';
@@ -15654,11 +16003,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 요약줄 — 금액 · 내 정산 · 지금 할 일(버튼 1개) · 상세 보기 */
     var toggle = '<button type="button" class="m-toggle' + (boardOn ? ' on-board' : '') + '" data-mopen="' + esc(m.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
       (boardOn ? (open ? '접기' : '진행 보드') : '상세 보기') + '<span class="tg-ar" aria-hidden="true">▾</span></button>';
+    /* 💰 완료·정산 단계는 서버가 계산한 실수령액을 요약에도 그대로 씁니다(화면·서버 숫자 일치). */
+    var payNow = (st === 'done' || st === 'confirmed') ? Number((settleInfoOf(m) || {}).net || fee) : fee;
     var summary = '<div class="m-sum">' +
       '<span class="m-price">' + won(set.net) + '원</span>' +
-      '<span class="m-fee' + (set.pass ? ' pass' : '') + '">' + (set.pass ? '🎫 면제 0% · 전액 ' : '내 정산 ') + won(fee) + '원</span>' +
+      '<span class="m-fee' + (set.pass ? ' pass' : '') + '">' + (set.pass ? '🎫 면제 0% · 전액 ' : '내 정산 ') + won(payNow) + '원</span>' +
       '</div>' +
-      '<div class="m-sum m-sum-act"><span class="m-act-slot">' + action + '</span>' + toggle + '</div>';
+      '<div class="m-sum m-sum-act"><span class="m-act-slot">' + action + '</span>' + toggle + '</div>' + settleBlock;
 
     return '<article class="mission st-' + st + (m.mine ? ' mine' : '') + (open ? ' open' : '') + '" data-id="' + esc(m.id) + '">' +
       '<div class="m-head">' +
@@ -15822,10 +16173,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           passNow = true;
         }
       }
+      /* 📝 완료 내용 — 적어 두면 고객 확인 화면과 서버(done_note)에 함께 남습니다. */
+      var noteEl = document.getElementById('doneNote_' + id);
+      var doneNote = noteEl ? String(noteEl.value || '').trim().slice(0, 200) : '';
       setOrderField(id, { doneAt: now });
+      if(doneNote) setOrderField(id, { doneNote: doneNote });
       set('wb.status.' + id, 'done');
       renderFeed();
-      pushOrderStatus(id);
+      pushOrderStatus(id, null, doneNote ? { done_note: doneNote } : null);
       if(passNow){
         var mm = null;
         missionList().forEach(function(x){ if(x.id === id) mm = x; });
@@ -15916,6 +16271,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   $('#feed').addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
+    /* 🙌 반장 현장 체크 — 누를 때마다 서버에 저장하고(여러 개 선택 가능) 카드를 다시 그립니다. */
+    var lc = t.closest('[data-lcheck]');
+    if(lc){ toggleLeaderCheck(lc.getAttribute('data-mid'), lc.getAttribute('data-lcheck')); return; }
     var mMore = t.closest('[data-mopen]');
     if(mMore){
       var mid0 = mMore.getAttribute('data-mopen');
@@ -17767,21 +18125,59 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       : (pick === 'good' ? '내부 기록 저장 · 고객 요청 카드에 ✨ 매너 이웃 배지가 붙었어요' : '내부 기록 저장 · 외부에는 공개되지 않아요'));
   }
 
-  function reviewHTML(o){
+  /* ============ 🙋 고객 확인 — 이용 시간 · 총 금액 · 완료 내용을 확인하고 별점·만족도 체크 ============
+     확인을 누르면 status=confirmed 로 넘어가고, 반장 화면은 '정산 대기'가 됩니다.
+     (2026-12-16 1안 — 미션 성공 뒤 고객·반장이 모두 시간·금액·만족도를 확인·평가합니다.) */
+  var feelDraft = {};
+  var FEEL_OPTS = [
+    { k: 'ok',       label: '👍 문제없이 완료' },
+    { k: 'time_fee', label: '⏱ 시간·금액 모두 맞음' },
+    { k: 'issue',    label: '🙁 아쉬웠어요' }
+  ];
+  function confirmHTML(o){
+    var s = settleInfoOf(o);
+    var used = usedMinOf(o);
+    var plan = baseMinOf(o);
+    var doneNote = String((o && o.doneNote) || (srvRow(o.id) || {}).done_note || '');
+    var shots = proofOf(o.id, 'done').length;
     var pick = Number(starDraft[o.id] || 0);
     var stars = '';
     for(var i = 1; i <= 5; i++){
       stars += '<button type="button" class="star' + (i <= pick ? ' on' : '') + '" data-star="' + i + '" data-mid="' + esc(o.id) + '" aria-label="' + i + '점">★</button>';
     }
-    return '<div class="rev">' +
-      '<div class="rev-t">반장님은 어떠셨나요?</div>' +
-      '<p class="rev-s">별점과 한 줄 후기는 반장님 명함 평점에 바로 반영돼요.</p>' +
-      '<div class="stars">' + stars + '</div>' +
-      '<input class="inp rev-inp" id="revIn_' + esc(o.id) + '" type="text" maxlength="60" placeholder="예: 시간 약속 잘 지키고 깔끔하게 끝내주셨어요">' +
-      '<p class="rev-auto">⏱ 확인하지 않으시면 ' + autoConfirmLeftText(o) + '돼요(작업 완료 후 24시간).</p>' +
-      '<button type="button" class="rev-btn" data-cust="review" data-mid="' + esc(o.id) + '">고객 확인 완료 + 후기 남기기</button>' +
+    var feel = feelDraft[o.id] || '';
+    return '<div class="cf" id="cf_' + esc(o.id) + '">' +
+      '<div class="cf-head">' +
+        '<span class="cf-t">🙋 이용 확인 — 시간·금액·완료 내용을 확인해 주세요</span>' +
+        '<span class="cf-s">확인하시면 <b>정산이 확정</b>되고, 반장님 정산이 시작돼요. 24시간 안에 확인하지 않으면 자동 확정(' + autoConfirmLeftText(o) + ')됩니다.</span>' +
+      '</div>' +
+      '<div class="cf-body">' +
+        '<div class="st" style="margin:0 0 9px">' +
+          '<div class="st-body">' +
+            '<div class="st-row"><span>⏱ 실제 이용 시간</span><b>' + esc(hmLabel(used)) +
+              (plan && plan !== used ? ' <em>(예약 ' + esc(hmLabel(plan)) + ')</em>' : '') + '</b></div>' +
+            '<div class="st-row"><span>💳 결제 총액</span><b>' + won(s.gross) + '원</b></div>' +
+            (Number(s.coupon) ? '<div class="st-row"><span>🎟 쿠폰</span><b>−' + won(s.coupon) + '원</b></div>' : '') +
+            '<div class="st-row net"><span>✅ 정산 확정 금액</span><b>' + won(s.gross) + '원</b></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cf-note"><b>완료 내용</b>' +
+          (doneNote ? esc(doneNote) : (shots ? '완료 사진 ' + shots + '장이 첨부되어 있어요' : '반장님이 미션을 완수했어요')) + '</div>' +
+        '<div class="cf-feel" role="group" aria-label="만족도 체크">' +
+          FEEL_OPTS.map(function(f){
+            return '<button type="button" class="cf-feel-b' + (feel === f.k ? ' on' : '') + '" data-feel="' + f.k +
+              '" data-mid="' + esc(o.id) + '" aria-pressed="' + (feel === f.k ? 'true' : 'false') + '">' + f.label + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="rev-t" style="margin-top:2px">반장님은 어떠셨나요?</div>' +
+        '<div class="stars">' + stars + '</div>' +
+        '<input class="inp rev-inp" id="revIn_' + esc(o.id) + '" type="text" maxlength="60" placeholder="예: 시간 약속 잘 지키고 깔끔하게 끝내주셨어요">' +
+        '<button type="button" class="cf-go" data-cust="review" data-mid="' + esc(o.id) + '">✅ 확인 완료 · 정산 확정</button>' +
+      '</div>' +
       '</div>';
   }
+  /* 예전 이름 — 다른 화면(반장 카드 등)이 부르던 곳이 있어 그대로 이어 줍니다. */
+  function reviewHTML(o){ return confirmHTML(o); }
 
   /* ---------------- 내 요청 카드: 시간 연장 롤러 ---------------- */
   function extDrumOf(id){
@@ -18638,7 +19034,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(st === 'new'){
       primary = payDone(o) ? '<button type="button" class="mym-main" data-myboost="' + esc(o.id) + '">⏩ 금액 올리기</button>' : '';
     } else if(st === 'done'){
-      primary = '<button type="button" class="mym-main" data-myreview="' + esc(o.id) + '">⭐ 후기 쓰기</button>';
+      primary = '<button type="button" class="mym-main" data-myreview="' + esc(o.id) + '">✅ 이용 확인하고 완료</button>';
     } else if(st !== 'confirmed' && st !== 'cancelled'){
       var at = workAtOf(o);
       if(at){
@@ -18709,13 +19105,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
     var tail = '';
     if(st === 'done'){
-      var rev = get('wb.review.' + o.id, null);
-      tail = (rev && rev.stars)
-        ? '<div class="rev-done">✅ 남긴 후기 <em>' + starStr(rev.stars) + '</em> ' + esc(rev.text || '') + '</div>'
-        : reviewHTML(o);
+      /* 📮 고객 확인 대기 — 이용 시간·금액·완료 내용을 확인하고 별점·만족도 체크 후 완료. */
+      tail = confirmHTML(o);
     } else if(st === 'confirmed'){
+      /* ✅ 확인 완료 — 정산 확정. 반장 정산 상태(대표자 정산 완료 여부)까지 같은 카드에 보입니다. */
       var rv = get('wb.review.' + o.id, null);
-      tail = '<div class="rev-done">✅ 고객 확인 완료' + (rv && rv.stars ? ' · <em>' + starStr(rv.stars) + '</em> ' + esc(rv.text || '') : '') + '</div>';
+      var cst = settleStatusOf(o);
+      tail = '<div class="rev-done">✅ 고객 확인 완료 · <b>' + (cst === '정산 완료' ? '정산 완료' : '정산 확정') + '</b>' +
+        (rv && rv.stars ? ' · <em>' + starStr(rv.stars) + '</em> ' + esc(rv.text || '') : '') + '</div>' +
+        settlePanelHTML(o, st, true);
     } else if(st === 'new'){
       tail = '<p class="m-meta" style="margin-top:8px">반장님이 수락하면 진행 상황이 여기에 표시돼요.</p>';
     }
@@ -18998,13 +19396,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function submitReview(id){
     var stars = Number(starDraft[id] || 0);
     if(!stars){ toast('별점을 먼저 골라 주세요'); return; }
+    /* 🙌 만족도 체크 — 시간·금액·완료 내용이 문제없었는지 한 칸은 골라 주세요. */
+    var feel = feelDraft[id] || '';
+    if(!feel){ toast('만족도(문제없이 완료 · 시간·금액 맞음 · 아쉬웠어요)를 골라 주세요'); return; }
     var inp = document.getElementById('revIn_' + id);
     var text = inp ? String(inp.value || '').trim() : '';
-    set('wb.review.' + id, { stars: stars, text: text.slice(0, 60), ts: Date.now() });
+    set('wb.review.' + id, { stars: stars, text: text.slice(0, 60), feel: feel, ts: Date.now() });
     /* 🌡️ 서버는 주문에 기록된 반장에게 이 별점을 붙입니다 — 화면도 이름을 함께 보내 둡니다. */
     var led = orderOf(id) || {};
     srvPost('reviews', { id: 'r_' + id, kind: 'customer', order_id: id, stars: stars, text: text.slice(0, 60),
-                         leader: led.leader || '', created_at: new Date().toISOString() })
+                         tags: feel, leader: led.leader || '', created_at: new Date().toISOString() })
       .then(function(res){ if(res && res.ok) SRV.ok = true; }).catch(function(){});
     setOrderField(id, { confirmedAt: Date.now() });
     set('wb.status.' + id, 'confirmed');
@@ -19012,9 +19413,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        영원히 '확인 대기'로 남아 반장 화면의 '정산 확정'이 일어나지 않습니다. */
     pushOrderStatus(id);
     delete starDraft[id];
+    delete feelDraft[id];
     renderMyMissions();
     renderFeed();
-    toast('후기 저장 · 반장님 평점에 바로 반영됐어요');
+    toast('✅ 확인 완료 · 정산 확정 · 반장님 평점에 후기가 반영됐어요');
   }
 
   $('#myMissions').addEventListener('click', function(e){
@@ -19102,6 +19504,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(box){
         Array.prototype.slice.call(box.querySelectorAll('[data-star]')).forEach(function(b){
           b.classList.toggle('on', Number(b.getAttribute('data-star')) <= starDraft[mid]);
+        });
+      }
+      return;
+    }
+    /* 🙌 만족도 체크 — 누르면 그 자리에서 선택만 바뀝니다(카드 전체를 다시 그리지 않음). */
+    var feelBtn = t.closest('[data-feel]');
+    if(feelBtn){
+      var fid = feelBtn.getAttribute('data-mid');
+      feelDraft[fid] = feelBtn.getAttribute('data-feel');
+      var fbox = feelBtn.parentNode;
+      if(fbox){
+        Array.prototype.slice.call(fbox.querySelectorAll('[data-feel]')).forEach(function(x){
+          var on = x.getAttribute('data-feel') === feelDraft[fid];
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
       }
       return;
@@ -19248,14 +19665,65 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var el = document.getElementById('apNick');
     return el ? String(el.value || '').trim() : '';
   }
+  var AP_CAT_PH = ['예: 수전·배관·형광등 교체', '예: 이케아 조립·무거운 짐', '예: 텃밭·김장·생활 심부름',
+                   '예: 이사 짐 정리', '예: 차량 이동 도움'];
+  /* 주특기 칸 수 — 기본 3칸, 대표자가 운영 기준에서 늘리면 그만큼(최대 5칸). */
+  function apCatSlots(){
+    var base = 3;
+    try{ base = Math.max(3, Math.min(5, catMax())); }catch(e){}
+    return base;
+  }
+  function apCatsSlotsHTML(){
+    var n = apCatSlots(), html = '';
+    for(var i = 1; i <= n; i++){
+      html += '<div class="ap-cat3' + (i === 1 ? '' : ' opt') + '">' +
+        '<i class="ap-cat3-n" aria-hidden="true">' + i + '</i>' +
+        '<input id="apCat' + i + '" class="inp" type="text" maxlength="24" autocomplete="off" ' +
+          'placeholder="' + esc(AP_CAT_PH[i - 1] || ('예: 잘하는 일 ' + i)) + '" aria-label="주특기 ' + i + '번' +
+          (i === 1 ? ' (필수)' : ' (선택)') + '">' +
+        '</div>';
+    }
+    return html;
+  }
+  /* 운영 기준이 바뀌면 칸 수만 맞춰 다시 그립니다(적어 둔 값은 그대로). */
+  function apCatsBuild(){
+    var box = document.getElementById('apCats');
+    if(!box) return;
+    var want = apCatSlots();
+    var have = box.querySelectorAll('input').length;
+    if(want === have) return;
+    var keep = {};
+    Array.prototype.forEach.call(box.querySelectorAll('input'), function(el){
+      keep[el.id] = String(el.value || '');
+    });
+    box.innerHTML = apCatsSlotsHTML();
+    Array.prototype.forEach.call(box.querySelectorAll('input'), function(el){
+      if(keep[el.id]) el.value = keep[el.id];
+    });
+    apCatsCount();
+  }
   function apCatsCount(){
-    var n = $$('#apCats .chip.on').length;
-    var el = document.getElementById('apCatsCount');
-    if(el){
-      el.textContent = n + ' / ' + catMax() + '개';
-      el.className = 'ap-cnt' + (n >= catMin() ? ' ok' : ' short');
+    var n = 0;
+    var els = document.querySelectorAll('#apCats input');
+    for(var i = 0; i < els.length; i++){
+      if(String(els[i].value || '').trim()) n++;
+    }
+    var el2 = document.getElementById('apCatsCount');
+    if(el2){
+      el2.textContent = n + ' / ' + catMax() + '개';
+      el2.className = 'ap-cnt' + (n >= catMin() ? ' ok' : ' short');
     }
     return n;
+  }
+  /* 주특기 3칸을 서버·기기에 남길 한 줄로 — 빈 칸은 버리고 쉼표로 잇습니다. */
+  function apCatsNow(){
+    var out = [];
+    var els = document.querySelectorAll('#apCats input');
+    for(var i = 0; i < els.length; i++){
+      var v = String(els[i].value || '').replace(/\s+/g, ' ').trim();
+      if(v && out.indexOf(v) < 0) out.push(v);
+    }
+    return out;
   }
 
   /* [중복 확인] — 서버(api/leaders/check-nickname)에 물어봅니다.
@@ -19330,27 +19798,26 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var n = apCatsCount();
     if(n < catMin()){
-      toast('주특기 분야를 최소 ' + catMin() + '개 이상 선택해 주세요');
-      var box = document.getElementById('apCats');
-      if(box){ try{ box.scrollIntoView({ block: 'center' }); }catch(e){} }
+      toast('주특기를 최소 ' + catMin() + '개 이상 적어 주세요 (예: 수전 교체)');
+      var box = document.getElementById('apCat1');
+      if(box){ try{ box.scrollIntoView({ block: 'center' }); box.focus(); }catch(e){} }
       return false;
     }
     if(n > catMax()){
-      toast('주특기 분야는 최대 ' + catMax() + '개까지만 선택할 수 있어요');
+      toast('주특기는 최대 ' + catMax() + '개까지만 적을 수 있어요');
       return false;
     }
     return true;
   }
 
-  /* 반장 등록 필수 7항목 (대표자 승인 검증 체크리스트와 동일) */
+  /* 🪪 반장 등록 확인 항목 (2026-12-16 1안 · 단순화) — 장비·자격증과 프로필 사진은 빠졌습니다.
+     대표자는 이 기기(같은 폰)에서 신청한 건도 신분증 ↔ 통장 사본을 대조하고 승인합니다. */
   var LEADER_STEPS = [
-    { k: 'id',    no: 1, t: '신분증 사본',                    s: '주민번호 뒷자리는 가려서 제출' },
-    { k: 'bank',  no: 2, t: '본인 명의 정산 통장 사본',          s: '예금주 = 신청인 이름' },
-    { k: 'phone', no: 3, t: '본인 명의 휴대폰',                 s: '본인 명의 번호 확인' },
-    { k: 'photo', no: 4, t: '정면 프로필 사진 1장',               s: '모자·선글라스 없이' },
-    { k: 'area',  no: 5, t: '실제 활동 동네',                    s: '와부읍 내 권역' },
-    { k: 'gear',  no: 6, t: '보유 장비·자격증·사업자 여부',        s: '없으면 “없음”으로 확인' },
-    { k: 'agree', no: 7, t: '약정서·개인정보 동의·결격사유 서약',   s: '가정 방문 결격사유 없음 본인 서약' }
+    { k: 'id',    no: 1, t: '신분증 사진 첨부',                s: '주민등록번호 뒷자리 가림' },
+    { k: 'bank',  no: 2, t: '본인 명의 통장 사본 첨부',          s: '예금주 = 신청인 이름' },
+    { k: 'phone', no: 3, t: '본인 명의 휴대폰',                 s: '번호 1개당 1명' },
+    { k: 'area',  no: 4, t: '실제 활동 지역',                  s: '와부읍 내 권역' },
+    { k: 'agree', no: 5, t: '약정·개인정보 동의 1칸',            s: '배상보험 미적용 포함' }
   ];
 
   function leaderOf(){
@@ -19395,6 +19862,51 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   var apFiles = { id: false, bank: false, photo: false };
+  /* 📸 대표자가 대조할 서류 사진(화면용으로 줄인 data URL) — 기기 저장에는 남기지 않습니다. */
+  var apDocs = { id: '', bank: '' };
+
+  /* 사진을 화면용으로 줄입니다 — 긴 변 760px, JPEG. 200KB를 넘으면 더 줄여 한 번 더 시도합니다.
+     (민감한 신분증 사진은 앱 화면 미리보기와 대표자 대조에만 쓰고, 기기 저장소에는 남기지 않습니다.) */
+  function apDocRead(file){
+    return new Promise(function(resolve){
+      if(!file || !/^image\//.test(String(file.type || ''))){ resolve(''); return; }
+      var fr = new FileReader();
+      fr.onerror = function(){ resolve(''); };
+      fr.onload = function(){
+        var img = new Image();
+        img.onerror = function(){ resolve(''); };
+        img.onload = function(){
+          var tries = [{ w: 760, q: 0.72 }, { w: 600, q: 0.6 }, { w: 460, q: 0.5 }];
+          for(var i = 0; i < tries.length; i++){
+            var iw = img.width || tries[i].w, ih = img.height || tries[i].w;
+            var cw = Math.min(tries[i].w, iw);
+            var ch = Math.max(1, Math.round(ih * (cw / iw)));
+            var cv = document.createElement('canvas');
+            cv.width = cw; cv.height = ch;
+            var ctx = cv.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+            ctx.drawImage(img, 0, 0, cw, ch);
+            var out = '';
+            try{ out = cv.toDataURL('image/jpeg', tries[i].q); }catch(e){ out = ''; }
+            if(out && out.length <= 190 * 1024){ resolve(out); return; }
+          }
+          resolve('');
+        };
+        img.src = String(fr.result || '');
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function apDocPaint(kind){
+    var box = document.getElementById(kind === 'id' ? 'apIdPrev' : 'apBankPrev');
+    var img = box ? box.querySelector('img') : null;
+    var url = apDocs[kind] || '';
+    if(box) box.hidden = !url;
+    if(img && url) img.src = url;
+    var chip = document.getElementById('apDocChip');
+    if(chip) chip.hidden = !(apDocs.id && apDocs.bank);
+  }
 
   /* 🪪 고객에게 보일 캐릭터 프로필 고르기 — 신청서에서 고른 프리셋 키(p1~p6).
      성별을 먼저 고르면 그에 맞는 프리셋을 기본으로 보여 주고, 직접 누르면 그 선택이 남습니다. */
@@ -19458,30 +19970,33 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function paintGateEmpty(){
     apFiles = { id: false, bank: false, photo: false };
+    /* 🪪 자유 입력 칸 — 기본 3칸(1번 필수, 2·3번 선택). 대표자가 운영 탭에서 최대 개수를
+       4~5개로 늘리면 그만큼 칸이 늘어납니다(예시를 흐린 글씨로 또렷하게). */
+    var catSlots = apCatsSlotsHTML();
     return '<div class="dash"><div><div class="dash-k">1기 반장 등록</div>' +
         '<div class="dash-v">신청<small>서</small></div></div>' +
         '<div class="dash-fee">등록 방식<span class="fee-big">대표자 승인</span>승인 후 활동·배정</div></div>' +
       '<div class="sec-head"><span class="sec-no">01</span><h3>🪪 반장 등록 신청</h3></div>' +
-      '<p class="sec-sub">신청서를 보내면 바로 활동하는 게 아니라 <b>승인 대기</b>로 접수돼요. 대표자가 서류·실명을 확인하고 <b>승인(정식 등록)</b>해야 미션 배정과 수락이 열립니다.</p>' +
+      '<p class="sec-sub">다음 4가지만 적으면 끝나요 — <b>① 누구세요 ② 주특기 ③ 신분증·통장 사본 ④ 약정 동의</b>. ' +
+        '보내면 <b>승인 대기</b>로 접수되고, 대표자가 서류·실명을 대조해 <b>승인하는 순간</b> 고객 미션 화면으로 바뀝니다.</p>' +
       '<div class="apcard">' +
         '<div class="adult-notice" role="note"><i aria-hidden="true">🔞</i><span>' +
           '<b>만 19세 이상 성인만 지원·활동 가능합니다 (신분증 확인)</b>' +
           '반장은 신분증으로 생년월일을 확인합니다. 만 19세 미만(미성년자)은 지원할 수 없고, 확인되지 않으면 승인되지 않아요.' +
         '</span></div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">① 필수 정보 · 5가지만 적어 주세요</div>' +
-          '<div class="ap-row"><label for="apName">이름</label><input id="apName" class="inp" type="text" autocomplete="name" placeholder="예: 김철수"></div>' +
+          '<div class="ap-sec-h"><span class="ap-sec-n">①</span><span class="ap-sec-t">누구세요 · 활동 정보</span></div>' +
           '<div class="ap-nick">' +
-            '<div class="ap-nick-head"><label for="apNick">활동 닉네임</label><span class="ap-nick-req">필수</span></div>' +
+            '<div class="ap-nick-head"><label for="apNick">활동 닉네임</label><span class="ap-nick-req">필수 · 2~8자</span></div>' +
             '<div class="ap-nick-box">' +
               '<input id="apNick" class="inp" type="text" maxlength="' + policyNow().nick_max + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 덕소해결사" aria-describedby="apNickState">' +
               '<button type="button" class="ap-nick-btn" id="apNickCheck">중복 확인</button>' +
             '</div>' +
             '<p class="ap-nick-state" id="apNickState" aria-live="polite">' + esc(nickHint()) + '</p>' +
           '</div>' +
+          '<div class="ap-row"><label for="apName">성함</label><input id="apName" class="inp" type="text" autocomplete="name" placeholder="예: 김철수"></div>' +
           '<div class="ap-row"><label for="apPhone">휴대폰</label><input id="apPhone" class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="본인 명의 010-0000-0000"></div>' +
-          '<div class="ap-row"><label for="apArea">활동 동네</label><input id="apArea" class="inp" type="text" placeholder="예: 덕소 1권역 (와부읍)"></div>' +
-          '<div class="ap-row"><label for="apGear">장비·자격증</label><input id="apGear" class="inp" type="text" placeholder="예: 전동드릴·유리창 스퀴지 / 없음"></div>' +
+          '<div class="ap-row"><label for="apArea">활동지역</label><input id="apArea" class="inp" type="text" placeholder="예: 덕소 1권역 (와부읍)"></div>' +
           '<div class="ap-q"><div class="ap-lbl">성별 (고객 희망 반장 매칭에 사용)</div><div class="chips" id="apGender">' +
             '<button type="button" class="chip" data-gender="female">👩 여성 반장</button>' +
             '<button type="button" class="chip" data-gender="male">👨 남성 반장</button>' +
@@ -19489,32 +20004,44 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '</div>' +
         apAvatarPickerHTML() +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">③ 주특기(최대 ' + catMax() + '개) · 사업자</div>' +
-          '<div class="ap-q"><div class="ap-lbl ap-lbl-must"><span id="apCatsLbl">주특기 분야 (최대 ' + catMax() + '개까지 선택 · 필수)</span><em class="ap-cnt short" id="apCatsCount">0 / ' + catMax() + '개</em></div><div class="chips" id="apCats">' +
-            LEADER_CATS.map(function(c){ return '<button type="button" class="chip" data-cat-pick="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
-          '</div></div>' +
+          '<div class="ap-sec-h"><span class="ap-sec-n">③</span><span class="ap-sec-t">주특기 — 직접 적어 주세요</span>' +
+            '<em class="ap-cnt short" id="apCatsCount">0 / ' + catMax() + '개</em></div>' +
+          '<p class="ap-lbl" id="apCatsLbl" style="margin:0 2px 7px">잘하는 일 1~' + catMax() + '개 (1번은 필수, 나머지는 비워도 돼요)</p>' +
+          '<div class="ap-cats3" id="apCats">' + catSlots + '</div>' +
+          '<p class="apf-note">고객이 보는 내 명함에 이 글이 그대로 나가요. 짧게 적어 주세요 (예: 수전 교체, 이케아 조립).</p>' +
           '<label class="ad-check" id="apBizWrap"><input type="checkbox" id="apBiz"><span>사업자 보유 (없으면 체크하지 않아요)</span></label>' +
         '</div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">제출 서류 · 사진 촬영이나 앨범에서 첨부</div>' +
-          apFileRow('apIdFile', 'apIdWrap', '🪪', '1. 신분증 사본', 'apIdState') +
-          '<p class="apf-note">주민등록번호 뒷자리는 가려서 올려 주세요. 원천징수 신고 목적일 때만 필요합니다.</p>' +
-          apFileRow('apBankFile', 'apBankWrap', '🏦', '2. 본인 명의 정산 통장 사본', 'apBankState') +
-          '<p class="apf-note">예금주가 신청인 이름과 같아야 해요.</p>' +
-          apFileRow('apPhotoFile', 'apPhotoWrap', '📷', '4. 정면 프로필 사진 1장', 'apPhotoState') +
-          '<p class="apf-note">모자·선글라스 없이 얼굴이 보이는 사진으로 올려 주세요. 대표자가 <b>대면 확인</b>할 때 쓰고, <b>고객 화면에는 공개되지 않아요</b>(위에서 고른 캐릭터로 보입니다).</p>' +
-          '<p class="apf-note">3번(본인 명의 휴대폰), 5번(활동 동네), 6번(장비·자격·사업자)은 위 기본 정보로 확인해요.</p>' +
+          '<div class="ap-sec-h"><span class="ap-sec-n">④</span><span class="ap-sec-t">신분증 · 통장 사본</span>' +
+            '<em class="ap-ok-chip" id="apDocChip" hidden>대조 준비 ✓</em></div>' +
+          '<p class="apf-note" style="margin-top:0">대표자가 <b>신분증과 통장 사본을 나란히 놓고 예금주·이름이 같은지</b> 확인한 뒤 승인합니다. 사진은 대표자만 봅니다.</p>' +
+          '<div class="ap-docpair">' +
+            apFileRow('apIdFile', 'apIdWrap', '🪪', '1. 신분증', 'apIdState') +
+            '<div class="apfile-prev" id="apIdPrev" hidden><img alt="신분증 미리보기"><p class="apfile-prev-x">신분증 사진</p></div>' +
+            apFileRow('apBankFile', 'apBankWrap', '🏦', '2. 통장 사본', 'apBankState') +
+            '<div class="apfile-prev" id="apBankPrev" hidden><img alt="통장 사본 미리보기"><p class="apfile-prev-x">통장 사본</p></div>' +
+          '</div>' +
+          '<p class="apf-note" style="margin-top:8px"><b>주민등록번호 뒷자리는 반드시 가리고</b> 올려 주세요(앞자리 6자리만). 뒷자리가 보이면 대표자가 가린 사진으로 다시 요청합니다.</p>' +
+          '<div class="ap-row" style="margin-top:6px"><label for="apBankHolder">예금주</label><input id="apBankHolder" class="inp" type="text" autocomplete="off" placeholder="통장에 적힌 이름 (본인)"></div>' +
+          '<div class="ap-row"><label for="apBankAccount">계좌번호</label><input id="apBankAccount" class="inp" type="tel" inputmode="numeric" autocomplete="off" placeholder="숫자만 · 예: 110123456789"></div>' +
         '</div>' +
         '<div class="ap-sec">' +
-          '<div class="ap-lbl">동의 · 서약 — 전문을 펼쳐 읽고 체크해 주세요</div>' +
+          '<div class="ap-sec-h"><span class="ap-sec-n">⑤</span><span class="ap-sec-t">약정 동의 (1칸)</span></div>' +
           adultConsent() +
-          docTpl('tplApContract') +
-          apConsent('apContract', '<b>[필수]</b> 위촉·정산 약정서 전문(제7조 시범 기간 배상보험 미적용·반장 직접 배상 포함)을 확인하고 동의합니다') +
-          docTpl('tplApPrivacy') +
-          apConsent('apPrivacy', '<b>[필수]</b> 개인정보 수집·이용 및 성인·무범죄 서약에 동의합니다') +
-          '<p class="ap-note">성인 확인과 두 필수 동의를 모두 체크해야 신청서가 접수됩니다.<br><b>시범 기간(1기)에는 플랫폼 단체 배상보험이 없어, 미션 중 본인 과실로 생긴 대물·대인 피해는 반장님이 직접 배상</b>합니다(약정서 제7조).<br>신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
+          '<div id="apAgreeWrap">' + apConsent('apAgreeAll',
+            '<b>[필수]</b> 위촉·정산 약정서(제7조 시범 기간 배상보험 미적용·반장 직접 배상 포함) · ' +
+            '개인정보 수집·이용(국외 이전 포함) · 성인·무범죄 서약을 <b>모두 확인하고 동의</b>합니다') + '</div>' +
+          '<button type="button" class="ap-doc-open" id="apDocOpen" aria-expanded="false" aria-controls="apDocWrap">' +
+            '📄 위촉약정·개인정보·보험 안내 전문 보기</button>' +
+          '<div class="ap-doc-wrap" id="apDocWrap" hidden>' +
+            docTpl('tplApContract') +
+            docTpl('tplApPrivacy') +
+          '</div>' +
+          '<p class="ap-note">성인 확인과 약정 동의(1칸)를 체크해야 접수됩니다.<br>' +
+            '<b>시범 기간(1기)에는 플랫폼 단체 배상보험이 없어, 미션 중 본인 과실로 생긴 대물·대인 피해는 반장님이 직접 배상</b>합니다(약정서 제7조).<br>' +
+            '신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
         '</div>' +
-        '<button type="button" class="btn-call" id="apSubmit">반장 등록 신청하기</button>' +
+        '<button type="button" class="btn-call" id="apSubmit">반장 등록</button>' +
         '<p class="ap-note ap-web-back" id="apWebBack">📄 다음 화면(구글 설문지)에서 <b>제출</b>을 누른 뒤 왼쪽 위 <b>✕</b>나 폰의 <b>뒤로가기</b>를 누르면 이 화면으로 돌아옵니다.</p>' +
       '</div>' +
       '<p class="rw-note">' + PROMO + '</p>';
@@ -19524,7 +20051,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var list = LEADER_STEPS.map(function(st){
       return '<li class="' + (L.chk[st.k] ? 'ok' : '') + '"><span>' + st.no + '. ' + esc(st.t) + '<em>' + esc(st.s) + '</em></span></li>';
     }).join('');
-    var files = '서류: 신분증 ' + (L.files.id ? '✓' : '—') + ' · 통장 ' + (L.files.bank ? '✓' : '—') + ' · 사진 ' + (L.files.photo ? '✓' : '—');
+    var files = '서류: 신분증 ' + (L.files && L.files.id ? '✓' : '—') + ' · 통장 사본 ' + (L.files && L.files.bank ? '✓' : '—');
     var agreed = (L.agree && L.agree.contract && L.agree.privacy)
       ? '동의 ✓' + (L.agreedAt ? ' · ' + kdate(new Date(L.agreedAt)) : '')
       : '미확인';
@@ -19547,8 +20074,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div><span>성별</span><b>' + (L.gender === 'female' ? '👩 여성 반장' : (L.gender === 'male' ? '👨 남성 반장' : '-')) + '</b></div>' +
           '<div><span>휴대폰</span><b>' + esc(L.phone ? fmtPhone(L.phone) : '-') + '</b></div>' +
           '<div><span>활동 동네</span><b>' + esc(L.area || '-') + '</b></div>' +
-          '<div><span>장비·자격</span><b>' + esc(L.gear || '-') + (L.biz ? ' · 사업자' : '') + '</b></div>' +
-          '<div><span>가능 분야</span><b>' + esc(L.cats || '-') + '</b></div>' +
+          '<div><span>주특기</span><b>' + esc(L.cats || '-') + (L.biz ? ' · 사업자' : '') + '</b></div>' +
           '<div><span>성인 확인</span><b>' + (L.adult ? '만 19세 이상 ✓' : '미확인') + '</b></div>' +
           '<div><span>약정·개인정보 동의</span><b>' + agreed + '</b></div>' +
         '</div>' +
@@ -19586,6 +20112,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     gate.innerHTML = L ? paintGatePending(L) : paintGateEmpty();
+    /* ⚙️ 운영 기준(주특기 최대 개수)이 첫 화면보다 늦게 도착해도 칸 수를 바로 맞춥니다. */
+    try{ apCatsBuild(); }catch(e){}
   }
 
   function offlinePage(){
@@ -19606,58 +20134,59 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var val = function(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
     var digits = function(s){ return String(s || '').replace(/[^0-9]/g, ''); };
     var name = val('apName'), phone = digits(val('apPhone'));
-    var area = val('apArea'), gear = val('apGear');
-    /* 🪪 닉네임(중복 확인 통과) · 주특기 3가지 이상은 필수입니다. */
+    var area = val('apArea');
+    /* 🪪 닉네임(중복 확인 통과) · 주특기 1칸 이상은 필수입니다. */
     if(!leaderApplyGate()) return;
     var gEl = document.querySelector('#apGender .chip.on');
     var gender = gEl ? gEl.getAttribute('data-gender') : '';
     var adultOk = !!(document.getElementById('apAdult') && document.getElementById('apAdult').checked);
-    var agreeC = !!(document.getElementById('apContract') && document.getElementById('apContract').checked);
-    var agreeP = !!(document.getElementById('apPrivacy') && document.getElementById('apPrivacy').checked);
+    /* 🖊️ 약정은 이제 1칸 — 하나를 체크하면 약정서·개인정보·서약에 모두 동의한 것으로 봅니다. */
+    var agreedAll = !!(document.getElementById('apAgreeAll') && document.getElementById('apAgreeAll').checked);
     if(!adultOk){
       toast('만 19세 이상 성인 확인에 체크해야 지원할 수 있어요');
       var a1 = document.getElementById('apAdult'); if(a1) a1.focus();
       return;
     }
-    if(!name){ toast('이름을 적어 주세요'); var n1 = document.getElementById('apName'); if(n1) n1.focus(); return; }
+    if(!name){ toast('성함을 적어 주세요'); var n1 = document.getElementById('apName'); if(n1) n1.focus(); return; }
     if(phone.length < 10){ toast('본인 명의 휴대폰 번호를 확인해 주세요'); var n2 = document.getElementById('apPhone'); if(n2) n2.focus(); return; }
-    if(!area){ toast('활동 동네(와부읍 내 권역)를 적어 주세요'); var n4 = document.getElementById('apArea'); if(n4) n4.focus(); return; }
-    if(!gear){ toast('보유 장비·자격증을 적어 주세요 (없으면 "없음")'); var n5 = document.getElementById('apGear'); if(n5) n5.focus(); return; }
+    if(!area){ toast('활동지역(와부읍 내 권역)을 적어 주세요'); var n4 = document.getElementById('apArea'); if(n4) n4.focus(); return; }
     if(!gender){ toast('성별을 골라 주세요 (고객 희망 반장 매칭에 사용)'); return; }
-    if(!apFiles.id || !apFiles.bank || !apFiles.photo){ toast('신분증·통장 사본·프로필 사진을 첨부해 주세요'); return; }
-    if(!agreeC){
-      toast('[필수] 위촉·정산 약정서 동의에 체크해 주세요');
-      var c1 = document.getElementById('apContract'); if(c1){ try{ c1.scrollIntoView({ block:'center' }); }catch(e){} c1.focus(); }
+    if(!apFiles.id || !apFiles.bank){ toast('신분증과 통장 사본을 첨부해 주세요 (두 칸 모두)'); return; }
+    if(!agreedAll){
+      toast('[필수] 위촉약정·개인정보·보험 안내 동의(1칸)에 체크해 주세요');
+      var c1 = document.getElementById('apAgreeAll'); if(c1){ try{ c1.scrollIntoView({ block:'center' }); }catch(e){} c1.focus(); }
       return;
     }
-    if(!agreeP){
-      toast('[필수] 개인정보·무범죄 서약 동의에 체크해 주세요');
-      var c2 = document.getElementById('apPrivacy'); if(c2){ try{ c2.scrollIntoView({ block:'center' }); }catch(e){} c2.focus(); }
-      return;
-    }
-    var cats = $$('#apCats .chip.on').map(function(b){ return b.getAttribute('data-cat-pick'); }).join(', ');
+    var cats = apCatsNow().join(', ');
     var nickname = apNickNow();
     var bizEl = document.getElementById('apBiz');
+    var bankHolder = val('apBankHolder') || name;
+    var bankAccount = digits(val('apBankAccount'));
     var draft = {
       status: 'pending',
       name: name,
       nickname: nickname,
       phone: phone,
       area: area,
-      gear: gear,
+      /* 🧰 장비·자격증 칸은 신청서에서 빠졌습니다(2026-12-16 1안). */
+      gear: '',
       biz: !!(bizEl && bizEl.checked),
       gender: gender,
       cats: cats,
+      /* 📸 대표자가 신분증 ↔ 통장을 나란히 대조하도록 사진과 예금주·계좌를 함께 보냅니다. */
+      docs: { id: apDocs.id || '', bank: apDocs.bank || '', holder: bankHolder, account: bankAccount },
+      bankHolder: bankHolder,
+      bankAccount: bankAccount,
       /* 🪪 고객에게 보일 캐릭터 프로필 — 고르지 않았으면 성별에 맞는 기본 프리셋. */
       avatar: apAvatarKey(),
       avatarPhoto: false,
       avatarRef: '',
       verified: false,
-      files: { id: true, bank: true, photo: true },
+      files: { id: true, bank: true, photo: false },
       agree: { contract: true, privacy: true, declare: true },
       agreedAt: Date.now(),
       adult: true,
-      chk: { id: false, bank: false, phone: false, photo: false, area: false, gear: false, agree: false },
+      chk: { id: false, bank: false, phone: false, area: false, agree: false },
       ts: Date.now(),
       approvedTs: 0
     };
@@ -19673,8 +20202,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        신청서는 그대로 두어 번호만 고쳐 다시 보낼 수 있게 합니다. */
     var rawL = get('wb.leader', null) || {};
     apBusySet(true);
-    srvPostP('leaders', leaderServerBody(draft, rawL.srvId || '')).then(function(r){
-      apBusySet(false);
+    srvPostP('leaders', leaderServerBody(draft, rawL.srvId || '')).then(function(r){      apBusySet(false);
       if(r && r.ok){
         SRV.ok = true;
         var sid = (r.data && r.data.leader && r.data.leader.id) || '';
@@ -19726,16 +20254,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(WB_AV[k]){ apAvatarPick = k; apAvatarPaint(); }
       return;
     }
-    var pick = t.closest('[data-cat-pick]');
-    if(pick){
-      /* 🙌 주특기는 '지금 적용 중인 최대 개수'(대표자가 운영 탭에서 바꿈)까지 — 넘으면 막고, 해제는 언제나 가능. */
-      if(!pick.classList.contains('on') && $$('#apCats .chip.on').length >= catMax()){
-        toast('주특기는 최대 ' + catMax() + '개까지만 선택할 수 있어요');
-        apCatsCount();
-        return;
+    /* 📄 위촉약정·개인정보·보험 안내 전문 — 한 버튼으로 두 전문을 함께 펼칩니다. */
+    if(t.closest('#apDocOpen')){
+      var dw = document.getElementById('apDocWrap');
+      var db = t.closest('#apDocOpen');
+      var willOpen = !dw || dw.hidden;
+      if(dw) dw.hidden = !willOpen;
+      if(db) { db.classList.toggle('on', willOpen); db.setAttribute('aria-expanded', willOpen ? 'true' : 'false'); }
+      if(willOpen){
+        $$('#apDocWrap .ap-doc').forEach(function(box){
+          var body = box.querySelector('.ap-doc-body');
+          var btn = box.querySelector('.ap-doc-btn');
+          if(body) body.hidden = false;
+          if(btn) btn.setAttribute('aria-expanded', 'true');
+          box.classList.add('on');
+        });
       }
-      pick.classList.toggle('on');
-      apCatsCount();
       return;
     }
     if(t.closest('#apNickCheck')){ checkNickname(); return; }
@@ -19749,6 +20283,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!leaderApplyGate()) return;
       submitApplication();
     }
+  });
+
+  /* 🙌 주특기 칸을 고치면 실시간 카운터(0/3 → 1/3)를 바로 맞춥니다. */
+  $('#leaderGate').addEventListener('input', function(e){
+    var t = e.target;
+    if(t && t.id && t.id.indexOf('apCat') === 0 && t.id.length === 6){ apCatsCount(); }
   });
 
   /* 🪪 닉네임을 고치면 이전 중복 확인 통과 상태를 지우고 다시 확인하게 합니다. */
@@ -19766,7 +20306,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   $('#leaderGate').addEventListener('change', function(e){
     var t = e.target;
     if(!t || !t.id) return;
-    var map = { apIdFile: ['id', 'apIdWrap', 'apIdState'], apBankFile: ['bank', 'apBankWrap', 'apBankState'], apPhotoFile: ['photo', 'apPhotoWrap', 'apPhotoState'] };
+    /* 📸 신분증·통장 사본 — 고른 사진을 화면용으로 줄여 미리보기를 띄우고,
+       대표자 대조용으로 신청서와 함께 보냅니다(기기 저장소에는 남기지 않음). */
+    var map = { apIdFile: ['id', 'apIdWrap', 'apIdState'], apBankFile: ['bank', 'apBankWrap', 'apBankState'] };
     if(map[t.id]){
       var cfg = map[t.id];
       var has = !!(t.files && t.files.length);
@@ -19775,6 +20317,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(wrap) wrap.classList.toggle('on', has);
       var st = document.getElementById(cfg[2]);
       if(st) st.textContent = has ? '첨부됨' : '첨부';
+      if(!has){ apDocs[cfg[0]] = ''; apDocPaint(cfg[0]); return; }
+      var file = t.files[0];
+      if(st) st.textContent = '줄이는 중…';
+      apDocRead(file).then(function(url){
+        apDocs[cfg[0]] = url || '';
+        if(st) st.textContent = url ? '첨부됨' : '사진만 올릴 수 있어요';
+        apDocPaint(cfg[0]);
+        if(!url){
+          apFiles[cfg[0]] = false;
+          if(wrap) wrap.classList.remove('on');
+          toast('사진을 읽지 못했어요 · 앨범의 사진(JPG·PNG)으로 다시 올려 주세요');
+        }
+      });
       return;
     }
     if(t.id === 'apBiz'){
@@ -19782,13 +20337,83 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(bw) bw.classList.toggle('on', !!t.checked);
       return;
     }
-    ['apAdult', 'apContract', 'apPrivacy', 'apDeclare'].forEach(function(id){
+    ['apAdult', 'apAgreeAll'].forEach(function(id){
       if(t.id === id){
         var el = document.getElementById(id + 'Wrap');
         if(el) el.classList.toggle('on', !!t.checked);
       }
     });
   });
+
+  /* ============ 💰 정산 관리 (운영 탭 · 대표자) ============
+     고객 확인이 끝난(confirmed) 미션을 모아, 이용 시간·총 금액·수수료·실수령을 보여 주고
+     [정산 완료] 버튼으로 반장 화면의 정산 상태를 바꿉니다. */
+  function renderSettle(){
+    var box = $('#settleList'), cnt = $('#settleN');
+    if(!box) return;
+    if(!SRV.admin){ box.innerHTML = ''; if(cnt) cnt.textContent = '0건'; return; }
+    var rows = (SRV.adminOrders || []).filter(function(o){
+      return o && String(o.status || '') === 'confirmed';
+    }).sort(function(a, b){
+      var pa = String(a.settle_status || '') === '정산 완료' ? 1 : 0;
+      var pb = String(b.settle_status || '') === '정산 완료' ? 1 : 0;
+      if(pa !== pb) return pa - pb;
+      return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+    });
+    var wait = rows.filter(function(o){ return String(o.settle_status || '') !== '정산 완료'; }).length;
+    if(cnt) cnt.textContent = (wait ? wait + '건 대기 · ' : '') + rows.length + '건';
+    if(!rows.length){
+      box.innerHTML = '<div class="ibx-empty">아직 정산할 미션이 없어요.<br>고객이 완료를 확인하면 여기에 쌓입니다.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(function(o){
+      var s = (o.settle && typeof o.settle === 'object') ? o.settle : settleInfoOf({ id: o.id, price: o.price, coupon: o.coupon, extraMin: o.extra_minutes, extraPrice: o.extra_price, boost: o.boost_won });
+      var paid = String(o.settle_status || '') === '정산 완료';
+      var chk = (o.leader_check || []).map(function(x){ return x && x.label ? x.label : ''; }).filter(Boolean);
+      return '<div class="ibx-card' + (paid ? ' closed' : ' fresh') + '">' +
+        '<div class="ibx-top">' +
+          '<span class="ibx-badge' + (paid ? ' ok' : '') + '">' + (paid ? '✅ 정산 완료' : '⏳ 정산 대기') + '</span>' +
+          '<span class="ibx-time">' + esc(srvStamp(o.confirmed_at || o.updated_at)) + '</span>' +
+        '</div>' +
+        '<span class="ibx-t">' + esc(o.title || o.category || '미션') + (o.leader ? ' · ' + esc(o.leader) : '') + '</span>' +
+        '<div class="st" style="margin-top:8px">' +
+          '<div class="st-body">' +
+            '<div class="st-row"><span>⏱ 이용 시간</span><b>' + esc(hmLabel(Number(o.used_minutes || (s && s.used_minutes) || 0))) + '</b></div>' +
+            '<div class="st-row"><span>💳 고객 결제 총액</span><b>' + won(Number((s && s.gross) || o.price || 0)) + '원</b></div>' +
+            '<div class="st-row fee"><span>🏷 수수료 ' + Number((s && s.fee_rate_base) || 15) + '%' +
+              (Number((s && s.fee_rate) || 10) !== Number((s && s.fee_rate_base) || 15) ? ' <em>(1기 오픈 ' + Number(s.fee_rate) + '% 적용)</em>' : '') +
+              '</span><b>−' + won(Number((s && s.fee) || 0)) + '원</b></div>' +
+            '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number((s && s.withholding) || 0)) + '원</b></div>' +
+            '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(Number((s && s.net) || 0)) + '원</b></div>' +
+          '</div>' +
+        '</div>' +
+        (chk.length ? '<p class="ibx-li" style="margin-top:7px">🙌 반장 체크 · ' + esc(chk.join(' · ')) + '</p>' : '') +
+        (paid
+          ? '<p class="ibx-doc-ok">✅ 정산 완료' + (o.settle_at ? ' · ' + esc(srvStamp(o.settle_at)) : '') + '</p>'
+          : '<button type="button" class="ibx-doc-ok-btn" data-settledo="' + esc(o.id) + '">💰 정산 완료 처리 (' + won(Number((s && s.net) || 0)) + '원)</button>') +
+        '</div>';
+    }).join('');
+  }
+
+  function settleDo(id, btn){
+    if(!id) return;
+    if(btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+    srvPost('orders/' + encodeURIComponent(id) + '/settle', {}).then(function(res){
+      if(res && res.ok && res.order){
+        SRV.adminOrders = (SRV.adminOrders || []).map(function(x){
+          return (x && x.id === res.order.id) ? res.order : x;
+        });
+        renderSettle();
+        toast('💰 정산 완료 · 반장님 화면의 정산 상태가 바뀌었어요');
+      } else {
+        if(btn){ btn.disabled = false; btn.textContent = '💰 정산 완료 처리'; }
+        toast(res && res.error ? res.error : '정산 완료로 바꾸지 못했어요');
+      }
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = '💰 정산 완료 처리'; }
+      toast('서버에 연결되지 않았어요');
+    });
+  }
 
   function renderAdmin(){
     var box = $('#adminList'), cnt = $('#adminCount');
@@ -19814,11 +20439,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<div><span>성별</span><b>' + (L.gender === 'female' ? '👩 여성 반장' : (L.gender === 'male' ? '👨 남성 반장' : '-')) + '</b></div>' +
         '<div><span>휴대폰</span><b>' + esc(L.phone ? fmtPhone(L.phone) : '-') + '</b></div>' +
         '<div><span>활동 동네</span><b>' + esc(L.area || '-') + '</b></div>' +
-        '<div><span>장비·자격</span><b>' + esc(L.gear || '-') + (L.biz ? ' · 사업자' : '') + '</b></div>' +
-        '<div><span>가능 분야</span><b>' + esc(L.cats || '-') + '</b></div>' +
+        '<div><span>주특기</span><b>' + esc(L.cats || '-') + (L.biz ? ' · 사업자' : '') + '</b></div>' +
         '<div><span>성인 확인</span><b>' + (L.adult ? '만 19세 이상 ✓' : '미확인') + '</b></div>' +
       '</div>' +
-      '<p class="apf-note" style="margin-top:9px">제출 서류: 신분증 ' + (L.files.id ? '✓' : '—') + ' · 통장 ' + (L.files.bank ? '✓' : '—') + ' · 프로필 ' + (L.files.photo ? '✓' : '—') + ' · 약정·개인정보 동의 ' + (agreeOK ? '✓' + (L.agreedAt ? ' (' + kdate(new Date(L.agreedAt)) + ')' : '') : '—') + '</p>';
+      '<p class="apf-note" style="margin-top:9px">제출 서류: 신분증 ' + (L.files && L.files.id ? '✓' : '—') + ' · 통장 사본 ' + (L.files && L.files.bank ? '✓' : '—') + ' · 약정·개인정보 동의 ' + (agreeOK ? '✓' + (L.agreedAt ? ' (' + kdate(new Date(L.agreedAt)) + ')' : '') : '—') + '</p>';
     if(L.status === 'approved'){
       box.innerHTML = head +
         '<p class="ap-note">승인 ' + (L.approvedTs ? kdate(new Date(L.approvedTs)) : '') + ' · 반장님이 활동·배정을 받을 수 있습니다.</p>' +
@@ -21836,11 +22460,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function applyPolicyUI(){
     var p = policyNow();
     var lbl = document.getElementById('apCatsLbl');
-    if(lbl) lbl.textContent = '주특기 분야 (최대 ' + p.cat_max + '개까지 선택 · 필수)';
+    if(lbl) lbl.textContent = '잘하는 일 1~' + p.cat_max + '개 (1번은 필수, 나머지는 비워도 돼요)';
+    try{ apCatsBuild(); }catch(e){}
     var cnt = document.getElementById('apCatsCount');
     if(cnt){
-      var on = $$('#apCats .chip.on').length;
-      cnt.textContent = on + ' / ' + p.cat_max + '개';
+      var on = apCatsCount();
       cnt.className = 'ap-cnt' + (on >= p.cat_min ? ' ok' : ' short');
     }
     var nick = document.getElementById('apNick');
@@ -23121,15 +23745,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function leaderValues(){
     function val(id){ var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
     var gEl = document.querySelector('#apGender .chip.on');
+    /* 🙌 주특기는 2026-12-16 1안부터 반장이 직접 적는 3칸입니다(2·3번은 선택). */
     var cats = [];
-    var picked = document.querySelectorAll('#apCats .chip.on');
-    for (var i = 0; i < picked.length; i++) cats.push(picked[i].getAttribute('data-cat-pick'));
+    for (var i = 1; i <= 3; i++){
+      var c = val('apCat' + i);
+      if (c && cats.indexOf(c) < 0) cats.push(c);
+    }
     return {
       name: val('apName'),
       nickname: val('apNick'),
       phone: val('apPhone'),
       area: val('apArea'),
-      gear: val('apGear'),
+      bankHolder: val('apBankHolder'),
+      bankAccount: val('apBankAccount'),
       gender: gEl ? gEl.getAttribute('data-gender') : '',
       cats: cats
     };
@@ -23151,11 +23779,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (v.phone) pairs.push([LEADER_FORM.entry.phone, fmtPhone(v.phone)]);
     if (v.area) pairs.push([LEADER_FORM.entry.area, leaderAreaOption(v.area)]);
     if (v.gender && LEADER_FORM.genderOpt[v.gender]) pairs.push([LEADER_FORM.entry.gender, LEADER_FORM.genderOpt[v.gender]]);
+    /* 자유 입력 주특기는 그대로 체크박스에 넣을 수 없어, 폼의 분야와 같은 말이면 체크하고
+       나머지는 '장비·자격' 글칸에 "주특기: …" 로 적어 보냅니다(한 글자도 잃지 않게). */
+    var free = [];
     for (var i = 0; i < v.cats.length; i++){
       var opt = LEADER_FORM.catsOpt[v.cats[i]];
       if (opt) pairs.push([LEADER_FORM.entry.cats, opt]);
+      else free.push(v.cats[i]);
     }
-    if (v.gear) pairs.push([LEADER_FORM.entry.gear, v.gear]);
+    var note = (v.cats.length ? '주특기: ' + v.cats.join(' / ') : '') +
+               (v.bankHolder ? ' · 예금주: ' + v.bankHolder : '') +
+               (v.bankAccount ? ' · 계좌: ' + v.bankAccount : '');
+    if (note) pairs.push([LEADER_FORM.entry.gear, note]);
     return LEADER_FORM.view + '?' + encodeParams(pairs);
   }
 
@@ -23174,8 +23809,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var v = leaderValues();
     var nerr = leaderNickError(v.nickname);
     if (nerr){ toast(nerr); var ne = document.getElementById('apNick'); if (ne) ne.focus(); return; }
-    if (!v.cats.length){ toast('주특기 분야를 최소 1개 이상 선택해 주세요'); return; }
-    if (v.cats.length > 3){ toast('주특기 분야는 최대 3개까지만 선택할 수 있어요'); return; }
+    if (!v.cats.length){ toast('주특기를 최소 1개 이상 적어 주세요 (예: 수전 교체)'); return; }
+    if (v.cats.length > 3){ toast('주특기는 최대 3개까지만 적을 수 있어요'); return; }
     if (digits(v.phone).length < 10){ toast('본인 명의 휴대폰 번호를 확인해 주세요'); return; }
     if (!v.name){ toast('이름을 적어 주세요'); return; }
     if (!v.area){ toast('활동 동네(와부읍 내 권역)를 적어 주세요'); return; }
@@ -23183,7 +23818,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     var rows = [['성함', escapeHTML(v.name)], ['활동 닉네임', escapeHTML(v.nickname)],
                 ['연락처', escapeHTML(fmtPhone(v.phone))], ['활동 지역', escapeHTML(leaderAreaOption(v.area))]];
-    if (v.cats.length) rows.push(['주특기 분야', escapeHTML(v.cats.join(', '))]);
+    if (v.cats.length) rows.push(['주특기 (직접 입력)', escapeHTML(v.cats.join(' · '))]);
+    if (v.bankHolder || v.bankAccount) rows.push(['예금주 · 계좌', escapeHTML((v.bankHolder || '-') + ' · ' + (v.bankAccount || '-'))]);
 
     modal({
       icon: '🛠️',
@@ -23191,7 +23827,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       text: '반장 지원은 <b>공식 지원 폼(구글 설문지)</b>으로 접수됩니다.<br>적어 주신 내용을 미리 채워서 열어 드릴게요.'
           + '<br><br><b>📄 제출을 마친 뒤 왼쪽 위 ✕나 폰의 뒤로가기를 누르면 이 화면으로 돌아옵니다.</b>',
       rows: rows,
-      note: '닉네임 중복은 접수 뒤 대표자가 한 번 더 확인합니다. 신분증·통장 사본·프로필 사진은 1기 대면 면접 때 직접 확인하고, 고객님께 보일 캐릭터 프로필은 접수 뒤 대표자가 확인해 등록합니다.',
+      note: '닉네임 중복은 접수 뒤 대표자가 한 번 더 확인합니다. 신분증·통장 사본은 1기 대면 확인 때 직접 보여 주시면 됩니다(사진 업로드는 없어졌어요). 고객님께 보일 캐릭터 프로필은 접수 뒤 대표자가 확인해 등록합니다.',
       actions: [
         { label: '공식 지원 폼으로 제출하기', kind: 'primary', fn: function(){
             var url = leaderUrl(v);
