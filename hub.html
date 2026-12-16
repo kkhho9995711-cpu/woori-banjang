@@ -64,6 +64,45 @@
     display:grid; place-items:center;
   }
 
+  /* ---------- 🔍 한 줄 기본 AI 검색 (2026-12-16) ---------- */
+  .hubai{
+    display:flex; align-items:center; gap:6px; margin:12px 0 0;
+    padding:5px 5px 5px 10px; border-radius:14px;
+    background:#FFF; border:1.6px solid var(--line);
+  }
+  .hubai:focus-within{border-color:var(--green); box-shadow:0 0 0 3px rgba(27,75,59,.12)}
+  .hai-mark{flex:0 0 auto; font-size:16px; line-height:1}
+  .hai-in{
+    flex:1 1 auto; min-width:0; border:0; background:transparent; outline:none;
+    padding:9px 0; font-family:inherit; font-size:16px; color:var(--ink); letter-spacing:-.02em;
+  }
+  .hai-in::placeholder{color:var(--muted); opacity:.9; font-size:14.5px}
+  .hai-in::-webkit-search-cancel-button,.hai-in::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
+  .hai-mic{
+    flex:0 0 auto; width:44px; height:44px; display:grid; place-items:center; cursor:pointer;
+    border:1px solid var(--line); border-radius:12px; background:var(--paper-2);
+    font-size:19px; line-height:1;
+  }
+  .hai-mic.on{background:#B2402F; border-color:#B2402F; color:#fff}
+  .hai-find{
+    flex:0 0 auto; min-height:44px; padding:0 13px; cursor:pointer;
+    border:0; border-radius:12px; background:var(--green); color:#fff;
+    font-size:15px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
+  }
+  .hai-find:active{transform:scale(.97)}
+  @media (max-width:389px){ .hai-mark{display:none} }
+
+  /* ---------- 🚧 오픈 전 잠금 안내 (상단 한 줄) ---------- */
+  .pre-bar{
+    display:flex; align-items:center; gap:8px; margin:10px 0 0;
+    padding:10px 12px; border-radius:12px;
+    background:linear-gradient(180deg,#FFF7E4,#FDEFD3);
+    border:1.5px solid rgba(198,161,91,.62);
+    color:#6B4E12; font-size:14px; font-weight:900; line-height:1.4; letter-spacing:-.02em;
+    word-break:keep-all;
+  }
+  .pre-bar[hidden]{ display:none; }
+
   /* ---------- 상단 바로 신청 버튼 (스크롤 없이 보이게) ---------- */
   .top3{display:grid; gap:10px; margin:14px 0 0}
   .bigbtn{
@@ -190,6 +229,21 @@
     <span class="tk" aria-hidden="true">✓</span>
     <span>동네 신원 확인된 반장이 갑니다<span class="tl2">· 앱 설치 없음</span></span>
   </p>
+
+  <!-- ===== 🔍 한 줄 기본 AI 검색 — 적거나 말하면 메인이 그 분야 신청 화상을 바로 열어 줍니다 ===== -->
+  <form class="hubai" id="hubAiBar" role="search" action="./" method="get" aria-label="기본 AI 검색">
+    <span class="hai-mark" aria-hidden="true">🤖</span>
+    <input class="hai-in" id="hubAiInput" name="q" type="search" autocomplete="off" enterkeyhint="search"
+           placeholder="예: 수전 교체, 장보기" title="예: 수전 교체, 장보기, 전구 갈기"
+           aria-label="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기">
+    <button type="button" class="hai-mic" id="hubAiMic" aria-pressed="false"
+            aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기">🎙️</button>
+    <button type="submit" class="hai-find" id="hubAiFind" aria-label="검색">찾기</button>
+  </form>
+
+  <!-- 🚧 오픈 전 잠금 (2026-12-16 관호님 지시) — 구경은 그대로, 일반 신청·반장 등록만 오픈 후.
+       정식 오픈으로 바뀌면(대표자 앱 스위치 → 다시 배포) 이 줄은 저절로 사라집니다. -->
+  <p class="pre-bar" id="hubPreBar" role="status">🚧 정식 오픈 준비 중 · 둘러보기 전용 (일반 신청/등록 오픈 후 가능)</p>
 
   <!-- 화면을 열면 스크롤 없이 이 버튼이 먼저 보입니다 -->
   <div class="top3">
@@ -328,6 +382,22 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* 🚧 오픈 전 잠금 값 — 빌드(web/build.py)가 운영 기준을 이 자리에 박습니다.
+   null 이면 잠금(안전한 쪽)으로 보고, 정식 오픈이면 위 안내줄을 감춥니다. */
+window.POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
+(function(){
+  function prelaunchLocked(){
+    var p = window.POLICY_BAKED;
+    if (!p || typeof p !== 'object') return true;
+    if (p.prelaunch_lock === false) return false;
+    if (String(p.prelaunch_lock) === 'false' || String(p.prelaunch_lock) === '0') return false;
+    return true;
+  }
+  try{
+    var pb = document.getElementById('hubPreBar');
+    if (pb && !prelaunchLocked()) pb.hidden = true;
+  }catch(e){}
+})();
 (function(){
   'use strict';
   var toastEl = document.getElementById('toast');
@@ -412,6 +482,88 @@
   if (hubBtn) hubBtn.addEventListener('click', function(){
     var base = location.href.split('#')[0].split('?')[0];
     copyText(base, '🔗 허브 주소를 복사했어요 · 광고·전단·프로필에 붙여넣기');
+  });
+
+  /* 🔍 한 줄 기본 AI 검색 — 허브에는 AI 표가 없어 메인(index)으로 넘깁니다.
+     메인의 첫 화면 검색창에 그 말이 그대로 들어가고, 1.5초 뒤 그 분야 신청 화상이 열립니다.
+     🎙️는 폰 브라우저에서 바로 되고, 안 되는 화면(iOS 인앱 등)에서는 안내로 바꿉니다. */
+  /* 허브는 글자가 커서(어르신 기준) 예시 두 개만 보입니다 — 전체 예시는 title·aria-label에 있습니다. */
+  var aiForm = document.getElementById('hubAiBar');
+  var aiInp = document.getElementById('hubAiInput');
+  var aiMic = document.getElementById('hubAiMic');
+  if (aiForm && aiInp) aiForm.addEventListener('submit', function(e){
+    if (!String(aiInp.value || '').trim()){
+      e.preventDefault();
+      toast('찾으실 일을 한 줄로 적어 주세요 · 예: 수전 교체');
+      try { aiInp.focus(); } catch(err){}
+    }
+  });
+  var SR = null;
+  try { SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch(e){ SR = null; }
+  var rec = null, listening = false, wantStop = false;
+  function paintMic(on){
+    if (!aiMic) return;
+    aiMic.classList.toggle('on', !!on);
+    aiMic.setAttribute('aria-pressed', on ? 'true' : 'false');
+    aiMic.setAttribute('aria-label', on ? '말로 찾기 멈추기' : '말로 찾기 — 음성으로 적기');
+  }
+  function micStop(){
+    listening = false; wantStop = true;
+    var r = rec; rec = null;
+    try { if (r && r.stop) r.stop(); } catch(e){}
+    paintMic(false);
+  }
+  function micNope(msg){
+    listening = false; rec = null; paintMic(false);
+    toast(msg || '이 화면에서는 글자로 적어 주세요 · 폰 브라우저에서 열면 🎙️가 바로 돼요');
+    try { if (aiInp) aiInp.focus(); } catch(e){}
+  }
+  if (aiMic) aiMic.addEventListener('click', function(){
+    if (listening || rec){ micStop(); return; }
+    if (!SR){ micNope(); return; }
+    var r = null;
+    try { r = new SR(); } catch(e){ r = null; }
+    if (!r){ micNope(); return; }
+    rec = r; wantStop = false;
+    var heard = '', failed = false, started = false, wd = 0;
+    paintMic(true);
+    try { r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1; } catch(e){}
+    r.onstart = function(){ started = true; clearTimeout(wd); listening = true; };
+    r.onresult = function(ev){
+      var interim = '', res = (ev && ev.results) || [];
+      for (var i = (ev && ev.resultIndex) || 0; i < res.length; i++){
+        var one = res[i], txt = (one && one[0] && one[0].transcript) || '';
+        if (one && one.isFinal) heard += txt; else interim += txt;
+      }
+      var show = (heard + interim).replace(/\s+/g, ' ').trim();
+      if (show && aiInp) aiInp.value = show;
+    };
+    r.onerror = function(ev){
+      failed = true; clearTimeout(wd);
+      var code = (ev && ev.error) || '';
+      if (code === 'no-speech') micNope('잘 못 들었어요 · 🎙️를 한 번 더 누르거나 글자로 적어 주세요');
+      else if (code === 'network') micNope('지금은 음성 인식을 쓸 수 없어요 · 글자로 적어 주시면 바로 안내해 드려요');
+      else micNope();
+    };
+    r.onend = function(){
+      clearTimeout(wd); listening = false; rec = null;
+      if (wantStop){ wantStop = false; return; }
+      if (failed) return;
+      paintMic(false);
+      var v = aiInp ? String(aiInp.value || '').trim() : '';
+      if (v.replace(/\s/g, '').length >= 2 && aiForm){
+        try { aiForm.submit(); } catch(e){}
+      } else {
+        micNope('잘 못 들었어요 · 🎙️를 한 번 더 누르거나 글자로 적어 주세요');
+      }
+    };
+    try { r.start(); }
+    catch(e){ clearTimeout(wd); rec = null; micNope(); return; }
+    /* 마이크가 켜지지도, 오류가 오지도 않는 웹뷰 — 먹통이 되지 않게 4초 뒤 안내 */
+    wd = setTimeout(function(){
+      if (started || failed || !rec) return;
+      micNope('이 화면에서는 글자로 적어 주세요 · 폰 브라우저에서 열면 🎙️가 바로 돼요');
+    }, 4000);
   });
 
   var pkBtn = document.getElementById('pkToggle');

@@ -4134,6 +4134,44 @@ body{ font-size:16px; line-height:1.62; }
 }
 
 /* ==================================================================
+   2026-12-16 · 🔍 첫 화면 한 줄 기본 AI 검색 — 입력 · 🎙️ · 찾기 (칩 없음)
+   예전 검색바의 인기 칩·자주 찾는 질문 줄을 빼고 딱 한 줄만 남겼습니다.
+   ================================================================== */
+.ai1{ margin:9px 0 1px; }
+.ai1 .ai-box{
+  gap:5px; min-height:46px; padding:0 5px 0 8px; border-radius:12px;
+  box-shadow:none;
+}
+.ai1 .ai-mark{ width:22px; height:22px; border-radius:7px; font-size:12px; }
+.ai1 .ai-box input{ padding:11px 0; font-size:14.5px; }
+.ai1 .ai-box input::placeholder{ font-size:13px; opacity:.95; }
+.ai1 .ai-x{ width:26px; height:26px; font-size:10.5px; }
+.ai1 .ai-mic{
+  width:32px; height:32px; font-size:14px; border-width:1px;
+  background:var(--paper-2); border-color:var(--line); color:var(--ink-2);
+}
+.ai1 .ai-mic.on{ background:#B2402F; border-color:#B2402F; color:#fff; }
+.ai1 .ai-find{
+  flex:0 0 auto; min-height:32px; padding:0 11px; cursor:pointer; white-space:nowrap;
+  border:0; border-radius:9px; background:var(--btn-bg); color:var(--btn-fg);
+  font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.02em;
+}
+.ai1 .ai-find:active{ transform:scale(.97); }
+.ai1 .ai-find:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+.ai1 .ai-slot:empty{ display:none; }
+.ai1 .ai-card{ margin-top:8px; }
+@media (min-width:1000px){
+  .ai1{ max-width:680px; }
+  .ai1 .ai-box{ min-height:48px; }
+  .ai1 .ai-box input{ font-size:15px; }
+}
+/* 좁은 화면(360·320)에서는 🤖 표시를 빼서 예시 문구 자리를 벌어 줍니다 — 한 줄은 그대로. */
+@media (max-width:389px){
+  .ai1 .ai-mark{ display:none; }
+  .ai1 .ai-box{ padding-left:11px; }
+}
+
+/* ==================================================================
    2026-12-13 · 🔎 검색 뒤 1.5초 자동 이동 · 🙋 일반 반장 vs 🏆 마스터 반장 선택
    ================================================================== */
 
@@ -5863,6 +5901,51 @@ body.wbm-lock{overflow:hidden}
 .load-note{margin:8px 2px 0;font-size:11px;color:var(--muted);line-height:1.5}
 .load-note b{color:var(--green);font-weight:900}
 
+/* ---------- 🚧 오픈 전 잠금 안내 (상단 한 줄) ---------- */
+.pre-bar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
+  margin:9px 12px 0; padding:9px 12px; border-radius:12px;
+  background:linear-gradient(180deg,#FFF7E4,#FDEFD3);
+  border:1.5px solid rgba(198,161,91,.62);
+  color:#6B4E12; font-size:12px; font-weight:900; line-height:1.4; letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.pre-bar[hidden]{ display:none; }
+.pre-bar .pre-t{ flex:1 1 200px; min-width:0; }
+.pre-bar .pre-sub2{ display:block; font-style:normal; font-size:11px; font-weight:800; color:#8A6A24; margin-top:1px; }
+.pre-bar .pre-owner{
+  flex:0 0 auto; font-size:11px; font-weight:800; color:#8A6A24;
+  background:rgba(198,161,91,.18); border:1px solid rgba(198,161,91,.5);
+  border-radius:999px; padding:2px 8px;
+}
+.pre-bar .pre-owner[hidden]{ display:none; }
+@media (prefers-color-scheme:dark){
+  .pre-bar{ background:rgba(198,161,91,.14); border-color:rgba(198,161,91,.5); color:#E9D6A8; }
+  .pre-bar .pre-owner{ background:rgba(198,161,91,.16); border-color:rgba(198,161,91,.45); color:#D9C08A; }
+}
+
+/* ---------- ⚙️ 운영 탭 · 오픈 전 잠금 카드 ---------- */
+.pre-card{ margin:10px 0 0; padding:12px 13px; border-radius:14px;
+  background:linear-gradient(180deg,#FFF7E4,#FDEFD3); border:1.5px solid rgba(198,161,91,.6); }
+.pre-card .pre-row{ display:flex; align-items:center; gap:9px; }
+.pre-card .pre-ico{ flex:0 0 auto; font-size:17px; line-height:1; }
+.pre-card .pre-tx{ flex:1 1 auto; min-width:0; }
+.pre-card .pre-ttl{ display:block; font-size:13px; font-weight:900; color:#5B451A; letter-spacing:-.02em; }
+.pre-card .pre-sub{ display:block; margin-top:2px; font-size:11px; font-weight:700; color:#7A5C22; line-height:1.4; }
+.pre-card .pre-note{ margin:9px 0 0; font-size:11px; font-weight:700; color:#6B4E12; line-height:1.5; word-break:keep-all; }
+.pre-card .pre-note b{ font-weight:900; }
+.pre-card[data-lock="0"]{ background:var(--green-soft); border-color:rgba(44,107,84,.4); }
+.pre-card[data-lock="0"] .pre-ttl{ color:var(--green); }
+.pre-card[data-lock="0"] .pre-sub,
+.pre-card[data-lock="0"] .pre-note{ color:var(--ink-2); }
+@media (prefers-color-scheme:dark){
+  .pre-card{ background:rgba(198,161,91,.12); border-color:rgba(198,161,91,.45); }
+  .pre-card .pre-ttl{ color:#E9D6A8; }
+  .pre-card .pre-sub, .pre-card .pre-note{ color:#D9C08A; }
+  .pre-card[data-lock="0"]{ background:rgba(111,199,158,.12); border-color:rgba(111,199,158,.4); }
+  .pre-card[data-lock="0"] .pre-ttl{ color:#8FD9B4; }
+}
+
 /* ---------- 6단계 · 통합 약정 1칸 ---------- */
 .agree-all{margin:0;padding:12px 13px;border:1.5px solid rgba(198,161,91,.55);border-radius:14px;
   background:rgba(198,161,91,.08);align-items:flex-start;gap:10px}
@@ -5942,6 +6025,13 @@ body.wbm-lock{overflow:hidden}
       <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true">🏆</span><span class="sw-txt">마스터 반장</span></button>
     </div>
   </header>
+
+  <!-- 🚧 오픈 전 잠금 안내 (2026-12-16 관호님 지시) — 구경은 그대로, 일반 신청·반장 등록만 오픈 후.
+       잠금이 풀리면(대표자 운영 탭 스위치) 이 줄은 저절로 사라집니다. -->
+  <div class="pre-bar" id="preBar" role="status" hidden>
+    <span class="pre-t" id="preBarT">🚧 정식 오픈 준비 중 · 둘러보기 전용 <em class="pre-sub2">(일반 신청/등록 오픈 후 가능)</em></span>
+    <span class="pre-owner" id="preOwner" hidden>대표자는 그대로 등록·승인할 수 있어요</span>
+  </div>
 
   <main class="panels">
 
@@ -6040,9 +6130,23 @@ body.wbm-lock{overflow:hidden}
         <div class="sec-head"><span class="sec-no">①</span><h3>어떤 도움이 필요하세요?</h3></div>
         <p class="sec-sub">열 가지 중 하나만 눌러 주세요 · 30분 9,900원부터 시작해요</p>
 
-        <!-- 2026-12-16 관호님 지시 — 첫 화면의 '🤖 우리동네 AI 도우미' 검색바를 보류·삭제했습니다.
-             이제 분야 카드 10개가 바로 깔끔하게 보입니다(검색·AI 안내는 신청서의 ‘말로 맡기기’와
-             일반폰 웹의 AI 가이드에 그대로 남아 있습니다). -->
+        <!-- ===== 🔍 기본 AI 검색 — 딱 한 줄 (2026-12-16 관호님 지시) =====
+             예전 검색바의 인기 칩·자주 찾는 질문 줄은 두지 않고 입력·🎙️·찾기만 한 줄로.
+             적거나 말하면 화면 안 표(AI_MAP)로 분야를 골라 그 분야 신청 화면까지 이어집니다. -->
+        <div class="ai ai1" id="aiBar" role="search" aria-label="기본 AI 검색">
+          <div class="ai-box">
+            <span class="ai-mark" aria-hidden="true">🤖</span>
+            <input id="aiInput" type="search" autocomplete="off" enterkeyhint="search"
+                   placeholder="예: 수전 교체, 장보기, 전구 갈기"
+                   title="예: 수전 교체, 장보기, 전구 갈기"
+                   aria-label="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기">
+            <button type="button" class="ai-x" id="aiClear" aria-label="검색어 지우기" hidden>✕</button>
+            <button type="button" class="ai-mic" id="aiMic" aria-pressed="false"
+                    aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기">🎙️</button>
+            <button type="button" class="ai-find" id="aiFind" aria-label="검색">찾기</button>
+          </div>
+          <div class="ai-slot" id="aiResult" aria-live="polite"></div>
+        </div>
 
       <div class="cats" id="cats" role="group" aria-label="도움 분야 선택">
         <button type="button" class="cat" data-cat="study" aria-pressed="false">
@@ -6929,6 +7033,22 @@ body.wbm-lock{overflow:hidden}
 
     <!-- ============ 운영 관리 ============ -->
     <section class="panel" id="panel-admin" role="tabpanel" aria-label="운영 관리" hidden>
+
+        <!-- 🚧 오픈 전 잠금 ↔ 정식 오픈 (2026-12-16 관호님 지시) — 대표자가 여기서 버튼 한 번으로 바꿉니다.
+             잠금 중에도 분야·가격·단계·영상·약관 구경은 그대로이고, 신청·반장 등록만 막힙니다. -->
+        <div class="pre-card" id="preCard" data-lock="1" aria-label="정식 오픈 준비 상태">
+          <div class="pre-row">
+            <span class="pre-ico" aria-hidden="true">🚧</span>
+            <span class="pre-tx">
+              <b class="pre-ttl" id="preTtl">오픈 전 잠금 · 둘러보기 전용</b>
+              <em class="pre-sub" id="preSub">대표자를 뺀 고객·반장 등록이 잠겨 있어요</em>
+            </span>
+            <button type="button" class="op-sw" id="preSw" role="switch" aria-checked="true" aria-label="오픈 전 잠금 켜고 끄기">
+              <i aria-hidden="true"></i><span id="preSwT">잠금</span>
+            </button>
+          </div>
+          <p class="pre-note" id="preNote">대표자는 지금도 테스트 등록·승인·진행이 그대로 됩니다. <b>정식 오픈</b>으로 바꾸면 누구나 신청·등록할 수 있어요.</p>
+        </div>
 
       <div class="adm-top">
         <button type="button" class="adm-back" data-go="my">← 진행 중으로</button>
@@ -9971,6 +10091,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var wasSanc = JSON.stringify((ME.card && ME.card.sanction) || null);
       ME.known = true;
       ME.owner = !!(d && d.owner);
+      /* 🚧 대표자 여부가 늦게 도착합니다 — 상단 안내줄을 그 값으로 한 번 다시 그립니다. */
+      try{ paintPrelaunch(); paintPrelaunchCard(); }catch(e){}
       ME.approved = !!(d && d.leader && d.leader.approved);
       ME.name = (d && d.leader && d.leader.name) || '';
       /* 🪪 내 캐릭터 프로필·대면 확인 배지(내 화면용) — 내 명함을 그릴 때 씁니다. */
@@ -12310,7 +12432,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ⚙️ 운영 기준(터치 설정) — 공개 웹(백엔드 없음)은 빌드할 때 이 자리에 마지막 운영 기준을 박습니다.
      (web/build.py → web/policy_baked.json) 앱은 서버 api/policy 에서 바로 읽습니다. */
-  var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "source": "default", "updated_at": ""};
+  var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -16771,6 +16893,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   $('#submit').addEventListener('click', function(){
+    /* 🚧 오픈 전 잠금 — 대표자를 뺀 일반 신청은 오픈 전까지 받지 않습니다(구경은 그대로). */
+    if(prelaunchBlocked()){ prelaunchSay('order'); return; }
     if(!curCat){
       toast('먼저 도움이 필요한 분야를 골라 주세요');
       var first = $('.cat');
@@ -20106,8 +20230,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var POLICY_BASE = { nick_min: NICK_MIN, nick_max: NICK_MAX,
                       cat_min: LEADER_CATS_MIN, cat_max: LEADER_CATS_MAX,
                       phone_unique: true, forbidden_words: NICK_BAD_WORDS.slice(),
-                      notice_banner: '' };
+                      notice_banner: '',
+                      /* 🚧 오픈 전 잠금 — 기본값은 **잠금**(2026-12-16 관호님 지시) */
+                      prelaunch_lock: true };
   var POLICY = null;        /* 서버가 준(또는 마지막으로 받은) 운영 기준 */
+  /* 🧪 QA 하네스(TEST_MOCK=1)에서만 true — 임시 DATA_DIR 로 접수 흐름을 검사할 때만 열립니다. */
+  var QA_OPEN = false;
   var POLICY_EDIT = null;   /* 운영 탭에서 편집 중인 초안 — [저장]을 눌러야 적용 */
   var policyDirty = false;  /* 초안을 손보았는가 — 다른 기기에서 온 값이 초안을 덮지 않게 */
   var POLICY_CACHE_KEY = 'wb.policy.cache';
@@ -20141,6 +20269,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       cat_min: polInt(raw.cat_min, POLICY_BASE.cat_min, 0, 5),
       cat_max: polInt(raw.cat_max, POLICY_BASE.cat_max, 1, 5),
       phone_unique: polBool(raw.phone_unique, POLICY_BASE.phone_unique),
+      /* 🚧 오픈 전 잠금 — 모르는 값은 잠금(안전한 쪽)으로 둡니다. */
+      prelaunch_lock: polBool(raw.prelaunch_lock, POLICY_BASE.prelaunch_lock),
       forbidden_words: [],
       notice_banner: ''
     };
@@ -20159,6 +20289,91 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function catMax(){ return policyNow().cat_max; }
   function catMin(){ return policyNow().cat_min; }
+
+  /* ================= 🚧 오픈 전 잠금 (2026-12-16 관호님 지시) =================
+     지시: "지금은 저를 제외 일반 등록은 막아 주세요 · 구경은 가능하나 오픈 전 사용 금지"
+     · 화면 구경(분야·가격·단계·영상·약관)은 그대로 열어 둡니다.
+     · 잠김 + 대표자가 아니면 고객 신청·반장 등록을 서버로 보내지 않고 안내만 띄웁니다.
+       (서버도 같은 기준으로 403을 띄웁니다 — 화면을 거치지 않고 보내도 막힘)
+     · 대표자 여부는 서버(api/me → owner)가 알려 줍니다. 공개 웹은 늘 대표자가 아닙니다. */
+  var PRELAUNCH_MSG = {
+    order: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 신청하실 수 있어요.',
+    leader: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 등록하실 수 있어요.'
+  };
+  function isOwnerNow(){
+    return !!(typeof ME !== 'undefined' && ME && ME.owner);
+  }  function prelaunchOn(){ return !!policyNow().prelaunch_lock; }
+  /* 등록을 막아야 하는가 — 잠금이 켜져 있고, 이 사람이 대표자가 아닐 때 */
+  function prelaunchBlocked(){
+    /* 아직 서버 기준을 못 받았으면 화면이 먼저 막지 않습니다 — 그때는 서버(403)가 막습니다. */
+    if(!policyRaw()) return false;
+    return prelaunchOn() && !isOwnerNow() && !QA_OPEN;
+  }
+  function prelaunchSay(kind){ toast(PRELAUNCH_MSG[kind === 'leader' ? 'leader' : 'order']); }
+  /* 상단 안내 한 줄 — 잠금이면 보이고, 풀리면 사라집니다. 대표자에게는 다른 한 줄. */
+  function paintPrelaunch(){
+    var bar = document.getElementById('preBar');
+    if(!bar) return;
+    var on = prelaunchOn();
+    var own = isOwnerNow();
+    bar.hidden = !on;
+    bar.classList.toggle('owner', !!on && own);
+    var t = document.getElementById('preBarT');
+    if(t){
+      /* 문구는 모든 화면에서 같습니다(지시 받은 그대로) — 대표자에게는 아래 작은 줄로 알려 줍니다. */
+      t.innerHTML = '🚧 정식 오픈 준비 중 · 둘러보기 전용 <em class="pre-sub2">(일반 신청/등록 오픈 후 가능)</em>';
+    }
+    var ownEl = document.getElementById('preOwner');
+    if(ownEl) ownEl.hidden = !(on && own);
+  }
+  /* 운영 탭 카드 — 지금 상태를 보여 주고, 누르면 바로 저장합니다(대표자만). */
+  function paintPrelaunchCard(){
+    var card = document.getElementById('preCard');
+    if(!card) return;
+    var on = prelaunchOn();
+    card.setAttribute('data-lock', on ? '1' : '0');
+    var t = document.getElementById('preTtl');
+    var s = document.getElementById('preSub');
+    var sw = document.getElementById('preSw');
+    var st = document.getElementById('preSwT');
+    if(t) t.textContent = on ? '오픈 전 잠금 · 둘러보기 전용' : '정식 오픈 · 누구나 신청·등록';
+    if(s) s.textContent = on
+      ? '대표자를 뺀 고객·반장 등록이 잠겨 있어요'
+      : '고객 신청과 반장 등록이 열려 있어요';
+    if(sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    if(st) st.textContent = on ? '잠금' : '오픈';
+    var owner = document.getElementById('preOwner');
+    if(owner) owner.hidden = !(on && isOwnerNow());
+  }
+  /* 오픈 전 잠금 ↔ 정식 오픈 — 저장하는 순간 서버 기준이 바뀌고, 화면도 바로 따라갑니다. */
+  function setPrelaunch(next, btn){
+    if(offlinePage()){
+      toast('일반 폰 웹에서는 바꿀 수 없어요 · 피클 앱 운영 탭에서 바꿔 주세요');
+      return;
+    }
+    if(btn) btn.disabled = true;
+    srvPostP('admin/policy', { prelaunch_lock: !!next }).then(function(r){
+      if(btn) btn.disabled = false;
+      if(r.status === 403){ toast('🔒 대표자 전용 설정이에요'); return; }
+      if(!r.ok || !r.data || !r.data.policy){
+        toast((r.data && r.data.error) || '바꾸지 못했어요 · 잠시 뒤 다시 눌러 주세요');
+        return;
+      }
+      POLICY = r.data.policy;
+      set(POLICY_CACHE_KEY, POLICY);
+      policyDirty = false;
+      POLICY_EDIT = policyNow();
+      applyPolicyUI();
+      paintPrelaunch();
+      paintPrelaunchCard();
+      toast(next
+        ? '🚧 오픈 전 잠금으로 바꿨어요 · 이제 대표자만 등록됩니다'
+        : '✅ 정식 오픈으로 바꿨어요 · 이제 누구나 신청·등록할 수 있어요');
+    }).catch(function(){
+      if(btn) btn.disabled = false;
+      toast('바꾸지 못했어요 · 서버 연결을 확인해 주세요');
+    });
+  }
   function nickHint(){
     var p = policyNow();
     return '고객 화면엔 실명 대신 닉네임만 공개 · ' + p.nick_min + '~' + p.nick_max + '자 한글·영문·숫자';
@@ -20684,6 +20899,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function submitApplication(){
+    /* 🚧 오픈 전 잠금 — 대표자를 뺀 반장 등록은 오픈 전까지 받지 않습니다(구경은 그대로). */
+    if(prelaunchBlocked()){ prelaunchSay('leader'); return; }
     /* 공개 웹 빌드: 반장 지원은 공식 지원 폼으로 넘깁니다(사진은 대면 확인). */
     if(window.WBW && window.WBW.leaderSubmit && window.WBW.offline){ window.WBW.leaderSubmit(); return; }
     var val = function(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
@@ -20834,6 +21051,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     if(t.closest('#apSubmit')){
+      /* 🚧 오픈 전 잠금 — 칸 검사보다 먼저 막습니다(대표자만 등록). 구경은 그대로. */
+      if(prelaunchBlocked()){ prelaunchSay('leader'); return; }
       /* 공개 웹은 submitApplication 첫줄에서 공식 폼으로 넘어가므로, 누를 때 여기서 먼저 검증합니다. */
       if(!leaderApplyGate()) return;
       submitApplication();
@@ -22458,15 +22677,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
   }
 
-  /* 화면 너비에 맞춰 안내 문구를 고릅니다 — 좁은 화면에서 문구가 잘리지 않게. */
+  /* 한 줄 검색창 — 예시 문구가 잘리지 않게 화면 너비에 맞춰 고릅니다.
+     (지시받은 그대로: 예: 수전 교체, 장보기, 전구 갈기) */
+  var AI_PH_FULL = '예: 수전 교체, 장보기, 전구 갈기';
   function aiFitPlaceholder(){
     var i = $('#aiInput');
     if(!i) return;
     var w = window.innerWidth || 360;
-    i.placeholder = w >= 1000
-      ? '무엇이든 물어보세요 (예: 싱크대 막힘, 반찬, 반장 지원, 환불)'
-      : (w >= 390 ? '무엇이든 물어보세요 · 싱크대 막힘, 반찬, 환불'
-                  : '무엇이든 물어보세요 (예: 싱크대 막힘)');
+    i.placeholder = (w >= 360) ? AI_PH_FULL : '예: 수전 교체, 장보기';
+    i.setAttribute('title', AI_PH_FULL);
   }
 
   (function bindAI(){
@@ -22482,31 +22701,34 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       clearTimeout(timer);
       timer = setTimeout(function(){ aiRender(q); }, 110);
     });
-    inp.addEventListener('keydown', function(ev){
-      if(ev.key === 'Enter'){
-        ev.preventDefault();
-        clearTimeout(timer);
-        aiRender(inp.value);
-        /* 🚫 금지 작업이면 엔터로도 넘어가지 않습니다. */
-        if(guardCheck(inp.value)){ return; }
-        /* 엔터는 기다리지 않고 추천한 곳으로 바로 이동합니다. */
-        var e2 = aiFind(inp.value);
-        if(e2 && ['cat','micro','master','leader','my'].indexOf(e2.kind) >= 0){
-          aiCancelAuto(null);
-          var kk = e2.kind, cc = (kk === 'master') ? (e2.cat || '전체') : (e2.cat || '');
-          aiClose(true);
-          aiGo(kk, cc);
-        }
-        /* 결과가 없으면 엔터도 기다리지 않고 ‘기타·직접 요청’ 글쓰기로 바로 들어갑니다(검색어 그대로). */
-        else if(!e2 && aiNorm(inp.value)){
-          var qq = String(inp.value || '').trim();
-          aiCancelAuto(null);
-          aiClose(true);
-          aiGoEtc(qq);
-        }
+    /* ⌨️ 엔터·찾기 — 기다리지 않고 추천한 분야로 바로 갑니다. */
+    function aiSend(){
+      clearTimeout(timer);
+      aiRender(inp.value);
+      /* 🚫 금지 작업이면 엔터·찾기로도 넘어가지 않습니다. */
+      if(guardCheck(inp.value)){ return; }
+      var e2 = aiFind(inp.value);
+      if(e2 && ['cat','micro','master','leader','my'].indexOf(e2.kind) >= 0){
+        aiCancelAuto(null);
+        var kk = e2.kind, cc = (kk === 'master') ? (e2.cat || '전체') : (e2.cat || '');
+        aiClose(true);
+        aiGo(kk, cc);
       }
+      /* 결과가 없으면 기다리지 않고 ‘기타·직접 요청’ 글쓰기로 바로 들어갑니다(검색어 그대로). */
+      else if(!e2 && aiNorm(inp.value)){
+        var qq = String(inp.value || '').trim();
+        aiCancelAuto(null);
+        aiClose(true);
+        aiGoEtc(qq);
+      }
+    }
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); aiSend(); }
       else if(ev.key === 'Escape'){ ev.preventDefault(); aiClose(true); }
     });
+    /* 🖱️ 찾기 버튼 — 엔터와 같은 길(대부분 손님은 엔터보다 이 버튼을 누릅니다). */
+    var findBtn = $('#aiFind');
+    if(findBtn) findBtn.addEventListener('click', function(){ aiSend(); });
     var x = $('#aiClear');
     if(x) x.addEventListener('click', function(){
       aiClose(true);
@@ -23011,6 +23233,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 기준을 반장 등록 화면·공지·운영 카드에 한 번에 반영(입력 중인 칸은 건드리지 않음) */
   function applyPolicyUI(){
     var p = policyNow();
+    /* 🚧 오픈 전 잠금 — 상단 안내줄·운영 탭 카드를 지금 값에 맞춥니다(처음 그릴 때 포함). */
+    try{ paintPrelaunch(); paintPrelaunchCard(); }catch(e){}
     var lbl = document.getElementById('apCatsLbl');
     if(lbl) lbl.textContent = '잘하는 일 1~' + p.cat_max + '개 (1번은 필수, 나머지는 비워도 돼요)';
     try{ apCatsBuild(); }catch(e){}
@@ -23040,6 +23264,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       policyBusy = false;
       if(!d || !d.policy || typeof d.policy !== 'object') throw new Error('bad payload');
       POLICY = d.policy;
+      QA_OPEN = !!(d && d.qa_test_mode);
       set(POLICY_CACHE_KEY, POLICY);
       /* 손보는 중인 초안이 없을 때만 이 기기의 초안을 새 값으로 맞춥니다. */
       if(!policyDirty) POLICY_EDIT = policyNow();
@@ -23142,6 +23367,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   opClick('opPhoneSw', function(){ policyEdit(function(p){ p.phone_unique = !p.phone_unique; }); });
   opClick('opWordAdd', addPolicyWord);
   opClick('opSave', savePolicy);
+  /* 🚧 오픈 전 잠금 ↔ 정식 오픈 — 누르는 즉시 저장(대표자만 성공). */
+  opClick('preSw', function(){
+    var sw = document.getElementById('preSw');
+    setPrelaunch(!prelaunchOn(), sw);
+  });
   (function(){
     var box = document.getElementById('opWords');
     if(box) box.addEventListener('click', function(e){
@@ -23234,6 +23464,33 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     return true;
   }
+  /* 🔍 허브·공유 링크의 검색어(?q=…) — 첫 화면 한 줄 검색창에 그대로 채우고 분야까지 안내
+     · hub.html의 한 줄 검색은 ./index.html?q=수전 교체 로 넘어옵니다(허브에는 AI 표가 없음).
+     · 지운 뒤 1.5초 자동 이동(같은 AI 도우미)이 그 분야 신청 화면을 열어 줍니다.
+     · 주소에서는 검색어를 지웁니다 — 새로고침·공유에 남의 요청 글이 따라가지 않게. */
+  function wbwQueryRoute(){
+    var p = entryParams();
+    var q = String(p.q || p.req || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    if(!q) return false;
+    var inp = document.getElementById('aiInput');
+    if(!inp) return false;
+    try{ document.documentElement.setAttribute('data-entry-q', '1'); }catch(e){}
+    try{ setMode('customer', true); }catch(e){}
+    inp.value = q;
+    try{ aiRender(q); }catch(e){}
+    try{
+      var u = new URL(location.href);
+      if(u.searchParams.has('q') || u.searchParams.has('req')){
+        u.searchParams.delete('q'); u.searchParams.delete('req');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    }catch(e){}
+    setTimeout(function(){
+      var bar = document.getElementById('aiBar');
+      if(bar){ try{ bar.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+    }, 80);
+    return true;
+  }
   /* 🏆 ?go=master&mcat=하수도·배관 — AI 도우미가 '마스터 반장(전문가)'으로 넘겨줄 때
      열자마자 마스터 반장 탭에서 그 업종만 모아 보여 줍니다(빈 화면 없이). */
   function wbwMasterRoute(){
@@ -23284,7 +23541,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   bootStep('admin', function(){ renderAdmin(); renderMasters(); renderMasterAdmin(); });
   bootStep('mine', function(){ renderMyMissions(); });
   setMode(savedMode, true);
-  bootStep('entry', function(){ if(!wbwEntryRoute() && !wbwMasterRoute()) wbwLeaderRoute(); });   /* ?cat= 직통 · ?go=master · ?go=leader */
+  bootStep('entry', function(){ if(!wbwEntryRoute() && !wbwQueryRoute() && !wbwMasterRoute()) wbwLeaderRoute(); });   /* ?cat= 직통 · ?q= 검색 · ?go=master · ?go=leader */
   bootStep('cta', function(){ updateCta(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
