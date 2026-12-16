@@ -3559,46 +3559,30 @@ body{ font-size:16px; line-height:1.62; }
 .cs-btn{border-color:rgba(176,64,48,.42);color:#8E2F21;background:rgba(176,64,48,.07)}
 @media (prefers-color-scheme:dark){ .cs-btn{color:#F0B9A8;border-color:rgba(240,185,168,.4);background:rgba(176,64,48,.16)} }
 @media (max-width:359px){ .cs-btn .cs-t{display:none} }
-.cs-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
-/* 💬 CS 간략화(2026-12-16 1인 운영) — 두 줄 안내 */
+/* 💬 CS 간략화(2026-12-16 1인 운영) — 두 줄 안내 · 2026-12-17 자동응답 6버튼 삭제 */
 .cs-simple{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(31,81,64,.06);border:1px solid rgba(31,81,64,.16)}
 .cs-simple p{margin:0;font-size:11.5px;font-weight:700;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .cs-simple p + p{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(31,81,64,.2)}
 .cs-simple b{color:#1F5140;font-weight:900}
-.cs-chips button{min-height:48px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--card,#fff);color:var(--ink,#1F5140);font-size:12.5px;font-weight:800;line-height:1.25;
-  display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;word-break:keep-all}
-.cs-chips button.on{border-color:var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg)}
 .cs-ans{margin:10px 0 0;padding:12px 13px;border-radius:13px;background:var(--green-soft,rgba(44,107,84,.1));
   border:1px solid rgba(44,107,84,.28);font-size:13px;line-height:1.62;color:var(--ink,#1F5140);word-break:keep-all}
 .cs-ans-t{display:block;margin-bottom:5px;font-size:13.5px;font-weight:900}
 .cs-ans .cs-no{display:block;margin-top:7px;font-family:"JetBrains Mono",ui-monospace,monospace;
   font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--green)}
-.cs-ask{display:flex;gap:7px;margin:9px 0 0}
-.cs-ask .inp{flex:1 1 auto;min-width:0;min-height:46px}
-.cs-ask button{flex:0 0 auto;min-height:46px;padding:0 14px;border-radius:11px;border:0;
-  background:var(--btn-bg);color:var(--btn-fg);font-size:13px;font-weight:900}
 .cs-form{margin:12px 0 0;padding:12px 12px 4px;border-radius:13px;border:1px dashed rgba(44,107,84,.42);
   background:rgba(44,107,84,.05)}
-.cs-kinds{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap}
-.cs-kinds button{flex:1 1 0;min-height:42px;border-radius:11px;border:1.5px solid var(--line);
-  background:var(--card,#fff);color:var(--ink,#1F5140);font-size:12.5px;font-weight:800}
-.cs-kinds button.on{border-color:var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg)}
 .cs-form .inp{margin-bottom:8px}
 .cs-form .safe-area{margin-bottom:8px}
-.cs-send{width:100%;min-height:48px;border-radius:12px;border:0;background:#B2402F;color:#fff;
-  font-size:14.5px;font-weight:900;margin-bottom:9px}
-.cs-send:disabled{opacity:.6}
 .cs-fine{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:var(--muted)}
 .cs-safe{margin:0 0 9px;padding:9px 11px;border-radius:11px;background:rgba(198,161,91,.14);
   font-size:11.5px;line-height:1.5;color:#7A5A20}
 .cs-btnline{margin-top:8px}
 .cs-btnline button{width:100%;min-height:44px;border-radius:11px;border:1.5px solid rgba(44,107,84,.4);
   background:rgba(44,107,84,.07);color:#1F5140;font-size:12.5px;font-weight:800}
-.cs-main{margin-top:10px}
-.cs-main-b{width:100%;min-height:52px;border-radius:13px;border:0;background:var(--btn-bg);color:var(--btn-fg);
+.cs-main-b{width:100%;min-height:52px;margin-top:2px;border-radius:13px;border:0;background:var(--btn-bg);color:var(--btn-fg);
   font-size:14.5px;font-weight:900;letter-spacing:-.02em}
 .cs-main-b:active{transform:scale(.99)}
+.cs-main-b:disabled{opacity:.6}
 .cs-two{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .cs-two .sheet-btn{min-height:46px}
 
@@ -8142,45 +8126,24 @@ body.wbm-lock{overflow:hidden}
   </div>
 </div>
 
-<!-- ---------- 💬 CS 상담 · 수정 요청 (24시간 규칙형 자동 안내 + 접수 남기기) ---------- -->
+<!-- ---------- 💬 CS 상담 · 문의 접수 → 담당자 검토 후 문자 답변 (2026-12-17 · 자동 응답 6버튼 삭제) ---------- -->
 <div class="sheet-wrap" id="csSheet" hidden>
   <div class="sheet-bd" data-close="csSheet"></div>
   <div class="sheet cs-sheet" role="dialog" aria-modal="true" aria-labelledby="csTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3 id="csTitle">💬 CS 상담</h3>
-    <!-- 2026-12-16 1인 운영 기준 — 일반 변경은 직접 취소·재접수, CS는 중대 사안 위주로 간략화 -->
+    <!-- 2026-12-17 지시 — 자동 응답 6가지 버튼·'묻기' 삭제 · 고객이 남긴 문의를 담당자가 검토 후 문자로 답변 -->
     <div class="cs-simple" role="note">
       <p><b>시간·날짜 변경 같은 일반 변경</b> → 작업 시작 전이면 <b>📋 미션 진행중</b>에서 직접 <b>취소(100% 환불)</b>한 뒤 다시 접수해 주세요.</p>
-      <p><b>CS 접수</b> → <b>중대 파손 · 부상/사고 · 분쟁</b> 위주로 글을 남겨 주시면 확인 후 <b>문자로 연락드립니다.</b></p>
+      <p><b>CS 문의</b> → <b>중대 파손 · 부상/사고 · 분쟁</b> 등은 아래에 남겨 주시면 담당자가 <b>검토 후 문자로 답변드립니다.</b></p>
     </div>
-    <div class="cs-chips" role="group" aria-label="자주 묻는 질문">
-      <button type="button" data-csq="time">🕒 시간·날짜 변경</button>
-      <button type="button" data-csq="addr">📍 주소·방문 위치 수정</button>
-      <button type="button" data-csq="refund">💳 취소·환불 기준</button>
-      <button type="button" data-csq="noshow">👷 반장님이 안 와요</button>
-      <button type="button" data-csq="damage">💥 파손·불편 신고</button>
-      <button type="button" data-csq="howto">📱 사용법이 어려워요</button>
-    </div>
-    <div class="cs-ans" id="csAns" aria-live="polite">위에서 하나를 고르시면 바로 답해 드리고, 아래 칸에 적으셔도 돼요.</div>
-    <div class="cs-ask">
-      <input id="csQ" class="inp" type="text" maxlength="80" autocomplete="off" placeholder="예: 내일 오후로 미룰 수 있나요?" aria-label="궁금한 점 적기">
-      <button type="button" id="csAskBtn">묻기</button>
-    </div>
-    <div class="cs-main">
-      <button type="button" class="cs-main-b" id="csFormToggle">📝 접수 남기기 · 담당자에게 전달</button>
-    </div>
-    <div class="cs-form" id="csForm" hidden>
-      <p class="cs-fine">남겨 주시면 담당자가 확인해 <b>적어 주신 연락처로</b> 연락드려요. 접수번호는 몰라도 됩니다.</p>
-      <div class="cs-kinds" id="csKinds" role="group" aria-label="접수 구분">
-        <button type="button" data-cskind="order_edit" class="on">🔧 주문수정</button>
-        <button type="button" data-cskind="complaint">😣 불편신고</button>
-        <button type="button" data-cskind="inquiry">❓ 문의</button>
-      </div>
-      <input id="csOrderNo" class="inp" type="text" autocomplete="off" maxlength="30" placeholder="접수번호 (선택) 예: WB-XXXX" aria-label="접수번호">
+    <div class="cs-form" id="csForm">
+      <p class="cs-fine">담당자가 <b>검토 후</b> 적어 주신 연락처로 <b>문자 답변</b>드려요. 접수번호는 몰라도 됩니다.</p>
       <input id="csPhone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="연락처 (필수) 예: 010-1234-5678" aria-label="연락처">
-      <textarea class="safe-area" id="csText" maxlength="500" placeholder="어떤 도움이 필요한지 한두 줄로 적어 주세요 (예: 토요일 오전으로 바꾸고 싶어요)" aria-label="접수 내용"></textarea>
-      <button type="button" class="cs-send" id="csSend">접수하기</button>
-      <p class="cs-safe">🔒 적어 주신 연락처는 <b>담당자만</b> 보고, 이 미션 처리에만 씁니다.</p>
+      <textarea class="safe-area" id="csText" maxlength="500" placeholder="문의하실 내용을 한두 줄로 적어 주세요 (예: 내일 오후로 미룰 수 있나요?)" aria-label="문의 내용"></textarea>
+      <button type="button" class="cs-main-b" id="csSend">📝 접수 남기기 · 담당자에게 전달</button>
+      <p class="cs-safe">🔒 적어 주신 연락처는 <b>담당자만</b> 보고, 이 문의 처리에만 씁니다.</p>
+      <div class="cs-ans" id="csAns" aria-live="polite" hidden></div>
     </div>
     <div class="sheet-acts" style="grid-template-columns:1fr">
       <button type="button" class="sheet-btn" data-close="csSheet">닫기</button>
@@ -11281,7 +11244,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<p class="ibx-li">📄 ' + (c.order_id ? esc(orderNo(c.order_id)) : '접수번호 없음') +
         (c.phone ? ' · ☎ ' + esc(fmtPhone(c.phone)) : '') +
         (c.name ? ' · ' + esc(c.name) : '') + '</p>' +
-      '<p class="ibx-claim">💬 ' + esc(sla) + ' 기준 · 적어 주신 연락처로 연락해 처리해 주세요 · 접수 ' +
+      '<p class="ibx-claim">💬 ' + esc(sla) + ' 기준 · 검토 후 적어 주신 연락처로 문자 답변해 주세요 · 접수 ' +
         esc('CS-' + String(c.id || '').toUpperCase()) + '</p>' +
       csApprovalHTML(c) +
       '<div class="ibx-chips">' + chips + '</div>' +
@@ -11917,6 +11880,27 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     var dot = $('#ibxDot');
     if(dot && !SRV.tried) paintServer(false);
+  }
+
+  /* 💳 대표자 — 입금(결제) 확인 처리. 확인하는 순간 반장 피드에 주문이 열립니다.
+     2026-12-17 운영 점검에서 버튼만 있고 함수가 없어 눌러도 아무 일이 없던 것을 바로잡았습니다. */
+  function confirmPayDone(id, btn){
+    if(!id) return;
+    if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+    srvPost('orders/' + encodeURIComponent(id) + '/pay', { status: 'done' }).then(function(res){
+      if(btn){ btn.disabled = false; btn.textContent = '✅ 결제(입금) 확인 처리'; }
+      if(res && res.ok && res.order){
+        afterChange(res.order);
+        renderFeed();
+        renderMyMissions();
+        toast('💳 입금 확인 완료 · 반장 피드에 게시됐어요');
+        return;
+      }
+      toast((res && res.error) || '입금 확인을 저장하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = '✅ 결제(입금) 확인 처리'; }
+      toast('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    });
   }
 
   function changeOrderStatus(id, status, btn){
@@ -18383,104 +18367,36 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(go) go.addEventListener('click', submitClaim);
   })();
 
-  /* ---------------- 💬 CS 상담·수정 요청 — 규칙형 자동 안내(0.01초 · 외부 API 0원) ----------------
-     약관에 없는 보상을 약속하지 않고, 정해진 규정(시작 전 100% 환불 / 착수 후 30분 단위 공제 등)만
-     어르신·어린이 눈높이의 짧은 문장으로 안내합니다. 바로 아래에 접수·CS 상담 버튼이 있습니다. */
-  var CS_RULES = [
-    { k:'time', tags:['시간','날짜','변경','미루','옮기','다른날','미룰','몇시','일정','예약'], kind:'order_edit',
-      title:'🕒 시간·날짜 변경',
-      a:'<b>작업을 시작하기 전</b>이면 무료로 바꿀 수 있어요.<br>가장 빠른 방법은 ① 미션 진행중에서 <b>취소하기</b>(시작 전 100% 전액 환불) ② 원하는 날짜·시간으로 <b>다시 접수</b> — 이 순서입니다.<br>이미 입금하셨다면 취소할 때 전액 환불되고, 새 접수는 담당자 확인만 다시 받으면 돼요. 급하시면 접수번호와 원하는 시간을 아래 <b>접수 남기기</b>로 알려 주세요.' },
-    { k:'addr', tags:['주소','위치','동호수','동·호수','만남','만날','핀','지도','몇동'], kind:'order_edit',
-      title:'📍 주소·방문 위치 수정',
-      a:'반장님이 <b>수락하기 전</b>에는 상세 주소(동·호수)가 반장님께 보이지 않아요.<br>접수번호와 새 주소·방문 위치를 <b>접수 남기기</b>로 알려 주시면 담당자가 확인해 반영해 드려요.<br>상세 주소는 <b>고객 본인과 그 미션을 맡은 반장님</b>에게만 보입니다.' },
-    { k:'refund', tags:['취소','환불','돈 돌','입금 취소','계좌이체 취소'], kind:'inquiry',
-      title:'💳 취소·환불 기준',
-      a:'취소·환불 기준은 이렇게 돼요.<br>· <b>작업 시작 전</b> — 100% 전액 환불<br>· <b>작업을 시작한 뒤</b> — 30분 단위 실사용 공제<br>· <b>확인 완료 뒤</b> — 취소 불가<br>계좌이체 환불은 확인 뒤 <b>3영업일 안</b>에 보내 드려요.<br>실제 환불 요청은 카드의 <b>🛡️ 사후 안심 센터 → 💸 환불 요청</b>으로 남겨 주세요(접수번호가 자동으로 붙어요).' },
-    { k:'noshow', tags:['안 와','안와','안옴','노쇼','지연','늦','연락이 없','오지 않'], kind:'complaint',
-      title:'👷 반장님이 안 와요',
-      a:'약속 시간이 <b>10분</b> 지나도 연락이 없다면 <b>지연·노쇼</b>로 접수해 주세요.<br>확인되면 <b>다시 배정</b>하거나 <b>전액 환불</b>로 처리해 드려요.<br>아래 <b>📝 접수 남기기</b>로 알려 주시면 담당자가 바로 확인해 연락드려요.' },
-    { k:'damage', tags:['파손','깨','망가','불편','불만','다쳤','금이','손상','흡집','엎질'], kind:'complaint',
-      title:'💥 파손·불편 신고',
-      a:'불편을 겪으셔서 죄송해요.<br>파손은 <b>사진</b>을 남겨 주시면 확인이 빨라요. 접수번호와 함께 <b>접수 남기기</b>로 알려 주시면 <b>보험·배상 절차</b>를 안내해 드려요.<br>현장 사진은 카드의 🛡️ 사후 안심 센터에서도 남길 수 있어요.' },
-    { k:'howto', tags:['사용법','어려','모르겠','어떻게','방법','사용하','가입'], kind:'inquiry',
-      title:'📱 사용법이 어려워요',
-      a:'화면에서 <b>하나씩</b> 따라오시면 어렵지 않아요.<br>접수 순서는 ① 분야 고르기 → ② 날짜·시간·주소 → ③ 연락처·동의예요.<br>화면 글씨가 작으면 폰 설정에서 <b>큰 글씨</b>를 켜 주세요. 막히면 아래 <b>📝 접수 남기기</b>에 하던 데까지 적어 주시면 담당자가 도와드려요.' },
-    { k:'pay', tags:['입금','계좌','이체','결제','카드','무통장'], kind:'inquiry',
-      title:'💳 결제·입금 안내',
-      a:'지금은 <b>계좌이체 + 담당자 확인</b>으로 진행해요(카드·간편결제는 준비 중입니다).<br>입금하신 뒤 카드의 <b>입금 확인 요청</b>을 누르면 담당자가 확인하고 반장님께 전달해 드려요(보통 10~30분).<br><b>확인 전에는 배차되지 않아요</b> — 돈이 오간 뒤에만 반장님이 움직입니다.' },
-    { k:'receipt', tags:['영수증','증빙','내역','정산'], kind:'inquiry',
-      title:'🧾 영수증·정산 내역',
-      a:'미션 진행중 카드의 <b>🧾 영수증</b>에서 접수번호·금액·결제 상태·환불 내역을 볼 수 있어요.<br>필요하시면 화면을 그대로 보여 주시거나, 담당자에게 접수번호를 말씀해 주세요.' },
-    { k:'leaderapply', tags:['반장 되','반장 지원','반장 등록','반장 신청','위촉'], kind:'inquiry',
-      title:'🛠️ 반장 등록·승인',
-      a:'<b>미션 도전하기</b> 탭의 <b>반장 등록 신청</b>에서 이름·연락처·동의를 남겨 주세요.<br>대표자가 확인해 <b>승인</b>하면 그때부터 미션을 수락할 수 있어요(승인 전 수락은 서버가 막습니다).<br>문의는 전화 <b>010-7932-5711</b> 로 주세요.' }
-  ];
-  var csKind = 'inquiry', csOrder = '', csBusy = false;
+  /* ---------------- 💬 CS 상담 — 문의 접수 → 담당자 검토 후 문자 답변 (2026-12-17 지시) ----------------
+     자동 응답 6가지 버튼(시간·날짜 변경 / 주소 수정 / 취소·환불 기준 / 반장님이 안 와요 /
+     파손·불편 신고 / 사용법)과 '묻기'를 삭제했습니다. 고객이 적어 남긴 문의만 접수되고,
+     담당자가 확인·검토한 뒤 적어 주신 연락처로 문자로 답변드립니다.
+     사진이 어려우면·마스터 전화 문의처럼 다른 화면에서 열 때도 내용이 미리 채워져
+     `📝 접수 남기기 · 담당자에게 전달`만 누르면 접수됩니다. */
+  var csOrder = '', csBusy = false;
+  var CS_SEND_LABEL = '📝 접수 남기기 · 담당자에게 전달';
 
-  function csRuleByKey(k){
-    for(var i = 0; i < CS_RULES.length; i++){ if(CS_RULES[i].k === k) return CS_RULES[i]; }
-    return null;
-  }
-  function csFind(text){
-    var s = String(text || '').toLowerCase().replace(/\s+/g, '');
-    if(!s) return null;
-    for(var i = 0; i < CS_RULES.length; i++){
-      var r = CS_RULES[i];
-      for(var j = 0; j < r.tags.length; j++){
-        if(s.indexOf(String(r.tags[j]).replace(/\s+/g, '')) >= 0) return r;
-      }
-    }
-    return null;
-  }
-  function csPaintKind(){
-    $$('#csSheet [data-cskind]').forEach(function(b){
-      var on = (b.getAttribute('data-cskind') === csKind);
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function csRender(rule){
+  function csSay(html){
     var box = $('#csAns');
     if(!box) return;
-    if(!rule){
-      csKind = 'inquiry';
-      box.innerHTML = '<b class="cs-ans-t">🙋 바로 알아듣지 못했어요</b>' +
-        '위에서 가까운 항목을 골라 주시거나, 아래 <b>📝 접수 남기기</b>에 적어 주세요. 담당자가 확인해 연락드려요.';
-      csPaintKind();
-      return;
-    }
-    csKind = rule.kind || 'inquiry';
-    box.innerHTML = '<b class="cs-ans-t">' + rule.title + '</b>' + rule.a;
-    csPaintKind();
+    box.innerHTML = html;
+    box.hidden = false;
   }
+
   function openCsSheet(orderId, prefill){
     csOrder = orderId || '';
     var o = csOrder ? orderOf(csOrder) : null;
     if(csOrder && !o) csOrder = '';   /* 화면에 없는 번호면 접수번호 없이 시작 */
-    /* 💬 글을 미리 채워 열 때(예: 마스터 전화 문의·사진 촬영 어려움)만 입력칸을 바로 펼칩니다. */
-    var f = $('#csForm'); if(f) f.hidden = !String(prefill || '').trim();
-    var q = $('#csQ'); if(q) q.value = '';
-    var on = $('#csOrderNo'); if(on) on.value = csOrder ? orderNo(csOrder) : '';
     var ph = $('#csPhone'); if(ph) ph.value = o ? String(o.phone || '') : '';
     var ta = $('#csText'); if(ta) ta.value = String(prefill || '').slice(0, 500);
-    var send = $('#csSend'); if(send){ send.disabled = false; send.textContent = '접수하기'; }
-    $$('#csSheet [data-csq]').forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
-    csKind = 'inquiry';
-    csRender(null);
-    var box = $('#csAns');
-    if(box){
-      box.innerHTML = o
-        ? ('<b class="cs-ans-t">📄 ' + esc(orderNo(o.id)) + ' · ' + esc(String(o.task || '').slice(0, 30)) + '</b>' +
-           '이 미션에 대해 궁금한 점을 위에서 골라 주세요. 고르시면 바로 답해 드려요.')
-        : ('<b class="cs-ans-t">🙋 무엇이 궁금하세요?</b>' +
-           '위에서 하나를 고르시면 <b>바로</b> 답해 드려요. 시간·날짜 변경, 주소 수정, 취소·환불 기준, 반장님이 안 올 때, 파손·불편 신고, 사용법 — 여섯 가지를 가장 많이 물어보세요.');
-    }
+    var send = $('#csSend'); if(send){ send.disabled = false; send.textContent = CS_SEND_LABEL; }
+    var box = $('#csAns'); if(box){ box.hidden = true; box.innerHTML = ''; }
     openSheet('csSheet');
   }
 
   function submitCs(){
     if(csBusy) return;
-    var ph = $('#csPhone'), ta = $('#csText'), no = $('#csOrderNo');
+    var ph = $('#csPhone'), ta = $('#csText');
     var phone = ph ? String(ph.value || '').trim() : '';
     var text = ta ? String(ta.value || '').trim() : '';
     if(!phoneOk(phone)){
@@ -18489,49 +18405,46 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     if(text.length < 2){
-      toast('어떤 도움이 필요한지 한두 줄 적어 주세요');
+      toast('문의하실 내용을 한두 줄 적어 주세요');
       if(ta && ta.focus) ta.focus();
       return;
     }
     /* 공개 웹 빌드: 서버가 없으므로 CS 접수 안내로 넘깁니다. */
     if(window.WBW && window.WBW.csSubmit){
-      window.WBW.csSubmit({ kind: csKind, phone: phone, text: text,
-                            orderNo: no ? String(no.value || '').trim() : '' });
+      window.WBW.csSubmit({ kind: 'inquiry', phone: phone, text: text, orderNo: '' });
       return;
     }
     var send = $('#csSend');
     csBusy = true;
     if(send){ send.disabled = true; send.textContent = '접수 중…'; }
+    /* 구분은 늘 '문의' 하나 — 긴급도·대표 승인 여부는 서버가 적힌 내용으로 판단합니다. */
     srvPost('cs', {
-      kind: csKind, phone: phone, text: text, order_id: csOrder || '',
-      order_no: no ? String(no.value || '').trim() : '',
+      kind: 'inquiry', phone: phone, text: text, order_id: csOrder || '',
       name: (profileOf() || {}).name || ''
     }).then(function(res){
       csBusy = false;
-      if(send){ send.disabled = false; send.textContent = '접수하기'; }
+      if(send){ send.disabled = false; send.textContent = CS_SEND_LABEL; }
       if(res && res.ok){
-        var f = $('#csForm'); if(f) f.hidden = true;
-        var box = $('#csAns');
         var ticketNo = res.ticket_no || '';
         var urgTxt = res.urgency_label || '';
-        if(box){
-          box.innerHTML = '<b class="cs-ans-t">✅ 접수됐어요' + (urgTxt ? ' · ' + esc(urgTxt) : '') + '</b>' +
-            esc(res.message || '확인 뒤 적어 주신 연락처로 연락드려요.') +
-            '<span class="cs-no">' + esc(ticketNo) + '</span>';
-        }
-        toast('💬 CS 접수 · ' + ticketNo + (urgTxt ? ' · ' + urgTxt : '') + ' · 확인 뒤 연락드려요');
+        csSay('<b class="cs-ans-t">✅ 접수됐어요' + (urgTxt ? ' · ' + esc(urgTxt) : '') + '</b>' +
+          '담당자가 <b>검토한 뒤</b> 적어 주신 연락처로 <b>문자 답변</b>드려요.' +
+          (res.approval === 'pending_approval' ? ' 주문 변경·환불은 대표님 확인 뒤에 반영돼요.' : '') +
+          '<span class="cs-no">접수번호 ' + esc(ticketNo) + '</span>');
+        if(ta) ta.value = '';
+        toast('💬 CS 접수 · ' + ticketNo + (urgTxt ? ' · ' + urgTxt : '') + ' · 검토 후 문자로 답변드려요');
         return;
       }
-      toast((res && res.error) || '접수하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 CS 상담으로 알려 주세요');
+      csSay('<b class="cs-ans-t">접수하지 못했어요</b>' +
+        esc((res && res.error) || '잠시 뒤 다시 눌러 주세요.') +
+        ' 적어 주신 내용은 화면에 그대로 있어요.');
+      toast((res && res.error) || '접수하지 못했어요 · 잠시 뒤 다시 시도해 주세요');
     }, function(){
       csBusy = false;
-      if(send){ send.disabled = false; send.textContent = '접수하기'; }
-      var box = $('#csAns');
-      if(box){
-        box.innerHTML = '<b class="cs-ans-t">📵 서버에 닿지 않았어요</b>' +
-          '적어 주신 내용은 화면에 그대로 있어요. 잠시 뒤 <b>접수하기</b>를 다시 누르거나 <b>💬 CS 상담</b>으로 보내 주세요.';
-      }
-      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 CS 상담을 이용해 주세요');
+      if(send){ send.disabled = false; send.textContent = CS_SEND_LABEL; }
+      csSay('<b class="cs-ans-t">📵 서버에 닿지 않았어요</b>' +
+        '적어 주신 내용은 화면에 그대로 있어요. 잠시 뒤 <b>접수 남기기</b>를 다시 눌러 주세요.');
+      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도해 주세요');
     });
   }
 
@@ -18541,39 +18454,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 사후 안심 센터·카드 등 어디서든 이 버튼으로 CS 창구를 열 수 있게 합니다. */
     $$('[data-csopen]').forEach(function(b){
       b.addEventListener('click', function(){ openCsSheet(b.getAttribute('data-csopen') || ''); });
-    });
-    $$('#csSheet [data-csq]').forEach(function(b){
-      b.addEventListener('click', function(){
-        $$('#csSheet [data-csq]').forEach(function(x){
-          var on = (x === b);
-          x.classList.toggle('on', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        csRender(csRuleByKey(b.getAttribute('data-csq')));
-      });
-    });
-    var ask = $('#csAskBtn');
-    var qi = $('#csQ');
-    if(qi) qi.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(ask) ask.click(); } });
-    if(ask) ask.addEventListener('click', function(){
-      var text = qi ? String(qi.value || '').trim() : '';
-      if(!text){ toast('궁금한 점을 한 줄로 적어 주세요'); if(qi && qi.focus) qi.focus(); return; }
-      csRender(csFind(text));
-      if(qi) qi.value = '';
-    });
-    var tg = $('#csFormToggle');
-    if(tg) tg.addEventListener('click', function(){
-      var f = $('#csForm'); if(!f) return;
-      f.hidden = !f.hidden;
-      if(!f.hidden){
-        var ta = $('#csText');
-        if(ta && !String(ta.value || '').trim() && qi && String(qi.value || '').trim()) ta.value = String(qi.value).trim();
-        var ph = $('#csPhone');
-        if(ph && ph.focus) { try{ ph.focus(); }catch(e){} }
-      }
-    });
-    $$('#csSheet [data-cskind]').forEach(function(b){
-      b.addEventListener('click', function(){ csKind = b.getAttribute('data-cskind') || 'inquiry'; csPaintKind(); });
     });
     var send = $('#csSend');
     if(send) send.addEventListener('click', submitCs);
@@ -24962,7 +24842,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     modal({
       icon: '💬',
       title: '이 화면은 접수 문구를 복사해 보내요',
-      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 적어 두신 내용을 그대로 보내 주세요.<br>담당자가 확인해 적어 주신 연락처로 연락드려요.',
+      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 적어 두신 내용을 그대로 보내 주세요.<br>담당자가 검토한 뒤 적어 주신 연락처로 문자 답변드려요.',
       rows: rows,
       note: '운영 시간 ' + CONTACT.hours + ' · 적어 두신 내용은 <b>문구 복사</b>로도 보낼 수 있어요.' +
         (needsAp ? '<br>⏳ 주문 시간·주소 변경·환불은 <b>대표님 확인 뒤</b>에 반영돼요(자동 처리 안 함).' : ''),
