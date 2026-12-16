@@ -4348,6 +4348,10 @@ body{ font-size:16px; line-height:1.62; }
 .wbr-c.pro .wbr-go{ color:#7A5C1E; }
 .wbr-fine{ margin:9px 1px 0; font-size:10.5px; line-height:1.45; color:var(--muted); letter-spacing:-.02em; word-break:keep-all; }
 .wbr-fine b{ color:var(--ink-2); font-weight:900; }
+.wbr-ex{ margin:9px 1px 0; padding:8px 10px; border-radius:10px; background:var(--green-soft); border:1px solid rgba(44,107,84,.22); font-size:10.8px; line-height:1.55; color:var(--ink-2); letter-spacing:-.02em; word-break:keep-all; }
+.wbr-ex b{ font-weight:900; color:var(--ink); }
+.sv-etctip{ margin:0 0 10px; }
+.sv-etctip .sv-tutor-go{ margin-top:7px; }
 /* ‘일반 이웃 반장’을 고르면 아래 비전문가 확인 체크가 한 번 반짝합니다. */
 @keyframes nbFlash{
   0%{ box-shadow:0 0 0 0 rgba(44,107,84,.45); }
@@ -5105,6 +5109,37 @@ body.msd-lock{overflow:hidden}
   font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all;
 }
 .msd-biznote b{color:var(--ink-2);font-weight:900}
+/* 📇 명함 기본사항 · 명함 뒷면 전체 품목 (2026-12-16) */
+.msd-cardfront{margin:0 0 8px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.msd-catalog{display:grid;gap:7px}
+.msd-cat-row{padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--paper)}
+.msd-cat-row b{display:block;font-size:12px;font-weight:900;color:var(--green);margin-bottom:3px}
+.msd-cat-row span{font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+/* 💴 한빛철물마트 전용 정찰가 예약 (2026-12-16) */
+.msb-sec{padding:11px 12px;border-radius:13px;border:1.5px solid rgba(198,161,91,.55);background:linear-gradient(180deg,rgba(198,161,91,.12),var(--paper))}
+.msb-notice{margin:0 0 4px;font-size:12px;font-weight:900;color:#7A5C1E;line-height:1.45;word-break:keep-all}
+.msb-free{margin:0 0 9px;font-size:10.8px;font-weight:800;color:var(--muted);line-height:1.45;word-break:keep-all}
+.msb-items{display:grid;gap:6px}
+.msb-item{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;cursor:pointer}
+.msb-item b{flex:1 1 auto;font-size:12.5px;font-weight:900;word-break:keep-all}
+.msb-item em{font-style:normal;font-size:12.5px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.msb-item span{font-size:10.5px;font-weight:900;color:#7A5C1E;white-space:nowrap}
+.msb-item.on,.msb-item[aria-pressed="true"]{border-color:var(--gold);background:rgba(198,161,91,.16)}
+.msb-open{display:block;width:100%;margin:0 0 8px;min-height:42px;border-radius:11px;border:1.5px solid rgba(198,161,91,.65);background:linear-gradient(180deg,rgba(198,161,91,.2),var(--paper));color:#5E4714;font-size:12.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;word-break:keep-all}
+.msb-form{display:grid;gap:10px}
+.msb-form label{display:block;font-size:11.5px;font-weight:900;color:var(--ink-2);margin:0 0 4px}
+.msb-form .inp{width:100%;box-sizing:border-box}
+.msb-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msb-sum{padding:10px 12px;border-radius:12px;background:var(--green-soft);border:1px solid rgba(44,107,84,.3);font-size:12px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.msb-sum b{display:block;margin-top:2px;font-size:16px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+.msb-agree{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.msb-agree input{flex:0 0 auto;margin-top:2px;width:18px;height:18px}
+.msb-done{padding:12px 13px;border-radius:13px;background:var(--green-soft);border:1px solid rgba(44,107,84,.35);font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.msb-done b{color:var(--green)}
+.msb-done .msb-no{display:block;margin:6px 0;font-size:16px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.msb-submit{border:0;cursor:pointer}
+.msb-submit[disabled]{opacity:.6}
+@media (max-width:359px){ .msb-two{grid-template-columns:1fr} }
 /* 하단 버튼 (닫기 · 전화) */
 .msd-foot{
   flex:0 0 auto;display:grid;grid-template-columns:88px 1fr;gap:8px;
@@ -7038,6 +7073,13 @@ body.wbm-lock{overflow:hidden}
         <button type="button" class="ms-fchip" data-ms="하수도·배관" aria-pressed="false">하수도·배관</button>
         <button type="button" class="ms-fchip" data-ms="이사·운반" aria-pressed="false">이사·운반</button>
         <button type="button" class="ms-fchip" data-ms="교육·과외" aria-pressed="false">교육·과외</button>
+        <button type="button" class="ms-fchip" data-ms="청소·정리" aria-pressed="false">청소·정리</button>
+        <button type="button" class="ms-fchip" data-ms="어르신·스마트폰" aria-pressed="false">어르신·스마트폰</button>
+        <button type="button" class="ms-fchip" data-ms="반찬·집밥" aria-pressed="false">반찬·집밥</button>
+        <button type="button" class="ms-fchip" data-ms="취미·운동" aria-pressed="false">취미·운동</button>
+        <button type="button" class="ms-fchip" data-ms="반려·돌봄" aria-pressed="false">반려·돌봄</button>
+        <button type="button" class="ms-fchip" data-ms="농촌·텃밭" aria-pressed="false">농촌·텃밭</button>
+        <button type="button" class="ms-fchip" data-ms="기타·전문" aria-pressed="false">기타·전문</button>
       </div>
 
       <div class="ms-list" id="masterList" aria-live="polite"></div>
@@ -7111,6 +7153,13 @@ body.wbm-lock{overflow:hidden}
               <option value="하수도·배관">하수도·배관</option>
               <option value="이사·운반">이사·운반</option>
               <option value="교육·과외">교육·과외 (개인과외교습자 신고 확인)</option>
+              <option value="청소·정리">청소·정리</option>
+              <option value="어르신·스마트폰">어르신·스마트폰</option>
+              <option value="반찬·집밥">반찬·집밥</option>
+              <option value="취미·운동">취미·운동</option>
+              <option value="반려·돌봄">반려·돌봄</option>
+              <option value="농촌·텃밭">농촌·텃밭</option>
+              <option value="기타·전문">기타·전문</option>
             </select>
           </div>
 
@@ -7425,6 +7474,13 @@ body.wbm-lock{overflow:hidden}
               <option value="하수도·배관">하수도·배관</option>
               <option value="이사·운반">이사·운반</option>
               <option value="교육·과외">교육·과외 (개인과외교습자 신고 확인)</option>
+              <option value="청소·정리">청소·정리</option>
+              <option value="어르신·스마트폰">어르신·스마트폰</option>
+              <option value="반찬·집밥">반찬·집밥</option>
+              <option value="취미·운동">취미·운동</option>
+              <option value="반려·돌봄">반려·돌봄</option>
+              <option value="농촌·텃밭">농촌·텃밭</option>
+              <option value="기타·전문">기타·전문</option>
             </select>
           </div>
           <div class="field">
@@ -7448,8 +7504,20 @@ body.wbm-lock{overflow:hidden}
             <input id="aHours" class="inp" type="text" autocomplete="off" placeholder="예: 평일 09:00~18:00">
           </div>
           <div class="field">
-            <label for="aPhone">전화번호</label>
+            <label for="aPhone">전화번호 <span class="hint">(휴대폰 H.P)</span></label>
             <input id="aPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="aTel">매장 전화(TEL) <span class="hint">(명함 앞면 · 선택)</span></label>
+            <input id="aTel" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
+          </div>
+          <div class="field">
+            <label for="aFax">팩스(FAX) <span class="hint">(명함 앞면 · 선택)</span></label>
+            <input id="aFax" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
+          </div>
+          <div class="field">
+            <label for="aEmail">이메일(E-mail) <span class="hint">(명함 앞면 · 선택)</span></label>
+            <input id="aEmail" class="inp" type="email" autocomplete="off" placeholder="예: hello@example.com">
           </div>
           <div class="field">
             <label for="aPromo">게시 요금제</label>
@@ -7492,6 +7560,10 @@ body.wbm-lock{overflow:hidden}
             <label for="aTable">표준 가격표 <span class="hint">(한 줄에 항목 | 금액 | 조건)</span></label>
             <textarea id="aTable" class="inp ms-mono" rows="5" placeholder="싱크대 막힘 뚫기 | 80,000원 | 자재(부품) 별도&#10;수전 교체 | 60,000원 | 수전 본체 별도"></textarea>
             <p class="pick-hint">표에 조건(별도·최소 조건)을 꼭 적어 주세요 — 추가금을 숨기면 기만 광고가 됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="aCatalog">명함 전체 품목 <span class="hint">(한 줄에 분야 | 품목1, 품목2 … · 선택)</span></label>
+            <textarea id="aCatalog" class="inp ms-mono" rows="4" placeholder="전기 | LED 조명등, 콘센트, 환풍기&#10;수도 | 샤워·싱크수전, 세면기 수전, 양변기"></textarea>
           </div>
           <div class="field">
             <label for="aNotice">홍보 알림판 <span class="hint">(이번 달 혜택·휴무·주차)</span></label>
@@ -7549,6 +7621,24 @@ body.wbm-lock{overflow:hidden}
       </div>
       <div class="msd-body" id="msdBody"></div>
       <div class="msd-foot" id="msdFoot"></div>
+    </div>
+  </div>
+
+  <!-- 💴 한빛철물마트 전용 정찰가 예약 — 일반 시간제 신청과 분리된 전용 예약 창 (2026-12-16 1안) -->
+  <div class="sheet-wrap msd-wrap" id="msBook" hidden>
+    <div class="sheet-bd" data-msbook-close="1"></div>
+    <div class="sheet msd" role="dialog" aria-modal="true" aria-labelledby="msbTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="msd-head">
+        <div class="msd-headin">
+          <div class="msd-badges" id="msbBadges"></div>
+          <h3 class="msd-name" id="msbTitle">한빛철물마트 전용 정찰가 예약</h3>
+          <p class="msd-sub" id="msbSub">공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)</p>
+        </div>
+        <button type="button" class="msd-x" data-msbook-close="1" aria-label="정찰가 예약 닫기">✕</button>
+      </div>
+      <div class="msd-body" id="msbBody"></div>
+      <div class="msd-foot msb-foot" id="msbFoot"></div>
     </div>
   </div>
 
@@ -10153,7 +10243,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ---------------- 백엔드(SQLite) 연결 ----------------
      페이지의 모든 호출은 상대 경로 api/... 로만 보냅니다.
      서버가 없으면(공유 링크·오프라인) 기기 저장(localStorage)만으로 동작합니다. */
-  var SRV = { ok:false, tried:false, admin:false, orders:[], adminOrders:[], leaders:[], reviews:[], masters:[], mastersAdmin:[], claims:[], cs:[] };
+  var SRV = { ok:false, tried:false, admin:false, orders:[], adminOrders:[], leaders:[], reviews:[], masters:[], mastersAdmin:[], masterBookings:[], claims:[], cs:[] };
   /* 🙋 나의 자격 — 대표자·승인 반장 여부(서버 GET api/me). '수락' 버튼을 여는 기준입니다.
      화면에서 숨기기만 하면 요청을 직접 만들 수 있으므로, 서버도 같은 기준으로 403 을 돌려줍니다. */
   var ME = { known:false, owner:false, approved:false, name:'', card:null }, meBusy = false, meAt = 0;
@@ -10335,6 +10425,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     SRV.claims = Array.isArray(d.claims) ? d.claims : [];
     /* 💬 CS 상담·수정 접수 — 대표자만 받습니다. */
     SRV.cs = Array.isArray(d.cs) ? d.cs : [];
+    /* 💴 한빛철물마트 전용 정찰가 예약(연결) 목록 — 대표자만 받습니다. */
+    SRV.masterBookings = Array.isArray(d.masterBookings) ? d.masterBookings : [];
     return true;
   }
 
@@ -10652,6 +10744,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       SRV.leaders = [];
       SRV.reviews = [];
       SRV.mastersAdmin = [];
+      SRV.masterBookings = [];
       renderInbox();
       renderMasterAdmin();
       paintAdminLock(true, (err && err.message === 'locked') ? 'locked' : 'error');
@@ -12598,7 +12691,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
   /* 🏆 마스터 반장 게시 업체 — 공개 웹(백엔드 없음)은 빌드할 때 api/load 의 masters 를 이 자리에 박습니다.
      (web/build.py → web/masters_baked.json · python3 web/masters_bake.py) 앱은 서버 api/load 에서 바로 읽습니다. */
-  var MASTERS_BAKED = [{"approved_at": "2026-12-16T06:24:57+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "category": "공구·설비", "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·선반·후드·앵글", "is_sample": false, "license_info": "출장·설치 전문 집수리 철물점 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 무료 시범 등록 업체 (정식 계약 협의 중)", "phone": "010-4310-2930", "photos": ["master01_store.jpg", "master01_card_front.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "LED 조명등 1개", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "LED 조명등 2개", "note": "공구·설치 포함", "price": "50,000원"}], "rep_name": "이인환", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
+  var MASTERS_BAKED = [{"approved_at": "2026-12-16T07:18:57+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "폽업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "베란다 선반", "렌즈 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "lihn7410@naver.com", "fax": "031-577-0949", "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 무료 시범 등록 업체 (정식 계약 협의 중)", "phone": "010-4310-2930", "photos": ["master01_store.jpg", "master01_card_front.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "tel": "031-577-0472", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -13597,8 +13690,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function etcSurveyHTML(){
     var h = '<div class="sv-head">💬 기타·직접 요청</div>';
     h += '<p class="sv-cooknote">하고 싶은 일을 그대로 적어 주세요. 위에서 고른 이용 시간만큼 진행하고, 현장에서 더 걸리면 반장님이 연장을 먼저 여쭤봐요.</p>';
+    /* 2026-12-16 관호님 지시: "기타 직접 적는것두" — 직접 적는 화면에서도
+       🙋 일반 반장(사람 일손만) vs 🏆 마스터 반장(전문 시공·설치) 두 경우의 수를 분명히 보여 줍니다. */
+    h += '<div class="sv-tutor sv-etctip" role="note">' +
+      '<p class="sv-tutor-t">🙋 <b>일반 이웃 반장</b> — 한쪽 벽 도배 거들기, 선반 잡기, 가구 잠깐 들기·옮기기처럼 <b>사람 일손만 필요한 경우</b><br>' +
+      '🏆 <b>마스터 반장</b> — 방 전체 도배·장판, 전기·수도·도어 시공, 전문 설치처럼 <b>전문 시공·설비가 필요한 경우</b></p>' +
+      '<button type="button" class="sv-tutor-go" data-mastergo="all">🏆 마스터 반장(전문 시공·설치) 보기 →</button>' +
+      '</div>';
     h += '<div class="sv-q"><div class="sv-qlbl">원하는 작업 내용 <span class="sv-opt">필수</span></div>' +
-      '<textarea id="etcTask" class="sv-ta' + (etcTask.trim() ? ' filled' : '') + '" rows="3" maxlength="200" placeholder="예: 현관 수납장 정리하고 폐건전지·형광등 분리수거까지 부탁드려요">' + esc(etcTask) + '</textarea>' +
+      '<textarea id="etcTask" class="sv-ta' + (etcTask.trim() ? ' filled' : '') + '" rows="3" maxlength="200" placeholder="예: 한쪽 벽 도배 거들기, 가구 잠깐 들기, 현관 수납장 정리">' + esc(etcTask) + '</textarea>' +
+      '<p class="sv-subnote">🙋 사람 일손만 필요하면 위 1단계에서 <b>일반 이웃 반장</b> · 🏆 전문 시공·설치는 <b>마스터 반장</b>을 골라 주세요.</p>' +
       '</div>';
     return h;
   }
@@ -13762,55 +13863,92 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 일반을 고르면 지금 신청 그대로 + 아래 비전문가 확인 체크로 안내,
        전문가를 고르면 기존 🏆 마스터 반장 업종 화면으로 이어집니다.
      ================================================================== */
-  var WB_MS_CAT = { repair:'공구·설비', study:'교육·과외' };
-  /* 🏆 마스터 반장 카드의 한 줄 설명 — 분야에 맞는 말로 */
-  var PRO_SUB = { repair:'전문 장비·경력 · 전기·설비·시공', farm:'전문 장비·경력 · 농기계·시설', care:'전문 장비·경력 · 운동·레저·공방', clean:'전문 장비·경력 · 입주·대청소', study:'교육청 신고 · 정식 수업' };
+  /* ==================================================================
+     🙋 일반 이웃 반장(생활 일손·보조)  vs  🏆 마스터 반장(전문 업체·시공·정식 수업)
+     · 2026-12-16 관호님 지시: "모든분야를. 일반반장과 마스터반장으로 구분하세요"
+       "도배를 하는데 한쪽벽만하는데 사람일손만 필요한 사람이 있겠죠 이런경우의 수를 생각해야됩니다"
+       "모든분야를 해주세요" "기타 직접 적는것두"
+     · 10개 분야(study·clean·phone·cook·errand·repair·care·pet·farm·etc) + micro 전부
+       분야별 실제 상황에 맞는 두 갈래 설명과 예시를 보여 주고, 고르면 각각
+       일반 시간제 신청(지금 화면) / 마스터 반장 탭(분야에 맞는 업종 필터)으로 이어집니다.
+     ================================================================== */
+  var WB_MS_CAT = {
+    study:'교육·과외', clean:'청소·정리', phone:'어르신·스마트폰', cook:'반찬·집밥',
+    errand:'이사·운반', repair:'공구·설비', care:'취미·운동', pet:'반려·돌봄',
+    farm:'농촌·텃밭', etc:'전체', micro:'전체'
+  };
+  /* 🙋 일반 이웃 반장이 하는 일 — 분야별 생활 일손·보조 */
+  var NB_SUB = {
+    study:'등하원·학원 픽업, 숙제·준비물·독서 챙기기',
+    clean:'거실·주방·욕실 청소, 빨래·정리·설거지',
+    phone:'병원·관공서 동행, 스마트폰 사용법·말벗',
+    cook:'함께 조리·재료 손질·냉장고 정리·설거지',
+    errand:'장보기·픽업·분리수거·우편함·가벼운 배달',
+    repair:'한쪽 벽 도배 거들기, 선반 잡기·가구 옮기기, 전구·수전 교체 보조',
+    care:'배드민턴·등산·걷기, 만들기·보드게임 동행',
+    pet:'반려견 산책, 화분 물주기, 집 보기·우편함',
+    farm:'텃밭 잡초 제거, 수확·선별, 하우스·창고 정리',
+    etc:'한쪽 벽 도배 거들기, 가구 잠깐 들기·옮기기 등 사람 일손만',
+    micro:'분리수거·택배 픽업·편의점·우편함 확인'
+  };
+  /* 🏆 마스터 반장이 하는 일 — 사업자·자격증을 확인한 지역 전문 업체 */
+  var PRO_SUB = {
+    study:'교육청 신고 확인 · 정식 수업',
+    clean:'입주·이사 대청소, 유리창·전문 세정',
+    phone:'방문 스마트폰·PC 수리, 안전손잡이 시공',
+    cook:'조리사·위생 확인 업체 · 출장 요리·반찬',
+    errand:'이사·용달, 무거운 짐 운반, 폐기물 처리',
+    repair:'방 전체 도배·장판, 배관·누수, 전기·조명 시공',
+    care:'자격 확인 전문 강사 · 정식 강습·코칭',
+    pet:'반려동물 미용·훈련, 조경·화단 시공',
+    farm:'농기계·시설 하우스, 전문 조경·전정',
+    etc:'전문 시공·설치, 사업자·자격증 확인 업체',
+    micro:'사업자·자격증 확인 업체 (무거운 운반·전문 시공)'
+  };
+  /* 현실적인 경우의 수 예시 — 두 갈래를 한 줄로 비교합니다. */
+  var WB_ROLE_EX = {
+    study:'🙋 숙제·준비물·책 읽기·등하원은 <b>일반 반장</b> / 🏆 가르치는 정식 수업은 <b>교육청 신고 마스터 반장</b> · 유아는 놀이·돌봄만',
+    clean:'🙋 거실·주방·욕실 일상 청소는 <b>일반 반장</b> / 🏆 입주·이사 대청소·유리창 전문 세정은 <b>마스터 반장</b>',
+    phone:'🙋 병원 동행·앱 사용법·말벗은 <b>일반 반장</b> / 🏆 출장 스마트폰·PC 수리, 욕실 안전손잡이 설치는 <b>마스터 반장</b>',
+    cook:'🙋 같이 조리·재료 손질·설거지는 <b>일반 반장</b> / 🏆 출장 요리·정식 반찬 납품은 <b>마스터 반장</b>',
+    errand:'🙋 장보기·픽업·분리수거·우편함은 <b>일반 반장</b> / 🏆 이사·용달·무거운 짐 운반은 <b>마스터 반장</b>',
+    repair:'🙋 한쪽 벽 도배 거들기·선반 잡기·가구 옮기기처럼 <b>사람 일손만 필요하면 일반 반장</b> / 🏆 방 전체 도배·장판·배관·전기 등 <b>전문 시공은 마스터 반장</b>',
+    care:'🙋 같이 운동·산책·만들기 동행은 <b>일반 반장</b> / 🏆 정식 강습·전문 코칭은 <b>마스터 반장</b>',
+    pet:'🙋 산책·화분 물주기·집 보기는 <b>일반 반장</b> / 🏆 미용·훈련·조경 시공은 <b>마스터 반장</b>',
+    farm:'🙋 잡초·수확·정리 같은 손일은 <b>일반 반장</b> / 🏆 농기계·하우스 시설·전문 전정은 <b>마스터 반장</b>',
+    etc:'🙋 한쪽 벽 도배 거들기·가구 잠깐 들기처럼 <b>사람 일손만 필요하면 일반 반장</b> / 🏆 전문 시공·설치는 <b>마스터 반장</b>',
+    micro:'🙋 10분 안에 끝나는 가벼운 일손은 <b>일반 반장 6,000원</b> / 🏆 무거운 운반·전문 시공은 <b>마스터 반장</b>'
+  };
 
   function wbProRecommended(cat){ return cat === 'repair'; }
 
   function wbRoleHTML(cat){
-    var c = CATS[cat] || {};
-    var isEtc = (cat === 'etc');
-    var isMicro = (cat === 'micro');
     var pro = wbProRecommended(cat);
-    var nbPrice, nbSub, proSub;
-    if(isMicro){
-      nbPrice = won(MICRO_PRICE) + '원';
-      nbSub = '10분 미만 · 4가지 일';
-      proSub = '사업자·자격증 확인 업체';
-    } else if(isEtc){
-      nbPrice = won(9900) + '원~';
-      nbSub = '이용 시간으로 금액 확정';
-      proSub = '사업자·자격증 확인 업체';
-    } else if(cat === 'study'){
-      /* 📚 자녀학습 — 일반 반장은 숙제·준비물·독서 챙기기까지, 가르치는 정식 수업은 교육청 신고 마스터 반장 */
-      nbPrice = won(priceOf(cat, '30')) + '원~';
-      nbSub = '숙제·준비물·독서 챙기기';
-      proSub = '교육청 신고 확인';
-    } else {
-      nbPrice = won(priceOf(cat, '30')) + '원~';
-      nbSub = '10분 초간단 ' + won(MICRO_PRICE) + '원';
-      proSub = '사업자·자격증 확인 업체';
-    }
-    return '<p class="wbr-h"><b>누구에게 맡길까요?</b><span>일반 이웃 반장 · 전문가(마스터) 중에서 골라 주세요</span></p>' +
+    var isMicro = (cat === 'micro');
+    var nbPrice = isMicro ? (won(MICRO_PRICE) + '원') : (won(priceOf(cat, '30')) + '원~');
+    var nbSub = NB_SUB[cat] || '생활 일손·보조';
+    var proSub = PRO_SUB[cat] || '사업자·자격증 확인 업체';
+    var ex = WB_ROLE_EX[cat] || '';
+    return '<p class="wbr-h"><b>누구에게 맡길까요?</b><span>🙋 일반 이웃 반장 · 🏆 마스터 반장 중에서 골라 주세요</span></p>' +
       '<div class="wbr-grid">' +
-        '<button type="button" class="wbr-c nb" data-wbrole="nb" aria-pressed="true">' +
+        '<button type="button" class="wbr-c nb" data-wbrole="nb" aria-pressed="' + (pro ? 'false' : 'true') + '">' +
           (pro ? '' : '<span class="wbr-flag" aria-hidden="true">추천</span>') +
           '<span class="wbr-top"><span class="wbr-i" aria-hidden="true">🙋</span>' +
-            '<span class="wbr-n">일반 이웃 반장<em>비전문가</em></span></span>' +
+            '<span class="wbr-n">일반 이웃 반장<em>생활 일손·보조 · 비전문가</em></span></span>' +
           '<span class="wbr-p">' + nbPrice + '</span>' +
           '<span class="wbr-s">' + nbSub + '</span>' +
           '<span class="wbr-go">✓ 지금 이 신청</span>' +
         '</button>' +
-        '<button type="button" class="wbr-c pro" data-wbrole="pro" aria-pressed="false">' +
+        '<button type="button" class="wbr-c pro" data-wbrole="pro" aria-pressed="' + (pro ? 'true' : 'false') + '">' +
           (pro ? '<span class="wbr-flag" aria-hidden="true">전문가 권장</span>' : '') +
           '<span class="wbr-top"><span class="wbr-i" aria-hidden="true">🏆</span>' +
-            '<span class="wbr-n">마스터 반장<em>전문가</em></span></span>' +
+            '<span class="wbr-n">마스터 반장<em>전문 업체·시공·정식 수업</em></span></span>' +
           '<span class="wbr-p">' + proSub + '</span>' +
-          '<span class="wbr-s">' + (PRO_SUB[cat] || '전문 장비·경력 · 조립·수리·농기계') + '</span>' +
+          '<span class="wbr-s">사업자·자격증 확인 지역 업체</span>' +
           '<span class="wbr-go">전문가에게 맡기기 →</span>' +
         '</button>' +
       '</div>' +
+      (ex ? '<p class="wbr-ex">' + ex + '</p>' : '') +
       '<p class="wbr-fine">🏆 마스터 반장은 <b>사업자등록·자격증을 확인한 지역 업체</b>예요 · 시공·결제·A/S는 업체와 직접 진행해요.</p>' +
       (cat === 'study'
         ? '<p class="wbr-fine">📚 <b>숙제·준비물 챙기기·책 읽기는 일반 반장</b>이 할 수 있고, <b>가르치는 정식 수업은 교육청에 신고를 마친 마스터 반장</b>만 해요. 유아는 놀이·돌봄만 가능해요.</p>'
@@ -13857,7 +13995,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!b) return;
     if(b.getAttribute('data-wbrole') === 'pro'){
       var cat = curCat || '';
-      aiOpenMaster(WB_MS_CAT[cat] || '전체');
+      var mcat = WB_MS_CAT[cat] || '전체';
+      aiOpenMaster(mcat);
+      /* 🔧 조립·간단 수리에서 '마스터 반장'을 고르면 — 1호 한빛철물마트 상세(전용 정찰가 항목)까지 바로 열어 드립니다. */
+      if(cat === 'repair'){
+        var hb = null;
+        try{
+          hb = (msSource() || []).filter(function(x){ return x && !x.is_sample && String(x.id) === 'ms-hanbit01'; })[0] || null;
+        }catch(e){}
+        if(hb) setTimeout(function(){ try{ msdOpen(hb); }catch(e){} }, 260);
+      }
       return;
     }
     wbPickNb();
@@ -20466,7 +20613,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     order: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 신청하실 수 있어요.',
     leader: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 등록하실 수 있어요.',
     /* 🏆 마스터 카드의 전화 문의(연결) — 잠금 중에는 전화가 걸리지 않고 이 안내만 뜹니다. */
-    connect: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 전화 문의하실 수 있어요.'
+    connect: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 전화 문의하실 수 있어요.',
+    /* 💴 한빛철물마트 전용 정찰가 예약 — 잠금 중에는 대표자만, 일반 사람은 이 안내만 */
+    booking: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 예약하실 수 있어요.'
   };
   function isOwnerNow(){
     return !!(typeof ME !== 'undefined' && ME && ME.owner);
@@ -20478,7 +20627,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return prelaunchOn() && !isOwnerNow() && !QA_OPEN;
   }
   function prelaunchSay(kind){
-    var k = (kind === 'leader' || kind === 'connect') ? kind : 'order';
+    var k = (kind === 'leader' || kind === 'connect' || kind === 'booking') ? kind : 'order';
     toast(PRELAUNCH_MSG[k]);
   }
   /* 상단 안내 한 줄 — 잠금이면 보이고, 풀리면 사라집니다. 대표자에게는 다른 한 줄. */
@@ -21709,12 +21858,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' 15초 소개 영상 재생">▶ 15초 소개 영상 바로 보기</button>'
       : '';
     var foot = ex ? '<span class="ms-call off">예시 카드</span>' : msCallFoot(m, 'ms-call');
+    /* 💴 전용 정찰가 예약 — 1호 한빛철물마트처럼 정찰가 항목이 있는 업체는 카드에서 바로 엽니다. */
+    var bookBtn = (!ex && m.fixed_booking)
+      ? '<button type="button" class="msb-open" data-msbookopen="' + esc(key) + '" aria-label="' + esc((m.fixed_booking.label || '전용 정찰가') + ' 예약') + '">💴 ' + esc(m.fixed_booking.label || '전용 정찰가') + ' 바로 예약 →</button>'
+      : '';
     return '<article class="ms-card' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
         '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
           (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
         '<div class="ms-badges">' + badges + '</div>' +
         '<p class="ms-area">📍 ' + esc(m.area || '남양주시') + '</p>' +
-        lic + shots + introLine + price + vplay +
+        lic + shots + introLine + price + vplay + bookBtn +
         '<div class="ms-acts">' +
           '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
             '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
@@ -21762,6 +21915,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       /* ▶ 15초 소개 영상 — 상세 페이지를 열면서 바로 재생 */
       var vb = e.target && e.target.closest ? e.target.closest('[data-msvideo]') : null;
       if(vb){ msdOpen(msById[vb.getAttribute('data-msvideo')], true); return; }
+      /* 💴 한빛철물마트 전용 정찰가 — 카드에서 바로 예약 창 열기 */
+      var bk = e.target && e.target.closest ? e.target.closest('[data-msbookopen]') : null;
+      if(bk){
+        var bm = msById[bk.getAttribute('data-msbookopen')];
+        if(bm && bm.fixed_booking) msbOpen(bm);
+        return;
+      }
       var b = e.target && e.target.closest ? e.target.closest('[data-msdetail]') : null;
       if(!b) return;
       msdOpen(msById[b.getAttribute('data-msdetail')]);
@@ -21961,6 +22121,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       out += msdBlock('🎬 15초 소개 영상', vin);
     }
 
+    /* 💴 한빛철물마트 전용 정찰가 예약 — 항목을 누르면 바로 예약 창으로 (일반 시간제 신청과 분리) */
+    var fx = m.fixed_booking;
+    if(fx && Array.isArray(fx.items) && fx.items.length){
+      var fxBody = '<div class="msb-sec">' +
+        '<p class="msb-notice" role="note">' + esc(fx.notice || '공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)') + '</p>' +
+        '<p class="msb-free">🎁 1개월 무료 시범 기간 · 플랫폼 수수료 ' +
+          (Number(fx.fee_rate || 0) === 0 ? '0원' : esc(fx.fee_rate) + '%') + ' · 부품/자재는 고객 준비 또는 현장 실비예요</p>' +
+        '<div class="msb-items" role="group" aria-label="정찰가 항목 고르기">' +
+          fx.items.map(function(it){
+            return '<button type="button" class="msb-item" data-msbook="' + esc(it.key) + '" data-msbmid="' + esc(m.id) + '">' +
+              '<b>' + esc(it.name) + '</b><em>' + won(it.price) + '원</em><span>예약 →</span></button>';
+          }).join('') +
+        '</div></div>';
+      out += msdBlock('💴 ' + esc(fx.label || '전용 정찰가') + ' 예약', fxBody);
+    }
+
     /* ② 홍보 알림판 — 이번 달 혜택·영업시간·주차 안내 */
     var bill = m.notice
       ? '<div class="msd-bulletin">' + esc(m.notice).replace(/\n/g, '<br>') + '</div>'
@@ -22011,16 +22187,37 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       out += msdBlock('🎬 홍보 영상', vid);
     }
 
-    /* ⑥ 사업자 정보 — 전자상거래법 제20조②(청약 전 고지) */
+    /* 📇 명함에 적힌 기본사항 — 앞면 연락처 + 뒷면 4대 분야 전체 품목 (2026-12-16) */
+    var catRows = Array.isArray(m.catalog) ? m.catalog.filter(function(x){
+      return x && (x.name || (Array.isArray(x.items) && x.items.length));
+    }) : [];
+    if(catRows.length){
+      var catEmoji = { '전기':'⚡', '수도':'🚰', '도어':'🚪', '기타':'🔧' };
+      var catHtml = '<p class="msd-cardfront">📇 <b>' + esc(m.biz_name || '') + '</b>' +
+          (m.license_info ? ' · ' + esc(m.license_info) : '') + '</p>' +
+        '<div class="msd-catalog">' + catRows.map(function(cr){
+          var nm = String(cr.name || '');
+          var its = Array.isArray(cr.items) ? cr.items : [];
+          return '<div class="msd-cat-row"><b>' + esc((catEmoji[nm] ? catEmoji[nm] + ' ' : '') + nm) + '</b>' +
+            '<span>' + esc(its.join(', ')) + '</span></div>';
+        }).join('') + '</div>';
+      out += msdBlock('🛠️ 명함에 적힌 전체 품목', catHtml);
+    }
+
+    /* ⑥ 사업자 정보 — 전자상거래법 제20조②(청약 전 고지) + 명함 기본사항(2026-12-16) */
     var telTxt = tel ? fmtPhone(tel) : '';
+    var storeTel = msDigits(m.tel), faxTel = msDigits(m.fax), email = String(m.email || '').trim();
     var biz = '<dl class="msd-biz">' +
         '<div><dt>상호</dt><dd>' + esc(m.biz_name || '상호 미정') + '</dd></div>' +
         '<div><dt>대표자</dt><dd>' + esc(m.rep_name || (ex ? '예시 대표' : '미등록')) + '</dd></div>' +
         '<div><dt>사업자등록번호</dt><dd>' + esc(m.biz_no || (ex ? '000-00-00000 (입점 시 실제 사업자번호)' : '미등록')) + '</dd></div>' +
         '<div><dt>사업장 주소</dt><dd>' + esc(addr || '미등록') + '</dd></div>' +
-        '<div><dt>전화번호</dt><dd>' +
+        '<div><dt>휴대폰(H.P)</dt><dd>' +
           (telTxt ? '<a href="tel:' + esc(tel) + '">' + esc(telTxt) + '</a>'
                   : (ex ? '예시 카드 · 전화 없음' : '미등록')) + '</dd></div>' +
+        (storeTel ? '<div><dt>매장 전화(TEL)</dt><dd>' + esc(fmtPhone(storeTel)) + '</dd></div>' : '') +
+        (faxTel ? '<div><dt>팩스(FAX)</dt><dd>' + esc(fmtPhone(faxTel)) + '</dd></div>' : '') +
+        (email ? '<div><dt>이메일(E-mail)</dt><dd>' + esc(email) + '</dd></div>' : '') +
       '</dl>' +
       '<p class="msd-biznote">우리동네반장은 <b>통신판매중개</b> 서비스로 거래 당사자가 아닙니다. ' +
         '견적·시공·결제·A/S의 당사자는 고객과 이 업체이며, 위 정보는 전자상거래법 제20조②에 따라 ' +
@@ -22084,10 +22281,188 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!wrap) return;
     wrap.addEventListener('click', function(e){
       var c = e.target && e.target.closest ? e.target.closest('[data-msd-close]') : null;
-      if(c) msdClose();
+      if(c){ msdClose(); return; }
+      /* 💴 상세 페이지의 정찰가 항목을 누르면 그 항목으로 예약 창이 열립니다. */
+      var fb = e.target && e.target.closest ? e.target.closest('[data-msbook]') : null;
+      if(fb){
+        var mid = fb.getAttribute('data-msbmid') || '';
+        var mm = msById[mid] || (msSource() || []).filter(function(x){ return x && String(x.id) === mid; })[0];
+        if(mm) msbOpen(mm, fb.getAttribute('data-msbook'));
+      }
     });
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' && !wrap.hidden) msdClose();
+    });
+  })();
+
+  /* ==================================================================
+     💴 한빛철물마트 전용 정찰가 예약 (2026-12-16 관호님 1안 확정)
+     · "한빛철물마트 전용 정찰가"로 일반 시간제 신청과 분리 — 항목 금액은 공임 기준,
+       부품/자재비는 별도(고객 준비 또는 현장 실비) 한 줄 고지를 항상 보여 줍니다.
+     · 1개월 무료 시범 기간이라 플랫폼 수수료는 0원. 예약 건은 서버 master_bookings 에 쌓여
+       대표자가 "우리동네반장에서 N건 연결됐다"고 협상할 근거가 됩니다.
+     · 오픈 전 잠금 중에는 대표자 기기에서만 접수되고, 일반 기기·일반폰 웹은 잠금 안내만 띄웁니다.
+     ================================================================== */
+  var msbMaster = null, msbItemKey = '';
+
+  function msbItemOf(m, key){
+    var items = (m && m.fixed_booking && m.fixed_booking.items) || [];
+    for(var i = 0; i < items.length; i++){ if(items[i].key === key) return items[i]; }
+    return items[0] || null;
+  }
+  function msbTimes(){
+    var out = [];
+    for(var h = 9; h <= 19; h++){
+      out.push(pad2(h) + ':00');
+      if(h < 19) out.push(pad2(h) + ':30');
+    }
+    return out;
+  }
+  function msbDefaultDate(){
+    var t = new Date();
+    t.setDate(t.getDate() + 1);
+    return ymd(t);
+  }
+  function msbSumHTML(m, item){
+    var fx = (m && m.fixed_booking) || {};
+    var it = item || msbItemOf(m, msbItemKey);
+    if(!it) return '';
+    return '<span>' + esc(it.name) + ' · 공임 기준(부품/자재비 별도)</span><b>' + won(it.price) + '원</b>' +
+      '<span>' + esc(fx.notice || '') + ' · 플랫폼 수수료 0원(1개월 무료 시범)</span>';
+  }
+  function msbBodyHTML(m, itemKey){
+    var fx = m.fixed_booking || {};
+    var items = fx.items || [];
+    var cur = msbItemOf(m, itemKey) || {};
+    var ddate = msbDefaultDate();
+    var opts = msbTimes().map(function(t){
+      return '<option value="' + t + '"' + (t === '10:00' ? ' selected' : '') + '>' + t + '</option>';
+    }).join('');
+    return '<div class="msb-sec">' +
+        '<p class="msb-notice" role="note">' + esc(fx.notice || '공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)') + '</p>' +
+        '<p class="msb-free">🎁 1개월 무료 시범 기간 · 플랫폼 수수료 0원 · 부품/자재는 고객 준비 또는 현장 실비예요</p>' +
+        '<div class="msb-items" role="group" aria-label="정찰가 항목 고르기">' +
+          items.map(function(it){
+            var on = it.key === cur.key;
+            return '<button type="button" class="msb-item' + (on ? ' on' : '') + '" data-msbitem="' + esc(it.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<b>' + esc(it.name) + '</b><em>' + won(it.price) + '원</em><span>' + (on ? '✓ 선택' : '고르기') + '</span></button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="msb-form">' +
+        '<div class="msb-two">' +
+          '<div><label for="msbDate">방문 날짜</label><input id="msbDate" class="inp" type="date" value="' + ddate + '" min="' + ymd(new Date()) + '"></div>' +
+          '<div><label for="msbTime">시작 시각</label><select id="msbTime" class="inp">' + opts + '</select></div>' +
+        '</div>' +
+        '<div><label for="msbArea">주소 · 동네 <span class="sv-opt">필수</span></label><input id="msbArea" class="inp" type="text" autocomplete="off" placeholder="예: 덕소리 ○○아파트 101동 502호"></div>' +
+        '<div class="msb-two">' +
+          '<div><label for="msbName">성함 <span class="sv-opt">선택</span></label><input id="msbName" class="inp" type="text" autocomplete="name" placeholder="예: 홍길동"></div>' +
+          '<div><label for="msbPhone">연락처 <span class="sv-opt">필수</span></label><input id="msbPhone" class="inp" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>' +
+        '</div>' +
+        '<div><label for="msbMemo">요청 메모 <span class="sv-opt">선택</span></label><textarea id="msbMemo" class="inp" rows="2" maxlength="300" placeholder="예: 싱크대 아래 수전에서 물이 샘 · LED 조명등 2개 교체"></textarea></div>' +
+        '<div class="msb-sum" id="msbSum">' + msbSumHTML(m, cur) + '</div>' +
+        '<label class="msb-agree"><input type="checkbox" id="msbAgree"><span>개인정보 수집·이용에 동의해요 (예약·연결 목적 · 연결 완료 후 파기)</span></label>' +
+      '</div>';
+  }
+  function msbOpen(m, itemKey){
+    if(!m || !m.fixed_booking) return;
+    msbMaster = m;
+    var items = m.fixed_booking.items || [];
+    msbItemKey = itemKey || ((items[0] || {}).key || '');
+    var bd = $('#msbBadges');
+    if(bd) bd.innerHTML = '<span class="ms-hall">🏆 ' + (parseInt(m.master_no || 0, 10) || 1) + '호 마스터</span>' +
+      '<span class="ms-cat">' + esc(m.fixed_booking.label || '전용 정찰가') + '</span>';
+    var sub = $('#msbSub');
+    if(sub) sub.textContent = m.fixed_booking.notice || '공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)';
+    var body = $('#msbBody');
+    if(body){ body.innerHTML = msbBodyHTML(m, msbItemKey); body.scrollTop = 0; }
+    var foot = $('#msbFoot');
+    if(foot){
+      foot.innerHTML = '<button type="button" class="sheet-btn" data-msbook-close="1">닫기</button>' +
+        '<button type="button" class="sheet-btn solid msb-submit" id="msbSubmit">이 정찰가로 예약하기</button>';
+    }
+    var wrap = $('#msBook');
+    if(wrap){ wrap.hidden = false; document.body.classList.add('msd-lock'); }
+  }
+  function msbClose(){
+    var wrap = $('#msBook');
+    if(wrap) wrap.hidden = true;
+    var det = $('#msDetail');
+    if(!det || det.hidden) document.body.classList.remove('msd-lock');
+  }
+  function msbSubmit(btn){
+    if(!msbMaster) return;
+    /* 🚧 오픈 전 잠금 — 대표자를 뺀 예약은 오픈 전까지 받지 않습니다(일반폰 웹 포함). */
+    if(prelaunchBlocked()){ prelaunchSay('booking'); return; }
+    var item = msbItemOf(msbMaster, msbItemKey);
+    if(!item){ toast('정찰가 항목을 골라 주세요'); return; }
+    var date = ($('#msbDate') || {}).value || '';
+    var time = ($('#msbTime') || {}).value || '';
+    var area = String(($('#msbArea') || {}).value || '').replace(/\s+/g, ' ').trim();
+    var phone = String(($('#msbPhone') || {}).value || '').trim();
+    var cname = String(($('#msbName') || {}).value || '').trim();
+    var memo = String(($('#msbMemo') || {}).value || '').trim();
+    var agree = !!($('#msbAgree') && $('#msbAgree').checked);
+    if(!date){ toast('방문 날짜를 골라 주세요'); try{ $('#msbDate').focus(); }catch(e){} return; }
+    if(area.length < 2){ toast('주소(동네)를 적어 주세요'); try{ $('#msbArea').focus(); }catch(e){} return; }
+    if(!phoneOk(phone)){ toast('연락처(전화번호)를 정확히 적어 주세요 · 예: 010-1234-5678'); try{ $('#msbPhone').focus(); }catch(e){} return; }
+    if(!agree){ toast('개인정보 수집·이용 동의에 체크해 주세요'); try{ $('#msbAgree').focus(); }catch(e){} return; }
+    if(btn){ btn.disabled = true; btn.textContent = '예약 접수 중…'; }
+    function done(ok, res){
+      if(btn){ btn.disabled = false; btn.textContent = '이 정찰가로 예약하기'; }
+      if(!ok || !res || res.ok !== true){
+        toast((res && (res.error || res.message)) || '예약하지 못했어요 · 잠시 후 다시 시도해 주세요');
+        return;
+      }
+      var b = res.booking || {};
+      msbMaster.booking_count = Number(res.booking_count || 0) || (Number(msbMaster.booking_count || 0) + 1);
+      var body = $('#msbBody');
+      if(body){
+        body.innerHTML = '<div class="msb-done" role="status"><b>✅ 한빛철물마트 전용 정찰가 예약이 접수됐어요</b>' +
+          '<span class="msb-no">' + esc(String(b.id || '').toUpperCase()) + '</span>' +
+          '<div>💴 ' + esc(b.item_name || item.name) + ' · <b>' + won(Number(b.price || item.price)) + '원</b></div>' +
+          '<div>📅 ' + esc(String(b.date || date)) + ' ' + esc(String(b.time || time)) + '</div>' +
+          '<div>📍 ' + esc(b.area || area) + '</div>' +
+          '<div class="msb-notice">' + esc((msbMaster.fixed_booking || {}).notice || '') + '</div>' +
+          '<div>🎁 1개월 무료 시범 · 플랫폼 수수료 0원</div>' +
+          '<p class="pick-hint">대표자 확인 뒤 한빛철물마트에서 연락드려요. 부품·자재는 고객님 준비 또는 현장 실비예요.</p></div>';
+        body.scrollTop = 0;
+      }
+      var foot = $('#msbFoot');
+      if(foot) foot.innerHTML = '<button type="button" class="sheet-btn solid" data-msbook-close="1">확인</button>';
+      toast('💴 한빛철물마트 전용 정찰가 예약 접수 완료 · ' + (b.item_name || item.name) + ' ' + won(Number(b.price || item.price)) + '원');
+      try{ refreshServer(true); }catch(e){}
+    }
+    srvPost('masters/' + encodeURIComponent(msbMaster.id) + '/bookings', {
+      item_key: item.key, date: date, time: time, area: area, phone: phone,
+      customer_name: cname, memo: memo, agree: true
+    }).then(function(res){ done(true, res); }, function(){ done(false, null); });
+  }
+  (function bindMsb(){
+    var wrap = $('#msBook');
+    if(!wrap) return;
+    wrap.addEventListener('click', function(e){
+      var c = e.target && e.target.closest ? e.target.closest('[data-msbook-close]') : null;
+      if(c){ msbClose(); return; }
+      var it = e.target && e.target.closest ? e.target.closest('[data-msbitem]') : null;
+      if(it && msbMaster){
+        var chosen = msbItemOf(msbMaster, it.getAttribute('data-msbitem'));
+        if(!chosen) return;
+        msbItemKey = chosen.key;
+        $$('#msbBody [data-msbitem]').forEach(function(b){
+          var on = b.getAttribute('data-msbitem') === chosen.key;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          var sp = b.querySelector('span'); if(sp) sp.textContent = on ? '✓ 선택' : '고르기';
+        });
+        var sum = $('#msbSum'); if(sum) sum.innerHTML = msbSumHTML(msbMaster, chosen);
+        return;
+      }
+      var sub = e.target && e.target.closest ? e.target.closest('#msbSubmit') : null;
+      if(sub){ msbSubmit(sub); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !wrap.hidden) msbClose();
     });
   })();
 
@@ -22115,7 +22490,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var ready = '<p class="mq-meta">🏪 상세 ' +
         (m.biz_no ? '사업자번호 ✓' : '<b style="color:var(--seal)">사업자번호 없음</b>') + ' · ' +
         (m.rep_name ? '대표자 ✓' : '대표자 없음') + ' · ' +
-        (m.biz_addr ? '주소 ✓' : '주소 없음') + ' · 사진 ' + nPh + '장 · 가격표 ' + nPt + '줄</p>';
+        (m.biz_addr ? '주소 ✓' : '주소 없음') + ' · 사진 ' + nPh + '장 · 가격표 ' + nPt + '줄' +
+        (m.fixed_booking ? ' · 💴 정찰가 예약 <b>' + (parseInt(m.booking_count || 0, 10) || 0) + '건</b>' : '') + '</p>' +
+        ((m.tel || m.fax || m.email) ? '<p class="mq-meta">📇 ' +
+          (m.tel ? 'TEL ' + esc(fmtPhone(msDigits(m.tel))) : '') +
+          (m.fax ? ' · FAX ' + esc(fmtPhone(msDigits(m.fax))) : '') +
+          (m.email ? ' · ✉ ' + esc(m.email) : '') + '</p>' : '');
       return '<div class="mq-card ' + esc(st) + '">' +
         '<div class="mq-top"><span class="mq-badge ' + esc(st) + '">' + esc(label) + '</span>' +
           '<span class="mq-name">' + esc(m.biz_name || '상호 미정') + '</span>' +
@@ -22152,7 +22532,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     msEditId = '';
     msEditStatus = 'approved';
     ['#aBiz', '#aArea', '#aLicense', '#aPrice', '#aIntro', '#aHours', '#aPhone',
-     '#aBizNo', '#aRep', '#aAddr', '#aTable', '#aNotice', '#aPhotos', '#aVideo'].forEach(function(sel){
+     '#aTel', '#aFax', '#aEmail',
+     '#aBizNo', '#aRep', '#aAddr', '#aTable', '#aCatalog', '#aNotice', '#aPhotos', '#aVideo'].forEach(function(sel){
       var el = $(sel); if(el) el.value = '';
     });
     if($('#aCat')) $('#aCat').value = '';
@@ -22169,8 +22550,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var set = function(sel, v){ var el = $(sel); if(el) el.value = v == null ? '' : String(v); };
     set('#aBiz', m.biz_name); set('#aArea', m.area); set('#aLicense', m.license_info);
     set('#aPrice', m.price_summary); set('#aIntro', m.intro); set('#aHours', m.hours);
-    set('#aPhone', m.phone); set('#aBizNo', m.biz_no); set('#aRep', m.rep_name);
+    set('#aPhone', m.phone); set('#aTel', m.tel); set('#aFax', m.fax); set('#aEmail', m.email);
+    set('#aBizNo', m.biz_no); set('#aRep', m.rep_name);
     set('#aAddr', m.biz_addr); set('#aNotice', m.notice); set('#aVideo', m.video_url);
+    set('#aCatalog', (Array.isArray(m.catalog) ? m.catalog : []).map(function(cr){
+      return [cr.name || '', (Array.isArray(cr.items) ? cr.items : []).join(', ')].join(' | ');
+    }).join('\n'));
     set('#aTable', (Array.isArray(m.price_table) ? m.price_table : []).map(function(r){
       return [r.item || '', r.price || '', r.note || ''].join(' | ');
     }).join('\n'));
@@ -22250,6 +22635,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         intro: val('#aIntro'),
         hours: val('#aHours'),
         phone: val('#aPhone'),
+        tel: val('#aTel'),
+        fax: val('#aFax'),
+        email: val('#aEmail'),
+        catalog: val('#aCatalog'),
         promo_plan: (($('#aPromo') && $('#aPromo').value) || MS_PLAN_DEF),
         biz_no: bizNo,
         rep_name: val('#aRep'),
