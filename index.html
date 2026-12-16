@@ -10429,6 +10429,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 서버에 저장된 시간 연장 시간·금액·작업 시작 시각·취소 상태를 기기 주문에 맞춥니다(다른 기기에서 연 경우). */
   function syncExtras(){
     if(!SRV.ok || !SRV.orders.length) return false;
+    SRV_SYNCS++;
     var changed = false;
     SRV.orders.forEach(function(row){
       if(!row || !row.id) return;
@@ -10460,13 +10461,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       /* 다른 기기에서 취소했거나 대표자가 취소로 바꾼 경우 기기 상태도 ‘취소됨’으로 맞춥니다. */
       if(row.status === '취소됨'){
-        var wasCnl = (statusOf(row.id) === 'cancelled');
-        if(!wasCnl){
+        /* 기기 저장값도 '취소됨'으로 맞춰 둡니다(화면은 서버 상태를 먼저 따르지만,
+           저장값이 옛 상태로 남으면 다른 계산이 어긋날 수 있습니다). */
+        if(get('wb.status.' + row.id, null) !== 'cancelled'){
           set('wb.status.' + row.id, 'cancelled');
           changed = true;
         }
-        /* 🚫 내가 맡았던 미션을 고객이 취소했으면 한 번은 소리로도 알려 줍니다(반장 F). */
-        if(!wasCnl && !CNL_TOLD[row.id] &&
+        /* 🚫 내가 맡았던 미션을 고객이 취소했으면 한 번은 소리로도 알려 줍니다(반장 F).
+           · statusOf 는 서버 상태를 먼저 따르므로(이미 '취소됨') 새로고침 횟수로 '방금 들어온 취소'를 가립니다. */
+        if(SRV_SYNCS > 1 && !CNL_TOLD[row.id] &&
            (Number(o.acceptedAt || 0) > 0 || row.accepted_at || row.assigned_me)){
           CNL_TOLD[row.id] = 1;
           setTimeout(function(){
@@ -16795,6 +16798,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      서버가 "이 반장에게 배정됐다"고 알려 준(assigned_me) 취소 건만, 취소 후 24시간까지 보여 줍니다. */
   var CNL_KEEP_MS = 24 * 3600 * 1000;
   var CNL_TOLD = {};   /* 같은 취소를 두 번 알리지 않기 위한 표시(기기 안에서만) */
+  /* 화면을 열어 둔 뒤 새로 들어온 취소만 알리기 위한 새로고침 횟수 —
+     예전에 이미 취소된 미션을 앱을 열 때마다 다시 알리지 않습니다. */
+  var SRV_SYNCS = 0;
   function leaderCanceledList(){
     var out = [], seen = {};
     missionList().forEach(function(m){ if(m && m.id) seen[m.id] = 1; });
