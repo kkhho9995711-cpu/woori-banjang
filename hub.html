@@ -132,6 +132,15 @@
   .vlink-s{display:block; font-size:13px; font-weight:800; color:#7A5C22; letter-spacing:-.02em; margin-top:1px}
   .vlink-go{flex:0 0 auto; font-size:22px; font-weight:900; color:#B08A44; line-height:1}
 
+  /* ---------- 📍 다른 동네 오픈 알림 신청 (2026-12-17) ---------- */
+  .wlink{
+    display:flex; align-items:center; gap:10px; margin:10px 0 0; padding:13px 14px;
+    border-radius:15px; background:#fff; border:1.6px solid var(--green-2);
+    box-shadow:var(--shadow); min-height:54px;
+  }
+  .wlink:active{background:var(--green-soft)}
+  .wlink .wl-s{display:block; font-size:13px; font-weight:800; color:var(--muted); letter-spacing:-.02em; margin-top:1px}
+
   /* ---------- 분야 ---------- */
   .pickguide{
     display:flex; align-items:center; gap:8px; margin:16px 0 0;
@@ -257,6 +266,13 @@
   <a class="vlink" href="videos.html">
     <span class="vlink-ico" aria-hidden="true">🎬</span>
     <span class="vlink-tx"><span class="vlink-b">10편 애니메이션으로 보기</span><span class="vlink-s">15초면 끝 · 보고 바로 신청</span></span>
+    <span class="vlink-go" aria-hidden="true">›</span>
+  </a>
+
+  <!-- 📍 다른 동네 오픈 알림 신청 — 사는 동네가 와부읍이 아니면 대기열로 (2026-12-17) -->
+  <a class="wlink" href="./?wl=1" id="hubWlLink">
+    <span class="vlink-ico" aria-hidden="true">📍</span>
+    <span class="vlink-tx"><span class="vlink-b">📍 다른 동네 오픈 알림 신청</span><span class="wl-s">사는 동네가 열릴 때 가장 먼저 알려드려요</span></span>
     <span class="vlink-go" aria-hidden="true">›</span>
   </a>
 
