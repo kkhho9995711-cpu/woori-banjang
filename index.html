@@ -16308,6 +16308,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     paintProfile();
     paintReward();
     renderMyMissions();
+    /* 💬 미읽음 배지 — 피드가 새로 그려질 때 한 번만(8초 제한) 대화도 맞춰 봅니다. */
+    try{ chatPollActive(); }catch(e){}
   }
 
   function stamp(id, label){
@@ -17435,7 +17437,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 대화는 서버(mission_messages)에 남고, 창을 열어 둔 동안 10초마다 맞춰 봅니다.
      · 번호·계좌·메일이 적히면 서버가 거절합니다(직거래·사생활 노출 방지).
      · 완료·취소된 미션은 읽기 전용 — 입력칸이 사라집니다. */
-  var CHAT = { id: '', role: '', roles: {}, last: {}, timer: null, badgeT: null, busy: false, cache: {}, read: {} };
+  var CHAT = { id: '', role: '', roles: {}, last: {}, timer: null, badgeT: null, busy: false, cache: {}, read: {}, pollAt: 0 };
   var CHAT_PRIVATE_RE = /0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/;
   function chatReadKey(id){ return 'wb.chatread.' + id; }
   function chatReadOf(id){
@@ -17620,6 +17622,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 미읽음 배지 — 진행 중인 미션의 대화를 15초에 한 번 가볍게 맞춰 봅니다(최대 4건). */
   function chatPollActive(){
     if(document.hidden || !SRV.ok) return;
+    /* 카드가 다시 그려질 때마다 부르므로 8초에 한 번만 실제로 묻습니다. */
+    if(Date.now() - (CHAT.pollAt || 0) < 8000) return;
+    CHAT.pollAt = Date.now();
     var want = [], seen = {};
     try{
       myOrders().forEach(function(o){
