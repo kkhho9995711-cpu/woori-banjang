@@ -3602,42 +3602,6 @@ body{ font-size:16px; line-height:1.62; }
 .cs-two{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .cs-two .sheet-btn{min-height:46px}
 
-/* ---------- 🤖 말로 맡기기(AI 도우미) — 신청서 ④ 아래의 말/글 입력 시트 ---------- */
-.ai-cta{border-color:#9CC3A6;background:linear-gradient(180deg,#F5FBF6,#E4EFE7);text-align:left;width:100%;font:inherit;cursor:pointer}
-.ai-cta .tel-ico{background:#1B4B3B;color:#fff}
-.ai-say .sheet-sub b{color:var(--green)}
-.ai-say-in{display:flex;gap:7px;margin:10px 0 0}
-.ai-say-in .inp{flex:1 1 auto;min-width:0;min-height:50px;font-size:16px}
-.ai-say-mic{flex:0 0 auto;min-height:50px;padding:0 13px;border-radius:12px;border:1.5px solid rgba(44,107,84,.45);
-  background:var(--green-soft);color:var(--green);font-size:14px;font-weight:900;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
-.ai-say-mic.on{background:#B2402F;border-color:#B2402F;color:#fff}
-.ai-say-msg{margin:8px 0 0;padding:9px 11px;border-radius:11px;background:rgba(198,161,91,.16);
-  font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.5;word-break:keep-all}
-.ai-say-msg[hidden]{display:none}
-.ai-say-msg.bad{background:rgba(176,64,48,.12);color:#8E2F21}
-.ai-say-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
-.ai-say-chips button{min-height:38px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);
-  background:var(--card,#fff);color:var(--ink-2);font-size:12.5px;font-weight:800;cursor:pointer}
-.ai-say-res{margin:12px 0 0}
-.ai-say-res[hidden]{display:none}
-.ai-say-card{border:1.5px solid rgba(44,107,84,.35);border-radius:14px;background:var(--card,#fff);padding:12px 13px}
-.ai-say-card.warn{border-color:rgba(176,64,48,.5);background:rgba(176,64,48,.06)}
-.ai-say-k{display:block;font-size:12px;font-weight:900;color:var(--muted);letter-spacing:-.01em}
-.ai-say-t{display:block;margin:4px 0 3px;font-size:17px;font-weight:900;color:var(--ink);line-height:1.35;word-break:keep-all}
-.ai-say-d{display:block;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
-.ai-say-pills{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
-.ai-say-pill{padding:6px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);
-  font-size:12.5px;font-weight:800;white-space:nowrap}
-.ai-say-pill b{font-weight:900}
-.ai-say-note{margin:9px 0 0;font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.55;word-break:keep-all}
-.ai-say-qa{margin:0 0 9px;padding:9px 11px;border-radius:11px;background:var(--paper-2);font-size:13px;line-height:1.5}
-.ai-say-qa .q{display:block;font-size:11.5px;font-weight:900;color:var(--muted)}
-.ai-say-qa .a{display:block;font-weight:800;color:var(--ink);word-break:keep-all}
-.ai-say-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.ai-say-acts.one{grid-template-columns:1fr}
-.ai-say-acts .sheet-btn{min-height:48px}
-.ai-say-acts .sheet-btn.solid{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
-@media (max-width:380px){ .ai-say-mic{padding:0 10px;font-size:13px} }
 
 /* ---------- 운영 패널 머리(탭에서 빠졌으니 돌아갈 길을 둔다) ---------- */
 .adm-top{display:flex;align-items:center;gap:8px;margin:2px 0 0}
@@ -4663,13 +4627,13 @@ body{ font-size:16px; line-height:1.62; }
 .eq-memo[hidden]{display:none}
 .eq-memo .inp{font-size:14px;font-weight:700}
 
-/* 🤝 만날 위치 유형 배지 — 수락 전 목록에도 '빌라 입구 만남'까지만 보입니다 */
+/* 🤝 방문 위치 유형 배지 — 수락 전 목록에도 '빌라 입구 만남'까지만 보입니다 */
 .m-meet{
   flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-.02em;color:var(--seal);
   background:rgba(180,67,47,.08);border:1px solid rgba(180,67,47,.28);
   padding:2px 7px;border-radius:999px;white-space:nowrap;
 }
-/* 📍 어디로 갈까요? — 주소·지도 핀·만날 위치를 한 블록에 (예전 '어느 동네인가요?' 칩 질문과 통합) */
+/* 📍 어디로 갈까요? — 주소·지도 핀·방문 위치를 한 블록에 (예전 '어느 동네인가요?' 칩 질문과 통합) */
 .addr-row{display:flex;gap:7px;min-width:0}
 .addr-row .inp{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700}
 .addr-map{
@@ -6436,7 +6400,7 @@ body.wbm-lock{overflow:hidden}
         <section class="st" id="stepWhere" aria-labelledby="stepWhereT">
           <h4 class="st-h" id="stepWhereT"><span class="st-n">4단계</span>어디서 할까요?<em class="st-q">어디서</em></h4>
         <div class="field addr-field" id="zoneField">
-          <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 만날 곳 · 필수)</span></div>
+          <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 방문 위치 · 필수)</span></div>
           <div class="addr-row">
             <input id="addrInput" class="inp" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
                    placeholder="예: 와부읍 덕소로 97, ○○빌라, △△아파트" aria-labelledby="zoneLabel">
@@ -6661,14 +6625,6 @@ body.wbm-lock{overflow:hidden}
             <span>결제 예정</span><b id="callAmt">—</b>
           </div>
           <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
-          <!-- 🤖 말로 맡기기(AI 도우미) — 전화 대신, 말하거나 적으면 분야·요금·시간을 신청서에 채워 드립니다. -->
-          <button type="button" class="tel-cta ai-cta" id="aiSayBtn" aria-haspopup="dialog" aria-controls="aiSaySheet" aria-label="말로 맡기기 · AI 도우미 (말하거나 적으면 분야·요금·시간을 채워 드려요)">
-            <span class="tel-ico" aria-hidden="true">🤖</span>
-            <span class="tel-txt">
-              <b>말로 맡기기 (AI 도우미)</b>
-              <span>🎙️ 말하거나 적어 주세요 · 분야·요금·시간을 바로 채워 드려요</span>
-            </span>
-          </button>
           <p class="tel-note">아래 <b>반장님 부르기</b> 버튼을 누르면 접수돼요. 안전 안내에 동의해야 접수됩니다.</p>
           <div class="guard-card" id="guardWarn" role="alert" hidden></div>
           <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
@@ -7589,10 +7545,10 @@ body.wbm-lock{overflow:hidden}
 
   </main>
 
-<!-- 🗺️ 만날 위치 고르기 — 화면 가득 정밀 지도, 가운데 핀을 놓아 위치를 정합니다 -->
+<!-- 🗺️ 서비스 위치 고르기 — 화면 가득 정밀 지도, 가운데 핀을 놓아 위치를 정합니다 -->
 <div class="pinpick" id="pinPick" hidden role="dialog" aria-modal="true" aria-labelledby="ppTitle">
   <div class="pp-head">
-    <span class="pp-t" id="ppTitle">📍 만날 위치 고르기</span>
+    <span class="pp-t" id="ppTitle">📍 서비스 위치 고르기</span>
     <button type="button" class="pp-x" id="ppClose">닫기</button>
   </div>
   <div class="pp-map">
@@ -7602,7 +7558,7 @@ body.wbm-lock{overflow:hidden}
   <div class="pp-foot">
     <div class="pp-here"><span class="pp-z" id="ppZone">🚩 와부읍</span><span class="pp-at" id="ppAt">지도를 움직여 위치를 골라 주세요</span></div>
     <button type="button" class="pp-ok" id="ppOk">여기로 정하기</button>
-    <p class="pp-tip" id="ppTip">지도를 움직이면 가운데 핀 자리가 만날 위치가 됩니다</p>
+    <p class="pp-tip" id="ppTip">지도를 움직이면 가운데 핀 자리가 서비스 위치(주소)가 됩니다</p>
   </div>
 </div>
 
@@ -7894,7 +7850,7 @@ body.wbm-lock{overflow:hidden}
       <p>미션 접수는 Google 설문지(Forms)로 받고 응답은 Google 스프레드시트에 보관하므로, 아래와 같이 개인정보가 국외로 이전됩니다.</p>
       <ul>
         <li><b>이전받는 자</b> Google LLC (미국 소재 서버)</li>
-        <li><b>이전 항목</b> 이름, 휴대전화번호, 동네·만남 위치(주소), 요청 내용, 접수 일시</li>
+        <li><b>이전 항목</b> 이름, 휴대전화번호, 동네·방문 위치(상세 주소), 요청 내용, 접수 일시</li>
         <li><b>이전 국가·시기·방법</b> 미국 · 접수 즉시 · 정보통신망을 통한 전송(Google Forms 접수, Google Sheets 보관)</li>
         <li><b>이전 목적</b> 설문 접수 및 응답 시트 보관(접수·배정·정산 기록 관리)</li>
         <li><b>보유 기간</b> 위 3항의 보유·이용 기간과 같습니다(목적 달성 후 파기, 법정 보존 기록은 해당 기간).</li>
@@ -8041,7 +7997,7 @@ body.wbm-lock{overflow:hidden}
 
       <h4>3. 개인정보 수집·이용 및 국외 이전</h4>
       <ul>
-        <li><b>수집 항목</b> — 연락처, 동네·만날 위치(상세 주소·동·호수), 요청 내용, 첨부 사진, 결제·정산 기록</li>
+        <li><b>수집 항목</b> — 연락처, 동네·방문 위치(상세 주소·동·호수), 요청 내용, 첨부 사진, 결제·정산 기록</li>
         <li><b>이용 목적</b> — 반장 배정과 연락, 작업 진행, 정산·환불, 분쟁 처리, 접수·응답 기록 보관</li>
         <li><b>보유 기간</b> — 접수·응답 시트 보관 목적 달성 시까지(관련 법령에 정한 기간 포함)</li>
         <li><b>국외 이전</b> — 접수 내용은 접수와 응답 시트 보관을 위해 <b>Google LLC(미국 서버)</b>로 이전됩니다. 이전 항목은 위 수집 항목과 같습니다.</li>
@@ -8096,7 +8052,7 @@ body.wbm-lock{overflow:hidden}
   </div>
 </div>
 
-<!-- ---------- 🛡️ 사후 안심 센터 (환불 · 파손·배상 · 지연·노쇼 · 카톡 상담) ---------- -->
+<!-- ---------- 🛡️ 사후 안심 센터 (환불 · 파손·배상 · 지연·노쇼 · CS 상담) ---------- -->
 <div class="sheet-wrap" id="safeSheet" hidden>
   <div class="sheet-bd" data-close="safeSheet"></div>
   <div class="sheet safe-sheet" role="dialog" aria-modal="true" aria-labelledby="safeTitle">
@@ -8108,14 +8064,10 @@ body.wbm-lock{overflow:hidden}
       <button type="button" class="act" data-claimkind="refund">💸 환불 요청</button>
       <button type="button" class="act" data-claimkind="damage">🔨 파손·배상 신고</button>
       <button type="button" class="act" data-claimkind="delay">⏰ 지연·노쇼 신고</button>
-      <a class="tel" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>
     </div>
     <p class="safe-fine">취소·환불 기준 — <b>작업 시작 전 100% 전액 환불</b> · <b>착수 후 30분 단위 실사용 공제</b>. 남겨 주시면 운영 시간 안에 순서대로 연락드려요.</p>
     <div class="cs-btnline"><button type="button" data-csopen="">💬 CS 상담 · 파손·부상·분쟁 접수</button></div>
     <textarea class="safe-area" id="safeText" maxlength="300" placeholder="어떤 일이 있었는지 한두 줄로 적어 주세요 (예: 작업 중 식탁 유리에 금이 갔어요)" aria-label="신고 내용"></textarea>
-    <div class="safe-acts">
-      <a class="sheet-btn" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡으로 바로 알리기</a>
-    </div>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="safeSheet">닫기</button>
       <button type="button" class="sheet-btn solid" id="safeGo">신고 접수하기</button>
@@ -8136,7 +8088,7 @@ body.wbm-lock{overflow:hidden}
     </div>
     <div class="cs-chips" role="group" aria-label="자주 묻는 질문">
       <button type="button" data-csq="time">🕒 시간·날짜 변경</button>
-      <button type="button" data-csq="addr">📍 주소·만남위치 수정</button>
+      <button type="button" data-csq="addr">📍 주소·방문 위치 수정</button>
       <button type="button" data-csq="refund">💳 취소·환불 기준</button>
       <button type="button" data-csq="noshow">👷 반장님이 안 와요</button>
       <button type="button" data-csq="damage">💥 파손·불편 신고</button>
@@ -8149,9 +8101,6 @@ body.wbm-lock{overflow:hidden}
     </div>
     <div class="cs-main">
       <button type="button" class="cs-main-b" id="csFormToggle">📝 접수 남기기 · 담당자에게 전달</button>
-      <div class="cs-two">
-        <a class="sheet-btn" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>
-      </div>
     </div>
     <div class="cs-form" id="csForm" hidden>
       <p class="cs-fine">남겨 주시면 담당자가 확인해 <b>적어 주신 연락처로</b> 연락드려요. 접수번호는 몰라도 됩니다.</p>
@@ -8187,37 +8136,6 @@ body.wbm-lock{overflow:hidden}
     </div>
     <div class="sheet-acts" style="grid-template-columns:1fr">
       <button type="button" class="sheet-btn" data-close="chatSheet">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- ---------- 🤖 말로 맡기기 (AI 도우미) — 말·글로 분야·요금·시간을 골라 신청서에 채웁니다 ---------- -->
-<div class="sheet-wrap" id="aiSaySheet" hidden>
-  <div class="sheet-bd" data-close="aiSaySheet"></div>
-  <div class="sheet ai-say" role="dialog" aria-modal="true" aria-labelledby="aiSayTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <h3 id="aiSayTitle">🤖 말로 맡기기 (AI 도우미)</h3>
-    <p class="sheet-sub">하실 일을 말하거나 적어 주세요. 알맞은 <b>분야·요금·시간</b>을 골라 <b>신청서에 채워</b> 드려요.</p>
-    <div class="ai-say-in">
-      <input id="aiSayQ" class="inp" type="text" maxlength="120" autocomplete="off" enterkeyhint="go"
-             placeholder="예: 거실 유리창 청소" aria-label="하실 일을 말하거나 적기">
-      <button type="button" class="ai-say-mic" id="aiSayMic" aria-pressed="false" aria-label="말하기 — 음성으로 적기"><span id="aiSayMicT" aria-hidden="true">🎙️ 말하기</span></button>
-    </div>
-    <p class="ai-say-msg" id="aiSayMsg" role="status" aria-live="polite" hidden></p>
-    <p class="pick-hint">🎙️ 말하기를 누르거나 글자로 적어 주세요 · 글씨가 어려우셔도 괜찮아요</p>
-    <p class="pick-hint">이렇게 말해 보세요</p>
-    <div class="ai-say-chips" role="group" aria-label="이렇게 말해 보세요">
-      <button type="button" data-aisay-ex="분리수거 내놓기">분리수거 내놓기</button>
-      <button type="button" data-aisay-ex="반찬 좀 해주세요">반찬 좀 해주세요</button>
-      <button type="button" data-aisay-ex="등하원 숙제 봐주세요">등하원 숙제 봐주세요</button>
-      <button type="button" data-aisay-ex="싱크대가 막혔어요">싱크대가 막혔어요</button>
-      <button type="button" data-aisay-ex="어르신 병원 동행">어르신 병원 동행</button>
-      <button type="button" data-aisay-ex="텃밭 잡초 정리">텃밭 잡초 정리</button>
-    </div>
-    <div class="ai-say-res" id="aiSayRes" hidden></div>
-    <div class="ai-say-acts" id="aiSayActs">
-      <button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>
-      <button type="button" class="sheet-btn solid" id="aiSayGo">안내 받기 →</button>
     </div>
   </div>
 </div>
@@ -8400,7 +8318,7 @@ body.wbm-lock{overflow:hidden}
         <li>본인 명의 휴대폰 번호</li>
         <li>정면 프로필 사진 1장 — 모자·선글라스 없이 얼굴이 확인되는 사진 <b>(대표자 대면 확인용 · 고객 화면 미공개)</b></li>
         <li>실제 활동 동네 — 남양주시 와부읍 내 권역</li>
-        <li>보유 장비·자격증·사업자 여부 — 없는 경우 “없음”으로 확인</li>
+        <li>활동 주특기(1~3개, 본인이 직접 입력) — 대표자가 신분증·정산 통장·얼굴 사진의 <b>3종 대조</b>로 신원과 본인 명의 계좌임을 확인</li>
         <li>위촉 약정서 동의, 개인정보 수집·이용 동의, 가정 방문 결격사유 본인 서약</li>
       </ol>
       <p class="ap-doc-p">(2) 을은 가정 방문 업무의 특성상 다음 결격사유가 없음을 본인 서약한다. ① 성폭력·아동학대·강도·사기 등 중대 범죄로 처벌받은 사실, ② 가정 방문 업무를 수행하기 어려운 신체·정신상 사유. 허위 서약이 확인되면 갑은 위촉을 즉시 해지할 수 있고, 이미 완료된 미션의 정산금은 제4조에 따라 지급한다.</p>
@@ -8600,7 +8518,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 🗺️ 화면 배율 구간 — 와부읍(37.58도) 기준 360px 폭 환산(156543×cos÷2^z)
        Lv 15.4 ≈ 1.0 km  동네(리) 수준 · 단지 2~3곳
        Lv 16.4 ≈ 460 m  단지 수준 · 건물 윤곽과 단지명
-       Lv 17.0 ≈ 260 m  건물 앞 · 출입구·만남 위치를 맞추는 배율 (최대 17.6 ≈ 205 m)
+       Lv 17.0 ≈ 260 m  건물 앞 · 출입구·방문 위치를 맞추는 배율 (최대 17.6 ≈ 205 m)
      동 번호(101동…)는 OSM에 이름으로 붙은 건물만 씁니다 — 데이터에 없는 동은 지어내지 않습니다.
      기본(동네)·단지 배율에서는 단지명만, 확대(≥16.4)에서만 동 번호를 찍습니다(겹침 방지). */
   var Z_NEIGHBOR = 15.4, Z_COMPLEX = 16.4, Z_ENTRANCE = 17.0;
@@ -10840,7 +10758,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       /* 🛗 청소·수리·심부름은 층수까지(예: 계단 2~3층), 나머지 분야는 4단계의 있다/없음 */
       work_elevator: (o.spec && o.spec.elevator) || o.elev || '',
       work_qty: (o.spec && o.spec.qty) || '',
-      /* 📍 고객이 고른 만날 위치 — 상세 주소(addr)는 당사자에게만, 만남 유형은 공개 피드에도 */
+      /* 📍 고객이 고른 방문 위치 — 상세 주소(addr)는 당사자에게만, 방문 유형은 공개 피드에도 */
       /* 상세 주소에는 고객이 적은 동·호수(detail)까지 붙여 서버에 남깁니다 —
          반장이 수락한 뒤 카드에서 바로 길찾기로 이어지게 하기 위함입니다. */
       addr: ([String(o.addr || '').trim(), String(o.detail || '').trim()].filter(function(x){ return !!x; }).join(' ')).slice(0, 120),
@@ -10916,12 +10834,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ⚠️ 접수 보류 — 서버에 닿기 전에는 '접수 완료·영수증'을 보여 주지 않습니다.
-     적어 둔 내용은 기기에 남아 있고, 다시 보내기 / 전화로 확정할 수 있어요. */
+     적어 둔 내용은 기기에 남아 있고, 다시 보내기 / CS 상담으로 확정할 수 있어요. */
   function orderHoldHTML(o){
     return '<div class="hold" data-hold="' + esc(o.id) + '">' +
       '<span class="hold-k">접수 보류 · 아직 전달되지 않았어요</span>' +
       '<h4>서버에 연결하지 못했어요</h4>' +
-      '<p>적어 주신 내용은 이 기기에 저장돼 있어요. <b>다시 보내기</b>를 누르시거나, 급하시면 <b>💬 카톡</b>으로 알려 주세요.</p>' +
+      '<p>적어 주신 내용은 이 기기에 저장돼 있어요. <b>다시 보내기</b>를 누르시거나, 급하시면 <b>💬 CS 상담</b>으로 알려 주세요.</p>' +
       '<div class="rc-rows">' +
         '<div><span>접수번호(보류)</span><b>' + esc(orderNo(o.id)) + '</b></div>' +
         '<div><span>분야</span><b>' + esc(o.cat || '기타') + '</b></div>' +
@@ -10929,7 +10847,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>' +
       '<div class="hold-btns">' +
         '<button type="button" class="solid" data-holdretry="' + esc(o.id) + '">🔄 다시 보내기</button>' +
-        '<a href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡으로 알리기</a>' +
+        '<button type="button" data-csopen="' + esc(o.id) + '">💬 CS 상담</button>' +
       '</div></div>';
   }
   function holdOrder(id){
@@ -10955,7 +10873,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         return;
       }
       if(btn){ btn.disabled = false; btn.textContent = '🔄 다시 보내기'; }
-      toast('아직 서버에 닿지 않아요 · 다시 보내기를 누르거나 💬 카톡으로 알려 주세요');
+      toast('아직 서버에 닿지 않아요 · 다시 보내기를 누르거나 💬 CS 상담으로 알려 주세요');
     });
   }
 
@@ -12783,12 +12701,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       (noteTxt ? ' · <span class="' + cls + '-note">' + esc(noteTxt) + '</span>' : '') + '</p>';
   }
 
-  /* ---------------- 📍 어디로 갈까요? (주소 · 지도 핀 · 만날 위치) ----------------
+  /* ---------------- 📍 어디로 갈까요? (주소 · 지도 핀 · 방문 위치) ----------------
      예전의 '어느 동네인가요?' 6개 칩 질문을 없애고, 한 블록에서 끝냅니다.
        · 전체 주소(예: 와부읍 덕소로 97)나 단지·빌라 이름을 적으면 → 실제 건물·도로 이름에서 찾아
          좌표를 잡고, 그 좌표에서 가까운 와부읍 권역(깃발)을 자동으로 정합니다.
        · 모르면 🗺️ 지도에서 핀을 옮겨 정합니다.
-       · 2026-12-16 관호님 요청으로 '반장님과 만날 위치' 칩·한 줄 안내는 화면에서 삭제했습니다.
+       · 2026-12-16 관호님 요청으로 '반장님과 방문 위치' 칩·한 줄 안내는 화면에서 삭제했습니다.
          (예전 주문의 meet_point 값은 카드에 그대로 읽어 보여 줍니다.)
      개인정보 안전선: 목록·지도에는 '덕소역 인근 · 빌라 입구 만남'처럼 유형만 나가고,
      전체 주소(addr)는 반장님이 수락한 뒤 상세 보기·공유 보드에서만 열립니다. */
@@ -12812,7 +12730,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return el ? String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 30) : '';
   }
   /* 목록·지도에 나가는 공개 문구 — 상세 동·호수 없이 '동네'만.
-     예: '덕소역 인근' (만날 위치 칩은 2026-12-16 삭제) */
+     예: '덕소역 인근' (방문 위치 칩은 2026-12-16 삭제) */
   function areaText(){
     return (selZone && selZone !== 'etc') ? (zoneChipLabel(selZone) + ' 인근') : '와부읍 인근';
   }
@@ -13062,7 +12980,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       tip.textContent = (bz >= Z.ENTRANCE)
         ? '🏢 건물 앞 · 출입구에 핀을 맞춰 주세요 · 동·호수는 주소에 적어 주시면 수락 후 반장님께만 공개돼요'
         : (bz >= Z.COMPLEX
-          ? '🏘️ 단지 보기 · 건물 윤곽을 보고 만날 곳에 핀을 맞춰 주세요'
+          ? '🏘️ 단지 보기 · 건물 윤곽을 보고 방문 위치에 핀을 맞춰 주세요'
           : '🗺️ 동네 보기 · 확대하면 건물 윤곽이 보여요 · 동 번호는 표시하지 않아요');
     }
     if(z) z.textContent = '🚩 ' + (zid && ZONE_BY[zid] ? ZONE_BY[zid].short : '와부 인근');
@@ -14788,6 +14706,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(rcBtn){ copyText(orderNo(receiptId)); return; }
     var hb = t.closest('[data-holdretry]');
     if(hb){ retryHold(hb.getAttribute('data-holdretry'), hb); return; }
+    var hs = t.closest('[data-csopen]');
+    if(hs){ openCsSheet(hs.getAttribute('data-csopen') || ''); return; }
     var host = t.closest('.pay');
     if(!host) return;
 
@@ -16646,7 +16566,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var priv;
     if(st === 'new'){
-      /* 수락 전 — 동네·도로/단지·만날 위치 '유형'까지만. 상세 동·호수는 절대 나가지 않습니다. */
+      /* 수락 전 — 동네·도로/단지·방문 위치 '유형'까지만. 상세 동·호수는 절대 나가지 않습니다. */
       priv = '<div class="m-priv" data-priv="' + esc(m.id) + '">🔒 상세 주소는 수락 후 공개 · 연락처 비공개' +
         (meetTxt ? ' · 🤝 ' + esc(meetTxt) : '') + '</div>';
     } else if(st === 'cancelled'){
@@ -17345,12 +17265,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       area: area,
       /* 📍 고른 와부읍 권역 id — 지도 깃발(ZONES id)과 1:1. 없으면 오래된 주문처럼 area 글자로 해석합니다. */
       zone: selZone || zoneIdOf(area),
-      /* 📍 전체 주소·핀 좌표·만날 위치 — 목록에는 area(동네+만남 유형)만 나가고
+      /* 📍 전체 주소·핀 좌표·방문 위치 — 목록에는 area(동네+만남 유형)만 나가고
          addr은 반장님이 수락한 뒤 상세 보기·공유 보드에서만 열립니다. */
       addr: addrText,
       pinLat: (typeof ADDR.lat === 'number' ? Math.round(ADDR.lat * 1e6) / 1e6 : null),
       pinLng: (typeof ADDR.lng === 'number' ? Math.round(ADDR.lng * 1e6) / 1e6 : null),
-      /* 🤝 만날 위치 칩·한 줄 안내는 2026-12-16 화면에서 삭제 — 서버에는 빈 값으로 나갑니다
+      /* 🤝 방문 위치 칩·한 줄 안내는 2026-12-16 화면에서 삭제 — 서버에는 빈 값으로 나갑니다
          (예전 주문 카드는 저장된 meet_point / meet_note 를 그대로 읽습니다). */
       meetPoint: '',
       meetLabel: '',
@@ -17426,7 +17346,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       holdOrder(id);
       renderFeed();
       renderMyMissions();
-      toast('⚠️ 접수 보류 · 서버에 닿지 않았어요 · 다시 보내기를 누르거나 💬 카톡으로 알려 주세요');
+      toast('⚠️ 접수 보류 · 서버에 닿지 않았어요 · 다시 보내기를 누르거나 💬 CS 상담으로 알려 주세요');
     }
     if(!online){ afterSubmit(false); }
     else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
@@ -17784,7 +17704,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
-    'safeSheet', 'csSheet', 'chatSheet', 'aiSaySheet', 'receiptSheet', 'paySheet'];
+    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet'];
 
   function openSheet(id){
     SHEETS.forEach(function(k){
@@ -18183,7 +18103,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       now.textContent = o
         ? ('📄 ' + orderNo(o.id) + ' · ' + String(o.task || '').slice(0, 40) +
            ' · ' + (MY_NB_FLAGS[statusOf(o.id)] || '접수'))
-        : '📄 미션을 고르지 않았어요 · 접수번호를 몰라도 신고할 수 있어요 (💬 카톡 상담이 빠릅니다)';
+        : '📄 미션을 고르지 않았어요 · 접수번호를 몰라도 신고할 수 있어요 (💬 CS 상담으로 알려 주세요)';
     }
     $$('#safeSheet [data-claimkind]').forEach(function(b){
       b.classList.toggle('act', true);
@@ -18209,7 +18129,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var kind = claimKind || 'refund';
     var ta = $('#safeText');
     var text = ta ? String(ta.value || '').trim().slice(0, 300) : '';
-    if(!text){ toast('어떤 일이 있었는지 한 줄로 적어 주세요 · 급하시면 💬 카톡 상담으로 알려 주세요'); if(ta && ta.focus) ta.focus(); return; }
+    if(!text){ toast('어떤 일이 있었는지 한 줄로 적어 주세요 · 급하시면 💬 CS 상담으로 알려 주세요'); if(ta && ta.focus) ta.focus(); return; }
     var go = $('#safeGo');
     claimBusy = true;
     if(go){ go.disabled = true; go.textContent = '접수 중…'; }
@@ -18224,11 +18144,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         return;
       }
       if(go){ go.disabled = false; go.textContent = '신고 접수하기'; }
-      toast((res && res.error) || '신고를 접수하지 못했어요 · 💬 카톡 상담으로 알려 주세요');
+      toast((res && res.error) || '신고를 접수하지 못했어요 · 💬 CS 상담으로 알려 주세요');
     }, function(){
       claimBusy = false;
       if(go){ go.disabled = false; go.textContent = '신고 접수하기'; }
-      toast('서버에 연결하지 못했어요 · 💬 카톡 상담으로 알려 주시면 바로 접수해 드려요');
+      toast('서버에 연결하지 못했어요 · 💬 CS 상담으로 알려 주시면 바로 접수해 드려요');
     });
   }
 
@@ -18256,14 +18176,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ---------------- 💬 CS 상담·수정 요청 — 규칙형 자동 안내(0.01초 · 외부 API 0원) ----------------
      약관에 없는 보상을 약속하지 않고, 정해진 규정(시작 전 100% 환불 / 착수 후 30분 단위 공제 등)만
-     어르신·어린이 눈높이의 짧은 문장으로 안내합니다. 바로 아래에 접수·전화·카톡 버튼이 있습니다. */
+     어르신·어린이 눈높이의 짧은 문장으로 안내합니다. 바로 아래에 접수·CS 상담 버튼이 있습니다. */
   var CS_RULES = [
     { k:'time', tags:['시간','날짜','변경','미루','옮기','다른날','미룰','몇시','일정','예약'], kind:'order_edit',
       title:'🕒 시간·날짜 변경',
       a:'<b>작업을 시작하기 전</b>이면 무료로 바꿀 수 있어요.<br>가장 빠른 방법은 ① 미션 진행중에서 <b>취소하기</b>(시작 전 100% 전액 환불) ② 원하는 날짜·시간으로 <b>다시 접수</b> — 이 순서입니다.<br>이미 입금하셨다면 취소할 때 전액 환불되고, 새 접수는 담당자 확인만 다시 받으면 돼요. 급하시면 접수번호와 원하는 시간을 아래 <b>접수 남기기</b>로 알려 주세요.' },
     { k:'addr', tags:['주소','위치','동호수','동·호수','만남','만날','핀','지도','몇동'], kind:'order_edit',
-      title:'📍 주소·만남위치 수정',
-      a:'반장님이 <b>수락하기 전</b>에는 상세 주소(동·호수)가 반장님께 보이지 않아요.<br>접수번호와 새 주소·만날 위치를 <b>접수 남기기</b>로 알려 주시면 담당자가 확인해 반영해 드려요.<br>상세 주소는 <b>고객 본인과 그 미션을 맡은 반장님</b>에게만 보입니다.' },
+      title:'📍 주소·방문 위치 수정',
+      a:'반장님이 <b>수락하기 전</b>에는 상세 주소(동·호수)가 반장님께 보이지 않아요.<br>접수번호와 새 주소·방문 위치를 <b>접수 남기기</b>로 알려 주시면 담당자가 확인해 반영해 드려요.<br>상세 주소는 <b>고객 본인과 그 미션을 맡은 반장님</b>에게만 보입니다.' },
     { k:'refund', tags:['취소','환불','돈 돌','입금 취소','계좌이체 취소'], kind:'inquiry',
       title:'💳 취소·환불 기준',
       a:'취소·환불 기준은 이렇게 돼요.<br>· <b>작업 시작 전</b> — 100% 전액 환불<br>· <b>작업을 시작한 뒤</b> — 30분 단위 실사용 공제<br>· <b>확인 완료 뒤</b> — 취소 불가<br>계좌이체 환불은 확인 뒤 <b>3영업일 안</b>에 보내 드려요.<br>실제 환불 요청은 카드의 <b>🛡️ 사후 안심 센터 → 💸 환불 요청</b>으로 남겨 주세요(접수번호가 자동으로 붙어요).' },
@@ -18363,7 +18283,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(ta && ta.focus) ta.focus();
       return;
     }
-    /* 공개 웹 빌드: 서버가 없으므로 전화·카톡 접수 안내로 넘깁니다. */
+    /* 공개 웹 빌드: 서버가 없으므로 CS 접수 안내로 넘깁니다. */
     if(window.WBW && window.WBW.csSubmit){
       window.WBW.csSubmit({ kind: csKind, phone: phone, text: text,
                             orderNo: no ? String(no.value || '').trim() : '' });
@@ -18392,16 +18312,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         toast('💬 CS 접수 · ' + ticketNo + (urgTxt ? ' · ' + urgTxt : '') + ' · 확인 뒤 연락드려요');
         return;
       }
-      toast((res && res.error) || '접수하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 카톡 상담으로 알려 주세요');
+      toast((res && res.error) || '접수하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 CS 상담으로 알려 주세요');
     }, function(){
       csBusy = false;
       if(send){ send.disabled = false; send.textContent = '접수하기'; }
       var box = $('#csAns');
       if(box){
         box.innerHTML = '<b class="cs-ans-t">📵 서버에 닿지 않았어요</b>' +
-          '적어 주신 내용은 화면에 그대로 있어요. 잠시 뒤 <b>접수하기</b>를 다시 누르거나 <b>💬 카톡 상담</b>으로 보내 주세요.';
+          '적어 주신 내용은 화면에 그대로 있어요. 잠시 뒤 <b>접수하기</b>를 다시 누르거나 <b>💬 CS 상담</b>으로 보내 주세요.';
       }
-      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 카톡 상담을 이용해 주세요');
+      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도하거나 💬 CS 상담을 이용해 주세요');
     });
   }
 
@@ -18734,7 +18654,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       prep_note: res.prep_note || '',
       entries: res.entries || [],
       can: res.can || {},
-      /* 📍 수락 후 당사자에게만 내려오는 상세 주소·만남 위치·핀 (제3자는 서버가 빈 값으로 보냅니다) */
+      /* 📍 수락 후 당사자에게만 내려오는 상세 주소·방문 위치·핀 (제3자는 서버가 빈 값으로 보냅니다) */
       addr: res.addr || '',
       /* 📞 고객님 연락처 — 배정된 반장·고객 본인·대표자에게만 서버가 내려 줍니다(그 외 빈 값). */
       /* 📞 실제 전화번호는 2026-12-16부터 화면에 쓰지 않습니다 — 대화는 💬 1:1 문자함으로. */
@@ -19441,7 +19361,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     cnlBusy = true;
     if(go){ go.disabled = true; go.textContent = '취소 처리 중…'; }
     /* 🌐 공개 웹(백엔드 없음) — 서버 요청 대신 기기 상태를 정리하고
-       ‘운영자 취소 접수(전화·카톡)’로 안내합니다(P-35). */
+       ‘운영자 취소 접수(CS 상담)’로 안내합니다(P-35). */
     if(window.WBW && window.WBW.requestCancel){
       window.WBW.requestCancel(id, o, function(){
         set('wb.status.' + id, 'cancelled');
@@ -23101,7 +23021,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         : '이렇게 물어보면 바로 찾아 드려요 — 청소, 반찬, 강아지 산책, 등하원, 텃밭 일손, 스마트폰 도움, 싱크대 막힘, 반장 지원, 환불') + '</p>' +
       '<button type="button" class="ai-go" data-aigo="etc">💬 기타·직접 요청으로 올리기 →</button>' +
       (auto ? aiAutoHTML('⏳ 1.5초 뒤 ‘기타·직접 요청’ 글쓰기로 이동') : '') +
-      '<div class="ai-alts"><a class="ai-alt" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a></div>';
+      '<div class="ai-alts"><button type="button" class="ai-alt" data-aics="">💬 CS 상담</button></div>';
     return aiCardShell('🤖 AI 도우미', '“' + esc(q) + '”에 딱 맞는 메뉴를 찾지 못했어요', body,
       auto ? '적어 주신 검색어가 <b>작업 내용</b> 칸에 그대로 들어가요 · 상담 10:00~21:00'
            : '적어 둔 내용을 반장님이 보고 연락드려요 · 상담 10:00~21:00', true);
@@ -23122,7 +23042,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<p class="ai-d">' + esc(r.t) + '</p>' +
       '<p class="ai-d">' + esc(r.d) + '</p>' +
       '<div class="ai-alts">' +
-        '<a class="ai-alt" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>' +
+        '<button type="button" class="ai-alt" data-aics="">💬 CS 상담</button>' +
         (r.k === '전기·가스 설비' ? aiAltBtn('master', '공구·설비', '🏆 마스터 반장(전문 업체) 찾기') : '') +
         aiAltBtn('cat', 'repair', '🔧 간단한 수리로 맡기기') +
       '</div>',
@@ -23136,7 +23056,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<p class="ai-d">파손·배상, 환불, 지연·노쇼, A/S·불만은 접수번호와 함께 안심 센터에 남겨 주세요. 운영자가 확인해 연락드리고, 기록이 그대로 남습니다.</p>' +
       '<button type="button" class="ai-go" data-aigo="safe" data-aicat="' + esc(last ? last.id : '') + '">🛡️ 사후 안심 센터 열기 →</button>' +
       '<div class="ai-alts">' +
-        '<a class="ai-alt" href="https://open.kakao.com/o/sGgmT30i" target="_blank" rel="noopener">💬 카톡 상담</a>' +
+        '<button type="button" class="ai-alt" data-aics="">💬 CS 상담</button>' +
         aiAltBtn('my', '', '📋 내 미션 보기') +
       '</div>',
       '취소·환불 기준 — 작업 시작 전 100% 전액 환불 · 착수 후 30분 단위 실사용 공제', false);
@@ -23412,77 +23332,50 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         aiGo(kind, cat);
         return;
       }
+      var csAlt = t && t.closest ? t.closest('[data-aics]') : null;
+      if(csAlt){ openCsSheet(''); return; }
       var law = t && t.closest ? t.closest('[data-ailaw]') : null;
       if(law){ openSheet(law.getAttribute('data-ailaw')); }
     });
   })();
 
   /* ==================================================================
-     🤖 말로 맡기기 (AI 도우미) — 신청서 ④ 아래의 버튼 → 말·글로 적기
+     🎙️ 첫 화면 한 줄 AI 검색의 말하기 — 말한 말을 검색창에 넣고 분야·요금 안내까지
      ─────────────────────────────────────────────────────────────
-     · 전화 대신 쓴 창구입니다. 외부 AI API를 부르지 않고, 이 화면의 표
-       (AI_MAP · CATS · GUARD_RULES)만 조회합니다(0원 · 오프라인 동작).
+     · 외부 AI API를 부르지 않고, 이 화면의 표(AI_MAP · CATS · GUARD_RULES)만 조회합니다(0원 · 오프라인 동작).
      · 말하기는 Web Speech API(ko-KR). 미지원 웹뷰(iOS 인앱 등)·마이크 거부에서는
        버튼이 죽지 않고 "이 화면에서는 글자로 적어 주세요"로 안내하고 입력칸으로 커서를 옮깁니다.
-     · 결과는 분야·요금·추천 시간을 보여 주고, 누르면 신청서(분야·내용·시간)에 채워 줍니다.
-       실제 접수 버튼은 손님이 직접 누릅니다(도우미가 대신 접수하지 않습니다).
-     · 2026-12-16 — 일반폰 웹에 따로 있던 AI 가이드 창은 지웠습니다(지시).
-       앱·일반폰 웹 모두 이 시트 한 곳에서만 말로 맡깁니다.
+     · 2026-12-16 — 신청서 ④ 아래에 있던 하단 AI 도우미 박스·시트는 지시로 삭제했습니다.
+       말로 찾는 입구는 첫 화면 한 줄 AI 검색창의 🎙️ 하나뿐입니다.
      ================================================================== */
-  (function bindAiSay(){
-    var btn = $('#aiSayBtn'), sheet = $('#aiSaySheet');
-    if(!btn || !sheet) return;
-    var qEl = $('#aiSayQ'), micBtn = $('#aiSayMic'), micTxt = $('#aiSayMicT');
-    var msgEl = $('#aiSayMsg'), resEl = $('#aiSayRes'), actsEl = $('#aiSayActs');
-    var S = { step:'ask', raw:'', hit:null, guard:null };
-
-    /* ---------- 🎙️ 말하기 ---------- */
+  (function bindAiMic(){
+    var topMic = $('#aiMic'), topInp = $('#aiInput');
+    if(!topMic || !topInp) return;
     var SR = null;
     try{ SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; }catch(e){ SR = null; }
     var MIC_HEARD = '듣고 있어요... 말씀해 주세요';
     var MIC_NOPE = '이 화면에서는 글자로 적어 주세요 · 🎙️는 폰 브라우저에서 열리면 바로 돼요';
     var MIC_AGAIN = '잘 못 들었어요 · 🎙️ 말하기를 한 번 더 누르거나 글자로 적어 주세요';
     var rec = null, listening = false, stopWanted = false;
-    /* 🎙️ 한 벌의 마이크를 두 자리(시트·첫 화면 검색창)가 나눠 씁니다. */
-    var micCtx = { inp: null, paint: null, done: null };
 
-    function paintMic(on, msg, bad){
-      if(micTxt) micTxt.textContent = on ? '⏹️ 멈추기' : '🎙️ 말하기';
-      if(micBtn){
-        micBtn.classList.toggle('on', !!on);
-        micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        micBtn.setAttribute('aria-label', on ? '말하기 멈추기' : '말하기 — 음성으로 적기');
-      }
-      if(msgEl){
-        msgEl.hidden = !msg;
-        msgEl.textContent = msg || '';
-        msgEl.className = 'ai-say-msg' + (bad ? ' bad' : '');
-      }
-    }
-    /* 첫 화면 검색창의 말하기 — 시트가 없으니 상태를 버튼과 안내(toast)로 보여 줍니다. */
     function paintMicTop(on, msg, bad){
-      var b = $('#aiMic');
-      if(b){
-        b.classList.toggle('on', !!on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.setAttribute('aria-label', on ? '말하기 멈추기' : '말로 물어보기 — 음성으로 적기');
-      }
+      topMic.classList.toggle('on', !!on);
+      topMic.setAttribute('aria-pressed', on ? 'true' : 'false');
+      topMic.setAttribute('aria-label', on ? '말하기 멈추기' : '말로 찾기 — 음성으로 적기');
       if(msg) toast(msg);
     }
     function micStop(){
       listening = false; stopWanted = true;
       var r = rec; rec = null;
       try{ if(r && r.stop) r.stop(); }catch(e){}
-      if(micCtx.paint) micCtx.paint(false, '', false);
+      paintMicTop(false, '', false);
     }
     function micFail(msg){
       listening = false; rec = null;
-      if(micCtx.paint) micCtx.paint(false, msg, true);
-      else toast(msg);
-      try{ if(micCtx.inp && micCtx.inp.focus) micCtx.inp.focus(); }catch(e){}
+      paintMicTop(false, msg, true);
+      try{ if(topInp.focus) topInp.focus(); }catch(e){}
     }
-    function micStart(inp, paint, done){
-      micCtx.inp = inp; micCtx.paint = paint || null; micCtx.done = done || null;
+    function micStart(){
       if(rec){ micStop(); return; }
       if(!SR){ micFail(MIC_NOPE); return; }
       var r = null;
@@ -23490,14 +23383,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!r){ micFail(MIC_NOPE); return; }
       rec = r; stopWanted = false;
       var heard = '', failed = false, started = false, wd = 0;
-      if(micCtx.paint) micCtx.paint(true, MIC_HEARD, false);
+      paintMicTop(true, MIC_HEARD, false);
       try{
         r.lang = 'ko-KR';
         r.interimResults = true;
         r.continuous = false;
         r.maxAlternatives = 1;
       }catch(e){}
-      r.onstart = function(){ started = true; clearTimeout(wd); listening = true; if(micCtx.paint) micCtx.paint(true, MIC_HEARD, false); };
+      r.onstart = function(){ started = true; clearTimeout(wd); listening = true; paintMicTop(true, MIC_HEARD, false); };
       r.onresult = function(ev){
         var interim = '', res = (ev && ev.results) || [];
         for(var i = (ev && ev.resultIndex) || 0; i < res.length; i++){
@@ -23506,7 +23399,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           if(one && one.isFinal) heard += txt; else interim += txt;
         }
         var show = (heard + interim).replace(/\s+/g, ' ').trim();
-        if(show && micCtx.inp) micCtx.inp.value = show;
+        if(show) topInp.value = show;
       };
       r.onerror = function(ev){
         failed = true; clearTimeout(wd);
@@ -23520,258 +23413,27 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         listening = false; rec = null;
         if(stopWanted){ stopWanted = false; return; }
         if(failed) return;
-        if(micCtx.paint) micCtx.paint(false, '', false);
-        var v = micCtx.inp ? String(micCtx.inp.value || '').replace(/\s+/g, ' ').trim() : '';
-        if(v.replace(/\s/g, '').length >= 2){ if(micCtx.done) micCtx.done(); }   /* 들은 말로 바로 안내까지 */
+        paintMicTop(false, '', false);
+        var v = String(topInp.value || '').replace(/\s+/g, ' ').trim();
+        if(v.replace(/\s/g, '').length >= 2){
+          aiRender(topInp.value);
+          try{ var bar = $('#aiBar'); if(bar) bar.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+        }
         else micFail(MIC_AGAIN);
       };
       try{ r.start(); }
       catch(e){ clearTimeout(wd); rec = null; micFail(MIC_NOPE); return; }
-      /* 마이크가 켜지지도, 오류가 오지도 않는 웹뷰 — 먹통이 되지 않게 4초 뒤 안내(중단은 안 합니다). */
+      /* 마이크가 켜지지도, 오류도 오지 않는 웹뷰 — 먹통이 되지 않게 4초 뒤 안내(중단은 안 합니다). */
       wd = setTimeout(function(){
         if(started || failed || !rec) return;
-        if(micCtx.paint) micCtx.paint(false, MIC_NOPE, true);
+        paintMicTop(false, MIC_NOPE, true);
       }, 4000);
     }
 
-    /* ---------- 그리기 ---------- */
-    function reset(){
-      S.step = 'ask'; S.raw = ''; S.hit = null; S.guard = null;
-      if(qEl) qEl.value = '';
-      paintMic(false, '', false);
-      if(resEl){ resEl.hidden = true; resEl.innerHTML = ''; }
-      if(actsEl){
-        actsEl.className = 'ai-say-acts';
-        actsEl.innerHTML = '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>' +
-                           '<button type="button" class="sheet-btn solid" id="aiSayGo">안내 받기 →</button>';
-        bindGo();
-      }
-    }
-
-    function open(){
-      reset();
-      openSheet('aiSaySheet');
-      setTimeout(function(){ try{ if(qEl && qEl.focus) qEl.focus(); }catch(e){} }, 130);
-    }
-    function close(){
-      if(listening || rec) micStop();
-      closeSheets();
-    }
-
-    function ask(){
-      var v = qEl ? String(qEl.value || '').replace(/\s+/g, ' ').trim() : '';
-      if(v.replace(/\s/g, '').length < 2){
-        paintMic(false, '하실 일을 한두 글자라도 적어 주세요 (예: 유리창 청소)', true);
-        try{ if(qEl && qEl.focus) qEl.focus(); }catch(e){}
-        return;
-      }
-      if(listening || rec) micStop();
-      paintMic(false, '', false);
-      S.raw = v;
-      S.guard = guardCheck(v);
-      S.hit = S.guard ? null : aiFind(v);
-      S.step = 'result';
-      render();
-    }
-
-    function cardHTML(k, title, body, warn){
-      return '<div class="ai-say-card' + (warn ? ' warn' : '') + '">' +
-        '<span class="ai-say-k">' + k + '</span>' +
-        '<b class="ai-say-t">' + title + '</b>' + body + '</div>';
-    }
-
-    function render(){
-      if(!resEl) return;
-      resEl.hidden = false;
-      var h = '<div class="ai-say-qa"><span class="q">적어 주신 말</span><span class="a">' + esc(S.raw) + '</span></div>';
-
-      /* (1) 반장님이 할 수 없는 일 — 어떤 추천보다 먼저 막습니다(신청 버튼도 잠김). */
-      if(S.guard){
-        var g = S.guard;
-        h += cardHTML('🚫 반장님이 할 수 없는 일', '이 일은 반장님이 도와드릴 수 없어요',
-          '<span class="ai-say-d">' + esc(g.t) + '</span><span class="ai-say-d">' + esc(g.d) + '</span>', true);
-        resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts';
-        actsEl.innerHTML =
-          (g.k === '전기·가스 설비'
-            ? '<button type="button" class="sheet-btn solid" data-ai-say-master="공구·설비">🏆 마스터 반장 찾기</button>'
-            : '<button type="button" class="sheet-btn solid" data-ai-say-master="전체">🏆 마스터 반장 찾기</button>') +
-          '<button type="button" class="sheet-btn" data-ai-say-again>다른 일 적기</button>';
-        bindActs();
-        return;
-      }
-
-      /* (2) 파손·환불·클레임 — 새 주문이 아니라 사후 안심 센터 */
-      var catName = (S.hit && S.hit.kind === 'cat') ? String((CATS[S.hit.cat] || {}).name || '') : '';
-      if(isClaimQuery(S.raw) && !/수리/.test(catName)){
-        var last = myOrders()[0];
-        h += cardHTML('🛡️ 사후 안심 센터', '사고·환불은 새 주문이 아니라 <b>안심 센터</b>로 접수해요',
-          '<span class="ai-say-d">파손·배상, 환불, 지연·노쇼, A/S·불만은 접수번호와 함께 안심 센터에 남겨 주세요. 담당자가 확인해 연락드리고, 기록이 그대로 남습니다.</span>');
-        resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts';
-        actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-safe="' + esc(last ? last.id : '') + '">🛡️ 안심 센터 열기 →</button>' +
-                           '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>';
-        bindActs();
-        return;
-      }
-
-      /* (3) 주문 확인·취소·환불 / 반장 지원 — 안내만, 접수 아님 */
-      var e = S.hit;
-      if(e && (e.kind === 'my' || e.kind === 'leader')){
-        var isMy = (e.kind === 'my');
-        h += cardHTML(isMy ? '📋 미션 진행중' : '🛠️ 도전하기',
-          isMy ? '진행 상황·시간 변경·취소는 ‘미션 진행중’에서' : '반장 지원은 ‘도전하기’에서',
-          '<span class="ai-say-d">' + (isMy
-            ? '접수번호로 진행 상황을 보고, 시간 변경·취소는 그 화면에서 이어서 하실 수 있어요. 답답하면 💬 CS 상담에 남겨 주세요.'
-            : '이름·연락처·활동 동네를 적으면 공식 지원서로 접수돼요.') + '</span>');
-        resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts';
-        actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-go="' + e.kind + '">' +
-          (isMy ? '📋 미션 진행중 열기 →' : '🛠️ 도전하기 열기 →') + '</button>' +
-          '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>';
-        bindActs();
-        return;
-      }
-
-      /* (4) 마스터 반장(전문 업체) — 일반 반장이 맡을 수 없는 시공 */
-      if(e && e.kind === 'master' && !e.altCat){
-        h += cardHTML('🏆 마스터 반장 · 전문 업체', esc(e.title || (e.cat + ' 마스터 반장')),
-          '<span class="ai-say-d">' + esc(e.tip || '전문 시공·업체 영역이라 일반 반장이 맡을 수 없어요.') + '</span>');
-        resEl.innerHTML = h;
-        actsEl.className = 'ai-say-acts';
-        actsEl.innerHTML = '<button type="button" class="sheet-btn solid" data-ai-say-master="' + esc(e.cat) + '">🏆 마스터 반장 화면 열기 →</button>' +
-          '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>';
-        bindActs();
-        return;
-      }
-
-      /* (5) 일반 반장 분야 / 초간단 / 기타·직접 요청 — 요금·추천 시간을 보여 주고 신청서로 */
-      var kind = e ? e.kind : 'etc';
-      var cat = e ? (e.cat || '') : '';
-      var ico, name, desc, pills = '', rec = (e && e.rec) || '', note = '';
-      if(kind === 'micro'){
-        ico = CATS.micro.ico; name = CATS.micro.name; desc = (e && e.desc) || CATS.micro.task;
-        pills = '<span class="ai-say-pill">10분 미만 <b>' + aiMoney(MICRO_PRICE) + '</b></span>';
-        note = '⏱ 정말 10분 안에 끝나는 가벼운 일만 6,000원이에요. 그보다 오래 걸리면 일반 반장 요금(30분 9,900원부터)으로 안내드려요.';
-      } else if(kind === 'cat' || kind === 'etc'){
-        var c = CATS[cat] || CATS.etc;
-        ico = c.ico; name = c.name;
-        desc = (e && (e.desc || e.task)) || (kind === 'etc' ? '적어 주신 내용을 고른 이용 시간만큼 도와드려요.' : c.task);
-        if(kind === 'etc'){
-          pills = '<span class="ai-say-pill">30분 <b>' + aiMoney(priceOf('etc', '30')) + '</b>부터</span>';
-          note = '✏️ 신청서에 작업 내용을 그대로 채워 둘게요 · 이용 시간을 고르면 금액이 바로 정해져요.';
-        } else {
-          var p30 = priceOf(cat, '30'), p60 = priceOf(cat, '60');
-          pills = (p30 ? '<span class="ai-say-pill">30분 <b>' + aiMoney(p30) + '</b>부터</span>' : '') +
-                  (p60 ? '<span class="ai-say-pill">1시간 <b>' + aiMoney(p60) + '</b></span>' : '') +
-                  '<span class="ai-say-pill">시작 전 <b>100% 환불</b></span>';
-          note = rec ? ('⏱ 추천 시간 <b>' + minText(Number(rec)) + '</b> · 신청서에서 30분·1시간으로 바꿀 수 있어요.')
-                     : '⏱ 신청서에서 30분·1시간 중에 고르실 수 있어요.';
-          if(e && e.altCat) note += '<br>🏆 가르치는 정식 수업·배관 공사처럼 전문 영역은 마스터 반장에게 연결돼요.';
-        }
-      }
-      h += cardHTML(kind === 'micro' ? '⚡ 10분 미만 초간단' : '🙋 일반 이웃 반장 · 이 분야예요',
-        esc(ico) + ' ' + esc(name),
-        '<span class="ai-say-d">' + esc(desc) + '</span>' +
-        '<div class="ai-say-pills">' + pills + '</div>' +
-        (note ? '<p class="ai-say-note">' + note + '</p>' : ''));
-      resEl.innerHTML = h;
-      actsEl.className = 'ai-say-acts';
-      actsEl.innerHTML = '<button type="button" class="sheet-btn" data-ai-say-again>다시 적기</button>' +
-        '<button type="button" class="sheet-btn solid" data-ai-say-fill="' + esc(kind) + '" data-ai-say-cat="' + esc(cat) + '" data-ai-say-rec="' + esc(rec) + '">✏️ 신청서에 채우기 →</button>';
-      bindActs();
-    }
-
-    /* ---------- 신청서에 채우기(분야 · 내용 · 시간) ---------- */
-    function fill(kind, cat, recDur){
-      var txt = String(S.raw || '').trim().slice(0, 120);
-      close();
-      if(kind === 'etc'){ aiGoEtc(txt); return; }
-      aiFocusPending = true;
-      setMode('customer');
-      if(kind === 'micro'){
-        selectMicro(MICRO_SUB, $('#microEntry'));
-      } else {
-        if(!CATS[cat]) return;
-        selectCat(cat, null, document.querySelector('.cat[data-cat="' + cat + '"]'));
-        if(recDur && (recDur === '30' || recDur === '60')){
-          curDur = recDur;
-          renderSurvey();
-          updateCta();
-        }
-      }
-      /* 내용 — 신청서의 ‘추가 요청·메모’에 그대로 옮겨 둡니다(두 번 적지 않게). */
-      var memo = $('#memo');
-      if(txt && memo && !String(memo.value || '').trim()) memo.value = txt;
-      toast(kind === 'micro'
-        ? '⚡ 초간단 6,000원 신청서를 열었어요 · 내용을 확인하고 접수해 주세요'
-        : '✏️ ' + ((CATS[cat] || {}).name || '') + ' 신청서를 채웠어요 · 날짜·시간만 골라 주세요');
-    }
-
-    function bindActs(){
-      /* 한 번만 묶이도록 새로 그린 버튼에 직접 겁니다. */
-      $$('#aiSayActs [data-ai-say-again]').forEach(function(b){
-        b.addEventListener('click', function(){ reset(); try{ if(qEl && qEl.focus) qEl.focus(); }catch(e){} });
-      });
-      $$('#aiSayActs [data-ai-say-fill]').forEach(function(b){
-        b.addEventListener('click', function(){
-          fill(b.getAttribute('data-ai-say-fill'), b.getAttribute('data-ai-say-cat'), b.getAttribute('data-ai-say-rec'));
-        });
-      });
-      $$('#aiSayActs [data-ai-say-master]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var c = b.getAttribute('data-ai-say-master') || '전체';
-          close();
-          aiOpenMaster(c);
-        });
-      });
-      $$('#aiSayActs [data-ai-say-safe]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var id = b.getAttribute('data-ai-say-safe') || '';
-          close();
-          goMy();
-          openSafeSheet(id || (myOrders()[0] || {}).id || '');
-        });
-      });
-      $$('#aiSayActs [data-ai-say-go]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var k = b.getAttribute('data-ai-say-go');
-          close();
-          if(k === 'leader'){ setMode('leader'); renderLeaderGate(); toast('🛠️ 반장 지원 화면을 열었어요'); }
-          else { goMy(); toast('📋 내 미션에서 진행 상황을 확인하세요'); }
-        });
-      });
-    }
-
-    function bindGo(){
-      var g = $('#aiSayGo');
-      if(g) g.addEventListener('click', ask);
-    }
-
-    btn.addEventListener('click', open);
-    $$('#aiSaySheet [data-aisay-ex]').forEach(function(b){
-      b.addEventListener('click', function(){
-        if(qEl) qEl.value = b.getAttribute('data-aisay-ex') || '';
-        ask();
-      });
-    });
-    if(micBtn) micBtn.addEventListener('click', function(){
-      if(listening || rec){ micStop(); return; }
-      micStart(qEl, paintMic, function(){ ask(); });
-    });
     /* 🎙️ 첫 화면 검색창의 말하기 — 시트를 열지 않고 말하면 바로 분야·요금 안내까지 */
-    var topMic = $('#aiMic'), topInp = $('#aiInput');
-    if(topMic && topInp) topMic.addEventListener('click', function(){
+    topMic.addEventListener('click', function(){
       if(listening || rec){ micStop(); return; }
-      micStart(topInp, paintMicTop, function(){
-        aiRender(topInp.value);
-        try{ var bar = $('#aiBar'); if(bar) bar.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
-      });
-    });
-    if(qEl) qEl.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); ask(); } });
-    /* 바깥(딤)을 누르면 닫힘 — data-close 공통 처리로 이미 닫히지만 말하기는 함께 멈춥니다. */
-    $$('#aiSaySheet [data-close]').forEach(function(el){
-      el.addEventListener('click', function(){ if(listening || rec) micStop(); });
+      micStart();
     });
   })();
 
@@ -24415,8 +24077,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   var CONTACT = {
     /* 2026-12-15 — 일반 고객 웹에서는 대표 전화번호를 싣지 않습니다(1인 운영 응대 관리).
-       문의는 화면의 💬 CS 상담·카톡으로 받습니다. */
-    kakao: 'https://open.kakao.com/o/sGgmT30i',
+       2026-12-16 — 외부 상담 링크도 걷어냈습니다. 문의는 화면의 💬 CS 상담과 문구 복사로 받습니다. */
     hours: '오전 10:00 ~ 밤 9:00'
   };
 
@@ -24628,7 +24289,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function meetOption(o){
-    /* 2026-12-16 — 화면에서 '반장님과 만날 위치' 칸을 삭제해, 적힌 값이 없으면 빈 값으로 보냅니다
+    /* 2026-12-16 — 화면에서 '반장님과 방문 위치' 칸을 삭제해, 적힌 값이 없으면 빈 값으로 보냅니다
        (없는 위치를 '지도 핀'으로 지어내지 않습니다). */
     var m = String(o.meetPoint || '');
     if (MEET_OPT[m]) return MEET_OPT[m];
@@ -24685,7 +24346,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function formBody(id, o){
-    /* 2026-12-16 — 화면에서 '반장님과 만날 위치' 칸이 사라져, 폼의 만남 문항은 보내지 않습니다.
+    /* 2026-12-16 — 화면에서 '반장님과 방문 위치' 칸이 사라져, 폼의 만남 문항은 보내지 않습니다.
        (없는 답을 '지도 핀' 따위로 지어내지 않고, 그 문항은 비워 둡니다.) */
     var rows = [
       [ORDER_FORM.entry.cat, catOption(o)],
@@ -24732,9 +24393,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       title: '접수가 완료되었습니다!',
       text: '담당자가 확인 후 <b>적어 주신 연락처</b>로 곧 연락드리겠습니다.<br>담당자 확인 전에는 반장님께 전달되지 않아요.',
       rows: summaryRows(id, o),
-      note: '운영 시간 ' + CONTACT.hours + ' · 밤 9시 30분 이후 접수는 다음 날 오전 10시부터 순서대로 연락드립니다.<br>급하시면 아래 카카오톡으로도 말씀해 주세요.',
+      note: '운영 시간 ' + CONTACT.hours + ' · 밤 9시 30분 이후 접수는 다음 날 오전 10시부터 순서대로 연락드립니다.<br>문의는 화면 위 💬 CS 상담으로 남겨 주세요.',
       actions: [
-        { label: '💬 카카오톡으로 상담하기', kind: 'kakao', href: CONTACT.kakao },
         { label: '확인', kind: 'primary', fn: closeModal }
       ]
     });
@@ -24745,12 +24405,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       icon: '!',
       warn: true,
       title: '접수 연결이 잠시 지연되고 있어요',
-      text: '자동 접수가 확인되지 않았습니다.<br>적어 주신 내용은 이 화면에 저장되어 있으니 <b>다시 보내기</b>를 누르시거나 <b>카카오톡</b>으로 알려 주세요.',
+      text: '자동 접수가 확인되지 않았습니다.<br>적어 주신 내용은 이 화면에 저장되어 있으니 <b>다시 보내기</b>를 눌러 주세요. 계속 안 되면 위쪽 <b>💬 CS 상담</b>으로 알려 주세요.',
       rows: summaryRows(id, o),
       note: '운영 시간 ' + CONTACT.hours,
       actions: [
         { label: '🔄 다시 보내기', fn: function(){ closeModal(); retry(id, o); } },
-        { label: '💬 카카오톡으로 상담하기', kind: 'kakao', href: CONTACT.kakao }
+        { label: '닫기', fn: closeModal }
       ]
     });
   }
@@ -24837,17 +24497,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
     modal({
       icon: '🛡️', warn: true,
-      title: '취소는 카톡으로 접수해 주세요',
-      text: '이 화면은 결제 전 안내 화면이라 취소를 바로 처리할 수 없어요.<br><b>💬 카카오톡</b>으로 <b>접수번호</b>를 알려 주시면 <b>작업 시작 전 100% 전액 환불</b>로 바로 도와드려요.',
+      title: '취소 요청은 CS 상담으로 접수해 주세요',
+      text: '이 화면은 결제 전 안내 화면이라 취소를 바로 처리할 수 없어요.<br><b>취소 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 <b>접수번호</b>와 함께 보내 주시면 <b>작업 시작 전 100% 전액 환불</b>로 바로 도와드려요.',
       rows: [
         ['접수번호', escapeHTML(id)],
         ['금액', (amt > 0 ? won(amt) + '원' : '—')],
         ['환불 기준', '작업 시작 전 100% · 착수 후 30분 단위 공제']
       ],
-      note: '카카오톡이 어려우면 <b>취소 요청 문구 복사</b>로 보내 주세요. 운영 시간 ' + CONTACT.hours,
+      note: '운영 시간 ' + CONTACT.hours + ' · 복사한 문구는 화면 위 <b>💬 CS 상담</b>으로 보내 주세요.',
       actions: [
-        { label: '💬 카카오톡으로 취소 접수', kind: 'kakao', href: CONTACT.kakao },
-        { label: '취소 요청 문구 복사', fn: function(){ copyText(cancelRequestText(id, o)); } },
+        { label: '취소 요청 문구 복사', kind: 'primary', fn: function(){ copyText(cancelRequestText(id, o)); } },
         { label: '닫기', fn: closeModal }
       ]
     });
@@ -24944,14 +24603,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     ];
     modal({
       icon: '💬',
-      title: '이 화면은 카톡으로 접수해요',
-      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 카카오톡으로 접수</b>를 누르면 적어 두신 내용을 그대로 보내실 수 있어요.<br>담당자가 확인해 적어 주신 연락처로 연락드려요.',
+      title: '이 화면은 접수 문구를 복사해 보내요',
+      text: '일반 폰 웹은 <b>접수를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 적어 두신 내용을 그대로 보내 주세요.<br>담당자가 확인해 적어 주신 연락처로 연락드려요.',
       rows: rows,
       note: '운영 시간 ' + CONTACT.hours + ' · 적어 두신 내용은 <b>문구 복사</b>로도 보낼 수 있어요.' +
         (needsAp ? '<br>⏳ 주문 시간·주소 변경·환불은 <b>대표님 확인 뒤</b>에 반영돼요(자동 처리 안 함).' : ''),
       actions: [
-        { label: '💬 카카오톡으로 접수', kind: 'kakao', href: CONTACT.kakao },
-        { label: '💬 요청 문구 복사', fn: function(){ copyText(csRequestText(v)); } },
+        { label: '💬 요청 문구 복사', kind: 'primary', fn: function(){ copyText(csRequestText(v)); } },
         { label: '닫기', fn: closeModal }
       ]
     });
@@ -24975,15 +24633,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     v = v || {};
     var text = String(v.text || '').slice(0, 300);
     if (text.length < 2){
-      toast('어떤 일이 있었는지 한 줄로 적어 주세요 · 급하시면 💬 카톡 상담으로 알려 주세요');
+      toast('어떤 일이 있었는지 한 줄로 적어 주세요 · 급하시면 💬 CS 상담으로 알려 주세요');
       return;
     }
     var urg = csUrgency(text, 'complaint');
     v.urgency = urg;
     modal({
       icon: '🛡️',
-      title: '이 화면은 카톡으로 신고해요',
-      text: '일반 폰 웹은 <b>신고를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 카카오톡으로 신고</b>를 누르면 적어 두신 내용을 그대로 보내실 수 있어요.<br>담당자가 확인해 연락드리고, 환불·배상은 <b>대표님 확인 뒤</b>에 처리해요.',
+      title: '이 화면은 신고 문구를 복사해 보내요',
+      text: '일반 폰 웹은 <b>신고를 서버에 바로 저장할 수 없어요</b>.<br>아래 <b>💬 신고 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 적어 두신 내용을 그대로 보내 주세요.<br>담당자가 확인해 연락드리고, 환불·배상은 <b>대표님 확인 뒤</b>에 처리해요.',
       rows: [
         ['종류', escapeHTML(CLAIM_KIND_LABEL[v.kind] || '신고')],
         ['긴급도', escapeHTML(CS_URG[urg].label) + ' · ' + escapeHTML(CS_URG[urg].sla)],
@@ -24992,8 +24650,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ],
       note: '운영 시간 ' + CONTACT.hours + ' · 적어 두신 내용은 <b>문구 복사</b>로도 보낼 수 있어요.',
       actions: [
-        { label: '💬 카카오톡으로 신고', kind: 'kakao', href: CONTACT.kakao },
-        { label: '💬 신고 문구 복사', fn: function(){ copyText(claimRequestText(v)); } },
+        { label: '💬 신고 문구 복사', kind: 'primary', fn: function(){ copyText(claimRequestText(v)); } },
         { label: '닫기', fn: closeModal }
       ]
     });
