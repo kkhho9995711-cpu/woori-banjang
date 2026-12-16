@@ -4590,6 +4590,9 @@ body{ font-size:16px; line-height:1.62; }
 .elev-b.on{background:var(--green);border-color:var(--green);color:#fff}
 .elev-b.no.on{background:#B4432F;border-color:#B4432F}
 .elev-b:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* 🛗 접수 전에 있다/없다를 아직 안 골랐을 때 — 청소·수리·심부름은 이 한 번이 필수 */
+.elev-yn.miss .elev-b{border-color:#D9534F;box-shadow:0 0 0 2px rgba(217,83,79,.16)}
+.elev-yn.miss .elev-lbl{color:#B4432F}
 /* 🪜 반장 지도·목록·카드의 '엘베 없음(계단)' 배지 — 눈에 띄게 주황/빨강 */
 .elev-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:#FBE9E4;border:1px solid #E0A395;color:#8E2F21;font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 .elev-badge.sm{font-size:10px;padding:1px 6px}
@@ -14428,7 +14431,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var SPEC_CATS = { clean: 1, repair: 1, errand: 1 };
   /* 기타·직접 요청에 ‘짐 옮기기·대량 쓰레기’가 적히면 같은 기준으로 받습니다. */
   var SPEC_WORDS = /(옮겨|옮기|옮김|운반|이사|짐|무거|대량|폐기|쓰레기|분리수거|대청소)/;
-  var SPEC_LABEL = { volume:'무게·부피', qty:'수량·분량' };
+  var SPEC_LABEL = { volume:'무게·부피', elevator:'엘리베이터 있음/없음(계단)', qty:'수량·분량' };
   var SPEC_SHOT_MAX = 4;
   var SHOT_OF = {};   /* 미션 id → 고객 첨부 사진 목록(크게 보기) */
 
@@ -14479,6 +14482,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function setElevYN(v){
     elevYN = (v === '있음' || v === '없음(계단)') ? v : '';
     paintElevYN();
+    var box = document.getElementById('elevYN');
+    if(box && elevYN) box.classList.remove('miss');
+    /* 고른 즉시 5단계 '필수 — …' 안내가 최신이 되게 다시 그립니다. */
+    try{ paintSpecCta(); }catch(e){}
   }
   (function bindElevYN(){
     var box = document.getElementById('elevYN');
@@ -14495,7 +14502,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var miss = [];
     if(!photos.length && !photoList.length) miss.push('photo');
     if(!specVol) miss.push('volume');
-    /* 🛗 엘리베이터는 4단계에서 한 번 누르는 선택값입니다 — 접수를 막지 않습니다. */
+    /* 🛗 4단계 있다/없다 — 예전 층수 칸을 대신하는 한 번의 선택입니다(청소·수리·심부름은 필수). */
+    if(!elevYN) miss.push('elevator');
     if(!specQty) miss.push('qty');
     return miss;
   }
@@ -14615,6 +14623,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         b.classList.toggle('miss', miss.indexOf(k) >= 0);
       });
     });
+    /* 🛗 엘리베이터 칸은 4단계에 있습니다 — 빠졌으면 그 자리에 빨간 테두리로 표시합니다. */
+    var eb = document.getElementById('elevYN');
+    if(eb) eb.classList.toggle('miss', miss.indexOf('elevator') >= 0);
   }
 
   function specClear(){
@@ -14626,6 +14637,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(w){ w.hidden = true; w.innerHTML = ''; }
     var pfl = $('#photoField');
     if(pfl) pfl.classList.remove('miss');
+    var eb = document.getElementById('elevYN');
+    if(eb) eb.classList.remove('miss');
     $$('#specBlock [data-sv]').forEach(function(b){
       b.classList.remove('miss'); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
     });
@@ -16771,7 +16784,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(specMissNow.length){
         specWarnMissing(specMissNow);
         toast('📷 ' + specMissText(specMissNow) + ' 을(를) 먼저 골라 주세요');
-        var sb = $('#specBlock');
+        /* 🛗 엘리베이터가 비었으면 그 버튼(4단계)으로, 아니면 사진·기본정보(5단계)로 안내합니다. */
+        var sb = specMissNow.indexOf('elevator') >= 0
+          ? (document.getElementById('elevYN') || $('#specBlock'))
+          : $('#specBlock');
         if(sb){
           if(typeof scrollToEl === 'function') scrollToEl(sb);
           else { try{ sb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
