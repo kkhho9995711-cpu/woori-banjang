@@ -3956,6 +3956,8 @@ body{ font-size:16px; line-height:1.62; }
   font-size:11px; font-weight:900; white-space:nowrap; letter-spacing:-.03em;
 }
 .ms-tier[open] .ms-tier-go{ background:var(--paper-2); color:var(--ink-2); border:1px solid var(--line); }
+.ms-tier:not([open]) .go-close{ display:none; }
+.ms-tier[open] .go-open{ display:none; }
 .ms-tier-body{ padding:0 12px 12px; }
 .ms-tier-grid{ display:grid; gap:8px; }
 .ms-tier-card{
@@ -6960,7 +6962,7 @@ body.wbm-lock{overflow:hidden}
         <summary class="ms-tier-sum">
           <span class="ms-tier-k">💎 입점 등급별 노출 차이</span>
           <span class="ms-tier-t">기본형 · 추천형 · 프리미엄형 — 가격별로 이렇게 달라요</span>
-          <span class="ms-tier-go" aria-hidden="true">비교표 펼치기 ▾</span>
+          <span class="ms-tier-go" aria-hidden="true"><span class="go-open">비교표 펼치기 ▾</span><span class="go-close">비교표 접기 ▴</span></span>
         </summary>
         <div class="ms-tier-body">
           <div class="ms-tier-grid">
