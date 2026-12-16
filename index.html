@@ -1924,7 +1924,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .sv-ta::placeholder,.sv-line::placeholder{font-weight:600;font-size:12px;color:var(--muted);opacity:.85}
 .sv-ta:focus,.sv-line:focus{border-color:var(--green);background:var(--paper);box-shadow:0 0 0 3px rgba(44,107,84,.13)}
 .sv-ta.filled,.sv-line.filled{border-color:var(--gold);background:rgba(198,161,91,.10)}
-.sv-subnote{margin:7px 2px 0;font-size:10.5px;color:var(--seal);font-weight:700;line-height:1.45;word-break:keep-all}
+.sv-subnote{margin:7px 2px 0;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.45;word-break:keep-all}
 .dt-trigger{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:13px 14px;background:var(--paper);
@@ -4419,6 +4419,28 @@ body{ font-size:16px; line-height:1.62; }
 .eq-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .eq-memo{margin-top:7px}
 
+/* 2026-12-16 — 5단계 통합 블록(요청 메모 · 장비 여부)과 장비 구분 표시 */
+.memo-opt{margin-top:16px;padding:13px 12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2);min-width:0}
+.memo-opt>.memo-lbl{display:block;margin:0 2px 7px;font-size:14px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
+.memo-opt>.memo-lbl .hint{font-weight:600;color:var(--muted);font-size:11.5px}
+.memo-opt .eq-wrap{margin-top:15px}
+.memo-opt .eq-wrap>.label{display:block;margin:0 2px 7px;font-size:14px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
+.memo-opt .eq-wrap>.label .hint{font-weight:600;color:var(--muted);font-size:11.5px}
+.memo-opt .fold{margin-top:15px;background:var(--paper)}
+.eq-chip small{display:block;margin:1px 0 0;font-size:10.5px;font-weight:800;color:var(--muted)}
+.eq-chip.need{border-color:rgba(198,161,91,.6);background:rgba(198,161,91,.10)}
+.eq-chip.need[aria-pressed="true"]{background:rgba(198,161,91,.22);border-color:var(--gold);color:#7d5a17}
+.eq-chip.need[aria-pressed="true"] small{color:#7d5a17;opacity:.85}
+.eq-need{border:1px solid rgba(198,161,91,.75)!important;background:rgba(198,161,91,.18)!important}
+.eq-need b{color:#7d5a17}
+@media (prefers-color-scheme:dark){
+  .memo-opt{background:rgba(255,255,255,.03)}
+  .eq-need{border-color:rgba(224,196,137,.8)!important;background:rgba(224,196,137,.16)!important}
+  .eq-need b{color:#E0C489}
+  .eq-chip.need[aria-pressed="true"]{background:rgba(224,196,137,.2);border-color:#E0C489;color:#E0C489}
+  .eq-chip.need[aria-pressed="true"] small{color:#E0C489}
+}
+
 /* ---------- 📷 사진 · 기본 정보(필수) — 수리·짐이동(생활 심부름)·청소에서만 펼쳐집니다 ----------
    값싼 9,900원으로 무거운 짐·대량 쓰레기를 떠넘기는 일을 막으려고, 반장님이 수락 전에
    짐 크기·계단·양을 한눈에 알 수 있는 최소 정보를 필수로 받습니다. */
@@ -4548,18 +4570,6 @@ body{ font-size:16px; line-height:1.62; }
   flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
   border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:12px;font-weight:900;cursor:pointer;
 }
-.meet-l{margin-top:12px;font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
-.meet-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
-.meet-chip{
-  display:flex;align-items:center;gap:7px;min-height:46px;padding:8px 10px;border-radius:12px;
-  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
-  font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;text-align:left;cursor:pointer;
-}
-.meet-chip span{flex:0 0 auto;font-size:14px}
-.meet-chip.on{background:var(--green-soft);border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-.meet-chip:active{transform:scale(.99)}
-.meet-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.meet-note{margin-top:7px;font-size:14px;font-weight:700}
 .addr-ho{margin-top:10px}
 .addr-ho .sub-label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
 .addr-ho .inp{font-size:15px;font-weight:700}
@@ -6137,15 +6147,6 @@ body.wbm-lock{overflow:hidden}
             <span class="af-at" id="afAt">덕소로 인근</span>
             <button type="button" class="af-x" id="addrClear" aria-label="고른 주소·위치 지우기">✕</button>
           </div>
-          <div class="meet-l">반장님과 만날 위치</div>
-          <div class="meet-chips" id="meetChips" role="radiogroup" aria-label="반장님과 만날 위치">
-            <button type="button" class="meet-chip" data-meet="entrance" role="radio" aria-checked="false"><span aria-hidden="true">🏢</span> 1층 공동현관·빌라 입구</button>
-            <button type="button" class="meet-chip" data-meet="door" role="radio" aria-checked="false"><span aria-hidden="true">🚪</span> 집 현관문 앞</button>
-            <button type="button" class="meet-chip" data-meet="gate" role="radio" aria-checked="false"><span aria-hidden="true">🅿️</span> 단지 정문·주차장 앞</button>
-            <button type="button" class="meet-chip" data-meet="pin" role="radio" aria-checked="false"><span aria-hidden="true">📍</span> 지도 핀 위치 그대로</button>
-          </div>
-          <input id="meetNote" class="inp meet-note" type="text" maxlength="40" autocomplete="off"
-                 placeholder="한 줄 안내 (선택 · 예: 주차가 어려워 빌라 1층에서 뵐게요)" aria-label="만날 위치 한 줄 안내 (선택)">
           <div class="addr-ho">
             <label for="detail" class="sub-label">동·호수 <span class="hint">(선택 · 수락 후에만 공개)</span></label>
             <input id="detail" class="inp" type="text" autocomplete="off" placeholder="101동 1203호">
@@ -6224,6 +6225,7 @@ body.wbm-lock{overflow:hidden}
             <p class="spec-warn" id="specWarn" hidden aria-live="polite"></p>
             <p class="spec-note">📷 <b>사진·기본 정보와 실제 현장이 크게 다를 경우 반장님이 현장 거절 또는 합의 취소할 수 있습니다.</b></p>
           </div>
+        <!-- 📷 사진 첨부 — 청소·수리·심부름에서는 위 ‘📷 사진 · 기본 정보(필수)’ 자리로 자동으로 옮겨 갑니다. -->
         <div id="photoHome"></div>
         <div class="field" id="photoField">
           <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
@@ -6234,36 +6236,40 @@ body.wbm-lock{overflow:hidden}
           </label>
           <div class="thumbs" id="thumbs"></div>
         </div>
-        <div class="field">
-          <label for="memo">요청 메모</label>
-          <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
-        </div>
-        <!-- ===== 접이식: 추가 옵션 (준비물 · 정기 · 쿠폰) — 필요한 사람만 펼쳐요 ===== -->
-        <details class="fold fold-opt" id="optFold">
-          <summary class="fold-sum">
-            <span class="fold-mark" aria-hidden="true">▸</span>
-            <span class="fold-txt">
-              <span class="fold-t">추가 옵션 (준비물 · 정기 · 쿠폰)</span>
-              <span class="fold-s">준비물 · 매주 정기 · 희망 반장 · 추천 쿠폰</span>
-            </span>
-          </summary>
-          <div class="fold-body">
 
-        <!-- 🧰 필요 장비·준비물 사전 요청 — 반장님이 방문 전에 미리 챙길 수 있어요 (선택) -->
-        <div class="field eq-wrap" id="eqField">
-          <div class="label">필요 장비 · 준비물 <span class="hint">(선택 · 반장님이 미리 챙겨요)</span></div>
-          <div class="eq-chips" id="eqChips" role="group" aria-label="필요 장비·준비물 선택">
-            <button type="button" class="eq-chip" data-eq="공구 있음" aria-pressed="false">🔧 공구 있음</button>
-            <button type="button" class="eq-chip" data-eq="사다리·도구 필요" aria-pressed="false">🪜 사다리·도구 필요</button>
-            <button type="button" class="eq-chip" data-eq="봉투·소모품 준비" aria-pressed="false">🛍️ 봉투·소모품 준비</button>
-            <button type="button" class="eq-chip" data-eq="반장님과 상의" aria-pressed="false">✋ 반장님과 상의</button>
+        <!-- ===== 2026-12-16 통합 블록 — 요청 메모 · 장비 여부 · 추가 옵션 =====
+             관호님 요청: 흩어져 있던 '요청 메모'와 '추가 옵션(준비물·정기·쿠폰)'을 한 블록으로 묶고,
+             중복으로 들어 있던 사진 칸·메모 칸(#photoField·#memo)은 각각 하나만 남깁니다.
+             사진을 먼저 올리고, 그 아래에서 메모와 장비 여부를 사진과 함께 확인해요. -->
+        <div class="field memo-opt" id="memoOpt">
+          <label for="memo" class="memo-lbl">요청 메모 <span class="hint">(선택 · 사진에 안 담기는 내용)</span></label>
+          <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
+
+          <!-- 🧰 장비·도구 여부 — 사진과 함께 보면 반장님이 '그대로 진행'인지 '챙겨 갈 것'인지 바로 구분해요 -->
+          <div class="eq-wrap" id="eqField">
+            <div class="label" id="eqLabel">장비·도구는 어때요? <span class="hint">(사진과 함께 반장님이 바로 확인해요)</span></div>
+            <div class="eq-chips" id="eqChips" role="radiogroup" aria-label="장비·도구 여부 선택">
+              <button type="button" class="eq-chip" data-eq="집에 장비·도구 있음" role="radio" aria-checked="false" aria-pressed="false"><span aria-hidden="true">🏠</span> 집에 장비·도구 있어요</button>
+              <button type="button" class="eq-chip need" data-eq="장비 없음 · 반장 지참 필요" role="radio" aria-checked="false" aria-pressed="false"><span aria-hidden="true">🧰</span> 집에 장비 하나도 없어요<small>반장님이 챙겨 와요</small></button>
+              <button type="button" class="eq-chip" data-eq="반장님과 상의" role="radio" aria-checked="false" aria-pressed="false"><span aria-hidden="true">💬</span> 반장님과 상의할게요</button>
+            </div>
+            <div class="eq-memo" id="eqMemoWrap" hidden>
+              <input id="eqMemo" class="inp" type="text" maxlength="40" autocomplete="off"
+                     placeholder="예: 드라이버·전동드릴, 사다리 2m, 종량제봉투" aria-label="반장님이 챙겨 올 장비·준비물">
+            </div>
+            <p class="pick-hint">고르지 않아도 괜찮아요 · 비워 두면 반장님이 수락 전에 확인해요.</p>
           </div>
-          <div class="eq-memo" id="eqMemoWrap" hidden>
-            <input id="eqMemo" class="inp" type="text" maxlength="40" autocomplete="off"
-                   placeholder="한 줄 메모 (예: 사다리 2m, 봉투 30장)" aria-label="준비물 한 줄 메모">
-          </div>
-          <p class="pick-hint">고르지 않아도 괜찮아요 · 비워 두면 반장님이 수락 전에 확인해요.</p>
-        </div>
+
+          <!-- ===== 접이식: 진행 방식 · 희망 반장 · 추천 쿠폰 — 필요한 사람만 펼쳐요 ===== -->
+          <details class="fold fold-opt" id="optFold">
+            <summary class="fold-sum">
+              <span class="fold-mark" aria-hidden="true">▸</span>
+              <span class="fold-txt">
+                <span class="fold-t">추가 옵션 (진행 방식 · 희망 반장 · 쿠폰)</span>
+                <span class="fold-s">매주 정기 · 희망 반장 · 추천 쿠폰</span>
+              </span>
+            </summary>
+            <div class="fold-body">
 
         <!-- 🔄 진행 방식 — 1회성(기본) / 매주 정기 희망(주 1~2회) · 자동결제는 없어요 -->
         <div class="field" id="recField">
@@ -6297,23 +6303,6 @@ body.wbm-lock{overflow:hidden}
           <p class="pick-hint">🙋 혼자 사는 여성·주부 고객은 여성 반장님을, 힘쓰는 작업은 남성 반장님을 골라 요청할 수 있어요. 희망은 배정 때 우선 반영되고, 해당 반장님이 없으면 상관없음으로 안내드려요.</p>
         </div>
 
-        <!-- 사진 첨부 — 청소·수리·심부름에서는 위 ‘📷 사진 · 기본 정보(필수)’ 자리로 자동으로 옮겨 갑니다. -->
-        <div id="photoHome"></div>
-        <div class="field" id="photoField">
-          <div class="label" id="photoLabel">사진 첨부 <span class="hint">(선택 · 있으면 견적이 정확해져요)</span></div>
-          <label class="upload" id="uploadBox">
-            <input type="file" id="photo" accept="image/*" multiple>
-            <span class="up-ico" aria-hidden="true">📷</span>
-            <span class="up-txt" id="upTxt">사진 올리기</span>
-          </label>
-          <div class="thumbs" id="thumbs"></div>
-        </div>
-
-        <div class="field">
-          <label for="memo">요청 메모</label>
-          <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
-        </div>
-
         <!-- 🎁 친구 소개 리워드 · 추천 쿠폰(첫 결제 1회 · 15,000원 이상) -->
         <div class="refcard" id="refCard">
           <div class="ref-top">
@@ -6330,8 +6319,9 @@ body.wbm-lock{overflow:hidden}
           <p class="ref-fine">추천 쿠폰은 첫 결제 1회만 적용되고, 할인액은 회사와 수행 반장이 절반씩 나눠 부담해요. 반장님께는 수락 전에 미리 보여 드립니다.<br>오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)</p>
         </div>
 
-          </div>
-        </details>
+            </div>
+          </details>
+        </div>
         </section>
 
         <!-- ===================== 6단계 · 약정 (1칸 통합) ===================== -->
@@ -12149,7 +12139,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var ST_ORDER = ['new', 'accepted', 'moving', 'arrived', 'done', 'confirmed', 'cancelled'];
   var FLAGS = { 'new':'접수', 'accepted':'수락함', 'moving':'이동 중', 'arrived':'현장 도착', 'done':'고객 확인 대기', 'confirmed':'확인 완료', 'cancelled':'취소됨' };
 
-  var curCat = null, curSub = null, curAns = {}, curDur = '30', photos = [], photoUrls = [];
+  var curCat = null, curAns = {}, curDur = '30', photos = [], photoUrls = [];
   /* 📷 사진 · 기본 정보(필수) — 청소·수리·생활 심부름에서만 받습니다.
      photoList = 반장님 카드에 그대로 보여 줄 작은 사진(data: 주소) · 반장님이 없는 폰에서도 보입니다. */
   var specVol = '', specElev = '', specQty = '', photoList = [];
@@ -12161,10 +12151,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var PREF_LABEL = { any: '상관없음(빠른 배정)', female: '여성 반장님 희망', male: '남성 반장님 희망' };
   var prefLeader = 'any';
 
-  /* ---------------- 🧰 필요 장비 · 준비물 사전 요청 ----------------
-     고객이 방문 전에 미리 알려 주면 반장님이 수락 전에 챙깁니다(선택 사항).
-     '공구 있음·사다리·도구 필요·봉투·소모품 준비'는 여러 개, '반장님과 상의'는 단독 선택입니다. */
+  /* ---------------- 🧰 장비·도구 여부 (2026-12-16 개편) ----------------
+     칩은 세 가지 중 하나만 고릅니다(다시 늄르면 해제).
+       🏠 집에 장비·도구 있어요        → 그대로 진행
+       🧰 집에 장비 하나도 없어요     → 반장님이 챙겨 옵니다(아래 한 줄 메모에 무엇이 필요한지)
+       💬 반장님과 상의할게요           → 수락 전에 반장님이 먼저 얘기해요
+     표시값은 서버(app.py EQUIP_OPTIONS)와 글자 그대로 맞춥니다. */
   var EQ_ASK = '반장님과 상의';
+  var EQ_NEED = '장비 없음 · 반장 지참 필요';
   var eqPick = [], eqMemo = '';
 
   function eqText(){ return eqPick.join(', '); }
@@ -12172,10 +12166,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function paintEq(){
     $$('#eqChips .eq-chip').forEach(function(b){
       var on = eqPick.indexOf(b.getAttribute('data-eq')) >= 0;
+      b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
+    var need = eqPick.indexOf(EQ_NEED) >= 0;
     var w = $('#eqMemoWrap');
-    if(w) w.hidden = !eqPick.length;
+    if(w) w.hidden = !need;
     var m = $('#eqMemo');
     if(m && m.value !== eqMemo) m.value = eqMemo;
   }
@@ -12191,17 +12188,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var b = e.target.closest ? e.target.closest('[data-eq]') : null;
       if(!b) return;
       var k = b.getAttribute('data-eq') || '';
-      var i = eqPick.indexOf(k);
-      if(k === EQ_ASK){
-        eqPick = (i >= 0) ? [] : [EQ_ASK];
-      } else {
-        var j = eqPick.indexOf(EQ_ASK);
-        if(j >= 0) eqPick.splice(j, 1);
-        if(i >= 0) eqPick.splice(eqPick.indexOf(k), 1);
-        else eqPick.push(k);
-      }
+      /* 하나만 고르는 칸 — 같은 칩을 다시 누르면 해제합니다. */
+      eqPick = (eqPick.length === 1 && eqPick[0] === k) ? [] : (k ? [k] : []);
       paintEq();
-      if(eqPick.length){
+      if(k === EQ_NEED && eqPick.length){
         var m = $('#eqMemo');
         if(m && !m.value) try{ m.focus({ preventScroll:true }); }catch(err){}
       }
@@ -12210,23 +12200,36 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(mem) mem.addEventListener('input', function(){ eqMemo = String(mem.value || '').slice(0, 40); });
   })();
 
+  /* 카드에 보이는 장비 표시 — '장비 없음 · 반장 지참 필요'는 색을 달리해 한눈에 구분되게 */
+  function eqBadgeHTML(equipment, note, cls){
+    var eq = String(equipment || '').trim();
+    if(!eq) return '';
+    var need = eq.indexOf('장비 없음') >= 0;
+    var ask = eq.indexOf('상의') >= 0;
+    var ico = need ? '🧰' : (ask ? '💬' : '🏠');
+    var label = need ? '장비 없음 · 반장 지참 필요' : eq;
+    var noteTxt = String(note || '').trim();
+    return '<p class="' + cls + (need ? ' eq-need' : '') + '">' + ico + ' <b>' + esc(label) + '</b>' +
+      (noteTxt ? ' · <span class="' + cls + '-note">' + esc(noteTxt) + '</span>' : '') + '</p>';
+  }
+
   /* ---------------- 📍 어디로 갈까요? (주소 · 지도 핀 · 만날 위치) ----------------
      예전의 '어느 동네인가요?' 6개 칩 질문을 없애고, 한 블록에서 끝냅니다.
        · 전체 주소(예: 와부읍 덕소로 97)나 단지·빌라 이름을 적으면 → 실제 건물·도로 이름에서 찾아
          좌표를 잡고, 그 좌표에서 가까운 와부읍 권역(깃발)을 자동으로 정합니다.
        · 모르면 🗺️ 지도에서 핀을 옮겨 정합니다.
-       · '반장님과 만날 위치'(진입 범위)를 칩으로 고르고 한 줄 안내를 남길 수 있습니다.
+       · 2026-12-16 관호님 요청으로 '반장님과 만날 위치' 칩·한 줄 안내는 화면에서 삭제했습니다.
+         (예전 주문의 meet_point 값은 카드에 그대로 읽어 보여 줍니다.)
      개인정보 안전선: 목록·지도에는 '덕소역 인근 · 빌라 입구 만남'처럼 유형만 나가고,
      전체 주소(addr)는 반장님이 수락한 뒤 상세 보기·공유 보드에서만 열립니다. */
   var selZone = '';
   /* 고객이 고른 위치 — text: 손님이 적은 주소, lat/lng: 핀 좌표, road/place: 지도에서 읽은 지명 */
   var ADDR = { text: '', lat: null, lng: null, road: '', place: '' };
-  var MEET = { code: '', note: '' };
   var MEET_LABEL = {
     entrance: '1층 공동현관·빌라 입구', door: '집 현관문 앞',
     gate: '단지 정문·주차장 앞',        pin: '지도 핀 위치 그대로'
   };
-  var MEET_SHORT = { entrance: '빌라 입구', door: '집 앞', gate: '단지 정문', pin: '지도 핀' };
+
 
   /* 주문서에 적을 권역 이름 — 손님이 누른 칩의 글자를 그대로 가져다 씁니다(두 곳이 갈라지지 않게) */
   function zoneChipLabel(id){
@@ -12238,13 +12241,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var el = $('#zoneDetail');
     return el ? String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 30) : '';
   }
-  /* 목록·지도에 나가는 공개 문구 — 상세 동·호수 없이 '동네 + 만날 위치 유형'만.
-     예: '덕소역 인근 · 빌라 입구 만남' */
+  /* 목록·지도에 나가는 공개 문구 — 상세 동·호수 없이 '동네'만.
+     예: '덕소역 인근' (만날 위치 칩은 2026-12-16 삭제) */
   function areaText(){
-    /* 목록·지도에 나가는 공개 문구 — 상세 동·호수 없이 '동네 + 만날 위치 유형'만. */
-    var base = (selZone && selZone !== 'etc') ? (zoneChipLabel(selZone) + ' 인근') : '와부읍 인근';
-    var t = MEET_SHORT[MEET.code];
-    return base + (t ? ' · ' + t + ' 만남' : '');
+    return (selZone && selZone !== 'etc') ? (zoneChipLabel(selZone) + ' 인근') : '와부읍 인근';
   }
   function meetLabel(code){ return MEET_LABEL[code] || ''; }
 
@@ -12288,9 +12288,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var hint = $('#zoneHint');
     if(hint){
       hint.innerHTML = selZone
-        ? '🚩 <b>' + esc(zoneChipLabel(selZone)) + '</b> 인근으로 올라가요' +
-          (MEET.code ? ' · <b>' + esc(MEET_SHORT[MEET.code]) + ' 만남</b>' : '') +
-          ' · 상세 주소는 수락 후 공개돼요'
+        ? '🚩 <b>' + esc(zoneChipLabel(selZone)) + '</b> 인근으로 올라가요 · 상세 주소는 수락 후 공개돼요'
         : '주소를 적거나 🗺️ 지도에서 위치를 고르면 <b>미션 진행중</b> 지도의 그 동네 깃발에 올라가요. 상세 주소는 반장님이 수락한 뒤에만 공개돼요.';
     }
   }
@@ -12306,18 +12304,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function clearZone(){
     clearAddr(false);
-    MEET = { code: '', note: '' };
-    var mn = $('#meetNote');
-    if(mn) mn.value = '';
-    paintMeet();
-    paintZone();
-  }
-  function paintMeet(){
-    $$('#meetChips .meet-chip').forEach(function(b){
-      var on = b.getAttribute('data-meet') === MEET.code;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
     paintZone();
   }
 
@@ -12477,17 +12463,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(clr) clr.addEventListener('click', function(){ clearAddr(false); });
     var mapBtn = $('#addrMap');
     if(mapBtn) mapBtn.addEventListener('click', openPinPick);
-    var mbox = $('#meetChips');
-    if(mbox) mbox.addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('[data-meet]') : null;
-      if(!b) return;
-      var code = b.getAttribute('data-meet') || '';
-      if(!MEET_LABEL[code]) return;
-      MEET.code = (MEET.code === code) ? '' : code;
-      paintMeet();
-    });
-    var mn = $('#meetNote');
-    if(mn) mn.addEventListener('input', function(){ MEET.note = String(mn.value || '').slice(0, 40); });
     /* 예전 6개 동네 칩 — 접힌 보조 수단. 눌러도 주소·핀은 그대로 두고 동네만 바꿉니다. */
     var chips = $('#zoneChips');
     if(chips) chips.addEventListener('click', function(e){
@@ -13169,6 +13144,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return h;
   }
 
+  /* 5단계 세부 작업 — 2026-12-16 관호님 요청으로 칩 목록을 걷어내고 직접 적는 한 칸으로 바꿈니다.
+     칸 안 예시(placeholder)는 그 분야 예시 목록 앞 3가지을 아이콘만 걷어내 보여 줍니다
+     ('기타·직접 입력'·'정식 수업'·'초간단' 같은 시스템 라벨은 예시에서 뺀니다). */
+  function subExamples(cat){
+    var sv = SURVEYS[cat];
+    if(!sv || !sv.subs) return [];
+    return sv.subs.filter(function(s){
+      return !!s && s !== OTHER_SUB && s !== TUTOR_SUB && s !== MICRO_SUB;
+    }).map(function(s){
+      return String(s).replace(/^[^0-9A-Za-z가-힣]+/, '').trim();
+    }).filter(Boolean).slice(0, 3);
+  }
+  function subPlaceholder(cat){
+    var ex = subExamples(cat);
+    return ex.length ? ('예: ' + ex.join(', ')) : '예: 어떤 일을 도와드릴까요?';
+  }
+
   function renderSurvey(){
     var slot = $('#surveySlot');
     var ms = $('#microSlot');
@@ -13185,30 +13177,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var sv = SURVEYS[curCat];
-    if(!curSub || sv.subs.indexOf(curSub) < 0) curSub = sv.subs[0];
     /* 2026-12-16 1안 — 이용 시간은 2단계 롤에서, 금액은 3단계 카드에서만 보여 줍니다.
-       여기(5단계)에는 '할 일 내용'만 남깁니다(중복 안내 제거). */
+       여기(5단계)에는 '할 일 내용'만 남깁니다(중복 안내 제거).
+       2026-12-16 관호님 요청 — 세부 작업 칩 대신 직접 입력 한 칸(예시 3가지). */
     var html = '<div class="sv-head">' + esc(sv.title) + '</div>';
     if(sv.note) html += '<p class="sv-cooknote">' + sv.note + '</p>';
-    html += '<div class="sv-q"><div class="sv-qlbl">세부 작업 선택</div><div class="sv-chips">';
-    sv.subs.forEach(function(s){
-      html += '<button type="button" class="sv-chip' + (curSub === s ? ' on' : '') + '" data-sub="' + esc(s) + '">' + esc(s) + '</button>';
-    });
-    html += '</div>';
-    if(curSub === OTHER_SUB){
-      html += '<div class="sv-subother">' +
-        '<input id="subCustom" class="sv-line' + (curSubCustom.trim() ? ' filled' : '') + '" type="text" maxlength="60" placeholder="원하는 세부 작업을 직접 적어 주세요" value="' + esc(curSubCustom) + '" aria-label="기타 세부 작업 직접 입력">' +
-        '<p class="sv-subnote">적은 내용이 주문 내역·영수증·반장 미션에 함께 표시돼요.</p>' +
-      '</div>';
-    }
-      /* 🏆 정식 수업을 골랐을 때 — 일반 반장이 아니라 교육청 신고 마스터 반장으로 이어 줍니다. */
-    if(curSub === TUTOR_SUB){
+    html += '<div class="sv-q">' +
+      '<label class="sv-qlbl" for="subCustom">어떤 일을 도와드릴까요? <span class="sv-opt">필수 · 직접 적기</span></label>' +
+      '<input id="subCustom" class="sv-line' + (curSubCustom.trim() ? ' filled' : '') + '" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"' +
+        ' placeholder="' + esc(subPlaceholder(curCat)) + '" value="' + esc(curSubCustom) + '" aria-label="세부 작업 직접 입력">' +
+      '<p class="sv-subnote">적은 내용이 주문 내역·영수증·반장 미션에 그대로 표시돼요.</p>' +
+    '</div>';
+    /* 🏆 자녀학습 — 가르치는 정식 수업은 교육청 신고 마스터 반장에게만 (법적 안전선 유지). */
+    if(curCat === 'study'){
       html += '<div class="sv-tutor" role="note">' +
         '<p class="sv-tutor-t">🏆 <b>가르치는 정식 수업은 교육청에 신고를 마친 마스터 반장</b>이 진행해요. 신고하지 않은 일반 반장은 가르치는 일을 하지 않습니다.<br>아래 버튼을 누르면 <b>교육 분야 마스터 반장</b>만 모아서 보여 드려요.</p>' +
         '<button type="button" class="sv-tutor-go" data-tutorgo="교육·과외">🏆 교육 분야 마스터 반장(교육청 신고) 보기 →</button>' +
       '</div>';
     }
-    html += '</div>';
     sv.qs.forEach(function(q){
       var val = curAns[q.k] || q.opts[0];
       curAns[q.k] = val;
@@ -13220,14 +13206,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
     slot.innerHTML = html;
     slot.hidden = false;
-  }
-
-  function applySubAns(){
-    var sv = SURVEYS[curCat];
-    if(!sv || !sv.subAns || !sv.targetQ) return;
-    var v = sv.subAns[curSub];
-    if(v) curAns[sv.targetQ] = v;
-    else delete curAns[sv.targetQ];
   }
 
   $('#surveySlot').addEventListener('click', function(e){
@@ -13248,12 +13226,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       buildRoll(); paintRoll(); syncRollScroll();
       renderSurvey();
       updateCta();
-    } else if(b.hasAttribute('data-sub')){
-      /* 🛍️ 생활 심부름 안의 '⚡ 10분 미만 초간단' 칩 → 전용 6,000원 모드로 */
-      if(b.getAttribute('data-sub') === MICRO_SUB){ selectMicro(MICRO_SUB, b); return; }
-      curSub = b.getAttribute('data-sub');
-      applySubAns();
-      renderSurvey();
     } else if(b.hasAttribute('data-qk')){
       curAns[b.getAttribute('data-qk')] = b.getAttribute('data-qv');
       renderSurvey();
@@ -13376,8 +13348,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     box.hidden = false;
   }
 
-  /* 일반 이웃 반장 — 지금 신청 그대로 두고 6단계 약정 1칸으로 안내합니다(동의는 직접). */
+  /* 일반 이웃 반장 — 지금 신청 그대로, 화면은 1단계에 머문 채 2단계 날짜·시간으로 이어 갑니다.
+     2026-12-16 관호님 제보: 일반 반장을 누르면 6단계 약정(#agreeRow)으로 화면이 내려가
+     2~5단계를 건너뛴 것처럼 보였습니다. 그래서 옛 폼 시절의 scrollToEl(row)을 걷어냈습니다. */
   function wbPickNb(){
+    var y0 = window.scrollY || window.pageYOffset || 0;
     wbNbPicked = true;
     paintMsNudge();
     var box = $('#wbRole');
@@ -13385,15 +13360,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var nb = box.querySelector('[data-wbrole="nb"]');
       if(nb) nb.setAttribute('aria-pressed', 'true');
     }
+    /* 6단계 약정 한 칸은 나중에 내려갈 때 한 번 반짝여 '여기서 확인'을 알려 줍니다 — 화면은 움직이지 않습니다. */
     var row = $('#agreeRow');
     if(row){
       row.classList.remove('nb-flash');
       void row.offsetWidth;
       row.classList.add('nb-flash');
       setTimeout(function(){ row.classList.remove('nb-flash'); }, 3400);
-      scrollToEl(row);
     }
-    toast('🙋 일반 이웃 반장(비전문가)이 도와드려요 · 6단계 약정에서 한 번만 확인해 주세요');
+    /* 혹시 다른 스크립트가 스크롤을 옮겼다면 원래 자리로 되돌립니다(제자리 유지). */
+    if((window.scrollY || window.pageYOffset || 0) !== y0){
+      try{ window.scrollTo({ top: y0, behavior: 'auto' }); }catch(e){}
+    }
+    toast('🙋 일반 이웃 반장으로 선택됐어요 · 아래 날짜와 시간을 골라 주세요');
   }
 
   document.addEventListener('click', function(e){
@@ -13411,7 +13390,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function selectMicro(sub, srcEl){
     curCat = 'micro';
     wbNbPicked = false;
-    curSub = MICRO_SUB;
     curAns = {};
     curDur = '10';
     workLoad = 'light';
@@ -13432,7 +13410,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(k === 'micro'){ selectMicro(sub, srcEl); return; }
     /* 같은 분야를 다시 고르면 적어 둔 내용은 지우지 않고 그대로 펼치기만 합니다. */
     if(k === curCat){
-      if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSub = sub;
+      if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSubCustom = sub;
       paintPick();
       renderSurvey();
       paintLoad();
@@ -13444,12 +13422,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var prevCat = curCat;
     curCat = k;
-    curSub = (sub && SURVEYS[k].subs.indexOf(sub) >= 0) ? sub : (SURVEYS[k].subs[0] || null);
     curAns = {};
     if(k !== prevCat){ curSubCustom = ''; clearQuickTitle(); clearPopPressed(); }
+    /* 🏷️ 인기 태그·AI 도우미·반장 카드에서 특정 작업을 들고 들어오면 입력 칸을 그 작업으로 채워 둡니다.
+       ('기타·정식 수업·초간단' 같은 시스템 라벨은 작업 이름이 아니므로 넣지 않습니다.)
+       2026-12-16 — 세부 작업은 #subCustom 한 칸으로만 적습니다. */
+    if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0
+       && sub !== OTHER_SUB && sub !== TUTOR_SUB && sub !== MICRO_SUB){
+      curSubCustom = sub;
+    }
     if(curDur === 'micro' || curDur === '10') curDur = '30';
     if(workLoad === 'light' && k !== 'micro') workLoad = 'normal';
-    applySubAns();
     paintPick();
     renderSurvey();
     paintLoad();
@@ -14274,7 +14257,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     k = k || curCat;
     if(!k || k === 'micro') return false;
     if(SPEC_CATS[k]) return true;
-    if(k === 'etc') return SPEC_WORDS.test([etcTask, curSubCustom, quickTitle, curSub].join(' '));
+    if(k === 'etc') return SPEC_WORDS.test([etcTask, curSubCustom, quickTitle].join(' '));
     return false;
   }
   function specState(){ return { volume: specVol, elevator: specElev, qty: specQty }; }
@@ -15956,11 +15939,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(m.recur === 'weekly') bits.push('🔄 매주 정기' + (m.recurDays ? ' ' + esc(m.recurDays) : ''));
       if(bits.length) meta = '<p class="m-meta">' + bits.join(' · ') + '</p>';
     }
-    /* 🧰 필요 장비·준비물 — 반장님이 출발 전에 챙길 수 있게 미션 카드에도 보여 줍니다. */
-    var eqHTML = m.equipment
-      ? '<p class="m-eq">🧰 <b>' + esc(m.equipment) + '</b>' +
-        (m.equipmentNote || m.equipment_note ? ' · <span class="m-eq-note">' + esc(m.equipmentNote || m.equipment_note) + '</span>' : '') + '</p>'
-      : '';
+    /* 🧰 장비 여부 — '장비 없음 · 반장 지참 필요'는 반장님이 출발 전에 챙겨야 하므로 카드 앞면에 바로 보여 줍니다.
+       (그 밖의 장비 메모는 상세 보기 안에서 그대로) */
+    var eqNeed = String(m.equipment || '').indexOf('장비 없음') >= 0;
+    var eqFront = eqNeed ? eqBadgeHTML(m.equipment, m.equipmentNote || m.equipment_note, 'm-eq') : '';
+    var eqHTML = eqNeed ? '' : eqBadgeHTML(m.equipment, m.equipmentNote || m.equipment_note, 'm-eq');
 
     var thr = THREAD[m.id] || {};
     var meetTxt = m.meetLabel || meetLabel(m.meetPoint || thr.meet_point) || '';
@@ -16025,6 +16008,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       distHTML(m) +
       (m.pref && m.pref !== 'any' ? '<div class="m-pref">🙋 ' + esc(prefLabel(m.pref)) + '</div>' : '') +
       workLineHTML(m, st) +
+      eqFront +
       ovlHTML +
       summary +
       '<div class="m-more" data-mmore="' + esc(m.id) + '"' + (open ? '' : ' hidden') + '>' +
@@ -16516,7 +16500,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           (o.meetNote ? ' · ' + esc(o.meetNote) : '') + '</span>' : '') +
         (o.pref && o.pref !== 'any' ? '<br><span>🙋 희망 반장: ' + esc(prefLabel(o.pref)) + '</span>' : '') +
         (o.recur === 'weekly' ? '<br><span>🔄 매주 정기 희망' + (o.recurDays ? ' · 매주 ' + esc(o.recurDays) : '') + ' · 결제는 매회 시작 전 1회씩</span>' : '') +
-        (o.equipment ? '<br><span>🧰 준비물: ' + esc(o.equipment) + (o.equipmentNote ? ' · ' + esc(o.equipmentNote) : '') + '</span>' : '') +
+        (o.equipment ? '<br><span>' + (String(o.equipment).indexOf('장비 없음') >= 0
+          ? '🧰 장비 없음 · 반장 지참 필요' : '🏠 장비·준비물: ' + esc(o.equipment)) +
+          (o.equipmentNote ? ' · ' + esc(o.equipmentNote) : '') + '</span>' : '') +
         (o.phone ? '<br><span>☎ ' + esc(fmtPhone(o.phone)) + '</span>' : '') +
         '</div>' +
       (Number(o.coupon || 0) > 0
@@ -16559,15 +16545,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(et && et.focus) et.focus();
       return;
     }
-    if(!isEtc && curSub === OTHER_SUB && !curSubCustom.trim()){
-      toast('기타 세부 작업 내용을 적어 주세요');
+    /* 📝 5단계 세부 작업 — 2026-12-16부터 칩이 아니라 직접 적는 한 칸입니다.
+       비어 있으면 접수하지 않고 입력 칸으로 데려다 줍니다(칸이 없는 초간단 모드는 제외). */
+    if(!isEtc && curCat !== 'micro' && !String(curSubCustom || '').trim()){
+      toast('5단계에 어떤 일을 도와드릴지 적어 주세요');
       var sc = $('#subCustom');
-      if(sc && sc.focus) sc.focus();
+      if(sc){
+        try{ sc.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+        if(sc.focus) sc.focus();
+      }
       return;
     }
-    /* 🏆 정식 수업 — 신고하지 않은 일반 반장에게 접수하지 않습니다(학원법 안전선).
-       교육청 신고를 마친 마스터 반장(교육·과외)에게만 열립니다. */
-    if(!isEtc && curSub === TUTOR_SUB){
+    /* 🏆 가르치는 정식 수업 — 칸에 직접 적어도 신고하지 않은 일반 반장에게는 접수하지 않습니다(학원법 안전선). */
+    if(!isEtc && curCat === 'study' && /(과외|교습|가르치|강의|레슨|정식 수업)/.test(String(curSubCustom || ''))){
       toast('🏆 가르치는 정식 수업은 교육청 신고 마스터 반장에게만 열려요 · 아래 버튼으로 이동해 주세요');
       var tg = document.querySelector('#surveySlot [data-tutorgo]');
       if(tg){ try{ tg.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
@@ -16621,12 +16611,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     phoneErr(false);
-    /* 🚫 금지·위험 작업 — 접수 직전 마지막 잠금(P-01) */
+    /* 🚫 금지·위험 작업 — 접수 직전 마지막 잠금(P-01)
+       2026-12-16 — 장비 메모(#eqMemo)는 '무엇을 가져올까'를 적는 칸이라 잠금 대상에서 빼냅니다.
+       (예: 전구 교체에 '사다리 2m'를 챙겨 오세요 — 사다리는 '고소 작업'을 맡기는 말이 아닙니다.
+        실제 작업 내용은 세부 작업·메모·상세 칸에서 그대로 잠깁니다.) */
     var gNow = guardCheck([
       etcTask, curSubCustom, quickTitle,
       ($('#memo') ? String($('#memo').value || '') : ''),
-      ($('#detail') ? String($('#detail').value || '') : ''),
-      ($('#eqMemo') ? String($('#eqMemo').value || '') : '')
+      ($('#detail') ? String($('#detail').value || '') : '')
     ].join(' '));
     if(gNow){
       guardWatch([etcTask, curSubCustom, quickTitle, $('#memo').value, $('#detail').value].join(' '));
@@ -16637,11 +16629,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var detail = ($('#detail').value || '').trim();
     var addrIn = ($('#addrInput') ? String($('#addrInput').value || '') : '').replace(/\s+/g, ' ').trim().slice(0, 60);
     var addrText = addrIn || ADDR.text || '';
-    var meetNote = ($('#meetNote') ? String($('#meetNote').value || '') : '').replace(/\s+/g, ' ').trim().slice(0, 40);
     var phone = ($('#phone').value || '').replace(/[\s-]/g, '');
     var memo = ($('#memo').value || '').trim();
     var c = CATS[curCat];
-    var customSub = (!isEtc && curSub === OTHER_SUB) ? curSubCustom.trim() : '';
+    /* 📝 5단계에서 직접 적은 세부 작업 — 주문·영수증·반장 미션의 제목에 그대로 들어갑니다. */
+    var customSub = (!isEtc && curCat !== 'micro') ? String(curSubCustom || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
     var svList = [];
     if(SURVEYS[curCat]){
       SURVEYS[curCat].qs.forEach(function(q){ if(curAns[q.k]) svList.push(q.k + ':' + curAns[q.k]); });
@@ -16663,12 +16655,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       addr: addrText,
       pinLat: (typeof ADDR.lat === 'number' ? Math.round(ADDR.lat * 1e6) / 1e6 : null),
       pinLng: (typeof ADDR.lng === 'number' ? Math.round(ADDR.lng * 1e6) / 1e6 : null),
-      meetPoint: MEET.code || '',
-      meetLabel: meetLabel(MEET.code),
-      meetNote: meetNote,
+      /* 🤝 만날 위치 칩·한 줄 안내는 2026-12-16 화면에서 삭제 — 서버에는 빈 값으로 나갑니다
+         (예전 주문 카드는 저장된 meet_point / meet_note 를 그대로 읽습니다). */
+      meetPoint: '',
+      meetLabel: '',
+      meetNote: '',
       task: isMicro ? (mtask.ico + ' ' + mtask.text)
                     : (isEtc ? etcTask.trim()
-                       : (qtitle || (customSub ? c.name + ' · ' + customSub : (curSub || c.task)))),
+                       : (customSub ? c.name + ' · ' + customSub : (qtitle || c.task))),
       survey: svList.join(' / '),
       cat: isMicro ? '⚡ 10분 미만 초간단' : c.name,
       micro: isMicro,
@@ -16741,7 +16735,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
 
     /* 폼 초기화 */
-    curCat = null; curSub = null; curAns = {}; curDur = '30'; workLoad = 'normal';
+    curCat = null; curAns = {}; curDur = '30'; workLoad = 'normal';
     curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k;
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
     prefLeader = 'any'; paintPref();
@@ -19086,8 +19080,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       (bits.length ? '<p class="mym-meta">' + bits.join(' · ') + '</p>' : '') +
       leaderTagsHTML(o.leader) +
       /* 🧰 필요 장비·준비물 — 접수할 때 골라 둔 내용을 그대로 보여 줍니다. */
-      (o.equipment ? '<p class="mym-eq">🧰 <b>' + esc(o.equipment) + '</b>' +
-        (o.equipmentNote ? ' · <span class="mym-eq-note">' + esc(o.equipmentNote) + '</span>' : '') + '</p>' : '');
+      eqBadgeHTML(o.equipment, o.equipmentNote, 'mym-eq');
 
     if(st === 'cancelled'){
       return '<div class="mymcard cnl-card' + (open ? ' open' : '') + '" data-mid="' + esc(o.id) + '">' + head +
@@ -23373,12 +23366,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function meetOption(o){
+    /* 2026-12-16 — 화면에서 '반장님과 만날 위치' 칸을 삭제해, 적힌 값이 없으면 빈 값으로 보냅니다
+       (없는 위치를 '지도 핀'으로 지어내지 않습니다). */
     var m = String(o.meetPoint || '');
     if (MEET_OPT[m]) return MEET_OPT[m];
     if (/현관/.test(String(o.meetLabel || ''))) return MEET_OPT.door;
     if (/정문|주차/.test(String(o.meetLabel || ''))) return MEET_OPT.gate;
     if (/입구|공동/.test(String(o.meetLabel || ''))) return MEET_OPT.entrance;
-    return MEET_OPT.pin;
+    if (/핀/.test(String(o.meetLabel || ''))) return MEET_OPT.pin;
+    return '';
   }
 
   function composeBody(id, o){
@@ -23395,8 +23391,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var zone = zoneOption(o);
     L.push('[동네] ' + zone);
     if (o.addr) L.push('[주소] ' + o.addr);
-    var meet = meetOption(o);
-    if (meet) L.push('[만남] ' + meet + (o.meetNote ? ' · ' + o.meetNote : ''));
     if (o.survey) L.push('[추가 답변] ' + o.survey);
     if (o.equipment) L.push('[준비물·장비] ' + o.equipment + (o.equipmentNote ? ' · ' + o.equipmentNote : ''));
     /* 📷 수리·짐이동·청소 — 무게·부피 / 엘리베이터·층수 / 수량·분량을 접수 글에도 그대로 남깁니다. */
@@ -23429,10 +23423,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function formBody(id, o){
+    /* 2026-12-16 — 화면에서 '반장님과 만날 위치' 칸이 사라져, 폼의 만남 문항은 보내지 않습니다.
+       (없는 답을 '지도 핀' 따위로 지어내지 않고, 그 문항은 비워 둡니다.) */
     var rows = [
       [ORDER_FORM.entry.cat, catOption(o)],
       [ORDER_FORM.entry.zone, zoneOption(o)],
-      [ORDER_FORM.entry.meet, meetOption(o)],
       [ORDER_FORM.entry.body, composeBody(id, o)],
       [ORDER_FORM.entry.phone, fmtPhone(o.phone)]
     ];
