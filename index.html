@@ -3930,6 +3930,90 @@ body{ font-size:16px; line-height:1.62; }
 .ms-empty span{ font-size:12.5px; color:var(--muted); word-break:keep-all; }
 .ms-fine{ margin:11px 2px 0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
 
+/* ==================================================================
+   2026-12-16 · 🏆 1호 마스터(한빛철물마트) + 3단 입점 등급 쇼케이스
+   ================================================================== */
+/* 3단 입점 등급 비교표 (접힘 → 펼치면 기본형·추천형·프리미엄형) */
+.ms-tier{
+  margin:11px 0 0; border-radius:16px; border:1.5px solid rgba(198,161,91,.55);
+  background:linear-gradient(160deg,rgba(198,161,91,.16),var(--paper) 60%);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.ms-tier > summary{
+  display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:center;
+  list-style:none; cursor:pointer; padding:11px 13px; min-height:56px;
+}
+.ms-tier > summary::-webkit-details-marker{ display:none; }
+.ms-tier > summary:focus-visible{ outline:2px solid var(--green); outline-offset:-2px; }
+.ms-tier-k{
+  grid-column:1; display:inline-flex; align-items:center; gap:4px;
+  font-size:10.5px; font-weight:900; letter-spacing:.03em; color:#8A6A24;
+}
+.ms-tier-t{ grid-column:1; font-size:14px; font-weight:900; color:var(--ink); letter-spacing:-.02em; word-break:keep-all; }
+.ms-tier-go{
+  grid-column:2; grid-row:1 / span 2; align-self:center;
+  padding:6px 10px; border-radius:999px; background:var(--green); color:var(--btn-fg);
+  font-size:11px; font-weight:900; white-space:nowrap; letter-spacing:-.03em;
+}
+.ms-tier[open] .ms-tier-go{ background:var(--paper-2); color:var(--ink-2); border:1px solid var(--line); }
+.ms-tier-body{ padding:0 12px 12px; }
+.ms-tier-grid{ display:grid; gap:8px; }
+.ms-tier-card{
+  border:1.5px solid var(--line); border-radius:14px; background:var(--paper);
+  padding:11px 12px 10px; min-width:0;
+}
+.ms-tier-card.t-rec{ border-color:rgba(44,107,84,.35); }
+.ms-tier-card.t-prem{ border-color:rgba(198,161,91,.8); background:linear-gradient(160deg,rgba(198,161,91,.12),var(--paper)); }
+.ms-tier-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.ms-tier-n{ font-family:var(--font-display); font-size:17px; font-weight:900; color:var(--ink); letter-spacing:-.02em; }
+.ms-tier-n em{ font-style:normal; margin-left:5px; padding:2px 7px; border-radius:999px; background:var(--seal); color:#FFF6EF; font-size:10px; font-weight:900; vertical-align:2px; }
+.ms-tier-p{ flex:0 0 auto; font-size:14.5px; font-weight:900; color:var(--green); font-variant-numeric:tabular-nums; }
+.ms-tier-d{ margin:3px 0 0; font-size:12px; font-weight:800; color:var(--muted); word-break:keep-all; }
+.ms-tier-list{ margin:8px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
+.ms-tier-list li{ font-size:12.5px; line-height:1.45; color:var(--ink-2); word-break:keep-all; }
+.ms-tier-list li.no{ color:var(--muted); opacity:.75; }
+.ms-tier-mock{ display:flex; gap:5px; margin:9px 0 0; align-items:center; }
+.ms-tier-mock img{ width:54px; height:42px; object-fit:cover; border-radius:8px; border:1px solid var(--line); flex:0 0 auto; }
+.ms-tier-mock span{ margin-left:4px; font-size:11px; font-weight:800; color:var(--muted); }
+.ms-tier-ex{ margin:8px 0 0; font-size:12px; line-height:1.5; color:var(--ink-2); word-break:keep-all; }
+.ms-tier-ex b{ color:var(--green); font-weight:900; }
+.ms-tier-fine{ margin:9px 2px 0; font-size:11px; line-height:1.55; color:var(--muted); word-break:keep-all; }
+.ms-tier-fine b{ color:var(--ink-2); }
+
+/* 1호 마스터 배지 · 등급 칩 · 카드 사진/영상 버튼 */
+.ms-hall{
+  display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px;
+  background:linear-gradient(100deg,#C6A15B,#E3C37C); color:#2A2008;
+  font-size:11px; font-weight:900; letter-spacing:-.02em;
+}
+.ms-tierchip{
+  display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px;
+  border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2);
+  font-size:10.5px; font-weight:900; letter-spacing:-.02em;
+}
+.ms-tierchip.t-premium{ border-color:rgba(198,161,91,.8); background:rgba(198,161,91,.18); color:#6E531A; }
+.ms-tierchip.t-recommended{ border-color:rgba(44,107,84,.4); background:var(--green-soft); color:var(--green); }
+.ms-card.tier-premium{ border-color:rgba(198,161,91,.85); box-shadow:0 10px 26px -16px rgba(120,90,30,.55), var(--shadow); }
+.ms-photos{ display:flex; gap:5px; margin:9px 0 0; }
+.ms-photos img{ flex:1 1 0; min-width:0; width:0; height:78px; object-fit:cover; border-radius:10px; border:1px solid var(--line); display:block; }
+.ms-vplay{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+  margin-top:9px; min-height:44px; padding:0 12px; cursor:pointer;
+  border:0; border-radius:12px; background:linear-gradient(100deg,#14563C,#1F7354);
+  color:#FBF2E2; font-size:13.5px; font-weight:900; letter-spacing:-.02em;
+}
+.ms-vplay:active{ transform:scale(.985); }
+.ms-vplay:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+.ms-call.lock, .msd-call.lock{
+  border:1px dashed var(--line); background:var(--paper-2); color:var(--muted); cursor:pointer;
+  font-family:inherit;
+}
+/* 상세 페이지 — 15초 소개 영상 바로 재생 */
+.msd-video-el{
+  display:block; width:100%; max-height:66vh; margin:0 auto; border-radius:13px;
+  background:#0B1C14; border:1px solid var(--line); object-fit:contain;
+}
+
 /* ---------- 입점 신청 (펼침) ---------- */
 .fold-master > summary{ background:linear-gradient(90deg,rgba(198,161,91,.16),var(--paper-2)); }
 .ms-promo{
@@ -6871,6 +6955,68 @@ body.wbm-lock{overflow:hidden}
 
       <p class="ms-strip">🏆 대표자가 <b>사업자·자격증을 확인한</b> 남양주 업체만 · 업종을 눌러 찾아보세요</p>
 
+      <!-- 💎 3단 입점 등급 노출 차이 쇼케이스 (2026-12-16) — 사장님께 "가격별로 이렇게 달라집니다" 보여 주는 비교표 -->
+      <details class="ms-tier" id="msTierFold">
+        <summary class="ms-tier-sum">
+          <span class="ms-tier-k">💎 입점 등급별 노출 차이</span>
+          <span class="ms-tier-t">기본형 · 추천형 · 프리미엄형 — 가격별로 이렇게 달라요</span>
+          <span class="ms-tier-go" aria-hidden="true">비교표 펼치기 ▾</span>
+        </summary>
+        <div class="ms-tier-body">
+          <div class="ms-tier-grid">
+            <article class="ms-tier-card t-basic" data-tier="basic">
+              <div class="ms-tier-h">
+                <span class="ms-tier-n">기본형</span>
+                <span class="ms-tier-p">월 39,000원</span>
+              </div>
+              <p class="ms-tier-d">명함 카드 기본</p>
+              <ul class="ms-tier-list">
+                <li>📇 명함 — 상호 · 대표 · 연락처</li>
+                <li>🏷️ 핵심 분야 요약 (한 줄)</li>
+                <li class="no">📷 매장 사진 없음</li>
+                <li class="no">💴 정찰가 가격표 없음</li>
+                <li class="no">🎬 소개 영상 없음</li>
+              </ul>
+            </article>
+            <article class="ms-tier-card t-rec" data-tier="recommended">
+              <div class="ms-tier-h">
+                <span class="ms-tier-n">추천형</span>
+                <span class="ms-tier-p">월 59,000원</span>
+              </div>
+              <p class="ms-tier-d">기본형 + 매장 사진 · 정찰가 가격표</p>
+              <ul class="ms-tier-list">
+                <li>📇 기본형 명함 카드 전체</li>
+                <li>📷 매장 실제 사진 최대 3장</li>
+                <li>💴 정찰가 가격표 (항목 · 금액 · 조건)</li>
+                <li class="no">🎬 소개 영상 없음</li>
+                <li class="no">🏆 1호 마스터 배지 없음</li>
+              </ul>
+              <div class="ms-tier-mock" aria-hidden="true">
+                <img src="master01_store.jpg" alt="" loading="lazy" decoding="async">
+                <img src="master01_card_front.jpg" alt="" loading="lazy" decoding="async">
+                <img src="master01_card_back.jpg" alt="" loading="lazy" decoding="async">
+                <span>사진 최대 3장</span>
+              </div>
+            </article>
+            <article class="ms-tier-card t-prem" data-tier="premium">
+              <div class="ms-tier-h">
+                <span class="ms-tier-n">프리미엄형 <em>1호 시범</em></span>
+                <span class="ms-tier-p">월 99,000원</span>
+              </div>
+              <p class="ms-tier-d">추천형 + 15초 영상 + 맨 위 우선 노출</p>
+              <ul class="ms-tier-list">
+                <li>📇 추천형 구성 전체</li>
+                <li>🎬 15초 소개 영상 바로 재생</li>
+                <li>⬆️ 목록 맨 위 우선 노출</li>
+                <li>🏆 1호 마스터 배지</li>
+              </ul>
+              <p class="ms-tier-ex">🏆 지금 <b>한빛철물마트</b>가 이 등급이에요 · 1개월 무료 시범 등록</p>
+            </article>
+          </div>
+          <p class="ms-tier-fine">월 요금 · VAT 별도 · 4개월 단위 청구 · <b>추천형 = 기존 표준형</b>(월 59,000원) · <b>프리미엄형 = 기존 고급형</b>(월 99,000원). 창립 1기(선착순 12곳)는 추천형 구성을 <b>4개월 120,000원</b>에 시범 적용 중이고, 1호 한빛철물마트는 <b>1개월 무료 시범</b>으로 먼저 올렸어요.</p>
+        </div>
+      </details>
+
       <div class="ms-search">
         <label class="ms-search-box">
           <span aria-hidden="true">🔍</span>
@@ -7311,6 +7457,19 @@ body.wbm-lock{overflow:hidden}
               <option value="표준형 월 59,000원">표준형 · 월 59,000원</option>
               <option value="고급형 월 99,000원">고급형 · 월 99,000원</option>
             </select>
+          </div>
+          <div class="field">
+            <label for="aTier">입점 등급 <span class="hint">(마스터 반장 목록 노출 차이)</span></label>
+            <select id="aTier" class="inp">
+              <option value="">등급 미정 (예전과 같게)</option>
+              <option value="basic">기본형 — 명함 카드만</option>
+              <option value="recommended">추천형 — + 매장 사진 최대 3장 · 정찰가 가격표</option>
+              <option value="premium">프리미엄형 — + 15초 소개 영상 · 맨 위 우선 노출</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aNo">1호 마스터 번호 <span class="hint">(프리미엄 배지 · 없으면 비워 두세요)</span></label>
+            <input id="aNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1">
           </div>
 
           <p class="ms-sub-h">🏪 매장 상세 페이지 <span>사진·가격표·위치·사업자 정보 — 고객이 ‘상세 보기’로 보는 한 장</span></p>
@@ -9958,6 +10117,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   global.WBMap = WBMap;
 })(window);
 </script>
+<!-- 🏆 1호 마스터 한빛철물마트 15초 소개 영상 (미니앱: 내장 data, 일반폰 웹 빌드: videos/master_01_hanbit.mp4) -->
+<script>window.WB_MASTER_VIDEO = {"master_01_hanbit":"videos/master_01_hanbit.mp4"};</script>
 <script>
 (function(){
   'use strict';
@@ -12433,6 +12594,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ⚙️ 운영 기준(터치 설정) — 공개 웹(백엔드 없음)은 빌드할 때 이 자리에 마지막 운영 기준을 박습니다.
      (web/build.py → web/policy_baked.json) 앱은 서버 api/policy 에서 바로 읽습니다. */
   var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
+  /* 🏆 마스터 반장 게시 업체 — 공개 웹(백엔드 없음)은 빌드할 때 api/load 의 masters 를 이 자리에 박습니다.
+     (web/build.py → web/masters_baked.json · python3 web/masters_bake.py) 앱은 서버 api/load 에서 바로 읽습니다. */
+  var MASTERS_BAKED = [{"approved_at": "2026-12-16T06:24:57+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "category": "공구·설비", "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·선반·후드·앵글", "is_sample": false, "license_info": "출장·설치 전문 집수리 철물점 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 무료 시범 등록 업체 (정식 계약 협의 중)", "phone": "010-4310-2930", "photos": ["master01_store.jpg", "master01_card_front.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "LED 조명등 1개", "note": "공구·설치 포함", "price": "30,000원"}, {"item": "LED 조명등 2개", "note": "공구·설치 포함", "price": "50,000원"}], "rep_name": "이인환", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -20298,7 +20462,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 대표자 여부는 서버(api/me → owner)가 알려 줍니다. 공개 웹은 늘 대표자가 아닙니다. */
   var PRELAUNCH_MSG = {
     order: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 신청하실 수 있어요.',
-    leader: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 등록하실 수 있어요.'
+    leader: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 등록하실 수 있어요.',
+    /* 🏆 마스터 카드의 전화 문의(연결) — 잠금 중에는 전화가 걸리지 않고 이 안내만 뜹니다. */
+    connect: '🚧 정식 오픈 준비 중입니다. 현재는 둘러보기만 가능하며, 오픈 후 전화 문의하실 수 있어요.'
   };
   function isOwnerNow(){
     return !!(typeof ME !== 'undefined' && ME && ME.owner);
@@ -20309,7 +20475,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!policyRaw()) return false;
     return prelaunchOn() && !isOwnerNow() && !QA_OPEN;
   }
-  function prelaunchSay(kind){ toast(PRELAUNCH_MSG[kind === 'leader' ? 'leader' : 'order']); }
+  function prelaunchSay(kind){
+    var k = (kind === 'leader' || kind === 'connect') ? kind : 'order';
+    toast(PRELAUNCH_MSG[k]);
+  }
   /* 상단 안내 한 줄 — 잠금이면 보이고, 풀리면 사라집니다. 대표자에게는 다른 한 줄. */
   function paintPrelaunch(){
     var bar = document.getElementById('preBar');
@@ -21403,13 +21572,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 실제 업체만 새로 섞고(직전 1위 업체가 또 1위가 되지 않게), 예시 카드는 늘 뒤에 붙입니다. */
+  /* 🏆 프리미엄형·1호 마스터는 맨 위 우선 노출 — 나머지 실제 업체만 공정 로테이션으로 섞습니다. */
+  function msIsPinned(m){
+    if(!m || m.is_sample) return false;
+    return m.tier === 'premium' || (parseInt(m.master_no || 0, 10) || 0) > 0;
+  }
   function msMix(rows){
     var real = rows.filter(function(m){ return !m.is_sample; });
     var ex = rows.filter(function(m){ return m.is_sample; });
+    var pinned = real.filter(msIsPinned).slice().sort(function(a, b){
+      return ((parseInt(a.master_no || 0, 10) || 99) - (parseInt(b.master_no || 0, 10) || 99));
+    });
+    var rest = real.filter(function(m){ return !msIsPinned(m); });
     var byId = {};
-    real.forEach(function(m){ byId[m.id] = m; });
-    if(msDirty || msOrder.length !== real.length || real.some(function(m){ return msOrder.indexOf(m.id) < 0; })){
-      var a = real.slice();
+    rest.forEach(function(m){ byId[m.id] = m; });
+    if(msDirty || msOrder.length !== rest.length || rest.some(function(m){ return msOrder.indexOf(m.id) < 0; })){
+      var a = rest.slice();
       for(var i = a.length - 1; i > 0; i--){
         var j = Math.floor(Math.random() * (i + 1));
         var t = a[i]; a[i] = a[j]; a[j] = t;
@@ -21423,8 +21601,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       msDirty = false;
     }
     var ordered = msOrder.map(function(id){ return byId[id]; }).filter(Boolean);
-    real.forEach(function(m){ if(ordered.indexOf(m) < 0) ordered.push(m); });
-    return ordered.concat(ex);
+    rest.forEach(function(m){ if(ordered.indexOf(m) < 0) ordered.push(m); });
+    return pinned.concat(ordered).concat(ex);
   }
 
   function msPaintAssist(list){
@@ -21469,27 +21647,72 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 마스터 반장 카드 — 한눈에 보는 요약(상호·업종·지역·대표 가격)만 두고,
      사진·알림판·표준 가격표·위치·영상·사업자 정보는 '상세 보기' 매장 페이지에서 보여 줍니다. */
   var msById = {};
+  /* 🏆 입점 등급 — 3단 가격 차이 쇼케이스(2026-12-16): 기본형 · 추천형 · 프리미엄형 */
+  var MS_TIER_LABEL = { basic: '기본형', recommended: '추천형', premium: '프리미엄형' };
+  function msTierOf(m){ return (m && MS_TIER_LABEL[m.tier]) ? m.tier : ''; }
+  function msIsLockedCall(){
+    try{ return (typeof prelaunchBlocked === 'function') && prelaunchBlocked(); }catch(e){ return false; }
+  }
+  /* 📞 전화 문의 — 오픈 전 잠금 중에는 전화가 걸리지 않고 안내만 뜹니다(대표자는 그대로). */
+  function msCallFoot(m, cls){
+    var tel = msDigits(m.phone);
+    if(!tel) return '<span class="' + (cls || 'ms-call') + ' off">연락처 준비 중</span>';
+    if(msIsLockedCall())
+      return '<button type="button" class="' + (cls || 'ms-call') + ' lock" data-mslock="1" aria-label="정식 오픈 후 전화 문의 가능">🔒 전화 문의 (오픈 후)</button>';
+    return '<a class="' + (cls || 'ms-call') + '" href="tel:' + esc(tel) + '" aria-label="' + esc(m.biz_name || '마스터 반장') + ' 전화 문의">📞 전화 문의' + (cls === 'msd-call' ? ' ' + esc(fmtPhone(tel)) : '') + '</a>';
+  }
+  /* 🎬 15초 소개 영상 — 미니앱은 내장 data(파일), 일반폰 웹은 videos/…mp4 로 열립니다. */
+  function msVideoSrc(m){
+    var map = (typeof window !== 'undefined' && window.WB_MASTER_VIDEO) || {};
+    var v = String((m && m.video_url) || '');
+    if(!v || /^https?:\/\//i.test(v)) return '';
+    var name = v.split('/').pop().replace(/\.mp4$/i, '');
+    if(map[name]) return map[name];
+    var id = String((m && m.id) || '');
+    if(map[id]) return map[id];
+    if(/^videos\/[A-Za-z0-9_.-]+\.mp4$/i.test(v)) return v;
+    return '';
+  }
+  function msPlayVideo(){
+    var v = document.getElementById('msdVideo');
+    if(v && v.play){ try{ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
+  }
   function msCard(m){
     var ex = !!m.is_sample;
-    var tel = msDigits(m.phone);
     var cat = esc(m.category || '업종 미정');
     var key = String(m.id || m.biz_name || 'ms');
     msById[key] = m;
-    var badges = '<span class="ms-cat">' + cat + '</span>' +
+    var tier = msTierOf(m);
+    var no = parseInt(m.master_no || 0, 10) || 0;
+    var badges = '';
+    if(no > 0) badges += '<span class="ms-hall">🏆 ' + no + '호 마스터</span>';
+    badges += '<span class="ms-cat">' + cat + '</span>' +
       (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>');
+    if(tier) badges += '<span class="ms-tierchip t-' + tier + '">' + MS_TIER_LABEL[tier] + '</span>';
     var lic = (!ex && m.license_info) ? '<p class="ms-lic">🪪 ' + esc(m.license_info) + '</p>' : '';
-    var price = m.price_summary
-      ? '<div class="ms-price"><span>대표 가격표</span>' + esc(m.price_summary) + '</div>' : '';
-    var foot = ex
-      ? '<span class="ms-call off">예시 카드</span>'
-      : (tel ? '<a class="ms-call" href="tel:' + esc(tel) + '" aria-label="' + esc(m.biz_name || '마스터 반장') + ' 전화 문의">📞 전화 문의</a>'
-             : '<span class="ms-call off">연락처 준비 중</span>');
-    return '<article class="ms-card' + (ex ? ' ex' : '') + '">' +
+    /* 추천형·프리미엄형(그리고 등급 미정 기존 업체) — 매장 사진 최대 3장을 카드에 바로. 기본형은 명함만. */
+    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }) : [];
+    var shots = '';
+    if(!ex && ph.length && (tier === 'recommended' || tier === 'premium' || !tier)){
+      shots = '<div class="ms-photos" role="group" aria-label="' + esc(m.biz_name || '매장') + ' 사진 ' + Math.min(ph.length, 3) + '장">' +
+        ph.slice(0, 3).map(function(u, i){
+          return '<img src="' + esc(u) + '" alt="' + esc((m.biz_name || '매장') + ' 사진 ' + (i + 1)) + '" loading="lazy" decoding="async">';
+        }).join('') + '</div>';
+    }
+    var introLine = (tier === 'basic' && m.intro) ? '<p class="ms-intro">' + esc(m.intro) + '</p>' : '';
+    var price = (tier !== 'basic' && m.price_summary)
+      ? '<div class="ms-price"><span>' + (tier === 'recommended' || tier === 'premium' ? '대표 정찰가' : '대표 가격표') + '</span>' + esc(m.price_summary) + '</div>' : '';
+    var vsrc = msVideoSrc(m);
+    var vplay = (vsrc && (tier === 'premium' || !tier))
+      ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' 15초 소개 영상 재생">▶ 15초 소개 영상 바로 보기</button>'
+      : '';
+    var foot = ex ? '<span class="ms-call off">예시 카드</span>' : msCallFoot(m, 'ms-call');
+    return '<article class="ms-card' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
         '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
           (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
         '<div class="ms-badges">' + badges + '</div>' +
         '<p class="ms-area">📍 ' + esc(m.area || '남양주시') + '</p>' +
-        lic + price +
+        lic + shots + introLine + price + vplay +
         '<div class="ms-acts">' +
           '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
             '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
@@ -21498,10 +21721,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</article>';
   }
 
+  /* 🏆 게시 업체 — 앱은 서버(api/load) 값을, 백엔드 없는 일반폰 웹은 빌드 때 박은 MASTERS_BAKED 를 씁니다. */
+  function msSource(){
+    if(SRV.masters && SRV.masters.length) return SRV.masters;
+    if(typeof MASTERS_BAKED !== 'undefined' && MASTERS_BAKED) return MASTERS_BAKED;
+    return [];
+  }
   function renderMasters(){
     var box = $('#masterList');
     if(!box) return;
-    var rows = msMix((SRV.masters || []).concat(MS_SAMPLE));
+    var rows = msMix(msSource().concat(MS_SAMPLE));
     var list = rows.filter(function(m){ return MS_FILTER === '전체' || m.category === MS_FILTER; })
                    .filter(function(m){ return msMatch(m, msQuery); });
     var realN = list.filter(function(m){ return !m.is_sample; }).length;
@@ -21528,9 +21757,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   (function bindMasters(){
     var list = $('#masterList');
     if(list) list.addEventListener('click', function(e){
+      /* ▶ 15초 소개 영상 — 상세 페이지를 열면서 바로 재생 */
+      var vb = e.target && e.target.closest ? e.target.closest('[data-msvideo]') : null;
+      if(vb){ msdOpen(msById[vb.getAttribute('data-msvideo')], true); return; }
       var b = e.target && e.target.closest ? e.target.closest('[data-msdetail]') : null;
       if(!b) return;
       msdOpen(msById[b.getAttribute('data-msdetail')]);
+    });
+    /* 🔒 오픈 전 잠금 중 전화 문의 버튼(카드·상세 공통) — 전화는 걸리지 않고 안내만 */
+    document.addEventListener('click', function(e){
+      var lb = e.target && e.target.closest ? e.target.closest('[data-mslock]') : null;
+      if(!lb) return;
+      e.preventDefault();
+      prelaunchSay('connect');
     });
     var f = $('#msFilter');
     if(f) f.addEventListener('click', function(e){
@@ -21604,6 +21843,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     var sub = $('#mSubmit');
     if(sub) sub.addEventListener('click', function(){
+      /* 🚧 오픈 전 잠금 — 대표자를 뺀 입점 신청(등록)은 오픈 전까지 받지 않습니다 */
+      if(prelaunchBlocked()){ prelaunchSay('leader'); return; }
       var biz = ($('#mBiz').value || '').trim();
       var cat = $('#mCat').value || '';
       var area = ($('#mArea').value || '').trim();
@@ -21707,6 +21948,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     out += msdBlock('📷 매장 사진', gal);
 
+    /* 🎬 15초 소개 영상 — 프리미엄형(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
+    var vurl = String(m.video_url || '');
+    var vsrc = msVideoSrc(m);
+    if(vsrc){
+      var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata" ' +
+          'aria-label="' + esc((m.biz_name || '업체') + ' 15초 소개 영상') + '">' +
+          '<source src="' + esc(vsrc) + '" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없어요</video>' +
+        '<p class="msd-video-n">🎬 15초 소개 영상 — 재생 버튼을 누르면 바로 재생됩니다</p>';
+      out += msdBlock('🎬 15초 소개 영상', vin);
+    }
+
     /* ② 홍보 알림판 — 이번 달 혜택·영업시간·주차 안내 */
     var bill = m.notice
       ? '<div class="msd-bulletin">' + esc(m.notice).replace(/\n/g, '<br>') + '</div>'
@@ -21747,14 +21999,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     out += msdBlock('📍 위치 · 길찾기', loc);
 
-    /* ⑤ 홍보 영상 슬롯 */
-    var vurl = String(m.video_url || '');
-    var vid = vurl
-      ? '<a class="msd-video" href="' + esc(vurl) + '" target="_blank" rel="noopener">▶ 홍보 영상 보기</a>' +
-        '<p class="msd-video-n">유튜브 같은 외부 링크로 열립니다</p>'
-      : '<div class="msd-none">🎬 홍보 영상 준비 중이에요' +
-        (ex ? ' — 입점하면 15~30초 템플릿 영상 1편을 만들어 올려 드립니다' : '') + '</div>';
-    out += msdBlock('🎬 홍보 영상', vid);
+    /* ⑤ 홍보 영상 슬롯 — 내부 15초 영상(vsrc)은 위 사진 아래에서 바로 재생하므로 여기서는 외부 링크만 */
+    if(!vsrc){
+      var vid = vurl
+        ? '<a class="msd-video" href="' + esc(vurl) + '" target="_blank" rel="noopener">▶ 홍보 영상 보기</a>' +
+          '<p class="msd-video-n">유튜브 같은 외부 링크로 열립니다</p>'
+        : '<div class="msd-none">🎬 홍보 영상 준비 중이에요' +
+          (ex ? ' — 입점하면 15~30초 템플릿 영상 1편을 만들어 올려 드립니다' : '') + '</div>';
+      out += msdBlock('🎬 홍보 영상', vid);
+    }
 
     /* ⑥ 사업자 정보 — 전자상거래법 제20조②(청약 전 고지) */
     var telTxt = tel ? fmtPhone(tel) : '';
@@ -21775,13 +22028,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return out;
   }
 
-  function msdOpen(m){
+  function msdOpen(m, playVideo){
     if(!m) return;
     var ex = !!m.is_sample;
     var tel = msDigits(m.phone);
+    var mTier = msTierOf(m);
+    var mNo = parseInt(m.master_no || 0, 10) || 0;
     var bd = $('#msdBadges');
-    if(bd) bd.innerHTML = '<span class="ms-cat">' + esc(m.category || '업종 미정') + '</span>' +
-      (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>');
+    if(bd) bd.innerHTML = (mNo > 0 ? '<span class="ms-hall">🏆 ' + mNo + '호 마스터</span>' : '') +
+      '<span class="ms-cat">' + esc(m.category || '업종 미정') + '</span>' +
+      (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>') +
+      (mTier ? '<span class="ms-tierchip t-' + mTier + '">' + MS_TIER_LABEL[mTier] + '</span>' : '');
     var nm = $('#msdName');
     if(nm) nm.textContent = m.biz_name || '상호 미정';
     var sub = $('#msdSub');
@@ -21800,13 +22057,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         im.addEventListener('error', fail);
         if(im.complete && im.naturalWidth === 0) fail();
       });
+      if(playVideo) setTimeout(msPlayVideo, 80);
     }
     var foot = $('#msdFoot');
     if(foot){
       foot.innerHTML = '<button type="button" class="sheet-btn" data-msd-close="1">닫기</button>' +
-        (ex ? '<span class="msd-call off">예시 카드 · 전화 문의 없음</span>'
-            : (tel ? '<a class="msd-call" href="tel:' + esc(tel) + '">📞 전화 문의 ' + esc(fmtPhone(tel)) + '</a>'
-                   : '<span class="msd-call off">연락처 준비 중</span>'));
+        (ex ? '<span class="msd-call off">예시 카드 · 전화 문의 없음</span>' : msCallFoot(m, 'msd-call'));
     }
     var wrap = $('#msDetail');
     if(wrap){
@@ -21899,6 +22155,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
     if($('#aCat')) $('#aCat').value = '';
     if($('#aPromo')) $('#aPromo').selectedIndex = 0;
+    if($('#aTier')) $('#aTier').value = '';
     var on = $('#mEditOn'); if(on) on.hidden = true;
     var sub = $('#mAddSubmit'); if(sub) sub.textContent = '바로 게시하기';
   }
@@ -21917,6 +22174,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).join('\n'));
     set('#aPhotos', (Array.isArray(m.photos) ? m.photos : []).join('\n'));
     if($('#aCat')) $('#aCat').value = m.category || '';
+    if($('#aTier')) $('#aTier').value = m.tier || '';
+    set('#aNo', (parseInt(m.master_no || 0, 10) || 0) > 0 ? String(m.master_no) : '');
     if($('#aPromo')){
       var pv = m.promo_plan || '';
       var opt = [].slice.call($('#aPromo').options).filter(function(o){ return o.value === pv; })[0];
@@ -21996,7 +22255,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         price_table: val('#aTable'),
         notice: val('#aNotice'),
         photos: val('#aPhotos'),
-        video_url: val('#aVideo')
+        video_url: val('#aVideo'),
+        tier: (($('#aTier') && $('#aTier').value) || ''),
+        master_no: (parseInt(($('#aNo') && $('#aNo').value) || '0', 10) || 0)
       };
       if(msEditId){
         payload.id = msEditId;
