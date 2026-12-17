@@ -6,7 +6,7 @@
 <meta name="description" content="와부읍 생활 심부름·집안일·동행을 동네 반장이 도와드립니다. 30분 9,900원부터, 사진으로 접수하고 전화로 확인합니다.">
 <meta name="theme-color" content="#1F5140">
 <meta property="og:title" content="우리동네반장 · 와부읍">
-<meta property="og:description" content="동네 반장이 30분 만에 도와드리는 생활 심부름. 30분 9,900원부터 · 10분 미만 6,000원.">
+<meta property="og:description" content="동네 반장이 30분 만에 도와드리는 생활 심부름. 30분 9,900원부터 · 6,000원 초간단 10가지 규격.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card3">
@@ -2092,6 +2092,19 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .rw-acts{display:grid;grid-template-columns:auto 1fr;gap:7px;margin-top:10px}
 .rw-acts .ref-btn{width:100%;padding:11px 8px}
 .rw-acts .ref-btn[disabled]{opacity:.55;cursor:default}
+/* 🎫 수수료 면제 2종 분리 — 반장 5건(6,000원 초간단 전용) / 동료 3건(일반 미션 전용) */
+.rw-pass{ margin-top:10px; padding:10px 11px; border-radius:12px; background:var(--paper-2); border:1px dashed var(--line); }
+.rw-pass.micro{ background:rgba(198,161,91,.13); border:1px solid rgba(198,161,91,.45); }
+.rw-pass .rw-title{ margin-top:5px; font-size:15px; }
+.rw-pass .rw-pt{ display:flex; align-items:baseline; gap:6px; font-size:11px; font-weight:900; color:var(--green); line-height:1.4; }
+.rw-pass.micro .rw-pt{ color:#8A6A24; }
+@media (prefers-color-scheme: dark){ .rw-pass.micro .rw-pt{ color:#E0C489; } }
+.rw-pass .rw-pt b{ margin-left:auto; font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--ink-2); flex:0 0 auto; }
+.rw-pass .rw-box{ margin-top:8px; }
+.rw-pass .rw-dots{ margin-top:8px; }
+.rw-dots.five span{ height:24px; }
+.rw-split{ margin:10px 0 0; padding:9px 11px; border-radius:11px; background:var(--paper-2); border:1px dashed var(--line); font-size:11px; font-weight:800; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
+.rw-split b{ color:var(--seal); }
 
 /* ---------- bottom sheets ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -3974,6 +3987,15 @@ body{ font-size:16px; line-height:1.62; }
 .ms-promo b{ display:block; font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:-.02em; }
 .ms-promo p{ margin:6px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
 .ms-promo p b{ color:var(--ink); font-weight:900; }
+/* 🗂 일전에 만든 홍보 허브·영상 — 미니앱 안에서 바로 열리는 정적 링크(2026-12-18) */
+.ms-promo-links{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 2px; }
+.ms-promo-links a{
+  flex:1 1 140px; min-height:44px; display:flex; align-items:center; justify-content:center;
+  padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--paper);
+  font-size:12.5px; font-weight:900; color:var(--green); text-align:center; text-decoration:none;
+  line-height:1.3; word-break:keep-all;
+}
+.ms-promo-links a:active{ transform:scale(.985); }
 
 /* 게시 요금제 선택 (① 일반 연결 월 39,000 · ② 가이드 연결 월 50,000 / 3개월 120,000) */
 .ms-plans{ display:grid; gap:7px; }
@@ -4319,8 +4341,8 @@ body{ font-size:16px; line-height:1.62; }
 }
 
 /* ==================================================================
-   2026-12-11 · ⚡ 10분 미만 초간단(6,000원) 전용 모드
-   · 정말 10분 안에 끝나는 4가지 가벼운 일만 고를 수 있습니다.
+   2026-12-11 · ⚡ 6,000원 초간단 전용 모드
+   · 2026-12-18 관호님 승인 — 10가지 세분화 규격 중 1개만 고를 수 있습니다(무게·부피·시간·금지 조건).
    ================================================================== */
 .micro-entry{
   display:flex; align-items:center; gap:10px; width:100%; min-width:0;
@@ -4362,10 +4384,14 @@ body{ font-size:16px; line-height:1.62; }
   transition:background .14s, border-color .14s, color .14s;
 }
 .sv-micro .svm-item i{ font-style:normal; flex:0 0 auto; font-size:19px; }
-.sv-micro .svm-item span{ flex:1 1 auto; min-width:0; }
-.sv-micro .svm-item em{ font-style:normal; flex:0 0 auto; font-size:11px; font-weight:900; color:var(--muted); }
+.sv-micro .svm-item .svm-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sv-micro .svm-item .svm-t{ font-size:13.5px; font-weight:900; color:var(--ink); line-height:1.35; }
+.sv-micro .svm-item .svm-sp{ font-style:normal; font-size:11px; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+.sv-micro .svm-item .svm-pr{ flex:0 0 auto; font-size:11px; font-weight:900; color:var(--muted); white-space:nowrap; align-self:flex-start; margin-top:1px; }
 .sv-micro .svm-item.on{ border-color:var(--green); background:var(--green-soft); color:var(--green); }
-.sv-micro .svm-item.on em{ color:var(--green); }
+.sv-micro .svm-item.on .svm-t,
+.sv-micro .svm-item.on .svm-sp,
+.sv-micro .svm-item.on .svm-pr{ color:inherit; }
 .sv-micro .svm-fine{ margin:8px 1px 0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
 .sv-micro .svm-fine b{ color:var(--ink-2); font-weight:900; }
 @media (prefers-color-scheme:dark){
@@ -6394,13 +6420,13 @@ body.wbm-lock{overflow:hidden}
         </button>
       </div>
 
-        <!-- ⚡ 10분 미만 초간단 6,000원 — AI 검색바를 빼면서 이 입구를 분야 카드 바로 아래에 두었습니다.
-             (정말 10분 안에 끝나는 4가지 가벼운 일만 고를 수 있어요) -->
-        <button type="button" class="micro-entry" id="microEntry" aria-pressed="false" aria-label="10분 미만 초간단 6,000원 미션 맡기기">
+        <!-- ⚡ 6,000원 초간단 10가지 — AI 검색바를 빼면서 이 입구를 분야 카드 바로 아래에 두었습니다.
+             (6,000원 초간단 10가지 규격 중 1개만 고를 수 있어요) -->
+        <button type="button" class="micro-entry" id="microEntry" aria-pressed="false" aria-label="6,000원 초간단 10가지 미션 맡기기">
           <span class="me-ico" aria-hidden="true">⚡</span>
           <span class="me-txt">
-            <span class="me-t">10분 미만 초간단 <b>6,000원</b></span>
-            <span class="me-s">분리수거·택배 픽업·편의점·우편함 확인</span>
+            <span class="me-t">⚡ <b>6,000원</b> 초간단 · 10가지</span>
+            <span class="me-s">세탁소·종량제·음식물·번호표 등 10가지</span>
           </span>
           <span class="me-go" aria-hidden="true">›</span>
         </button>
@@ -6964,19 +6990,35 @@ body.wbm-lock{overflow:hidden}
       <!-- 🧪 2026-12-16 반장 E — 승인 직후 미션 피드로 바로 내려가는 바로가기 -->
       <button type="button" class="first-mission" id="firstMission" data-firstmission="1">🏁 첫 미션 보기 ↓</button>
 
-      <div class="sec-head"><span class="sec-no">01</span><h3>🎁 소개 리워드</h3></div>
+      <div class="sec-head"><span class="sec-no">01</span><h3>🎁 수수료 면제 혜택</h3></div>
       <div class="rwcard" id="rwCard">
         <div class="rw-top">
           <span class="rw-kicker">미션 도전하기 &amp; 동료 반장 초대</span>
-          <span class="rw-free zero" id="fpBadge">면제권 <b id="fpNum">없음</b></span>
+          <span class="rw-free zero" id="fpBadge">일반 면제권 <b id="fpNum">없음</b></span>
         </div>
-        <h3 class="rw-title">동료 반장 첫 3건 클리어<br>→ 내 다음 3건 <span style="color:var(--seal)">수수료 0%</span></h3>
-        <div class="rw-box">
-          <div class="rw-row"><span>동료 반장 미션 클리어</span><b id="invNum">0 / 3</b></div>
-          <div class="rw-track"><i id="invBar" style="width:0%"></i></div>
-          <p class="rw-msg" id="invMsg">동료 반장이 3건 더 클리어하면 면제권이 생겨요</p>
+
+        <!-- 🎫 면제 ① 반장 5건 수수료 면제 — 6,000원 초간단 미션 전용 -->
+        <div class="rw-pass micro" id="mpBox">
+          <div class="rw-pt"><span>⚡ 6,000원 초간단 미션 전용</span><b id="mpNum">5 / 5건</b></div>
+          <h3 class="rw-title">반장 5건 <span style="color:var(--seal)">수수료 면제</span></h3>
+          <div class="rw-dots five" id="mpDots" aria-label="6,000원 초간단 면제권 잔여 건수"></div>
+          <p class="rw-msg" id="mpMsg">6,000원 초간단 미션에만 적용돼요 · 남은 5건</p>
         </div>
-        <div class="rw-dots" id="fpDots" aria-label="면제권 잔여 건수"></div>
+
+        <!-- 🎫 면제 ② 동료 3건 클리어 → 3건 면제 — 일반 미션(30분 9,900원~ 이상) 전용 -->
+        <div class="rw-pass gen">
+          <div class="rw-pt"><span>일반 미션 전용 · 30분 9,900원~ 이상</span></div>
+          <h3 class="rw-title">동료 반장 첫 3건 클리어<br>→ 내 다음 3건 <span style="color:var(--seal)">수수료 0%</span></h3>
+          <div class="rw-box">
+            <div class="rw-row"><span>동료 반장 미션 클리어</span><b id="invNum">0 / 3</b></div>
+            <div class="rw-track"><i id="invBar" style="width:0%"></i></div>
+            <p class="rw-msg" id="invMsg">동료 반장이 3건 더 클리어하면 일반 미션 면제권이 생겨요</p>
+          </div>
+          <div class="rw-dots" id="fpDots" aria-label="일반 미션 면제권 잔여 건수"></div>
+        </div>
+
+        <p class="rw-split" id="rwSplit">⚠️ 두 면제는 <b>중복·합산되지 않아요</b> — 6,000원 초간단은 <b>반장 5건 면제</b>만, 일반 미션(30분 9,900원~ 이상)은 <b>동료 3건 클리어 면제</b>만 적용돼요(한 미션에 1종).</p>
+
         <div class="rw-coupon">
           <span>🎟 내 주문 중 추천 쿠폰 적용</span>
           <b><span id="cpCount">0건</span> · 내 부담 <span id="cpBear">0원</span></b>
@@ -7151,8 +7193,17 @@ body.wbm-lock{overflow:hidden}
         <button type="button" class="ms-fchip" data-ms="기타·전문" aria-pressed="false">기타·전문</button>
       </div>
 
-      <div class="ms-list" id="masterList" aria-live="polite"></div>
+      <!-- 📖 1호 한빛철물마트 가이드 보기 — HTML에 직접 적어 둔 정적 링크(2026-12-18).
+           피클 앱 화면(WebView)은 새 창(target=_blank)을 띄우지 못해 '가이드 보기'가 열리지 않았습니다.
+           이 링크는 스크립트가 카드를 그린 뒤 1호 카드의 버튼 자리로 옮겨 갑니다(hbGuidePlace). -->
+      <div class="ms-list" id="masterList" aria-live="polite"><a id="hb-guide-link" class="ms-open ms-guide" href="https://wooribanjang.kr/master-guide.html" aria-label="한빛철물마트 가이드 보기 (28품목·스토리 · 우리동네반장 홈페이지에서 열림)">📖 가이드 보기 <span class="ms-open-s">(28품목·스토리)</span></a></div>
       <p class="ms-fine">※ 마스터 반장 카드는 대표자가 사업자등록·자격증을 확인해 게시한 지역 업체 정보이며, <b>예시</b> 배지 카드는 실제 업체가 등록되기 전 보여 드리는 예시입니다. 업체의 <b>사업자등록번호·대표자·사업장 주소</b>와 사진·표준 가격표·길찾기는 카드의 <b>‘상세 보기’</b>에서 확인할 수 있어요. <b>첫 연결은 우리동네반장이 도와드리고</b>, 연결 뒤의 견적·시공·결제·A/S는 사장님과 직접 진행하시면 됩니다.</p>
+
+      <!-- 🗂 일전에 만든 홍보 페이지 — 미니앱 안에서 바로 열립니다(정적 <a href>, 새 창 속성 없음). -->
+      <div class="ms-promo-links">
+        <a href="https://wooribanjang.kr/hub.html">🏠 우리동네반장 소개</a>
+        <a href="https://wooribanjang.kr/videos.html">🎬 15초 홍보 영상 10편</a>
+      </div>
 
       <details class="fold fold-master" id="masterApplyFold">
         <summary class="fold-sum">
@@ -7834,7 +7885,7 @@ body.wbm-lock{overflow:hidden}
       <ol>
         <li>회사는 고객과 반장 사이의 거래를 연결하는 <b>통신판매중개자</b>이며, 미션 수행에 관한 계약의 당사자는 고객과 반장입니다.</li>
         <li>다만 회사는 반장의 신원·계좌 확인, 서비스 기준 안내, 도착 전·완료 사진 인증 관리, 정산 대행, 분쟁 조정을 맡습니다.</li>
-        <li>수행 시간은 <b>30분·1시간·2시간</b>(2시간 이상은 30분 단위 합산)으로 선택하며, 전 분야 기본 시작가는 <b>30분 9,900원·1시간 18,900원</b>이고, <b>⚡ 10분 미만 초간단 4개 항목</b>은 <b>6,000원 정액</b>입니다. 추가 시간(＋10분·＋30분·＋1시간) 요금도 같은 기준을 따릅니다.</li>
+        <li>수행 시간은 <b>30분·1시간·2시간</b>(2시간 이상은 30분 단위 합산)으로 선택하며, 전 분야 기본 시작가는 <b>30분 9,900원·1시간 18,900원</b>이고, <b>⚡ 6,000원 초간단 10가지 규격</b>은 <b>6,000원 정액</b>입니다. 추가 시간(＋10분·＋30분·＋1시간) 요금도 같은 기준을 따릅니다.</li>
         <li>일반 반장은 <b>비전문 이웃 도우미</b>입니다. 집안일·청소·반찬·집밥·생활 심부름·동행·돌봄처럼 생활에 필요한 가벼운 도움을 드리며, <b>전문 시공·설비 공사·하자보수는 하지 않습니다</b>. 누수·배관·전기·도배·장판·철거처럼 전문 기술이 필요한 작업은 회사가 사업자·자격증을 확인한 <b>마스터 반장(전문 업체)</b> 안내로 연결되고, 시공·결제·A/S의 당사자는 고객과 해당 업체입니다.</li>
         <li><b>📚 자녀학습·등하원</b> 분야에서 일반 반장은 <b>등하원·학원 픽업 동행, 숙제·준비물 챙기기, 책 읽기·독서록, 학습 습관 돌봄</b>까지 돕고, <b>수학·영어 등 유료 과외·교습(정규 교습)은 하지 않습니다</b>. 「학원의 설립·운영 및 과외교습에 관한 법률」에 따라 <b>개인과외교습자 신고를 하지 않은 반장의 유료 과외교습은 금지</b>되며, 정식 과외·교습 요청은 회사가 <b>교육청 개인과외교습자 신고를 확인한 마스터 반장(교육·과외)</b>으로 연결합니다. 교습 계약·수강료·A/S의 당사자는 고객과 해당 교습자입니다.</li>
         <li>고객은 접수할 때 <b>필요한 장비·준비물</b>(공구·사다리·봉투·소모품 등)을 미리 골라 알릴 수 있고, 회사는 그 내용을 반장에게 전달합니다. 준비물이 없거나 요청이 작업 범위를 넘으면 반장은 진행 전에 고객과 상의하며, 고객은 접수 화면에서 <b>동네 이웃(비전문가) 반장의 생활 서비스이고 전문 시공·하자보수는 제외</b>된다는 점을 확인합니다.</li>
@@ -8328,9 +8379,9 @@ body.wbm-lock{overflow:hidden}
       <p class="ap-doc-p"><b>[계약서] 와부읍 1기 반장님 위촉 및 정산 약정서</b></p>
       <p class="ap-doc-p">우리동네반장(이하 “갑”)과 남양주시 와부읍 1기 반장으로 위촉되는 자(이하 “을”)는, 을이 갑의 플랫폼에서 가정·생활 밀착 미션을 수행하고 그 대가를 정산받는 데 필요한 사항을 아래와 같이 약정한다.</p>
       <ul class="ap-doc-dash">
-        <li><b>문서명</b> — 반장님 위촉 및 정산 약정서 (와부읍 1기) · <b>v1.6</b></li>
+        <li><b>문서명</b> — 반장님 위촉 및 정산 약정서 (와부읍 1기) · <b>v1.7</b></li>
         <li><b>대상 지역</b> — 남양주시 와부읍 1기 (모집 시작 2026년 12월 10일)</li>
-        <li><b>작성일</b> — 2026년 12월 9일 · <b>개정일 2026년 12월 15일 (v1.6)</b> (시범 기간 배상보험 미적용 고지·반장 직접 배상 명시 / 2026년 12월 15일 (v1.5) — 10개 분야·전 분야 30분 9,900원·1시간 18,900원·10분 미만 초간단 6,000원·금액 올리기·3대 안전 원칙·<b>전 연령 10개 분야 개편(📚 자녀학습·등하원 1번·🧓 어르신·스마트폰 도움 통합) 및 학원법 분리 유지</b> 반영)</li>
+        <li><b>작성일</b> — 2026년 12월 9일 · <b>개정일 2026년 12월 18일 (v1.7)</b> (⚡ 6,000원 초간단 10가지 세분화 규격 · 수수료 면제 2종 분리(반장 5건=초간단 전용 / 동료 3건=일반 미션 전용, 중복·합산 불가) / 2026년 12월 15일 (v1.6) — 시범 기간 배상보험 미적용 고지·반장 직접 배상 명시 / 2026년 12월 15일 (v1.5) — 10개 분야·전 분야 30분 9,900원·1시간 18,900원·10분 미만 초간단 6,000원·금액 올리기·3대 안전 원칙·<b>전 연령 10개 분야 개편(📚 자녀학습·등하원 1번·🧓 어르신·스마트폰 도움 통합) 및 학원법 분리 유지</b> 반영)</li>
         <li><b>적용 수수료</b> — 전 분야 기본 15% (오픈 한시 10%: 2026-12-10 ~ 2027-02-28 완료 건 · 조기 종료될 수 있음)</li>
       </ul>
 
@@ -8363,7 +8414,7 @@ body.wbm-lock{overflow:hidden}
         <li><b>🌾 농촌·텃밭 일손</b> — 텃밭·밭 잡초 제거, 농산물 수확·선별·포장, 비닐하우스·창고 정리, 퇴비·물주기·주변 정돈. 농약 살포, 농기계 운전, 고소 작업, 20kg 초과 중량물 단독 운반은 하지 않는다.</li>
         <li><b>💬 기타·직접 요청</b> — 위 각 호에 없는 가정·생활 밀착 일로, 고객이 내용을 직접 적어 요청한 작업. 갑은 제7조에서 제외한 작업을 배정하지 않는다.</li>
       </ol>
-      <p class="ap-doc-p">1기 미션은 <b>30분 단위 선택제(30분·1시간·2시간)</b>로 등록하며, <b>⚡ 10분 미만 초간단 미션(종량제·음식물·분리수거 내놓기, 문 앞·경비실 택배·배달 픽업, 편의점·약국 1가지 사다주기, 우편함·차량·문단속 확인 4개 항목)</b>은 <b>6,000원 정액</b>으로 운영한다. 전 분야 기본 시작가는 <b>30분 9,900원·1시간 18,900원</b>이고, 2시간 이상이 필요한 작업은 1시간 단가를 기준으로 30분 단위로 합산해 견적한다(<b>2시간 37,800원</b>). 입주·이사 대청소처럼 인원·장비가 필요한 작업은 건당 견적으로 협의한다. 고객은 필요한 시간을 고르고, 미배정이 이어질 때 희망 금액(+2,000원·+3,000원·+5,000원 또는 직접 입력)을 올려 요청할 수 있다. 분야별 정산 기준은 [별지]에 따르며 수수료율은 제3조를 그대로 적용한다.</p>
+      <p class="ap-doc-p">1기 미션은 <b>30분 단위 선택제(30분·1시간·2시간)</b>로 등록하며, <b>⚡ 6,000원 초간단 미션(세탁소 찾아주기·맡기기, 집 앞 종량제 버리기, 음식물 쓰레기 버리기, 고지서·우편 대신 받기, 은행·병원 번호표 받아주기, 문 앞·경비실 택배·배달 픽업, 편의점·약국 1가지 사다주기, 반값택배·반품 물건 내놓기, 우편함·차량·문단속 사진 확인, 학교·학원 준비물·도시락 전달 — 10가지 규격)</b>은 <b>6,000원 정액</b>으로 운영한다. 전 분야 기본 시작가는 <b>30분 9,900원·1시간 18,900원</b>이고, 2시간 이상이 필요한 작업은 1시간 단가를 기준으로 30분 단위로 합산해 견적한다(<b>2시간 37,800원</b>). 입주·이사 대청소처럼 인원·장비가 필요한 작업은 건당 견적으로 협의한다. 고객은 필요한 시간을 고르고, 미배정이 이어질 때 희망 금액(+2,000원·+3,000원·+5,000원 또는 직접 입력)을 올려 요청할 수 있다. 분야별 정산 기준은 [별지]에 따르며 수수료율은 제3조를 그대로 적용한다.</p>
       <p class="ap-doc-p">을의 성별은 고객이 희망하는 반장 매칭(취미·운동 동행, 어르신·등하원 돌봄, 가정 방문 등)에 참고하며, 을은 등록 시 성별을 밝히고 갑은 이를 매칭 목적으로만 사용한다.</p>
 
       <h4 class="ap-doc-h">제3조 (수수료 및 오픈 기념 프로모션)</h4>
@@ -8377,7 +8428,7 @@ body.wbm-lock{overflow:hidden}
       <div class="ap-doc-rate"><b>30분 생활 미션 (30분 9,900원)</b><i>고객 결제 9,900원 · 기본 15% 1,485원 → <b>정산 8,415원</b></i><em>오픈 10% 990원 → 정산 8,910원</em></div>
       <div class="ap-doc-rate"><b>1시간 생활 미션 (1시간 18,900원)</b><i>고객 결제 18,900원 · 기본 15% 2,835원 → <b>정산 16,065원</b></i><em>오픈 10% 1,890원 → 정산 17,010원</em></div>
       <div class="ap-doc-rate"><b>2시간 생활 미션 (2시간 37,800원)</b><i>고객 결제 37,800원 · 기본 15% 5,670원 → <b>정산 32,130원</b></i><em>오픈 10% 3,780원 → 정산 34,020원</em></div>
-      <div class="ap-doc-rate"><b>⚡ 10분 미만 초간단 (정액 6,000원)</b><i>고객 결제 6,000원 · 기본 15% 900원 → <b>정산 5,100원</b></i><em>오픈 10% 600원 → 정산 5,400원</em></div>
+      <div class="ap-doc-rate"><b>⚡ 6,000원 초간단 (정액 6,000원)</b><i>고객 결제 6,000원 · 기본 15% 900원 → <b>정산 5,100원</b></i><em>오픈 10% 600원 → 정산 5,400원</em></div>
       <div class="ap-doc-rate"><b>입주·이사 대청소 (24평·2인·건당 견적)</b><i>고객 결제 240,000원 · 기본 15% 36,000원 → <b>정산 204,000원 (1인 102,000원)</b></i><em>오픈 10% 24,000원 → 정산 216,000원 (1인 108,000원)</em></div>
       <ol class="ap-doc-ol num" start="6" style="counter-reset:apn 5">
         <li>2인 1조로 수행하는 미션(입주·이사 대청소, 가구 재배치, 소형 이사 등)은 건당 수수료율 15%(오픈 기간 10%)를 그대로 유지하고, 수수료를 뺀 정산금만 참여 인원수로 나누어 분배한다. 예: 입주청소 24평 240,000원 → 수수료 36,000원(15%) → 정산금 204,000원 → 2인 각 102,000원. 30분 기준 금액(전 분야 9,900원)도 같은 수수료율로 계산한다. 예: 집안일·청소 30분 9,900원 → 수수료 1,485원 → 을 정산금 8,415원(오픈 10% 990원 → 8,910원).</li>
@@ -8395,8 +8446,10 @@ body.wbm-lock{overflow:hidden}
         <li><b>고객 추천 쿠폰</b>: 소개받은 신규 고객의 첫 주문에 3,000원 할인 쿠폰을 적용한다. 주문금액이 15,000원 이상이고 첫 결제가 완료된 경우에만 적용하며, 소개한 고객에게도 같은 조건으로 3,000원 쿠폰을 지급한다.</li>
         <li><b>쿠폰 부담</b>: 할인액 3,000원은 갑 50%(1,500원)와 해당 주문을 수행하는 을 50%(1,500원)가 공동 부담한다. 갑은 쿠폰이 적용된 주문임을 을이 수락하기 전에 앱 화면에 표시하며, 을은 이를 확인한 뒤 수락 여부를 스스로 정할 수 있다. 수락을 거절한 경우 을에게 불이익을 주지 않는다.</li>
         <li><b>쿠폰 적용 정산</b>: 정산금 = (결제금 − 추천 쿠폰 3,000원) × (1 − 수수료율) − 을 부담분 1,500원 − 원천징수(3.3%). 예: 18,900원 주문에 쿠폰을 적용하면 결제 15,900원, 오픈 10% 수수료 1,590원, 을 부담 1,500원 → 정산 12,810원.</li>
-        <li><b>반장 소개 리워드</b>: 을이 소개한 신규 반장이 첫 미션 3건을 완료(클리어)하면, 소개한 을의 다음 3건 미션은 플랫폼 수수료 0%로 정산한다. 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%). 면제는 완료 처리 순서대로 자동 적용되며 현금으로 지급하지 않는다.</li>
-        <li><b>한시적 운영</b>: 오픈 수수료 10%와 추천 리워드(고객 3,000원 쿠폰·반장 수수료 0% 면제)는 모두 한시적 프로모션으로, 2027년 2월 28일에 종료되거나 운영 사정에 따라 조기 종료될 수 있다. 종료 시 갑은 30일 전에 앱 또는 문자로 안내한다.</li>
+        <li><b>반장 소개 리워드</b>: 을이 소개한 신규 반장이 첫 미션 3건을 완료(클리어)하면, 소개한 을의 다음 3건의 <b>일반 미션(30분 9,900원~ 이상)</b>은 플랫폼 수수료 0%로 정산한다. <b>6,000원 초간단 미션에는 적용하지 않는다.</b> 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%). 면제는 완료 처리 순서대로 자동 적용되며 현금으로 지급하지 않는다.</li>
+        <li><b>반장 5건 수수료 면제</b>: 반장 승인 후 <b>6,000원 초간단 미션 5건</b>에 한해 플랫폼 수수료를 0%로 정산한다(6,000원 초간단 미션 전용 · <b>일반 미션에는 적용하지 않는다</b>). 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%).</li>
+        <li><b>면제 중복·합산 불가</b>: 반장 5건 수수료 면제와 반장 소개 리워드(동료 3건 클리어 시 3건 면제)는 서로 다른 제도이며, 미션 1건에는 그 미션 종류에 맞는 면제 <b>1종만</b> 적용한다. 두 면제를 합산하거나 다른 종류의 미션에 전환해 적용하지 않는다.</li>
+        <li><b>한시적 운영</b>: 오픈 수수료 10%와 추천 리워드·수수료 면제 2종(고객 3,000원 쿠폰·반장 5건 초간단 전용 면제·동료 3건 클리어 일반 미션 전용 면제)은 모두 한시적 프로모션으로, 2027년 2월 28일에 종료되거나 운영 사정에 따라 조기 종료될 수 있다. 종료 시 갑은 30일 전에 앱 또는 문자로 안내한다.</li>
       </ol>
 
       <h4 class="ap-doc-h">제5조 (취소·노쇼 및 정산 기준)</h4>
@@ -8494,7 +8547,7 @@ body.wbm-lock{overflow:hidden}
       <h4 class="ap-doc-h">[별지] 분야별 기본 시작가 및 정산 기준 (와부읍 1기)</h4>
       <p class="ap-doc-p">30분·1시간·2시간은 고객이 낼 수 있는 최소 결제액(기본 시작가)이고, 정산금은 15% / 오픈 10% 수수료를 뺀 금액입니다. 10개 분야 모두 같은 기준을 적용하며 분야별 차등을 두지 않습니다.</p>
       <div class="ap-doc-rate"><b>9개 분야 공통</b> <em style="display:inline">📚 자녀학습·등하원 · 🧹 집안일·청소 · 🧓 어르신·스마트폰 도움 · 🍳 반찬·집밥 · 🛍️ 생활 심부름 · 🔧 조립·간단 수리 · 🏸 취미·운동 동행 · 🐶 반려·화분·돌봄 · 🌾 농촌·텃밭 일손</em><i>30분 9,900원 · 1시간 18,900원 · 2시간 37,800원</i><em>기본 15% 정산 8,415 / 16,065 / 32,130원 · 오픈 10% 8,910 / 17,010 / 34,020원<br>2시간 이상은 30분 단위 합산 · 재료·부품 실비는 별도</em></div>
-      <div class="ap-doc-rate"><b>⚡ 10분 미만 초간단 (전용 4개 항목)</b><i>6,000원 정액</i><em>기본 15% 정산 5,100원 · 오픈 10% 5,400원<br>종량제·음식물·분리수거 내놓기 / 문 앞·경비실 택배·배달 픽업 / 편의점·약국 1가지 사다주기 / 우편함·차량·문단속 확인</em></div>
+      <div class="ap-doc-rate"><b>⚡ 6,000원 초간단 (전용 10가지 규격)</b><i>6,000원 정액</i><em>기본 15% 정산 5,100원 · 오픈 10% 5,400원<br>① 세탁소 찾아주기·맡기기(일반 의류 2~3벌, 이불·커튼·대형 패딩 금지) / ② 집 앞 종량제 버리기(20L 미만 1봉투, 문 앞 → 단지 배출장) / ③ 음식물 쓰레기 버리기(10kg 미만 1통·1봉, 물기 제거) / ④ 고지서·우편 대신 받기(지정 시간 준수, 신분증 필수 본인 한정 서류 제외) / ⑤ 은행·병원 번호표 받아주기(대리 번호표·대기 자리, 15분 이내 인계) / ⑥ 문 앞·경비실 택배·배달 픽업(10kg 미만 소형 1~2상자, 파손주의·대형 박스 제외) / ⑦ 편의점·약국 1가지 사다주기(도보 5분권 1~2품목, 물품비 실비 별도, 주류·담배·처방약 제외) / ⑧ 반값택배·반품 물건 내놓기(포장 완료 5kg 미만 1상자, 예약번호·바코드 사전 전달) / ⑨ 우편함·차량·문단속 사진 확인(외출 중 잠금·창문·전등 확인 후 사진 1장) / ⑩ 학교·학원 준비물·도시락 전달(정문·교무실·안내데스크 인계, 외부인 출입 제한 시)</em></div>
       <div class="ap-doc-rate"><b>💬 기타·직접 요청 (제10호)</b><i>30분 최저 9,900원 · 1시간 최저 18,900원 (고객 희망가 협의)</i><em>기본 15% / 오픈 10% 동일 요율 · 희망가가 최저 시작가보다 낮으면 최저 시작가(30분 9,900원)로 안내</em></div>
       <div class="ap-doc-rate"><b>입주·이사 대청소 (24평·2인·건당 견적)</b><i>고객 결제 240,000원</i><em>기본 15% 수수료 36,000원 → 정산 204,000원 (1인 102,000원) · 오픈 10% 24,000원 → 216,000원 (1인 108,000원)<br>인원·장비가 필요한 작업은 건당 견적</em></div>
       <div class="ap-doc-rate"><b>매장 일손반장 (2단계 보류)</b><i>1기 미운영</i><em>2단계 성장 후 도입 검토</em></div>
@@ -12278,7 +12331,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var DUR_MIN = 30, DUR_MAX = 720, DUR_STEP = 30;
   var P30 = 9900, P60 = 18900;    /* 서버 단가표(app.py _table_price)와 같은 값 */
   function durText(m){
-    /* 30분 단위가 기본이지만 ⚡ 10분 미만 초간단(10분)도 그대로 읽어야 합니다. */
+    /* 30분 단위가 기본이지만 ⚡ 6,000원 초간단(10분 이내)도 그대로 읽어야 합니다. */
     var v = Math.max(0, Math.round(Number(m) || 0));
     var h = Math.floor(v / 60), r = v % 60;
     if(!h) return r + '분';
@@ -12294,19 +12347,28 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 2026-12-11 관호님 최종 확정: 전 업종 30분 시작가 9,900원 · 1시간 18,900원
-     + ⚡ 10분 미만 초간단 전용 6,000원 (정말 10분 안에 끝나는 4가지 일만) */
+     + ⚡ 6,000원 초간단 전용 — 2026-12-18 관호님 승인: 10가지 세분화 규격(무게·부피·시간·금지 조건) */
   var MICRO_PRICE = 6000;
   var MICRO_TASKS = [
-    { k:'trash',  ico:'🗑️', text:'종량제·음식물·분리수거 내놓기' },
-    { k:'parcel', ico:'📦', text:'문 앞·경비실 택배·배달 픽업' },
-    { k:'store',  ico:'🏪', text:'가까운 편의점·약국 1가지 사다주기' },
-    { k:'check',  ico:'📬', text:'우편함 확인·차량/문단속 잠깐 확인' }
+    { k:'laundry', ico:'🧺', text:'세탁소 찾아주기·맡기기',        spec:'일반 의류 2~3벌 이하 (이불·커튼·대형 패딩 금지)' },
+    { k:'trash',   ico:'🗑️', text:'집 앞 종량제 버리기',           spec:'20L 미만 1봉투 (문 앞 → 단지 배출장)' },
+    { k:'food',    ico:'🍏', text:'음식물 쓰레기 버리기',          spec:'10kg 미만 1통·1봉 (물기 제거 후 배출)' },
+    { k:'mail',    ico:'📬', text:'고지서·우편 대신 받기',         spec:'지정 시간 준수 (신분증 필수 본인 한정 서류 제외)' },
+    { k:'ticket',  ico:'🏥', text:'은행·병원 번호표 받아주기',     spec:'대리 번호표 발급·대기 자리 잡기 (15분 이내 인계)' },
+    { k:'parcel',  ico:'📦', text:'문 앞·경비실 택배·배달 픽업',   spec:'10kg 미만 소형 1~2상자 (파손주의·대형 박스 제외)' },
+    { k:'store',   ico:'💊', text:'편의점·약국 1가지 사다주기',    spec:'도보 5분권 1~2품목 (물품비 실비 별도 · 주류·담배·처방약 제외)' },
+    { k:'halfbox', ico:'📮', text:'반값택배·반품 물건 내놓기',     spec:'포장 완료 5kg 미만 1상자 (예약번호·바코드 사전 전달 시)' },
+    { k:'check',   ico:'🔑', text:'우편함·차량·문단속 사진 확인',  spec:'외출 중 잠금·창문·전등 확인 후 사진 1장 전송' },
+    { k:'school',  ico:'🎒', text:'학교·학원 준비물·도시락 전달',  spec:'정문·교무실·안내데스크 인계 (외부인 출입 제한 시)' }
   ];
+  /* 예전 4종으로 저장된 주문 글을 초간단 주문으로 그대로 읽기 위한 옛 이름 */
+  var MICRO_OLD_TEXTS = ['종량제·음식물·분리수거 내놓기', '문 앞·경비실 택배·배달 픽업',
+    '가까운 편의점·약국 1가지 사다주기', '우편함 확인·차량/문단속 잠깐 확인'];
   /* 🛍️ 생활 심부름 세부 작업 안에서 ⚡ 모드로 넘어가는 칩 */
-  var MICRO_SUB = '⚡ 10분 미만 초간단 (6,000원)';
+  var MICRO_SUB = '⚡ 6,000원 초간단 (10가지 규격)';
 
   var CATS = {
-    micro:  { ico:'⚡', name:'10분 미만 초간단', task:'분리수거·택배 픽업·편의점·우편함 확인', price:MICRO_PRICE,
+    micro:  { ico:'⚡', name:'6,000원 초간단', task:'세탁소·종량제·음식물·번호표 등 10가지', price:MICRO_PRICE,
               prices:{ '10':MICRO_PRICE } },
     clean:  { ico:'🧹', name:'집안일·청소',   task:'유리창·베란다·부엌·욕실 정리',        price:9900,
               prices:{ '30':9900, '60':18900 } },
@@ -12340,7 +12402,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     for(var i = 0; i < MICRO_TASKS.length; i++){
       var m = MICRO_TASKS[i];
       if(s.indexOf(m.ico) >= 0 && s.indexOf(m.text) >= 0) return m;
-      if(s === m.text || s === (m.ico + ' ' + m.text)) return m;
+      if(s.indexOf(m.text) >= 0) return m;
+    }
+    /* 예전 4종으로 저장된 주문도 초간단 주문으로 그대로 읽습니다. */
+    for(var j = 0; j < MICRO_OLD_TEXTS.length; j++){
+      if(s.indexOf(MICRO_OLD_TEXTS[j]) >= 0) return MICRO_TASKS[0];
     }
     return null;
   }
@@ -12820,7 +12886,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var curSubCustom = '', etcTask = '', etcDur = '';
   /* 인기 미션 칩이 채워 주는 요청 제목 · 진행 방식(1회성 / 매주 정기 희망) */
   var quickTitle = '', recurrence = 'once', recurDays = [];
-  /* ⚡ 10분 미만 초간단 모드에서 고른 항목 키(trash/parcel/store/check) */
+  /* ⚡ 6,000원 초간단 모드에서 고른 항목 키(10가지 규격: laundry/trash/food/mail/ticket/parcel/store/halfbox/check/school) */
   var curMicro = 'trash';
   var PREF_LABEL = { any: '상관없음(빠른 배정)', female: '여성 반장님 희망', male: '남성 반장님 희망' };
   var prefLeader = 'any';
@@ -13778,7 +13844,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var c = CATS[curCat];
     if(curCat === 'micro'){
       var mt = microTaskOf(curMicro) || MICRO_TASKS[0];
-      catTxt.textContent = '⚡ 10분 미만 초간단 · ' + mt.text;
+      catTxt.textContent = '⚡ 6,000원 초간단 · ' + mt.text;
       priceTxt.textContent = won(MICRO_PRICE) + '원';
       priceTxt.classList.add('on');
       if(link) link.textContent = '가벼움 · 사진 · 메모 더보기 →';
@@ -13821,16 +13887,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var cur = microTaskOf(curMicro) || MICRO_TASKS[0];
     curMicro = cur.k;
     var h = '<div class="sv-q sv-micro">';
-    h += '<p class="micro-note">⚡ 10분 미만 초간단 전용 (6,000원) · 위 4가지 가벼운 일만 신청 가능해요</p>';
-    h += '<div class="sv-qlbl" style="margin-top:10px">맡길 일 고르기 <span class="sv-opt">4가지 중 1개</span></div>';
-    h += '<div class="svm-list" role="radiogroup" aria-label="10분 미만 초간단 항목 선택">';
-    MICRO_TASKS.forEach(function(m){
+    h += '<p class="micro-note">⚡ <b>6,000원 초간단</b> 전용 · 아래 <b>10가지 규격 중 1개</b>만 신청할 수 있어요</p>';
+    h += '<div class="sv-qlbl" style="margin-top:10px">맡길 일 고르기 <span class="sv-opt">10가지 중 1개</span></div>';
+    h += '<div class="svm-list" role="radiogroup" aria-label="6,000원 초간단 10가지 항목 선택">';
+    MICRO_TASKS.forEach(function(m, i){
       var on = (m.k === curMicro);
       h += '<button type="button" class="svm-item' + (on ? ' on' : '') + '" data-microtask="' + m.k + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '">' +
-        '<i aria-hidden="true">' + m.ico + '</i><span>' + esc(m.text) + '</span><em>' + won(MICRO_PRICE) + '원</em></button>';
+        '<i aria-hidden="true">' + m.ico + '</i>' +
+        '<span class="svm-tx"><b class="svm-t">' + (i + 1) + '. ' + esc(m.text) + '</b><em class="svm-sp">' + esc(m.spec) + '</em></span>' +
+        '<span class="svm-pr">' + won(MICRO_PRICE) + '원</span></button>';
     });
     h += '</div>';
-    h += '<p class="svm-fine">정말 <b>10분 안에 끝나는 가벼운 일</b>만 6,000원으로 신청할 수 있어요. 청소·반찬·취미 동행·농사 일손·조립 수리처럼 <b>30분 이상 걸리는 작업은 6,000원 선택이 안 돼요</b> — 그 분야 아이콘에서 30분 9,900원부터 신청해 주세요.</p>';
+    h += '<p class="svm-fine">무게·부피·시간·금지 조건을 넘는 일은 6,000원으로 신청할 수 없어요 — 그 분야 아이콘에서 <b>30분 9,900원</b>부터 신청해 주세요.</p>';
     h += '</div>';
     return h;
   }
@@ -14002,7 +14070,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     pet:'반려견 산책, 화분 물주기, 집 보기·우편함',
     farm:'텃밭 잡초 제거, 수확·선별, 하우스·창고 정리',
     etc:'한쪽 벽 도배 거들기, 가구 잠깐 들기·옮기기 등 사람 일손만',
-    micro:'분리수거·택배 픽업·편의점·우편함 확인'
+    micro:'세탁소·종량제·음식물·번호표 등 10가지 규격'
   };
   /* 🏆 마스터 반장이 하는 일 — 사업자·자격증을 확인한 지역 전문 업체 */
   var PRO_SUB = {
@@ -14030,7 +14098,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     pet:'🙋 산책·화분 물주기·집 보기는 <b>일반 반장</b> / 🏆 미용·훈련·조경 시공은 <b>마스터 반장</b>',
     farm:'🙋 잡초·수확·정리 같은 손일은 <b>일반 반장</b> / 🏆 농기계·하우스 시설·전문 전정은 <b>마스터 반장</b>',
     etc:'🙋 한쪽 벽 도배 거들기·가구 잠깐 들기처럼 <b>사람 일손만 필요하면 일반 반장</b> / 🏆 전문 시공·설치는 <b>마스터 반장</b>',
-    micro:'🙋 10분 안에 끝나는 가벼운 일손은 <b>일반 반장 6,000원</b> / 🏆 무거운 운반·전문 시공은 <b>마스터 반장</b>'
+    micro:'🙋 6,000원 초간단 10가지 규격은 <b>일반 반장</b> / 🏆 무거운 운반·전문 시공은 <b>마스터 반장</b>'
   };
 
   function wbProRecommended(cat){ return cat === 'repair'; }
@@ -14128,7 +14196,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     wbPickNb();
   });
 
-  /* ⚡ 10분 미만 초간단 전용 모드 — 정말 10분 안에 끝나는 4가지 일만 고를 수 있어요. */
+  /* ⚡ 6,000원 초간단 전용 모드 — 10가지 규격 중 1개만 고를 수 있어요(미션 종류에 맞는 면제 1종만 적용). */
   function selectMicro(sub, srcEl){
     curCat = 'micro';
     wbNbPicked = false;
@@ -14198,14 +14266,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   });
 
-  /* ⚡ 10분 미만 초간단 빠른 진입 */
+  /* ⚡ 6,000원 초간단 10가지 빠른 진입 */
   (function bindMicro(){
     var me = $('#microEntry');
     if(!me) return;
     me.addEventListener('click', function(){
       if(curCat === 'micro' && reqOpen){ closeReq(); return; }
       selectMicro(MICRO_SUB, me);
-      toast('⚡ 10분 미만 초간단 6,000원 · 4가지 가벼운 일만 신청할 수 있어요');
+      toast('⚡ 6,000원 초간단 · 10가지 규격 중 1개만 신청할 수 있어요');
     });
   })();
 
@@ -14246,7 +14314,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(curCat === 'micro'){
       var mt2 = microTaskOf(curMicro) || MICRO_TASKS[0];
       base = MICRO_PRICE;
-      label = '⚡ 10분 미만 초간단 · ' + mt2.text;
+      label = '⚡ 6,000원 초간단 · ' + mt2.text;
     } else {
       base = priceOf(curCat, curDur);
       label = '이용 ' + durLabel(curDur) + ' × ' + loadText();
@@ -14257,7 +14325,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(dl) dl.textContent = label;
     if(sub){
       sub.textContent = (curCat === 'micro'
-        ? '10분 안에 끝나는 4가지 가벼운 일만 6,000원이에요'
+        ? '10가지 규격 중 1개 · 6,000원 정액 (무게·부피·시간 조건 확인)'
         : (durText(rollSelectedDur()) + ' 기준 · ' + won(priceOf(curCat, rollSelectedDur())) + '원 (30분 9,900원 · 1시간 18,900원)'))
         + (cou ? ' · 추천 쿠폰 −' + won(COUPON_AMT) + '원' : '');
     }
@@ -14669,7 +14737,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var note = $('#loadNote');
     if(note){
       note.innerHTML = curCat === 'micro'
-        ? '⚡ 10분 미만 초간단은 늘 <b>가벼움</b>이에요 · 6,000원 정액'
+        ? '⚡ 6,000원 초간단은 <b>10가지 규격 중 1개</b> · 늘 가벼움 · 6,000원 정액'
         : '<b>' + LOAD_TEXT[workLoad] + '</b>은 최소 <b>' + durText(LOAD_MIN[workLoad]) + '부터</b> · 강도를 바꾸면 2단계 이용 시간과 3단계 금액이 바로 따라 바뀌어요';
     }
   }
@@ -14693,7 +14761,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   $('#loadChips').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-load]') : null;
     if(!b) return;
-    if(curCat === 'micro'){ toast('⚡ 초간단은 늘 가벼움이에요 · 6,000원 정액'); return; }
+    if(curCat === 'micro'){ toast('⚡ 6,000원 초간단은 늘 가벼움이에요 · 6,000원 정액'); return; }
     setLoad(b.getAttribute('data-load'));
   });
 
@@ -16603,15 +16671,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var row = srvRow(id) || {};
     var s = (m && m.settle) || row.settle || null;
     if(s && typeof s === 'object' && s.gross != null) return s;
-    /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — 1기 오픈 10%, 원천징수 3.3%. */
+    /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — 1기 오픈 10%, 원천징수 3.3%.
+       🎫 면제가 적용된 미션은 수수료 0%(그 미션 종류에 맞는 면제 1종만 — 중복·합산 불가). */
     var price = Number((m && m.price) || 0) + Number((extOfOrder(m) || {}).price || 0) + Number(boostOf(m) || 0);
     var coupon = Math.min(Number((m && m.coupon) || 0), Math.max(0, price));
     var gross = Math.max(0, price - coupon);
-    var fee = Math.round(gross * 0.1);
+    var pk = passKindOf(m);
+    var fee = pk ? 0 : Math.round(gross * 0.1);
     var wh = Math.round(Math.max(0, gross - fee) * 0.033);
-    return { price: price, coupon: coupon, gross: gross, fee_rate: 10, fee_rate_base: 15,
+    return { price: price, coupon: coupon, gross: gross, fee_rate: pk ? 0 : 10, fee_rate_base: 15,
              promo: true, fee: fee, withholding: wh, net: Math.max(0, gross - fee - wh),
-             used_minutes: usedMinOf(m), status: '' };
+             fee_exempt: pk, used_minutes: usedMinOf(m), status: '' };
   }
   function usedMinOf(m){
     var row = srvRow((m && m.id) || '') || {};
@@ -16648,7 +16718,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var chk = leaderChecksOf((m && m.id) || '');
     var picked = {};
     (chk || []).forEach(function(x){ picked[(x && x.key) ? x.key : x] = true; });
-    var pct = Number(s.fee_rate || 10);
+    var pct = (s.fee_rate == null ? 10 : Number(s.fee_rate));
+    var exKind = String(s.fee_exempt || '');
+    var exTxt = exKind === 'micro5' ? '면제 0% · 반장 5건(6,000원 초간단 전용)'
+              : (exKind === 'referral3' ? '면제 0% · 동료 3건(일반 미션 전용)' : '');
     var head = '<div class="st-head">' +
       '<span class="st-t">💰 ' + (done ? '정산 내역' : '완료 금액') + '</span>' +
       '<span class="st-badge' + (paid ? ' paid' : (done ? ' wait' : '')) + '">' +
@@ -16657,8 +16730,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       settleRowHTML('⏱ 이용 시간', esc(hmLabel(usedMinOf(m)))) +
       settleRowHTML('💳 고객 결제 총액', won(s.gross) + '원') +
       (Number(s.coupon) ? settleRowHTML('🎟 쿠폰', '−' + won(s.coupon) + '원') : '') +
-      settleRowHTML('🏷 수수료 ' + (s.fee_rate_base || 15) + '%' +
-        (Number(s.fee_rate || 10) !== Number(s.fee_rate_base || 15) ? ' <em>(1기 오픈 ' + pct + '% 적용)</em>' : ''),
+      settleRowHTML('🏷 수수료 ' + (exTxt ? '<em>' + exTxt + '</em>'
+        : ((s.fee_rate_base || 15) + '%' + (pct !== Number(s.fee_rate_base || 15) ? ' <em>(1기 오픈 ' + pct + '% 적용)</em>' : ''))),
         '−' + won(s.fee) + '원', 'fee') +
       settleRowHTML('🏛 원천징수 3.3%', '−' + won(s.withholding) + '원', 'fee') +
       settleRowHTML('<b>실수령 ' + (paid ? '금액' : '예정') + '</b>', '<b>' + won(s.net) + '원</b>', 'net') +
@@ -16810,8 +16883,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!q) return '';
       var e = encodeURIComponent(q);
       return '<div class="m-dir-row"><span class="m-dir-lbl">길찾기</span>' +
-        '<a class="m-dir" href="https://map.naver.com/p/search/' + e + '" target="_blank" rel="noopener">🟢 네이버 지도</a>' +
-        '<a class="m-dir" href="https://www.google.com/maps/search/?api=1&amp;query=' + e + '" target="_blank" rel="noopener">🔵 구글 지도</a>' +
+        '<a class="m-dir" href="https://map.naver.com/p/search/' + e + '">🟢 네이버 지도</a>' +
+        '<a class="m-dir" href="https://www.google.com/maps/search/?api=1&amp;query=' + e + '">🔵 구글 지도</a>' +
         '</div>';
     }
     var priv;
@@ -17047,13 +17120,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     if(act === 'finish' && (cur === 'arrived' || cur === 'accepted')){
-      var passNow = false;
-      if(!passUsed(id)){
+      /* 🎫 수수료 면제 2종 분리 — 미션 종류에 맞는 면제 1종만 적용됩니다(중복·합산 불가).
+         · 6,000원 초간단 미션 → 반장 5건 수수료 면제(wb.microfree)만
+         · 일반 미션(30분 9,900원~ 이상) → 동료 3건 클리어 시 3건 면제(wb.freepass)만 */
+      var passKind = '';
+      var oFin = orderOf(id) || {};
+      if(isMicroOrder(oFin)){
+        if(!microFreeUsed(id) && microFreeOf() > 0){
+          set('wb.microfree', microFreeOf() - 1);
+          set('wb.microfree.used.' + id, true);
+          passKind = 'micro5';
+        }
+      } else if(!passUsed(id)){
         var fp = freePassOf();
         if(fp > 0){
           set('wb.freepass', fp - 1);
           set('wb.freepass.used.' + id, true);
-          passNow = true;
+          passKind = 'referral3';
         }
       }
       /* 📝 완료 내용 — 적어 두면 고객 확인 화면과 서버(done_note)에 함께 남습니다. */
@@ -17063,16 +17146,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(doneNote) setOrderField(id, { doneNote: doneNote });
       set('wb.status.' + id, 'done');
       renderFeed();
-      pushOrderStatus(id, null, doneNote ? { done_note: doneNote } : null);
-      if(passNow){
+      /* 서버 정산(_settle_of)에도 적용한 면제 종류를 알려 같은 0% 정산으로 계산하게 합니다. */
+      var exExtra = {};
+      if(doneNote) exExtra.done_note = doneNote;
+      if(passKind) exExtra.fee_exempt = passKind;
+      pushOrderStatus(id, null, (doneNote || passKind) ? exExtra : null);
+      if(passKind){
         var mm = null;
         missionList().forEach(function(x){ if(x.id === id) mm = x; });
         stamp(id, '면제');
-        toast('🎫 수수료 0% 면제 적용 · ' + won(settleOf(mm || {}).pay) + '원 전액 정산');
+        toast(passKind === 'micro5'
+          ? '🎫 반장 5건 수수료 면제(6,000원 초간단 전용) 적용 · ' + won(settleOf(mm || {}).pay) + '원 정산'
+          : '🎫 동료 3건 클리어 면제(일반 미션 전용) 적용 · ' + won(settleOf(mm || {}).pay) + '원 정산');
       } else {
         stamp(id, '완수');
         toast('미션 완수! 고객 확인 후 정산이 확정돼요');
       }
+      paintReward();
     }
   }
 
@@ -17229,12 +17319,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     allKeys().forEach(function(k){
       if(k.indexOf('wb.status.') === 0 || k.indexOf('wb.order.') === 0 ||
          k.indexOf('wb.pay.') === 0 || k.indexOf('wb.proof.') === 0 ||
-         k.indexOf('wb.freepass.') === 0 || k.indexOf('wb.creview.') === 0 ||
+         k.indexOf('wb.freepass.') === 0 || k.indexOf('wb.microfree.') === 0 || k.indexOf('wb.creview.') === 0 ||
          k.indexOf('wb.workalert.') === 0) del(k);
     });
     del('wb.orders');
     del('wb.invite');
     del('wb.freepass');
+    del('wb.microfree');
     creDraft = {};
     creEdit = {};
     receiptId = null;
@@ -17572,11 +17663,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       meetPoint: '',
       meetLabel: '',
       meetNote: '',
-      task: isMicro ? (mtask.ico + ' ' + mtask.text)
+      task: isMicro ? (mtask.ico + ' ' + mtask.text + ' — ' + mtask.spec)
                     : (isEtc ? etcTask.trim()
                        : (customSub ? c.name + ' · ' + customSub : (qtitle || c.task))),
       survey: svList.join(' / '),
-      cat: isMicro ? '⚡ 10분 미만 초간단' : c.name,
+      cat: isMicro ? '⚡ 6,000원 초간단' : c.name,
       micro: isMicro,
       price: basePrice,
       coupon: cou,
@@ -17597,7 +17688,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       negotiated: false,
       load: workLoad,
       loadLabel: loadText(),
-      dur: isMicro ? '10분 미만 · 초간단' : durLabel(curDur),
+      dur: isMicro ? '10분 이내 · 초간단' : durLabel(curDur),
       slot: kdate(selDate) + ' ' + selTime,
       dateKey: ymd(selDate),
       time: selTime,
@@ -17636,7 +17727,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         renderReceipt(order);
         renderFeed();
         toast(isMicro
-          ? '⚡ 10분 미만 초간단 6,000원 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
+          ? '⚡ 6,000원 초간단 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
           : (isEtc
             ? '✏️ 직접 요청 미션 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
             : '접수 완료 · ' + orderNo(id) + ' · 결제(입금) 확인 뒤에 반장님께 전달돼요' +
@@ -17929,7 +18020,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   var KAKAO_LEADER = [
     "동네에서 내 시간 될 때만 뛰고, 미션 클리어할 때마다 내 명함에 경력이 쌓이는 '우리동네반장' 같이 해볼래요? 🔥",
-    "지금 제 추천으로 들어와서 첫 3건만 클리어하면, 저는 다음 3건 플랫폼 수수료가 0%(전액 정산)예요!",
+    "지금 제 추천으로 들어와서 첫 3건만 클리어하면, 저는 일반 미션(30분 9,900원~ 이상) 다음 3건 플랫폼 수수료가 0%(전액 정산)예요!",
     "혼자 뛰기 아까워서 먼저 연락드려요 👇",
     "(오픈 한시 프로모션 2026.12.10~2027.02.28 · 조기 종료될 수 있음 · 대표자 승인 후 활동 시작)"
   ].join('\n');
@@ -17966,21 +18057,39 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var n = Number(get('wb.invite', 0));
     return isFinite(n) ? Math.max(0, Math.min(3, Math.round(n))) : 0;
   }
+  /* 🎫 수수료 면제 2종 — 서로 섞이지 않습니다(중복·합산 불가).
+     · 반장 5건 수수료 면제 = 6,000원 초간단 미션 전용 (wb.microfree · 기본 5건)
+     · 동료 3건 클리어 시 3건 면제 = 일반 미션(30분 9,900원~ 이상) 전용 (wb.freepass) */
+  var MICRO_PASS_MAX = 5;
   function freePassOf(){
     var n = Number(get('wb.freepass', 0));
     return isFinite(n) ? Math.max(0, Math.min(3, Math.floor(n))) : 0;
   }
   function passUsed(id){ return get('wb.freepass.used.' + id, false) === true; }
+  function microFreeOf(){
+    var v = get('wb.microfree', null);
+    if(v === null || v === undefined || v === '') return MICRO_PASS_MAX;
+    var n = Number(v);
+    return isFinite(n) ? Math.max(0, Math.min(MICRO_PASS_MAX, Math.floor(n))) : MICRO_PASS_MAX;
+  }
+  function microFreeUsed(id){ return get('wb.microfree.used.' + id, false) === true; }
+  /* 이 미션에 실제로 적용된 면제 종류 — 미션 종류와 맞는 면제 1종만 돌려줍니다. */
+  function passKindOf(m){
+    if(!m || !m.id) return '';
+    if(isMicroOrder(m)) return microFreeUsed(m.id) ? 'micro5' : '';
+    return passUsed(m.id) ? 'referral3' : '';
+  }
   function settleOf(m){
     /* 시간 연장으로 더해진 금액·고객이 직접 올린 금액까지 포함한 결제 총액으로 정산합니다. */
     var price = Number(m && m.price || 0) + extOfOrder(m).price + boostOf(m);
     var cou = Math.min(Number(m && m.coupon || 0), price);
     var net = Math.max(0, price - cou);
     var share = cou ? Math.round(cou / 2) : 0;
-    var pass = !!(m && m.id && passUsed(m.id));
+    var kind = passKindOf(m);
+    var pass = kind !== '';
     var base = Math.round(net * 0.9);
     var pay = Math.max(0, (pass ? net : base) - share);
-    return { price: price, coupon: cou, net: net, base: base, share: share, pass: pass, pay: pay };
+    return { price: price, coupon: cou, net: net, base: base, share: share, pass: pass, passKind: kind, pay: pay };
   }
 
   function paintRefer(){
@@ -18791,7 +18900,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   function paintReward(){
-    var inv = inviteOf(), fp = freePassOf();
+    var inv = inviteOf(), fp = freePassOf(), mp = microFreeOf();
     var num = $('#fpNum');
     if(num) num.textContent = fp ? fp + '건' : '없음';
     var badge = $('#fpBadge');
@@ -18802,6 +18911,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         return '<span' + (i < fp ? ' class="on"' : '') + '>' + (i < fp ? '면제' : '—') + '</span>';
       }).join('');
     }
+    /* 🎫 ① 반장 5건 수수료 면제 — 6,000원 초간단 미션 전용 */
+    var mpNum = $('#mpNum');
+    if(mpNum) mpNum.textContent = mp + ' / ' + MICRO_PASS_MAX + '건';
+    var mpDots = $('#mpDots');
+    if(mpDots){
+      var arr = [];
+      for(var mi = 0; mi < MICRO_PASS_MAX; mi++){
+        arr.push('<span' + (mi < mp ? ' class="on"' : '') + '>' + (mi < mp ? '면제' : '—') + '</span>');
+      }
+      mpDots.innerHTML = arr.join('');
+    }
+    var mpMsg = $('#mpMsg');
+    if(mpMsg){
+      mpMsg.textContent = (mp > 0)
+        ? ('⚡ 6,000원 초간단 미션 전용 · 남은 ' + mp + '건 (일반 미션에는 적용되지 않아요)')
+        : '반장 5건 수수료 면제를 모두 사용했어요 · 6,000원 초간단 전용';
+    }
     var bar = $('#invBar');
     if(bar) bar.style.width = Math.round(inv / 3 * 100) + '%';
     var n = $('#invNum');
@@ -18809,8 +18935,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var msg = $('#invMsg');
     if(msg){
       msg.textContent = (inv >= 3)
-        ? '🎉 동료 반장 첫 3건 클리어 완료! 다음 3건 수수료 0% 면제권이 적용됐어요'
-        : ('동료 반장이 ' + (3 - inv) + '건 더 클리어하면 다음 3건 수수료 0% 면제권이 생겨요');
+        ? '🎉 동료 반장 첫 3건 클리어 완료! 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권 · 6,000원 초간단에는 적용되지 않아요'
+        : ('동료 반장이 ' + (3 - inv) + '건 더 클리어하면 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권이 생겨요');
     }
     var btn = $('#invDemo');
     if(btn){
@@ -18831,9 +18957,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     set('wb.invite', inv);
     if(inv >= 3){
       set('wb.freepass', 3);
-      toast('🎉 동료 반장 첫 3건 클리어! 다음 3건 수수료 0% 면제권이 생겼어요');
+      toast('🎉 동료 반장 첫 3건 클리어! 일반 미션(30분 9,900원~ 이상) 전용 3건 면제권이 생겼어요');
     } else {
-      toast('동료 반장 미션 클리어 ' + inv + '/3 · 3건이 되면 면제권 3건 지급');
+      toast('동료 반장 미션 클리어 ' + inv + '/3 · 3건이 되면 일반 미션 면제권 3건 지급');
     }
     paintReward();
   });
@@ -22191,6 +22317,27 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 📖 1호 한빛철물마트 스토리·28품목 — 우리동네반장 웹의 홍보관(master-guide.html).
      앱은 외부 인터넷을 쓰지 않으므로 이 링크만 브라우저로 넘깁니다(손님이 확인 후 열림). */
   var MS_STORY = { 'ms-hanbit01': 'https://wooribanjang.kr/master-guide.html' };
+  /* 📖 2026-12-18 — '가이드 보기'가 폰에서 안 열린 원인은 새 창(target=_blank)이었습니다.
+     피클 앱 화면(WebView)은 새 창을 띄우지 못해 누르면 아무 일도 일어나지 않습니다.
+     그래서 ①https 링크에서 새 창 속성을 모두 걷어내고(같은 창 이동 = 확인 뒤 브라우저로 열림)
+     ②1호 카드의 '가이드 보기'는 아래 HTML에 직접 적어 둔 정적 링크(#hb-guide-link)를 그 자리로 옮겨 씁니다. */
+  var HB_GUIDE_ID = 'ms-hanbit01';
+  var HB_GUIDE_NODE = null;
+  function hbGuideNode(){
+    if(!HB_GUIDE_NODE) HB_GUIDE_NODE = document.getElementById('hb-guide-link');
+    return HB_GUIDE_NODE;
+  }
+  /* 카드를 다시 그린 뒤 — 정적 가이드 링크를 1호 카드의 첫 버튼 자리로 옮겨 둡니다.
+     카드가 없으면(다른 업종 필터·검색) 링크는 목록 위에 그대로 남습니다. */
+  function hbGuidePlace(box){
+    var n = hbGuideNode();
+    if(!n || !box) return;
+    var acts = box.querySelector('[data-mscard="' + HB_GUIDE_ID + '"] .ms-acts-2');
+    /* 1호 카드가 안 보이면(다른 업종 필터·검색·아직 목록을 못 받은 때) 목록 끝에 그대로 붙여 둡니다.
+       링크가 화면에서 사라지지 않게 — 카드가 돌아오면 다시 버튼 자리로 옮겨집니다. */
+    if(acts) acts.insertBefore(n, acts.firstChild);
+    else box.appendChild(n);
+  }
   function msStoryUrl(m){
     if(!m || m.is_sample) return '';
     var u = String(m.story_url || '') || MS_STORY[String(m.id || '')] || '';
@@ -22202,8 +22349,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var no = parseInt(m.master_no || 0, 10) || 0;
     var nm = String(m.biz_name || '').replace(/\s*(점|지점)$/, '');
     var label = (no > 0 ? (nm || '1호') + ' ' + no + '호' : (nm || '이 업체')) + ' 스토리·28품목 보기';
-    return '<a class="' + (cls || 'ms-story') + '" href="' + esc(u) + '" target="_blank" rel="noopener"' +
-      ' aria-label="' + esc(label + ' (새 화면에서 열림)') + '">📖 ' + esc(label) + '</a>';
+    return '<a class="' + (cls || 'ms-story') + '" href="' + esc(u) + '"' +
+      ' aria-label="' + esc(label + ' (우리동네반장 홈페이지에서 열림)') + '">📖 ' + esc(label) + '</a>';
   }
   /* 우리동네반장을 거치지 않고 매장으로 바로 빠지는 직통 번호는 고객 화면에 그리지 않습니다(1호 한빛).
      판단과 번호 지우기는 서버(_master_public)가 맡습니다 — 페이지 소스에도 번호를 남기지 않습니다. */
@@ -22331,8 +22478,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
          첫 연결 안내·상세(사진·가격표·위치)는 겉면에서 걷어내고 예약/연결 창 안으로 넣습니다. */
       var gName = String(m.biz_name || '').replace(/\s*(점|지점)$/, '') || '한빛철물마트';
       var gUrl = msStoryUrl(m) || 'https://wooribanjang.kr/master-guide.html';
-      var gBtn = '<a class="ms-open ms-guide" href="' + esc(gUrl) + '" target="_blank" rel="noopener"' +
-        ' aria-label="' + esc(gName + ' 가이드 보기 (28품목·스토리 · 새 화면에서 열림)') + '">📖 가이드 보기' +
+      var gBtn = (String(key) === HB_GUIDE_ID) ? '' :
+        '<a class="ms-open ms-guide" href="' + esc(gUrl) + '"' +
+        ' aria-label="' + esc(gName + ' 가이드 보기 (28품목·스토리)') + '">📖 가이드 보기' +
         ' <span class="ms-open-s">(28품목·스토리)</span></a>';
       var bBtn = m.fixed_booking
         ? '<button type="button" class="ms-book2" data-msbookopen="' + esc(key) + '" aria-label="우리동네반장으로 예약·연결">🛠️ 우리동네반장 예약·연결</button>'
@@ -22344,11 +22492,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
             return '<img src="' + esc(u) + '" alt="' + esc(MS_EMPATHY_ALT[i] || '') + '" loading="lazy" decoding="async">';
           }).join('') + '</div>'
         : '';
-      return '<article class="ms-card ms-card-simple' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
+      return '<article class="ms-card ms-card-simple' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mscard="' + esc(key) + '" data-mstier="' + esc(tier) + '">' +
           /* 🖐 2026-12-17 관호님 확정 — 카드(이름·뱃지·위치·소개·일러스트·정찰가)를 터치해도 가이드(세부내역·28품목·스토리)로.
              예약 버튼은 이 링크 밖에 두어 누를 때 예약 창이 그대로 열립니다(이벤트 분리). */
-          '<a class="ms-face" href="' + esc(gUrl) + '" target="_blank" rel="noopener"' +
-            ' aria-label="' + esc(gName + ' 세부내역·28품목·스토리 보기 (새 화면에서 열림)') + '">' +
+          '<a class="ms-face" href="' + esc(gUrl) + '"' +
+            ' aria-label="' + esc(gName + ' 세부내역·28품목·스토리 보기') + '">' +
             '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
               (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
             '<div class="ms-badges">' + badges + '</div>' +
@@ -22383,6 +22531,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function renderMasters(){
     var box = $('#masterList');
     if(!box) return;
+    /* 📖 정적 '가이드 보기' 링크를 그리기 전에 불잡아 둡니다 — 아래 innerHTML 로는 지워지지 않게. */
+    hbGuideNode();
     var rows = msMix(msSource().concat(MS_SAMPLE));
     var list = rows.filter(function(m){ return MS_FILTER === '전체' || m.category === MS_FILTER; })
                    .filter(function(m){ return msMatch(m, msQuery); });
@@ -22399,12 +22549,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<span>다른 말로 검색하거나, 위 스마트 도우미의 미션 주기로 직접 요청해 보세요.</span></div>'
         : '<div class="ms-empty"><b>' + esc(MS_FILTER) + ' 마스터 반장 업체를 준비 중이에요</b>' +
           '<span>입점 신청이 승인되면 이 자리에 바로 게시됩니다.</span></div>';
+      /* 📖 목록이 비어도 정적 '가이드 보기' 링크는 잃지 않습니다(아래에 붙여 둡니다). */
+      var gn = hbGuideNode();
+      if(gn) box.appendChild(gn);
       return;
     }
     var head = realN
       ? '<p class="ms-count">대표자가 확인한 업체 <b>' + realN + '곳</b>' +
         (list.length > realN ? ' · 예시 카드' : '') + '</p>' : '';
     box.innerHTML = head + list.map(msCard).join('');
+    hbGuidePlace(box);
   }
 
   (function bindMasters(){
@@ -22695,10 +22849,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var q = encodeURIComponent(addr);
       loc = '<p class="msd-addr">📍 ' + esc(addr) + '</p>' +
         '<div class="msd-dir">' +
-          '<a class="msd-map naver" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">🟢 네이버 지도</a>' +
-          '<a class="msd-map google" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">🔵 구글 지도</a>' +
+          '<a class="msd-map naver" href="https://map.naver.com/p/search/' + q + '">🟢 네이버 지도</a>' +
+          '<a class="msd-map google" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '">🔵 구글 지도</a>' +
         '</div>' +
-        '<p class="msd-dir-n">길찾기는 지도 앱(새 창)으로 열립니다</p>';
+        '<p class="msd-dir-n">길찾기는 지도 앱으로 열립니다</p>';
     } else {
       loc = '<div class="msd-none">사업장 주소가 아직 등록되지 않았어요</div>';
     }
@@ -22707,7 +22861,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* ⑤ 홍보 영상 슬롯 — 내부 15초 영상(vsrc)은 위 사진 아래에서 바로 재생하므로 여기서는 외부 링크만 */
     if(!vsrc){
       var vid = vurl
-        ? '<a class="msd-video" href="' + esc(vurl) + '" target="_blank" rel="noopener">▶ 홍보 영상 보기</a>' +
+        ? '<a class="msd-video" href="' + esc(vurl) + '">▶ 홍보 영상 보기</a>' +
           '<p class="msd-video-n">유튜브 같은 외부 링크로 열립니다</p>'
         : '<div class="msd-none">🎬 홍보 영상 준비 중이에요' +
           (ex ? ' — 입점하면 15~30초 템플릿 영상 1편을 만들어 올려 드립니다' : '') + '</div>';
@@ -23426,11 +23580,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       keys:['이사','이삿짐','용달','원룸','투룸','포장이사','사무실이전','장롱','침대','소파','가구옮','짐옮'],
       title:'🏆 이사·운반 마스터 반장',
       tip:'원룸·투룸 이사와 용달은 이사·운반 마스터 반장에게 맡기면 돼요.' },
-    /* --- ⚡ 10분 미만 초간단 6,000원 (전용 4가지 일) --- */
+    /* --- ⚡ 6,000원 초간단 (10가지 세분화 규격) --- */
     { id:'micro', kind:'micro',
-      keys:['분리수거','쓰레기','종량제','음식물','재활용','폐기물','택배','택배픽업','택배받','배달픽업','픽업','편의점','우편함','문단속','차량잠','경비실','초간단','10분미만','6천원','6000원'],
-      title:'⚡ 10분 미만 초간단 6,000원',
-      desc:'분리수거·택배 픽업·편의점 하나·우편함 확인처럼 정말 10분 안에 끝나는 일만 6,000원으로 맡길 수 있어요.' },
+      keys:['세탁소','세탁맡기','세탁찾','맡기기','찾아주기','종량제','집앞쓰레기','음식물','분리수거','재활용','폐기물','고지서','우편함','우편물','번호표','은행번호표','병원번호표','택배','택배픽업','택배받','배달픽업','편의점','약국','사다주기','반값택배','반품','문단속','차량잠','경비실','도시락전달','준비물전달','초간단','10분미만','6천원','6000원'],
+      title:'⚡ 6,000원 초간단 10가지',
+      desc:'세탁소·종량제·음식물·번호표·택배·편의점·반값택배·문단속·준비물 전달처럼 10가지 규격 중 1개만 6,000원으로 맡길 수 있어요. 무게·부피·시간·금지 조건을 꼭 확인해 주세요.' },
     /* --- 🏠 맡기기 · 생활 도움 (분야 아이콘을 눌러 펼침) --- */
     { id:'cook', kind:'cat', cat:'cook', rec:'60',
       keys:['반찬','요리','냉장고','김치','밑반찬','찌개','국끓','도시락','재료손질','식사준비','집밥'],
@@ -23625,16 +23779,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function aiMicroCard(e){
     var list = MICRO_TASKS.map(function(m){
-      return '<li>' + m.ico + ' ' + esc(m.text) + '</li>';
+      return '<li>' + m.ico + ' <b>' + esc(m.text) + '</b> · ' + esc(m.spec) + '</li>';
     }).join('');
     var body = '<p class="ai-d">' + esc(e.desc || '') + '</p>' +
       '<ul class="ai-ul">' + list + '</ul>' +
       '<div class="ai-pills"><span class="ai-pill">전용 <b>' + aiMoney(MICRO_PRICE) + '</b></span>' +
-        '<span class="ai-pill">10분 미만만</span></div>' +
-      '<button type="button" class="ai-go" data-aigo="micro">⚡ 10분 미만 6,000원으로 신청 →</button>' +
+        '<span class="ai-pill">10가지 규격 중 1개</span></div>' +
+      '<button type="button" class="ai-go" data-aigo="micro">⚡ 6,000원 초간단으로 신청 →</button>' +
       '<div class="ai-alts">' + aiAltBtn('cat', 'errand', '🛍️ 30분 심부름으로 맡기기') + '</div>';
-    return aiCardShell('🤖 AI 도우미 · 초간단 6,000원', esc(e.title || '⚡ 10분 미만 초간단'), body,
-      '청소·반찬·취미 동행·농촌 일손·조립 수리 같은 <b>30분 이상 작업은 6,000원 대상이 아니에요</b> — 해당 분야에서 30분 9,900원부터 신청해 주세요.', false, true);
+    return aiCardShell('🤖 AI 도우미 · 초간단 6,000원', esc(e.title || '⚡ 6,000원 초간단 10가지'), body,
+      '청소·반찬·취미 동행·농촌 일손·조립 수리처럼 <b>30분 이상 걸리는 작업은 6,000원 대상이 아니에요</b> — 해당 분야에서 30분 9,900원부터 신청해 주세요.', false, true);
   }
 
   function aiMasterCard(e){
@@ -23874,7 +24028,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       aiFocusPending = true;
       setMode('customer');
       selectMicro(MICRO_SUB, document.querySelector('#microEntry'));
-      toast('⚡ 10분 미만 초간단 6,000원 · 4가지 가벼운 일만 신청할 수 있어요');
+      toast('⚡ 6,000원 초간단 · 10가지 규격 중 1개만 신청할 수 있어요');
       return;
     }
     if(kind === 'cat' || kind === 'etc'){
@@ -24376,7 +24530,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · ?cat=clean, #cat=clean  → 🧹 집안일·청소 신청 화면으로 바로
      · ?cat=hobby · ?cat=exercise → 내부 키 care(취미·운동 동행)로 매핑
      · ?cat=senior             → 내부 키 phone(어르신·스마트폰 도움)로 매핑
-     · ?cat=micro              → ⚡ 10분 미만 초간단 6,000원
+     · ?cat=micro              → ⚡ 6,000원 초간단 10가지 규격
      · 주소에 분야가 없으면 지금까지처럼 '미션 진행중' 지도부터 (그대로)
      ================================================================== */
   var ENTRY_CAT = {
@@ -24771,6 +24925,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ---------- 3. 앱 분야 → 폼 선택지 ---------- */
   /* ⚠️ 값은 구글 폼의 선택지 문자열과 **글자까지 같아야** 기록됩니다(2026-12-14 폼 기준). */
   var CAT_OPT = {
+    '⚡ 6,000원 초간단': '⚡ 10분 초간단 (6,000원) - 쓰레기·택배·전등',
     '⚡ 10분 미만 초간단': '⚡ 10분 초간단 (6,000원) - 쓰레기·택배·전등',
     /* 2026-12-15 2-1안 개편 — 폼 선택지 이름과 글자까지 같아야 기록됩니다. */
     '자녀학습·등하원': '📚 자녀학습·등하원 (9,900원~)',
@@ -25488,7 +25643,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return { key: on.getAttribute('data-cat') || '', label: nameEl ? String(nameEl.textContent || '').trim() : '' };
     }
     var ms = document.getElementById('microSlot');
-    if (ms && !ms.hidden) return { key: 'micro', label: '⚡ 10분 미만 초간단' };
+    if (ms && !ms.hidden) return { key: 'micro', label: '⚡ 6,000원 초간단' };
     return { key: '', label: '' };
   }
 
