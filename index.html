@@ -3881,7 +3881,7 @@ body{ font-size:16px; line-height:1.62; }
 /* ==================================================================
    2026-12-16 · 🏆 1호 마스터(한빛철물마트) + 3단 입점 등급 쇼케이스
    ================================================================== */
-/* 3단 입점 등급 비교표 (접힘 → 펼치면 기본형·추천형·프리미엄형) */
+/* 💎 광고 상품 2가지 비교표 (접힘 → 펼치면 ① 일반 연결 · ② 가이드 연결) */
 .ms-tier{
   margin:11px 0 0; border-radius:16px; border:1.5px solid rgba(198,161,91,.55);
   background:linear-gradient(160deg,rgba(198,161,91,.16),var(--paper) 60%);
@@ -3975,7 +3975,7 @@ body{ font-size:16px; line-height:1.62; }
 .ms-promo p{ margin:6px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
 .ms-promo p b{ color:var(--ink); font-weight:900; }
 
-/* 게시 요금제 선택 (창립 특가(0단계) / 기본형 39,000 · 표준형 59,000 · 고급형 99,000) */
+/* 게시 요금제 선택 (① 일반 연결 월 39,000 · ② 가이드 연결 월 50,000 / 3개월 120,000) */
 .ms-plans{ display:grid; gap:7px; }
 .ms-plan{
   display:grid; grid-template-columns:1fr auto; gap:1px 8px; align-items:baseline;
@@ -6112,11 +6112,13 @@ body.wbm-lock{overflow:hidden}
 .msd-firstline{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--green-soft);border:1px solid rgba(44,107,84,.35);font-size:12px;font-weight:800;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .msd-firstcall{display:inline-block;margin-top:6px;min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--green);background:var(--paper);color:var(--green);font-size:12.5px;font-weight:900;text-decoration:none}
 .msd-firstq{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--muted);word-break:keep-all}
-/* 🧹 1호 한빛 카드 겉면 다이어트 — 소개·정찰가·버튼 2개만 (2026-12-17 관호님 확정) */
+/* 🧹 1호 한빛 카드 겉면 다이어트 — 공감 일러스트 3컷 · 소개 · 정찰가 · 버튼 2개 (2026-12-17 관호님 1안 확정) */
 .ms-card-simple{padding-bottom:12px}
 .ms-face{display:block;color:inherit;text-decoration:none}
 .ms-face:active{opacity:.72}
-.ms-face-go{display:block;margin:8px 0 0;font-size:11px;font-weight:900;color:var(--green);text-align:right;word-break:keep-all}
+/* 🖼 공감 일러스트 3컷 — 둥근 모서리·여백 있는 3칸 스트립(글자·얼굴 잘림 없이 4:3 그대로) */
+.ms-empathy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.ms-empathy img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:var(--paper-2)}
 .ms-intro-1{margin:7px 0 0;font-size:12px;font-weight:800;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .ms-acts-2{grid-template-columns:1fr;gap:7px;margin-top:10px}
 .ms-acts-2 .ms-open,.ms-acts-2 .ms-book2{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:46px;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:900;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all}
@@ -6124,7 +6126,8 @@ body.wbm-lock{overflow:hidden}
 .ms-acts-2 .ms-open .ms-open-s{font-size:11px;font-weight:700;color:var(--muted)}
 .ms-book2{border:1.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
 .ms-book2.off{border-color:var(--line);background:var(--paper);color:var(--muted)}
-.ms-detail-link{display:block;width:100%;margin:9px 0 0;padding:4px 0;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:800;text-align:center;text-decoration:underline;cursor:pointer;word-break:keep-all}
+/* 예약·연결 창 안 — 첫 연결 안내 아래 상세(사진·가격표·위치)로 가는 작은 길 (겉면 버튼은 2개만) */
+.msb-detail{display:block;width:100%;margin:10px 0 0;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:11.5px;font-weight:900;text-align:center;cursor:pointer;word-break:keep-all}
 /* ⑥ 정찰가 예약 — 부품 준비 2칩 */
 .msb-parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0}
 .msb-parts button{min-height:40px;padding:7px 9px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:11.5px;font-weight:900;cursor:pointer;word-break:keep-all}
@@ -7075,67 +7078,48 @@ body.wbm-lock{overflow:hidden}
 
       <p class="ms-strip">🏆 대표자가 <b>사업자·자격증을 확인한</b> 남양주 업체만 · 업종을 눌러 찾아보세요</p>
 
-      <!-- 💎 3단 입점 등급 노출 차이 쇼케이스 (2026-12-16) — 사장님께 "가격별로 이렇게 달라집니다" 보여 주는 비교표 -->
+      <!-- 💎 광고 상품 2가지 (2026-12-17 관호님 확정) — 사장님께는 '일반 연결 / 가이드 연결' 두 가지만 보여 줍니다
+           (예전 3단 요금제는 서버 저장값으로만 남기고 화면에서는 걷어냈습니다) -->
       <details class="ms-tier" id="msTierFold">
         <summary class="ms-tier-sum">
-          <span class="ms-tier-k">💎 입점 등급별 노출 차이</span>
-          <span class="ms-tier-t">기본형 · 추천형 · 프리미엄형 — 가격별로 이렇게 달라요</span>
+          <span class="ms-tier-k">💎 광고 상품 2가지</span>
+          <span class="ms-tier-t">일반 연결 · 가이드 연결 — 이렇게 다릅니다</span>
           <span class="ms-tier-go" aria-hidden="true"><span class="go-open">비교표 펼치기 ▾</span><span class="go-close">비교표 접기 ▴</span></span>
         </summary>
         <div class="ms-tier-body">
           <div class="ms-tier-grid">
             <article class="ms-tier-card t-basic" data-tier="basic">
               <div class="ms-tier-h">
-                <span class="ms-tier-n">기본형</span>
+                <span class="ms-tier-n">① 일반 연결</span>
                 <span class="ms-tier-p">월 39,000원</span>
               </div>
-              <p class="ms-tier-d">명함 카드 기본</p>
+              <p class="ms-tier-d">동네 마스터 카드 등록 + 우리동네반장 첫 연결</p>
               <ul class="ms-tier-list">
-                <li>📇 명함 — 상호 · 대표 · 연락처</li>
-                <li>🏷️ 핵심 분야 요약 (한 줄)</li>
-                <li class="no">📷 매장 사진 없음</li>
-                <li class="no">💴 정찰가 가격표 없음</li>
-                <li class="no">🎬 소개 영상 없음</li>
+                <li>📇 동네 마스터 카드 등록 (상호 · 업종 · 지역 · 대표 정찰가)</li>
+                <li>🔗 첫 연결은 우리동네반장이 안내</li>
+                <li>✅ 사업자·자격증 확인 배지</li>
+                <li>🎁 1개월 시범 · 플랫폼 수수료 0원</li>
+                <li class="no">📖 전용 가이드 페이지는 없음</li>
               </ul>
-            </article>
-            <article class="ms-tier-card t-rec" data-tier="recommended">
-              <div class="ms-tier-h">
-                <span class="ms-tier-n">추천형</span>
-                <span class="ms-tier-p">월 59,000원</span>
-              </div>
-              <p class="ms-tier-d">기본형 + 매장 사진 · 정찰가 가격표</p>
-              <ul class="ms-tier-list">
-                <li>📇 기본형 명함 카드 전체</li>
-                <li>📷 매장 실제 사진 최대 3장</li>
-                <li>💴 정찰가 가격표 (항목 · 금액 · 조건)</li>
-                <li class="no">🎬 소개 영상 없음</li>
-                <li class="no">🏆 1호 마스터 배지 없음</li>
-              </ul>
-              <div class="ms-tier-mock" aria-hidden="true">
-                <img src="master01_store.jpg" alt="" loading="lazy" decoding="async">
-                <img src="master01_card_front_web.jpg" alt="" loading="lazy" decoding="async">
-                <img src="master01_card_back.jpg" alt="" loading="lazy" decoding="async">
-                <span>사진 최대 3장</span>
-              </div>
             </article>
             <article class="ms-tier-card t-prem" data-tier="premium">
               <div class="ms-tier-h">
-                <span class="ms-tier-n">프리미엄형 <em>1호 시범</em></span>
-                <span class="ms-tier-p">월 99,000원</span>
+                <span class="ms-tier-n">② 가이드 연결 <em>1호 시범</em></span>
+                <span class="ms-tier-p">월 50,000원</span>
               </div>
-              <p class="ms-tier-d">추천형 + 15초 영상 + 맨 위 우선 노출</p>
+              <p class="ms-tier-d">일반 연결 + 전용 실생활 공감 가이드 페이지</p>
               <ul class="ms-tier-list">
-                <li>📇 추천형 구성 전체</li>
-                <li>🎬 15초 소개 영상 바로 재생</li>
-                <li>⬆️ 목록 맨 위 우선 노출</li>
-                <li>🏆 1호 마스터 배지</li>
+                <li>📇 일반 연결 구성 전체</li>
+                <li>📖 전용 실생활 공감 가이드 페이지 (master-guide 형태)</li>
+                <li>💴 정찰가·28품목표 제작·연동</li>
+                <li>🧾 3개월 120,000원 선택 가능 · 1개월 시범 · 플랫폼 수수료 0원</li>
               </ul>
-              <p class="ms-tier-ex">🏆 지금 <b>한빛철물마트</b>가 이 등급이에요 · 1개월 시범 · 플랫폼 수수료 0원 등록</p>
+              <p class="ms-tier-ex">🏆 지금 <b>한빛철물마트</b>가 이 상품이에요 · 1개월 시범 · 플랫폼 수수료 0원 등록</p>
             </article>
           </div>
-          <p class="ms-tier-fine">월 요금 · VAT 별도 · 4개월 단위 청구 · <b>추천형 = 기존 표준형</b>(월 59,000원) · <b>프리미엄형 = 기존 고급형</b>(월 99,000원). 창립 1기(선착순 12곳)는 추천형 구성을 <b>4개월 120,000원</b>에 시범 적용 중이고, 1호 한빛철물마트는 <b>1개월 시범 · 플랫폼 수수료 0원</b>으로 먼저 올렸어요.</p>
+          <p class="ms-tier-fine">두 상품 모두 <b>1개월 시범 · 플랫폼 수수료 0원</b>으로 먼저 올리고, 계속하실 때만 청구합니다. 가이드 연결은 <b>월 50,000원</b> 또는 <b>3개월 120,000원</b> 중에 고르시면 됩니다(VAT 별도).</p>
           <!-- 🧪 2026-12-16 마스터 H — 1개월 시범 뒤 과금 조건을 숨기지 않고 먼저 적어 둡니다. -->
-          <p class="ms-tier-term">🔄 <b>1개월 무료 후 유료 전환</b> 시 <b>프리미엄형 월 99,000원(VAT 별도)</b> · 전환 <b>30일 전 문자 안내</b>, <b>동의해야 청구</b> · 중도 해지 <b>위약금 없음</b>(남은 기간 일할 환불)</p>
+          <p class="ms-tier-term">🔄 <b>1개월 시범 후 유료 전환</b> 시 일반 연결 월 39,000원 · 가이드 연결 월 50,000원(VAT 별도) · 전환 <b>30일 전 문자 안내</b>, <b>동의해야 청구</b> · 중도 해지 <b>위약금 없음</b>(남은 기간 일할 환불)</p>
         </div>
       </details>
 
@@ -7175,7 +7159,7 @@ body.wbm-lock{overflow:hidden}
           <span class="fold-mark" aria-hidden="true">▸</span>
           <span class="fold-txt">
             <span class="fold-t">🏆 마스터 반장 입점 안내 · 신청하기</span>
-            <span class="fold-s">🎉 창립 특가(0단계) · 4개월 120,000원 · 선착순 12곳</span>
+            <span class="fold-s">🎉 일반 연결 월 39,000원 · 가이드 연결 월 50,000원 · 1개월 시범</span>
           </span>
         </summary>
         <div class="fold-body">
@@ -7187,42 +7171,32 @@ body.wbm-lock{overflow:hidden}
           </div>
 
           <div class="ms-promo">
-            <b>🎉 창립 특가(0단계) · 선착순 12곳(업종별 2곳)</b>
-            <p class="ms-hurry-line">⏳ 업종별 2곳씩 · 12곳이 차면 정식 요금으로 안내해요</p>
-            <p><b>추천형 구성 + 첫 홍보영상 1편 = 4개월 120,000원</b> 일시불<br>
-              체감 월 30,000원 · 정가 기준 <b>275,000원 상당</b> · 부가세(VAT) 별도<br>
+            <b>🎉 광고 상품은 딱 2가지 · 1개월 시범(업종별 2곳)</b>
+            <p class="ms-hurry-line">⏳ 업종별 2곳까지만 먼저 받아요 · 1개월 시범 뒤 계속하실 때만 청구</p>
+            <p><b>① 일반 연결 월 39,000원</b> — 동네 마스터 카드 등록 + 우리동네반장 첫 연결 안내<br>
+              <b>② 가이드 연결 월 50,000원 / 3개월 120,000원</b> — 전용 가이드 페이지 + 정찰가·품목표 제작·연동<br>
+              두 상품 모두 <b>1개월 시범 · 플랫폼 수수료 0원</b> · 부가세(VAT) 별도<br>
               남양주 실제 사업장·자격증 보유 업체만 신청 가능 · 클릭당 추가 과금 없음<br>
-              <b>4개월 뒤 자동으로 갱신되거나 오르지 않아요</b> · 만료 30일 전에 미리 안내<br>
               노출 순위·문의 건수는 보장하지 않아요</p>
           </div>
 
           <div class="field">
             <div class="label">게시 요금제</div>
             <div class="ms-plans" id="mPlans" role="radiogroup" aria-label="게시 요금제">
-              <!-- 🧪 2026-12-16 마스터 H — 비교표와 이름을 통일합니다(표준형→추천형 · 고급형→프리미엄형). -->
-              <button type="button" class="ms-plan on" data-plan="창립 특가(0단계) 4개월 120,000원 (추천형 구성 + 첫 홍보영상 1편)" role="radio" aria-checked="true">
-                <b>창립 특가(0단계)</b>
-                <span>4개월 120,000원</span>
-                <em>추천형 구성 + 첫 홍보영상 1편 · 체감 월 30,000원 · VAT 별도</em>
+              <!-- 🧪 2026-12-17 관호님 확정 — 광고 상품은 딱 2가지(일반 연결 / 가이드 연결). -->
+              <button type="button" class="ms-plan on" data-plan="가이드 연결 월 50,000원 / 3개월 120,000원" role="radio" aria-checked="true">
+                <b>② 가이드 연결</b>
+                <span>월 50,000원</span>
+                <em>전용 가이드 페이지 + 정찰가·품목표 제작·연동 · 3개월 120,000원 선택 · 1개월 시범 · 플랫폼 수수료 0원 · VAT 별도</em>
               </button>
-              <button type="button" class="ms-plan" data-plan="기본형 월 39,000원" role="radio" aria-checked="false">
-                <b>기본형</b>
+              <button type="button" class="ms-plan" data-plan="일반 연결 월 39,000원" role="radio" aria-checked="false">
+                <b>① 일반 연결</b>
                 <span>월 39,000원</span>
-                <em>매장 페이지 · 오픈 공지 1건 · VAT 별도</em>
-              </button>
-              <button type="button" class="ms-plan" data-plan="추천형 월 59,000원" role="radio" aria-checked="false">
-                <b>추천형</b>
-                <span>월 59,000원</span>
-                <em>알림판 월 2건 · 영상 1편 · 사진 반기 1회 · VAT 별도</em>
-              </button>
-              <button type="button" class="ms-plan" data-plan="프리미엄형 월 99,000원" role="radio" aria-checked="false">
-                <b>프리미엄형</b>
-                <span>월 99,000원</span>
-                <em>매월 영상 1편 · 사진 월 1회 · 유입 요약 월 1회 · VAT 별도</em>
+                <em>동네 마스터 카드 등록 + 우리동네반장 첫 연결 안내 · 1개월 시범 · 플랫폼 수수료 0원 · VAT 별도</em>
               </button>
             </div>
-            <p class="pick-hint">표시 금액은 모두 부가세(VAT) 별도이고, 월 요금제는 4개월 단위로 청구해요.</p>
-            <p class="ms-tier-term">🔄 1개월 무료 후 유료 전환 시 프리미엄형 월 99,000원(VAT 별도) · 전환 30일 전 문자 안내, 동의해야 청구 · 중도 해지 위약금 없음(남은 기간 일할 환불)</p>
+            <p class="pick-hint">표시 금액은 모두 부가세(VAT) 별도이고, 청구는 <b>1개월 시범 뒤 계속하실 때만</b> 시작해요.</p>
+            <p class="ms-tier-term">🔄 1개월 시범 후 유료 전환 시 일반 연결 월 39,000원 · 가이드 연결 월 50,000원(VAT 별도) · 전환 30일 전 문자 안내, 동의해야 청구 · 중도 해지 위약금 없음(남은 기간 일할 환불)</p>
           </div>
 
           <div class="field">
@@ -7621,23 +7595,20 @@ body.wbm-lock{overflow:hidden}
           <div class="field">
             <label for="aPromo">게시 요금제</label>
             <select id="aPromo" class="inp">
-              <option value="창립 특가(0단계) 4개월 120,000원 (추천형 구성 + 첫 홍보영상 1편)">창립 특가(0단계) · 4개월 120,000원</option>
-              <option value="기본형 월 39,000원">기본형 · 월 39,000원</option>
-              <option value="추천형 월 59,000원">추천형 · 월 59,000원</option>
-              <option value="프리미엄형 월 99,000원">프리미엄형 · 월 99,000원</option>
+              <option value="일반 연결 월 39,000원">① 일반 연결 · 월 39,000원</option>
+              <option value="가이드 연결 월 50,000원 / 3개월 120,000원">② 가이드 연결 · 월 50,000원 / 3개월 120,000원</option>
             </select>
           </div>
           <div class="field">
-            <label for="aTier">입점 등급 <span class="hint">(마스터 반장 목록 노출 차이)</span></label>
+            <label for="aTier">광고 상품 <span class="hint">(일반 연결 / 가이드 연결)</span></label>
             <select id="aTier" class="inp">
-              <option value="">등급 미정 (예전과 같게)</option>
-              <option value="basic">기본형 — 명함 카드만</option>
-              <option value="recommended">추천형 — + 매장 사진 최대 3장 · 정찰가 가격표</option>
-              <option value="premium">프리미엄형 — + 15초 소개 영상 · 맨 위 우선 노출</option>
+              <option value="">미정 (기본값 = 일반 연결)</option>
+              <option value="basic">① 일반 연결 — 동네 카드 + 첫 연결 안내</option>
+              <option value="premium">② 가이드 연결 — + 전용 가이드 페이지 · 정찰가·품목표</option>
             </select>
           </div>
           <div class="field">
-            <label for="aNo">1호 마스터 번호 <span class="hint">(프리미엄 배지 · 없으면 비워 두세요)</span></label>
+            <label for="aNo">1호 마스터 번호 <span class="hint">(🏆 배지 · 없으면 비워 두세요)</span></label>
             <input id="aNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1">
           </div>
 
@@ -12821,7 +12792,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
   /* 🏆 마스터 반장 게시 업체 — 공개 웹(백엔드 없음)은 빌드할 때 api/load 의 masters 를 이 자리에 박습니다.
      (web/build.py → web/masters_baked.json · python3 web/masters_bake.py) 앱은 서버 api/load 에서 바로 읽습니다. */
-  var MASTERS_BAKED = [{"approved_at": "2026-12-17T01:28:29+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "폽업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌즈 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "", "fax": "", "first_connect": true, "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 시범 · 플랫폼 수수료 0원 등록 업체 (정식 계약 협의 중)", "phone": "", "photos": ["master01_store.jpg", "master01_card_front_web.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "tel": "", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
+  var MASTERS_BAKED = [{"approved_at": "2026-12-17T01:28:29+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "팝업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌지 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "", "fax": "", "first_connect": true, "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 시범 · 플랫폼 수수료 0원 등록 업체 (정식 계약 협의 중)", "phone": "", "photos": ["hanbit_empathy_1.jpg", "hanbit_empathy_2.jpg", "hanbit_empathy_3.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "tel": "", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -22081,9 +22052,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ] }
   ];
   var MS_NAMYANGJU = /남양주|덕소|와부|도심|팔당|수석|삼패|능내|조안|진건/;
-  /* 관호님 확정 요금(2026-12-14 B안): 기본형 월 39,000 · 표준형 59,000 · 고급형 99,000원(VAT 별도)
-     · 창립 특가(0단계) = 표준형 구성 + 첫 홍보영상 1편 = 4개월 120,000원 일시불(자동 연장 없음) */
-  var MS_PLAN_DEF = '창립 특가(0단계) 4개월 120,000원 (추천형 구성 + 첫 홍보영상 1편)';
+  /* 관호님 확정 광고 상품(2026-12-17): ① 일반 연결 월 39,000원 ② 가이드 연결 월 50,000원 / 3개월 120,000원
+     · 두 상품 모두 1개월 시범 · 플랫폼 수수료 0원 · VAT 별도 (예전 3단 요금제는 서버 값으로만 남김) */
+  var MS_PLAN_DEF = '가이드 연결 월 50,000원 / 3개월 120,000원';
   var msPlan = MS_PLAN_DEF;
 
   /* 증상·일상 표현 → 마스터 반장 업종 + 🏠 맡기기 분야 바로가기 */
@@ -22138,7 +22109,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 실제 업체만 새로 섞고(직전 1위 업체가 또 1위가 되지 않게), 예시 카드는 늘 뒤에 붙입니다. */
-  /* 🏆 프리미엄형·1호 마스터는 맨 위 우선 노출 — 나머지 실제 업체만 공정 로테이션으로 섞습니다. */
+  /* 🏆 가이드 연결·1호 마스터는 맨 위 우선 노출 — 나머지 실제 업체만 공정 로테이션으로 섞습니다. */
   function msIsPinned(m){
     if(!m || m.is_sample) return false;
     return m.tier === 'premium' || (parseInt(m.master_no || 0, 10) || 0) > 0;
@@ -22213,8 +22184,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 마스터 반장 카드 — 한눈에 보는 요약(상호·업종·지역·대표 가격)만 두고,
      사진·알림판·표준 가격표·위치·영상·사업자 정보는 '상세 보기' 매장 페이지에서 보여 줍니다. */
   var msById = {};
-  /* 🏆 입점 등급 — 3단 가격 차이 쇼케이스(2026-12-16): 기본형 · 추천형 · 프리미엄형 */
-  var MS_TIER_LABEL = { basic: '기본형', recommended: '추천형', premium: '프리미엄형' };
+  /* 🏆 광고 상품 — 딱 2가지(2026-12-17 관호님 확정): ①일반 연결 ②가이드 연결.
+     화면에 보이는 이름은 사장님이 사는 상품명으로만 쓰고, 서버 저장값(basic/recommended/premium)은 그대로 둡니다. */
+  var MS_TIER_LABEL = { basic: '일반 연결', recommended: '일반 연결', premium: '가이드 연결' };
   function msTierOf(m){ return (m && MS_TIER_LABEL[m.tier]) ? m.tier : ''; }
   /* 📖 1호 한빛철물마트 스토리·28품목 — 우리동네반장 웹의 홍보관(master-guide.html).
      앱은 외부 인터넷을 쓰지 않으므로 이 링크만 브라우저로 넘깁니다(손님이 확인 후 열림). */
@@ -22245,6 +22217,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 한 줄 소개 — 카드 겉면에는 긴 소개 대신 이 한 줄만(2026-12-17 관호님 확정). */
   var MS_SHORT_INTRO = { 'ms-hanbit01': '전기·수도·도어·기타 28품목 정찰가 출장·수리' };
   function msShortIntro(m){ return (m && MS_SHORT_INTRO[String(m.id || '')]) || ''; }
+  /* 🖼 공감 일러스트 3컷 — 손님이 실제로 부르는 순간(싱크대·수전 / 도어락 / 조명)을 그린 그림.
+     가게 실사·명함·오타 전단 사진 대신 카드 겉면과 상세 맨 위에 이 3장만 씁니다(2026-12-17 관호님 1안).
+     앱은 외부 인터넷을 쓰지 않으므로 사진은 미니앱 폴더(일반폰 웹은 web/site/) 안의 같은 이름 파일입니다. */
+  var MS_EMPATHY = {
+    'ms-hanbit01': ['hanbit_empathy_1.jpg', 'hanbit_empathy_2.jpg', 'hanbit_empathy_3.jpg']
+  };
+  var MS_EMPATHY_ALT = ['싱크대 아래 수전에서 물이 새는 밤', '도어락이 안 열려 손을 대 본 현관', '형광등이 나가 어두운 거실'];
+  function msEmpathy(m){
+    var id = String((m && m.id) || '');
+    if(MS_EMPATHY[id]) return MS_EMPATHY[id].slice(0, 3);
+    /* 아직 전용 그림이 없는 업체 — 올린 사진이 있으면 그 3장으로 대신합니다. */
+    var ph = Array.isArray(m && m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
+    return ph.slice(0, 3);
+  }
   /* 첫 연결만 우리동네반장이 맡는 업체 — 서버가 내려주는 first_connect 또는 업체 id 로 판단합니다.
      (개인 번호는 이 페이지에 글자로도 남기지 않습니다 — 공개 웹 소스가 그대로 보이기 때문입니다.) */
   var MS_FIRST_ONLY_IDS = { 'ms-hanbit01': 1 };
@@ -22253,14 +22239,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(m.first_connect === true) return true;
     return !!MS_FIRST_ONLY_IDS[String(m.id || '')];
   }
-  /* 명함 사진에 찍힌 연락처(직통 번호·대표 휴대폰·팩스·메일)도 내보내지 않습니다 — 연락처 자리를
-     '예약·문의 : 우리동네반장' 으로 바꾼 판본(master01_card_front_web.jpg)을 고객 화면에 씁니다. */
-  var MS_PHOTO_SWAP = { 'master01_card_front.jpg': 'master01_card_front_web.jpg' };
-  function msPhotoPublic(u){
-    var s = String(u || '');
-    var name = s.split('/').pop();
-    return MS_PHOTO_SWAP[name] ? s.replace(/[^/]+$/, MS_PHOTO_SWAP[name]) : s;
-  }
+  /* 📷 1호 사진은 공감 일러스트 3컷으로 완전히 교체했습니다(2026-12-17) — 명함·실사·오타 전단 사진은
+     고객 화면 어디에도 쓰지 않습니다. 서버도 같은 목록으로 내려줍니다(_master_public). */
+  function msPhotoPublic(u){ return String(u || ''); }
   function msIsLockedCall(){
     try{ return (typeof prelaunchBlocked === 'function') && prelaunchBlocked(); }catch(e){ return false; }
   }
@@ -22316,11 +22297,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var simple = msFirstOnly(m);
     var badges = '';
     if(no > 0) badges += '<span class="ms-hall">🏆 ' + no + '호 마스터</span>';
+    /* 🏷 상품명은 딱 2가지 — 일반 연결 / 가이드 연결. 1호 카드도 뱃지 줄에 그대로 보여 줍니다. */
+    if(tier && simple) badges += '<span class="ms-tierchip t-' + tier + '">' + MS_TIER_LABEL[tier] + '</span>';
     badges += '<span class="ms-cat">' + cat + '</span>' +
       (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok">✅ 사업자·자격증 확인</span>');
     if(tier && !simple) badges += '<span class="ms-tierchip t-' + tier + '">' + MS_TIER_LABEL[tier] + '</span>';
     var lic = (!ex && m.license_info && !simple) ? '<p class="ms-lic">🪪 ' + esc(m.license_info) + '</p>' : '';
-    /* 추천형·프리미엄형(그리고 등급 미정 기존 업체) — 매장 사진 최대 3장을 카드에 바로. 기본형·1호는 사진 없음. */
+    /* 일반 연결·가이드 연결(그리고 등급 미정 기존 업체) — 매장 사진 최대 3장을 카드에 바로. 1호는 공감 일러스트 3컷. */
     var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
     var shots = '';
     if(!ex && !simple && ph.length && (tier === 'recommended' || tier === 'premium' || !tier)){
@@ -22344,17 +22327,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ? '<button type="button" class="msb-open" data-msbookopen="' + esc(key) + '" aria-label="' + esc((m.fixed_booking.label || '전용 정찰가') + ' 예약') + '">💴 ' + esc(m.fixed_booking.label || '전용 정찰가') + ' 바로 예약 →</button>'
       : '';
     if(simple){
-      /* 🔗 버튼은 2개만 — ①홍보관(28품목·안내) ②우리동네반장으로 예약·연결 */
+      /* 🔗 버튼은 2개만 — ①가이드 보기(28품목·스토리) ②우리동네반장으로 예약·연결
+         첫 연결 안내·상세(사진·가격표·위치)는 겉면에서 걷어내고 예약/연결 창 안으로 넣습니다. */
       var gName = String(m.biz_name || '').replace(/\s*(점|지점)$/, '') || '한빛철물마트';
       var gUrl = msStoryUrl(m) || 'https://wooribanjang.kr/master-guide.html';
       var gBtn = '<a class="ms-open ms-guide" href="' + esc(gUrl) + '" target="_blank" rel="noopener"' +
-        ' aria-label="' + esc(gName + ' 자세히 보기 (28품목 · 안내 · 새 화면에서 열림)') + '">📖 ' + esc(gName) +
-        ' 자세히 보기 <span class="ms-open-s">(28품목 · 안내)</span></a>';
+        ' aria-label="' + esc(gName + ' 가이드 보기 (28품목·스토리 · 새 화면에서 열림)') + '">📖 가이드 보기' +
+        ' <span class="ms-open-s">(28품목·스토리)</span></a>';
       var bBtn = m.fixed_booking
-        ? '<button type="button" class="ms-book2" data-msbookopen="' + esc(key) + '" aria-label="우리동네반장으로 예약·연결">🛠️ 우리동네반장으로 예약·연결</button>'
+        ? '<button type="button" class="ms-book2" data-msbookopen="' + esc(key) + '" aria-label="우리동네반장으로 예약·연결">🛠️ 우리동네반장 예약·연결</button>'
         : msContactFoot(m, 'ms-book2');
+      var empUrls = msEmpathy(m);
+      var empStrip = empUrls.length
+        ? '<div class="ms-empathy" role="group" aria-label="' + esc((m.biz_name || '한빛철물마트') + ' 자주 부르는 집수리 — 싱크대·수전, 도어락, 조명') + '">' +
+          empUrls.slice(0, 3).map(function(u, i){
+            return '<img src="' + esc(u) + '" alt="' + esc(MS_EMPATHY_ALT[i] || '') + '" loading="lazy" decoding="async">';
+          }).join('') + '</div>'
+        : '';
       return '<article class="ms-card ms-card-simple' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
-          /* 🖐 2026-12-17 관호님 확정 — 카드 상단(이름·뱃지·위치·소개·정찰가)을 터치해도 홍보관(세부내역·28품목·스토리)으로.
+          /* 🖐 2026-12-17 관호님 확정 — 카드(이름·뱃지·위치·소개·일러스트·정찰가)를 터치해도 가이드(세부내역·28품목·스토리)로.
              예약 버튼은 이 링크 밖에 두어 누를 때 예약 창이 그대로 열립니다(이벤트 분리). */
           '<a class="ms-face" href="' + esc(gUrl) + '" target="_blank" rel="noopener"' +
             ' aria-label="' + esc(gName + ' 세부내역·28품목·스토리 보기 (새 화면에서 열림)') + '">' +
@@ -22362,13 +22353,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
               (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
             '<div class="ms-badges">' + badges + '</div>' +
             '<p class="ms-area">📍 ' + esc(String(m.area || '남양주시').replace(/\s*\([^)]*\)\s*$/, '')) + '</p>' +
-            introLine + price +
-            '<span class="ms-face-go">터치하면 세부내역·28품목 →</span>' +
+            introLine + empStrip + price +
           '</a>' +
           '<div class="ms-acts ms-acts-2">' + gBtn + bBtn + '</div>' +
-          '<p class="ms-first">🔗 ' + MS_LINK_LINE + '</p>' +
-          '<button type="button" class="ms-detail-link" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
-            '상세 보기 (사진·가격표·위치) →</button>' +
         '</article>';
     }
     return '<article class="ms-card' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
@@ -22499,7 +22486,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
     });
 
-    /* 게시 요금제 선택 — 기본은 창립 특가(0단계) 4개월 120,000원 */
+    /* 광고 상품 선택 — 기본은 ② 가이드 연결(월 50,000원 / 3개월 120,000원) */
     var plans = $('#mPlans');
     if(plans) plans.addEventListener('click', function(e){
       var b = e.target && e.target.closest ? e.target.closest('.ms-plan') : null;
@@ -22623,23 +22610,27 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ' <a class="msd-firstcall" href="tel:' + esc(MS_LINK_TEL) + '">📞 ' + esc(MS_LINK_TXT) + ' 연결</a></p>';
     }
 
-    /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진 */
+    /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진.
+       1호 한빛은 매장 실사 대신 공감 일러스트 3컷이라 이름표도 그에 맞춥니다(2026-12-17). */
+    var empAlt = MS_EMPATHY[String(m.id || '')] ? MS_EMPATHY_ALT : null;
     var gal;
     if(ph.length){
-      gal = '<div class="msd-gal" role="group" aria-label="매장 사진">' +
+      gal = '<div class="msd-gal" role="group" aria-label="' + esc(empAlt ? '자주 부르는 집수리 그림' : '매장 사진') + '">' +
         ph.map(function(u, i){
           return '<figure class="msd-shot"><img src="' + esc(u) + '" alt="' +
-            esc((m.biz_name || '매장') + ' 사진 ' + (i + 1)) + '" loading="lazy" decoding="async">' +
+            esc(empAlt ? (empAlt[i] || '자주 부르는 집수리 그림') : ((m.biz_name || '매장') + ' 사진 ' + (i + 1))) +
+            '" loading="lazy" decoding="async">' +
             '<figcaption class="msd-shot-ph">사진을 불러오지 못했어요</figcaption></figure>';
         }).join('') + '</div>' +
-        '<p class="msd-gal-n">사진 ' + ph.length + '장 · 좌우로 넘겨 보세요</p>';
+        '<p class="msd-gal-n">' + (empAlt ? '자주 부르는 집수리 ' + ph.length + '컷 · 좌우로 넘겨 보세요'
+                                          : '사진 ' + ph.length + '장 · 좌우로 넘겨 보세요') + '</p>';
     } else {
       gal = '<div class="msd-none">📷 등록된 사진이 아직 없어요' +
         (ex ? ' — 실제 업체는 간판·내부·작업 사진을 올려 드립니다' : '') + '</div>';
     }
-    out += msdBlock('📷 매장 사진', gal);
+    out += msdBlock(empAlt ? '🖼 자주 부르는 집수리' : '📷 매장 사진', gal);
 
-    /* 🎬 15초 소개 영상 — 프리미엄형(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
+    /* 🎬 15초 소개 영상 — 가이드 연결(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
     var vurl = String(m.video_url || '');
     var vsrc = msVideoSrc(m);
     if(vsrc){
@@ -22895,6 +22886,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return '<option value="' + t + '"' + (t === '10:00' ? ' selected' : '') + '>' + t + '</option>';
     }).join('');
     return '<div class="msb-sec">' +
+        /* 🔗 첫 연결 안내 — 카드 겉면에서 걷어내 이 창 안에 깔끔히 (2026-12-17 관호님 1안) */
+        (msFirstOnly(m) ? '<p class="msd-firstline">🔗 ' + MS_LINK_LINE + '</p>' : '') +
         '<p class="msb-notice" role="note">' + esc(fx.notice || '공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)') + '</p>' +
         '<p class="msb-free">🎁 1개월 시범 · 플랫폼 수수료 0원 · 부품/자재는 고객 준비 또는 현장 실비예요</p>' +
         '<div class="msb-items" role="group" aria-label="정찰가 항목 고르기">' +
@@ -22919,7 +22912,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<div><label for="msbMemo">요청 메모 <span class="sv-opt">선택</span></label><textarea id="msbMemo" class="inp" rows="2" maxlength="300" placeholder="예: 싱크대 아래 수전에서 물이 샘 · LED 조명등 2개 교체"></textarea></div>' +
         '<div class="msb-sum" id="msbSum">' + msbSumHTML(m, cur) + '</div>' +
         '<label class="msb-agree"><input type="checkbox" id="msbAgree"><span>개인정보 수집·이용에 동의해요 (예약·연결 목적 · 연결 완료 후 파기)</span></label>' +
-      '</div>';
+      '</div>' +
+      /* 📷 사진·가격표·위치 상세는 겉면 버튼 대신 이 창 안에서 한 번에 (버튼은 2개만 유지) */
+      '<button type="button" class="msb-detail" data-msbdetail="1">📷 사진 · 가격표 · 위치 상세 보기 →</button>';
   }
   function msbOpen(m, itemKey){
     if(!m || !m.fixed_booking) return;
@@ -23018,6 +23013,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           var sp = b.querySelector('span'); if(sp) sp.textContent = on ? '✓ 선택' : '고르기';
         });
         var sum = $('#msbSum'); if(sum) sum.innerHTML = msbSumHTML(msbMaster, chosen);
+        return;
+      }
+      /* 📷 상세(사진·가격표·위치) — 예약 창을 닫고 상세를 엽니다 */
+      var dt = e.target && e.target.closest ? e.target.closest('[data-msbdetail]') : null;
+      if(dt && msbMaster){
+        var keep = msbMaster;
+        msbClose();
+        msdOpen(keep);
         return;
       }
       var sub = e.target && e.target.closest ? e.target.closest('#msbSubmit') : null;
