@@ -6232,9 +6232,11 @@ body.wbm-lock{overflow:hidden}
         <button type="button" class="adm-btn" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기">⚙️ 운영</button>
       </div>
     </div>
+    <!-- 🧭 탭 순서 (2026-12-18 관호님 확정) — 1.🏠 미션 주기(첫 화면) → 2.📋 미션 진행중(지도) →
+         3.🛠️ 미션 도전하기 → 4.🏆 마스터 반장 -->
     <div class="switch" role="tablist" aria-label="화면 전환">
-      <button type="button" role="tab" data-mode="my" aria-selected="true" class="on" aria-label="미션 진행중"><span class="sw-ico" aria-hidden="true">📋<i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">미션 진행중</span></button>
-      <button type="button" role="tab" data-mode="customer" aria-selected="false" aria-label="미션 주기"><span class="sw-ico" aria-hidden="true">🏠</span><span class="sw-txt">미션 주기</span></button>
+      <button type="button" role="tab" data-mode="customer" aria-selected="true" class="on" aria-label="미션 주기"><span class="sw-ico" aria-hidden="true">🏠</span><span class="sw-txt">미션 주기</span></button>
+      <button type="button" role="tab" data-mode="my" aria-selected="false" aria-label="미션 진행중"><span class="sw-ico" aria-hidden="true">📋<i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">미션 진행중</span></button>
       <button type="button" role="tab" data-mode="leader" aria-selected="false" aria-label="미션 도전하기"><span class="sw-ico" aria-hidden="true">🛠️</span><span class="sw-txt">미션 도전하기</span></button>
       <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true">🏆</span><span class="sw-txt">마스터 반장</span></button>
     </div>
@@ -6249,83 +6251,8 @@ body.wbm-lock{overflow:hidden}
 
   <main class="panels">
 
-    <!-- ============ 미션 진행중 ============ -->
-    <section class="panel panel-my-socar" id="panel-my" role="tabpanel" aria-label="미션 진행중">
-      <!-- 🚗 쏘카형 첫 화면 — 지도가 화면을 가득 채우고, 위에는 얇은 필터 칩, 아래에는
-           끌어올리는 바텀시트가 뜹니다. 깃발·가격 핀은 실제 위·경도에 1:1로 고정됩니다.
-           권역 중심점과 시작 금액만 보이고, 상세 주소(동·호수)는 수락·배정 당사자에게만 보여요. -->
-      <div class="socar-stage" id="zmapStage">
-        <div class="zmap zmap-lead" id="zmap">
-          <div class="zmap-h" hidden>
-            <div class="zmap-ht">
-              <span class="zmap-t">🚩 와부읍 미션 깃발 지도</span>
-              <span class="zmap-s" id="zmapSum" aria-live="polite">불러오는 중…</span>
-            </div>
-            <button type="button" class="zmap-fold" id="zmapFold" aria-expanded="true" aria-controls="zmapBody">지도 접기 <span class="tg-ar" aria-hidden="true">▾</span></button>
-          </div>
-          <div id="zmapBody">
-            <div class="zmap-canvas" id="zmapCanvas"></div>
-            <div class="zmap-foot" id="zmapFoot" hidden>
-              <span class="zmap-note" id="zmapNote"></span>
-              <button type="button" class="zmap-chip" id="zmapChip" data-zclear="1" hidden></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="socar-top">
-          <div class="zmap-base socar-base">
-            <label class="zmap-bl" for="zmapBase">📍</label>
-            <select id="zmapBase" class="zmap-sel" aria-label="내 동네(기준 위치) 고르기"></select>
-            <button type="button" class="zmap-gps" id="zmapGps" aria-label="현재 위치로 내 동네 찾기" title="현재 위치로 내 동네 찾기">📡</button>
-          </div>
-          <div class="socar-chips" id="socarChips" role="group" aria-label="지도 미션 필터">
-            <button type="button" class="s-chip on" data-schip="all" aria-pressed="true">전체</button>
-            <button type="button" class="s-chip" data-schip="micro" aria-pressed="false">⚡ 6,000원 초간단</button>
-            <button type="button" class="s-chip" data-schip="std" aria-pressed="false">🛠️ 9,900원</button>
-            <button type="button" class="s-chip" data-schip="today" aria-pressed="false">⏰ 오늘</button>
-            <button type="button" class="s-chip" data-schip="mine" aria-pressed="false">📍 내 동네</button>
-          </div>
-        </div>
-
-        <div class="zmap-fallback" id="zmapFallback" aria-live="polite">
-          <b>지도를 다시 그리고 있어요</b>
-          <span>잠시만 기다려 주세요. 계속 비어 있으면 아래 버튼을 눌러 주세요.</span>
-          <button type="button" id="zmapRetry">🗺️ 지도 다시 그리기</button>
-        </div>
-      </div>
-
-      <!-- 하단 끌어올리는 시트 — 접힘(1줄 요약) ↔ 반열림(지도+목록) ↔ 전체 열림(목록 집중) -->
-      <div class="wb-sheet anim" id="wbSheet" aria-label="동네 미션 목록">
-        <button type="button" class="wb-sheet-grip" id="wbSheetGrip" aria-label="미션 목록 접기·펼치기" aria-expanded="true"><i aria-hidden="true"></i></button>
-        <div class="wb-sheet-head" id="wbSheetHead">
-          <div class="sh-top">
-            <div class="sh-tx">
-              <span class="sh-sum" id="wbSheetSum">지금 와부읍 미션</span>
-              <span class="sh-sub" id="wbSheetSub">가까운 순 · 상세 주소는 수락 후</span>
-            </div>
-            <button type="button" class="sh-fold" id="shFold" aria-label="목록 접기" aria-expanded="true">▾</button>
-          </div>
-          <!-- 💸 2026-12-16 고객 B — 모집 중 내 요청이 있으면 스크롤 없이 바로 '금액 올리기'로 갈 수 있게
-               시트 머리(늘 보이는 자리)에 바로가기를 둡니다. 내 요청이 없으면 숨김. -->
-          <button type="button" class="my-quick" id="myQuickBar" data-myquick="1" hidden aria-label="내 요청 모집 중 · 금액 올리기 바로가기">
-            <span aria-hidden="true">💸</span><span id="myQuickT">내 요청 모집 중 0건</span><span class="mq-go">금액 올리기 →</span>
-          </button>
-          <!-- 지도에서 고른 권역 — 권역 이름·모집 건수·시작가만 (상세 주소 비공개) -->
-          <div class="zmap-pick" id="zmapPick" hidden aria-live="polite"></div>
-        </div>
-        <div class="wb-sheet-body" id="wbSheetBody">
-          <div class="cust-hook">
-            <p class="ch-line">✨ 지금 <b>6,000원 초간단</b> · <b>9,900원</b> 생활 미션 바로 맡길 수 있어요!</p>
-          </div>
-          <div id="sheetMissions" class="sheet-missions"></div>
-          <p class="safe-note" id="safeLast" hidden></p>
-          <div id="myMissions"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 미션 주기 ============ -->
-    <section class="panel" id="panel-customer" role="tabpanel" aria-label="미션 주기" hidden>
+    <section class="panel" id="panel-customer" role="tabpanel" aria-label="미션 주기">
 
       <!-- 📢 상단 한 줄 공지 — 대표자가 운영 탭에서 적으면 모든 기기 고객 화면 맨 위에 보입니다 -->
       <div class="wb-notice" id="noticeBanner" role="status" hidden>
@@ -6926,6 +6853,80 @@ body.wbm-lock{overflow:hidden}
       </div><!-- /reqFold -->
     </section>
 
+    <!-- ============ 미션 진행중 ============ -->
+    <section class="panel panel-my-socar" id="panel-my" role="tabpanel" aria-label="미션 진행중" hidden>
+      <!-- 🚗 쏘카형 첫 화면 — 지도가 화면을 가득 채우고, 위에는 얇은 필터 칩, 아래에는
+           끌어올리는 바텀시트가 뜹니다. 깃발·가격 핀은 실제 위·경도에 1:1로 고정됩니다.
+           권역 중심점과 시작 금액만 보이고, 상세 주소(동·호수)는 수락·배정 당사자에게만 보여요. -->
+      <div class="socar-stage" id="zmapStage">
+        <div class="zmap zmap-lead" id="zmap">
+          <div class="zmap-h" hidden>
+            <div class="zmap-ht">
+              <span class="zmap-t">🚩 와부읍 미션 깃발 지도</span>
+              <span class="zmap-s" id="zmapSum" aria-live="polite">불러오는 중…</span>
+            </div>
+            <button type="button" class="zmap-fold" id="zmapFold" aria-expanded="true" aria-controls="zmapBody">지도 접기 <span class="tg-ar" aria-hidden="true">▾</span></button>
+          </div>
+          <div id="zmapBody">
+            <div class="zmap-canvas" id="zmapCanvas"></div>
+            <div class="zmap-foot" id="zmapFoot" hidden>
+              <span class="zmap-note" id="zmapNote"></span>
+              <button type="button" class="zmap-chip" id="zmapChip" data-zclear="1" hidden></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="socar-top">
+          <div class="zmap-base socar-base">
+            <label class="zmap-bl" for="zmapBase">📍</label>
+            <select id="zmapBase" class="zmap-sel" aria-label="내 동네(기준 위치) 고르기"></select>
+            <button type="button" class="zmap-gps" id="zmapGps" aria-label="현재 위치로 내 동네 찾기" title="현재 위치로 내 동네 찾기">📡</button>
+          </div>
+          <div class="socar-chips" id="socarChips" role="group" aria-label="지도 미션 필터">
+            <button type="button" class="s-chip on" data-schip="all" aria-pressed="true">전체</button>
+            <button type="button" class="s-chip" data-schip="micro" aria-pressed="false">⚡ 6,000원 초간단</button>
+            <button type="button" class="s-chip" data-schip="std" aria-pressed="false">🛠️ 9,900원</button>
+            <button type="button" class="s-chip" data-schip="today" aria-pressed="false">⏰ 오늘</button>
+            <button type="button" class="s-chip" data-schip="mine" aria-pressed="false">📍 내 동네</button>
+          </div>
+        </div>
+
+        <div class="zmap-fallback" id="zmapFallback" aria-live="polite">
+          <b>지도를 다시 그리고 있어요</b>
+          <span>잠시만 기다려 주세요. 계속 비어 있으면 아래 버튼을 눌러 주세요.</span>
+          <button type="button" id="zmapRetry">🗺️ 지도 다시 그리기</button>
+        </div>
+      </div>
+
+      <!-- 하단 끌어올리는 시트 — 접힘(1줄 요약) ↔ 반열림(지도+목록) ↔ 전체 열림(목록 집중) -->
+      <div class="wb-sheet anim" id="wbSheet" aria-label="동네 미션 목록">
+        <button type="button" class="wb-sheet-grip" id="wbSheetGrip" aria-label="미션 목록 접기·펼치기" aria-expanded="true"><i aria-hidden="true"></i></button>
+        <div class="wb-sheet-head" id="wbSheetHead">
+          <div class="sh-top">
+            <div class="sh-tx">
+              <span class="sh-sum" id="wbSheetSum">지금 와부읍 미션</span>
+              <span class="sh-sub" id="wbSheetSub">가까운 순 · 상세 주소는 수락 후</span>
+            </div>
+            <button type="button" class="sh-fold" id="shFold" aria-label="목록 접기" aria-expanded="true">▾</button>
+          </div>
+          <!-- 💸 2026-12-16 고객 B — 모집 중 내 요청이 있으면 스크롤 없이 바로 '금액 올리기'로 갈 수 있게
+               시트 머리(늘 보이는 자리)에 바로가기를 둡니다. 내 요청이 없으면 숨김. -->
+          <button type="button" class="my-quick" id="myQuickBar" data-myquick="1" hidden aria-label="내 요청 모집 중 · 금액 올리기 바로가기">
+            <span aria-hidden="true">💸</span><span id="myQuickT">내 요청 모집 중 0건</span><span class="mq-go">금액 올리기 →</span>
+          </button>
+          <!-- 지도에서 고른 권역 — 권역 이름·모집 건수·시작가만 (상세 주소 비공개) -->
+          <div class="zmap-pick" id="zmapPick" hidden aria-live="polite"></div>
+        </div>
+        <div class="wb-sheet-body" id="wbSheetBody">
+          <div class="cust-hook">
+            <p class="ch-line">✨ 지금 <b>6,000원 초간단</b> · <b>9,900원</b> 생활 미션 바로 맡길 수 있어요!</p>
+          </div>
+          <div id="sheetMissions" class="sheet-missions"></div>
+          <p class="safe-note" id="safeLast" hidden></p>
+          <div id="myMissions"></div>
+        </div>
+      </div>
+    </section>
     <!-- ============ 미션 도전하기 ============ -->
     <section class="panel" id="panel-leader" role="tabpanel" aria-label="미션 도전하기" hidden>
 
@@ -7114,7 +7115,6 @@ body.wbm-lock{overflow:hidden}
       </div><!-- /leaderActive -->
 
     </section>
-
     <!-- ============ 🏆 마스터 반장 (남양주 확인 업체 전용관) ============ -->
     <section class="panel" id="panel-masters" role="tabpanel" aria-label="마스터 반장" hidden>
 
@@ -7339,7 +7339,6 @@ body.wbm-lock{overflow:hidden}
       <div class="ms-done" id="mApplyDone" role="status" aria-live="polite" hidden></div>
 
     </section>
-
     <!-- ============ 운영 관리 ============ -->
     <section class="panel" id="panel-admin" role="tabpanel" aria-label="운영 관리" hidden>
 
@@ -13406,9 +13405,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ---------------- mode ---------------- */
   function isWide(){ return window.matchMedia('(min-width: 1000px)').matches; }
-  var curMode = 'my';
+  var curMode = 'customer';
 
-  /* 첫 탭(📋 미션 진행중)을 쏘카형 화면으로 — 모바일에서는 지도가 화면을 채우고 시트가 그 위에,
+  /* 둘째 탭(📋 미션 진행중)을 쏘카형 화면으로 — 모바일에서는 지도가 화면을 채우고 시트가 그 위에,
      넓은 화면에서는 지도 카드 + 목록 카드로 자연스럽게 늘어놓습니다. */
   function syncSocarShell(m, wide){
     var panel = document.getElementById('panel-my');
@@ -13479,6 +13478,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(p) p.hidden = wide ? false : (k !== m);
     });
     syncSocarShell(m, wide);
+    /* 🗺️ 지도 탭은 이제 첫 화면이 아니라 두 번째 탭입니다 — 숨은 채로 만들어지므로,
+       탭을 열면 그때 실제 크기를 재어 한 번 더 그립니다(빈 판 방지). */
+    if(m === 'my' && !wide) setTimeout(function(){ if(curMode === 'my') mapHeal('mode'); }, 60);
     /* 우측 하단 플로팅 '＋ 맡기기' — 미션 주기·내 미션·반장 도전·마스터·운영 탭과 넓은 화면에서는 숨깁니다(카드 버튼과 겹침 방지).
        F-1(2026-12-15): 승인 반장 '미션 도전하기' 탭의 `01 🎁 소개 리워드` 카드 맨 아래
        '카톡 반장 초대 문구 복사' 버튼 오른쪽을 이 버튼이 덮어(390px 2,281px²·360px 2,260px²)
@@ -15612,7 +15614,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ---------------- 지도 인스턴스 (와부읍 인터랙티브 벡터 지도) ----------------
-     · WBMap = 위에서 내장한 지도 엔진. 첫 화면(📋 미션 진행중) 맨 위 지도(#zmap)와
+     · WBMap = 위에서 내장한 지도 엔진. 미션 진행중(둘째 탭) 맨 위 지도(#zmap)와
        크게 보기 확장 지도가 같은 엔진·같은 데이터를 쓰고, 보기 위치만 각자 기억합니다. */
   var ZMAPS = {};
   function mapOpts(key, extra){
@@ -15626,7 +15628,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(extra) for(var k in extra) if(extra.hasOwnProperty(k)) o[k] = extra[k];
     return o;
   }
-  /* 첫 탭 지도에서 바텀시트(반열림)가 가리는 높이 — 핀을 그 위 빈 영역 한가운데 둡니다. */
+  /* 미션 진행중(둘째 탭) 지도에서 바텀시트(반열림)가 가리는 높이 — 핀을 그 위 빈 영역 한가운데 둡니다. */
   function mapInsetBottom(){
     if(sheetWide && sheetWide()) return 20;
     var stage = document.getElementById('zmapStage');
@@ -24645,13 +24647,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ---------------- boot ---------------- */
-  /* 기본 시작 화면은 '진행 중인 미션'(첫 번째 탭). 같은 세션 안에서 탭을 옮겼다면 그 탭을 이어서 연다. */
-  var savedMode = 'my';
-  try{ savedMode = sessionStorage.getItem('wb.mode') || 'my'; }catch(e){}
-  if(['my', 'customer', 'leader', 'masters', 'admin'].indexOf(savedMode) < 0) savedMode = 'my';
-  /* 첫 화면은 언제나 '📋 미션 진행중' — 지도가 맨 위에 꽉 차는 화면입니다.
-     지난번에 다른 탭(미션 주기 등)에 있었더라도, 미니앱을 다시 열면 지도부터 보이게 합니다. */
-  savedMode = 'my';
+  /* 기본 시작 화면은 '🏠 미션 주기'(1번 탭). 같은 세션 안에서 탭을 옮겼다면 그 탭을 이어서 연다. */
+  var savedMode = 'customer';
+  try{ savedMode = sessionStorage.getItem('wb.mode') || 'customer'; }catch(e){}
+  if(['customer', 'my', 'leader', 'masters', 'admin'].indexOf(savedMode) < 0) savedMode = 'customer';
+  /* 첫 화면은 언제나 '🏠 미션 주기' — 2026-12-18 관호님 확정(미션 주기 → 지도 → 반장 → 마스터).
+     지난번에 다른 탭(지도 등)에 있었더라도, 미니앱을 다시 열면 미션 주기부터 보이게 합니다. */
+  savedMode = 'customer';
   /* 한 단계가 실패해도 나머지 화면(특히 지도)까지 멈추지 않도록 단계별로 감쌉니다. */
   function bootStep(name, fn){ try{ fn(); }catch(err){ mapFail('boot:' + name, err); } }
   bootStep('data', function(){
