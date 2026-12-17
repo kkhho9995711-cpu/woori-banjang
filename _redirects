@@ -8,6 +8,7 @@
 # ?cat=clean 형태를 쓰고 전용 도메인을 Cloudflare Pages에 붙이는 순간 /clean 이 열립니다.
 
 /hub            /hub.html               200
+/master-guide   /master-guide.html      200
 
 /micro          /?cat=micro             302
 /clean          /?cat=clean             302
