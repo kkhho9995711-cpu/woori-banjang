@@ -22271,7 +22271,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var tel = first ? MS_LINK_TEL : msDigits(m.phone);
     if(!tel) return '<span class="' + c + ' off">연락처 준비 중</span>';
     if(msIsLockedCall())
-      return '<button type="button" class="' + c + ' lock" data-mslock="1" aria-label="정식 오픈 후 전화 문의 가능">🔒 전화 문의 (오픈 후)</button>';
+      return '<button type="button" class="' + c + ' lock" data-mslock="1" aria-label="정식 오픈 후 문의 가능">🔒 ' + (first ? '우리동네반장 연결' : '전화 문의') + ' (오픈 후)</button>';
     /* 🔗 첫 연결은 우리동네반장 번호로 — 누르면 사장님 개인 번호가 아니라 우리 창구로 걸립니다. */
     if(first)
       return '<a class="' + c + '" href="tel:' + esc(MS_LINK_TEL) + '" aria-label="우리동네반장 연결 문의 ' + esc(MS_LINK_TXT) + '">📞 우리동네반장 연결' + (cls === 'msd-call' ? ' ' + esc(MS_LINK_TXT) : '') + '</a>';
