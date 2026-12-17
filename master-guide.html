@@ -294,21 +294,21 @@
     <span>누르면 값부터</span>
   </div>
 
-  <button type="button" class="sit" data-sit="leak">
+  <a class="sit" href="#price" data-sit="leak">
     <img src="guide/hb_hook.jpg" alt="" width="116" height="116" loading="lazy">
     <b>싱크대 밑에서 물이 새요<small>수전 · 트랩 · 배관</small></b>
     <span class="go" aria-hidden="true">›</span>
-  </button>
-  <button type="button" class="sit" data-sit="door">
+  </a>
+  <a class="sit" href="#price" data-sit="door">
     <img src="guide/hb_doorlock.jpg" alt="" width="116" height="116" loading="lazy">
     <b>도어락이 안 열려요<small>디지털 · 현관 · 방문 도어록</small></b>
     <span class="go" aria-hidden="true">›</span>
-  </button>
-  <button type="button" class="sit" data-sit="lamp">
+  </a>
+  <a class="sit" href="#price" data-sit="lamp">
     <img src="guide/hb_lamp.jpg" alt="" width="116" height="116" loading="lazy">
     <b>형광등이 나가서 어두워요<small>LED 조명등 · 센서등 · 콘센트</small></b>
     <span class="go" aria-hidden="true">›</span>
-  </button>
+  </a>
 
   <!-- ============ ② 값부터 ============ -->
   <section class="sec" id="price">
@@ -581,9 +581,11 @@
     setTimeout(function(){ finish(s); }, 900);
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-sit]'), function(el){
-    if (el.classList.contains('chips')) return;
-    el.addEventListener('click', function(){ play(el.getAttribute('data-sit')); });
+  Array.prototype.forEach.call(document.querySelectorAll('.sit[data-sit]'), function(el){
+    el.addEventListener('click', function(ev){
+      if (ev) ev.preventDefault();   /* JS가 있으면 전환, 없으면 #price 로 이동 */
+      play(el.getAttribute('data-sit'));
+    });
   });
   Array.prototype.forEach.call(chips.querySelectorAll('button'), function(b){
     b.addEventListener('click', function(){ play(b.getAttribute('data-sit')); });
