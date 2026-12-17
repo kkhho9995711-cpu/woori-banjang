@@ -4374,6 +4374,20 @@ body{ font-size:16px; line-height:1.62; }
 .micro-note b{ color:var(--seal); }
 .micro-wrap{ margin:2px 0 13px; }
 .micro-wrap[hidden]{ display:none; }
+/* ⚡ 6,000원 초간단 1단계 — 접기 머리 바로 아래에 10가지 목록 (2026-12-18 지시) */
+#stepMicro{ border-top:0; padding-top:2px; margin-top:8px; }
+#stepMicro[hidden]{ display:none; }
+#stepWho[hidden]{ display:none; }
+#microSlot .micro-wrap{ margin:0 0 4px; }
+.micro-auto{ margin:10px 0 0; padding:9px 11px; border-radius:12px; border:1px solid rgba(44,107,84,.22);
+  background:var(--green-soft); font-size:12px; font-weight:800; color:var(--ink-2); line-height:1.55; word-break:keep-all; }
+.micro-auto b{ color:var(--green); font-weight:900; }
+.micro-master{ margin-top:7px; }
+/* 초간단 모드의 접기 머리 — 제목이 길어도 ✕ 접기가 오른쪽에 남도록 */
+#reqFold.micro-on .req-head{ padding:10px 11px; }
+#reqFold.micro-on .req-pick{ flex:1 1 0; }
+#reqFold.micro-on .req-cat{ font-size:15px; line-height:1.3; }
+#reqFold.micro-on .req-price{ margin-top:4px; }
 .sv-micro{ margin-top:2px; }
 .sv-micro .svm-list{ display:grid; grid-template-columns:1fr; gap:6px; margin-top:7px; }
 .sv-micro .svm-item{
@@ -6401,6 +6415,14 @@ body.wbm-lock{overflow:hidden}
             <button type="button" class="req-close" id="reqClose" aria-label="신청 화면 접기">✕ 접기</button>
           </div>
 
+        <!-- ===================== ⚡ 6,000원 초간단 · 1단계 (맡길 일 고르기) =====================
+             2026-12-18 관호님 지시 — ⚡ 6,000원 초간단·10가지를 누르면 접기 머리 바로 아래에
+             10가지 목록이 1단계로 먼저 펼쳐져야 합니다. (일반 분야의 1단계 '누가 도와드릴까요?'는 그대로) -->
+        <section class="st" id="stepMicro" aria-labelledby="stepMicroT" hidden>
+          <h4 class="st-h" id="stepMicroT"><span class="st-n">1단계</span>맡길 일 고르기<em class="st-q">10가지 중 1개</em></h4>
+          <div class="micro-wrap" id="microSlot" hidden></div>
+        </section>
+
         <!-- ===================== 1단계 · 누가 (누가 도와드릴까요) ===================== -->
         <section class="st" id="stepWho" aria-labelledby="stepWhoT">
           <h4 class="st-h" id="stepWhoT"><span class="st-n">1단계</span>누가 도와드릴까요?<em class="st-q">누가</em></h4>
@@ -6543,7 +6565,6 @@ body.wbm-lock{overflow:hidden}
           <p class="load-note" id="loadNote" aria-live="polite">강도를 고르면 금액과 기준이 바로 바뀌어요.</p>
 
             <div id="surveySlot" class="survey-wrap" hidden></div>
-          <div class="micro-wrap" id="microSlot" hidden></div>
           <div class="qtitle" id="qTitleRow" hidden>
             <label class="qlbl" for="qTitle">요청 제목 <b>자동 입력</b> <span class="hint">· 고쳐 쓰셔도 돼요</span></label>
             <input id="qTitle" class="inp" type="text" maxlength="40" autocomplete="off" placeholder="예: 🏸 배드민턴 같이 하기 30분">
@@ -12900,6 +12921,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var quickTitle = '', recurrence = 'once', recurDays = [];
   /* ⚡ 6,000원 초간단 모드에서 고른 항목 키(10가지 규격: laundry/trash/food/mail/ticket/parcel/store/halfbox/check/school) */
   var curMicro = 'trash';
+  /* ⚡ 6,000원 초간단 — 고객이 10가지 중 직접 고른 항목이 있는지(2026-12-18 지시).
+     false면 '집 앞 종량제 버리기'를 미리 박아 두지 않고 '10가지 중 골라 주세요'로 안내합니다. */
+  var microPicked = false;
+  function microPickText(){
+    if(!microPicked) return '10가지 중 골라 주세요';
+    return (microTaskOf(curMicro) || MICRO_TASKS[0]).text;
+  }
   var PREF_LABEL = { any: '상관없음(빠른 배정)', female: '여성 반장님 희망', male: '남성 반장님 희망' };
   var prefLeader = 'any';
 
@@ -13638,7 +13666,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     goCustomer();
     if(t.micro){
       curMicro = t.micro;
-      selectMicro(MICRO_SUB, chip);
+      microPicked = true;
+      selectMicro(MICRO_SUB, chip, true);
     } else {
       selectCat(t.cat, t.sub, chip);
       setQuickTitle(t.title);
@@ -13779,6 +13808,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         try{ (ff || f).scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
         return;
       }
+      /* ⚡ 6,000원 초간단 — 접기 머리 바로 아래 1단계 10가지 목록이 첫 화면에 오도록 머리까지 올립니다. */
+      if(curCat === 'micro'){
+        var head = $('#reqFold');
+        if(head && typeof scrollToEl === 'function'){ scrollToEl(head); return; }
+      }
       var t = iconEl || f;
       try{ t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
     }, focusFold ? 300 : 120);
@@ -13858,8 +13892,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var c = CATS[curCat];
     if(curCat === 'micro'){
-      var mt = microTaskOf(curMicro) || MICRO_TASKS[0];
-      catTxt.textContent = '⚡ 6,000원 초간단 · ' + mt.text;
+      catTxt.textContent = '⚡ 6,000원 초간단 · ' + microPickText();
       priceTxt.textContent = won(MICRO_PRICE) + '원';
       priceTxt.classList.add('on');
       if(link) link.textContent = '가벼움 · 사진 · 메모 더보기 →';
@@ -13899,14 +13932,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   function microSurveyHTML(){
-    var cur = microTaskOf(curMicro) || MICRO_TASKS[0];
-    curMicro = cur.k;
+    var cur = microPicked ? (microTaskOf(curMicro) || MICRO_TASKS[0]) : null;
+    if(cur) curMicro = cur.k;
     var h = '<div class="sv-q sv-micro">';
     h += '<p class="micro-note">⚡ <b>6,000원 초간단</b> 전용 · 아래 <b>10가지 규격 중 1개</b>만 신청할 수 있어요</p>';
-    h += '<div class="sv-qlbl" style="margin-top:10px">맡길 일 고르기 <span class="sv-opt">10가지 중 1개</span></div>';
     h += '<div class="svm-list" role="radiogroup" aria-label="6,000원 초간단 10가지 항목 선택">';
     MICRO_TASKS.forEach(function(m, i){
-      var on = (m.k === curMicro);
+      var on = !!cur && (m.k === curMicro);
       h += '<button type="button" class="svm-item' + (on ? ' on' : '') + '" data-microtask="' + m.k + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '">' +
         '<i aria-hidden="true">' + m.ico + '</i>' +
         '<span class="svm-tx"><b class="svm-t">' + (i + 1) + '. ' + esc(m.text) + '</b><em class="svm-sp">' + esc(m.spec) + '</em></span>' +
@@ -13914,6 +13946,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
     h += '</div>';
     h += '<p class="svm-fine">무게·부피·시간·금지 조건을 넘는 일은 6,000원으로 신청할 수 없어요 — 그 분야 아이콘에서 <b>30분 9,900원</b>부터 신청해 주세요.</p>';
+    /* 6,000원 초간단은 일반 이웃 반장(6,000원 정액)이 자동으로 맡습니다 — 무거운 운반·전문 시공은 마스터 반장으로. */
+    h += '<p class="micro-auto">🙋 <b>일반 이웃 반장</b>이 6,000원 정액으로 맡아요 · 무거운 운반·전문 시공은 🏆 마스터 반장</p>';
+    h += '<button type="button" class="sv-tutor-go micro-master" data-mastergo="all">🏆 마스터 반장(전문 시공·설치) 보기 →</button>';
     h += '</div>';
     return h;
   }
@@ -13938,11 +13973,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function renderSurvey(){
     var slot = $('#surveySlot');
     var ms = $('#microSlot');
+    var sm = $('#stepMicro'), sw = $('#stepWho'), fold = $('#reqFold');
     if(curCat === 'micro'){
       if(slot){ slot.hidden = true; slot.innerHTML = ''; }
+      if(fold) fold.classList.add('micro-on');
+      if(sw) sw.hidden = true;          /* 초간단은 1단계=맡길 일 고르기 · 일반 이웃 반장 자동 */
+      if(sm) sm.hidden = false;         /* 10가지 목록을 접기 머리 바로 아래 1단계로 */
       if(ms){ ms.innerHTML = microSurveyHTML(); ms.hidden = false; }
       return;
     }
+    if(fold) fold.classList.remove('micro-on');
+    if(sm) sm.hidden = true;
+    if(sw) sw.hidden = false;
     if(ms){ ms.hidden = true; ms.innerHTML = ''; }
     if(!curCat || !SURVEYS[curCat]){ slot.hidden = true; slot.innerHTML = ''; return; }
     if(curCat === 'etc'){
@@ -13989,6 +14031,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var mk = mb.getAttribute('data-microtask');
       if(!microTaskOf(mk)) return;
       curMicro = mk;
+      microPicked = true;
       renderSurvey();
       updateCta();
       return;
@@ -14016,6 +14059,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var mk = mb.getAttribute('data-microtask');
       if(!microTaskOf(mk)) return;
       curMicro = mk;
+      microPicked = true;
       renderSurvey();
       updateCta();
     });
@@ -14155,7 +14199,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function paintWbRole(off){
     var box = $('#wbRole');
     if(!box) return;
-    if(off || !curCat || !reqOpen){ box.hidden = true; return; }
+    /* ⚡ 6,000원 초간단은 1단계 '맡길 일 고르기' 아래 자동 일반 이웃 반장 안내로 대신합니다. */
+    if(off || !curCat || !reqOpen || curCat === 'micro'){ box.hidden = true; return; }
     box.innerHTML = wbRoleHTML(curCat);
     box.hidden = false;
   }
@@ -14212,7 +14257,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   });
 
   /* ⚡ 6,000원 초간단 전용 모드 — 10가지 규격 중 1개만 고를 수 있어요(미션 종류에 맞는 면제 1종만 적용). */
-  function selectMicro(sub, srcEl){
+  function selectMicro(sub, srcEl, keepPick){
+    if(!keepPick && curCat !== 'micro') microPicked = false;
     curCat = 'micro';
     wbNbPicked = false;
     curAns = {};
@@ -14327,9 +14373,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     el.classList.remove('todo');
     var base, label;
     if(curCat === 'micro'){
-      var mt2 = microTaskOf(curMicro) || MICRO_TASKS[0];
       base = MICRO_PRICE;
-      label = '⚡ 6,000원 초간단 · ' + mt2.text;
+      label = '⚡ 6,000원 초간단 · ' + microPickText();
     } else {
       base = priceOf(curCat, curDur);
       label = '이용 ' + durLabel(curDur) + ' × ' + loadText();
@@ -17528,6 +17573,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(first) first.focus();
       return;
     }
+    /* ⚡ 6,000원 초간단 — 10가지 중 고른 항목이 없으면 접수하지 않고 1단계 목록으로 안내합니다. */
+    if(curCat === 'micro' && !microPicked){
+      toast('1단계에서 맡길 일(10가지 중 1개)을 골라 주세요');
+      var msec = $('#stepMicro');
+      if(msec){
+        if(typeof scrollToEl === 'function') scrollToEl(msec);
+        else { try{ msec.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+      }
+      return;
+    }
     /* 📷 청소·수리·생활 심부름 — 사진 1장과 [무게·부피 · 엘리베이터·층수 · 수량·분량]이
        하나라도 비면 접수하지 않고, 빠진 칸을 그 자리에서 알려 줍니다. */
     if(specNeeded(curCat)){
@@ -17759,7 +17814,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     /* 폼 초기화 */
     curCat = null; curAns = {}; curDur = '30'; workLoad = 'normal';
-    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k;
+    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
     prefLeader = 'any'; paintPref();
     renderSurvey();
