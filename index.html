@@ -10329,6 +10329,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 </script>
 <!-- 🏆 1호 마스터 한빛철물마트 15초 소개 영상 (미니앱: 내장 data, 일반폰 웹 빌드: videos/master_01_hanbit.mp4) -->
 <script>window.WB_MASTER_VIDEO = {"master_01_hanbit":"videos/master_01_hanbit.mp4"};</script>
+<script>window.WB_HERO_MINI = "hanbit_hero_mini.mp4";</script>
 <script>
 (function(){
   'use strict';
@@ -22387,7 +22388,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 🎞 2026-12-18 관호님 지시 — 1호 카드 겉면은 3칸 정적 그림 대신 '미니 영상 미리보기'.
      한빛 가이드(master-guide.html)의 6초 히어로 영상을 카드 크기로 다시 인코딩한 300KB 안팎 파일입니다
      (미니앱 폴더 · 일반폰 웹 사이트 루트에 같은 이름으로 올라갑니다 · 소리 없음 · 자동재생·반복). */
-  var MS_EMPATHY_VIDEO = { 'ms-hanbit01': 'hanbit_hero_mini.mp4' };
+  var MS_EMPATHY_VIDEO = { 'ms-hanbit01': (window.WB_HERO_MINI || 'hanbit_hero_mini.mp4') };
   var MS_EMPATHY_ALT = ['싱크대 아래 수전에서 물이 새는 밤', '도어락이 안 열려 손을 대 본 현관', '형광등이 나가 어두운 거실'];
   function msEmpathy(m){
     var id = String((m && m.id) || '');

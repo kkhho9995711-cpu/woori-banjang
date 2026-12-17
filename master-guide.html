@@ -226,7 +226,7 @@
     .plist li{opacity:1 !important; transform:none !important}
   }
 
-  /* ================= v4 — 🎬 6초 공감 영상 히어로 · 신뢰 배지 · 입체 포장 ================= */
+  /* ================= v4 — 🎬 10초 공감 영상 히어로 · 신뢰 배지 · 입체 포장 ================= */
   body{
     background:
       radial-gradient(120% 46% at 100% 0%, #FFE7CF 0%, rgba(255,231,207,0) 60%),
@@ -262,6 +262,19 @@
     font-size:11.5px; font-weight:900; letter-spacing:-.02em; border-radius:999px; padding:5px 10px;
     box-shadow:0 8px 16px -10px rgba(0,0,0,.55);
   }
+  /* 🔊 2026-12-18 관호님 지시 — 자동재생은 무음, 누르면 소리 (히어로 영상) */
+  .hero__sound{
+    position:absolute; right:10px; top:44px; z-index:4;
+    display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:8px 12px;
+    border-radius:999px; border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(16,17,28,.74); color:#FFFDF8; font-family:inherit;
+    font-size:12px; font-weight:900; letter-spacing:-.02em; line-height:1; cursor:pointer;
+    white-space:nowrap; box-shadow:0 8px 18px -10px rgba(0,0,0,.7);
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .hero__sound.on{background:#FFFDF8; color:var(--coral-dk); border-color:#FFFDF8}
+  .hero__sound:active{transform:scale(.96)}
+  @media (max-width:370px){ .hero__sound{min-height:36px; padding:7px 10px; font-size:11.5px} }
   .hero__worry,.hero__arrive,.hero__stamp{
     position:absolute; z-index:4; opacity:0; pointer-events:none;
     transition:opacity .26s ease, transform .38s cubic-bezier(.2,1.45,.3,1);
@@ -396,15 +409,16 @@
 
 <main class="wrap">
 
-  <!-- ============ 0. 🎬 6초 공감 영상 (히어로) ============ -->
-  <section class="hero" id="hero" aria-label="한빛철물마트 6초 공감 영상">
+  <!-- ============ 0. 🎬 10초 공감 영상 (히어로) ============ -->
+  <section class="hero" id="hero" aria-label="한빛철물마트 10초 공감 영상">
     <figure class="hero__frame" id="heroFrame" data-phase="3">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="guide/hb_hook_day.jpg" width="1280" height="720" aria-label="아침 10시 싱크대 밑 누수에서 시작해 수리 반장이 새 수전을 달고 물이 그치는 6초 이야기">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="guide/hb_hook_day.jpg" width="1280" height="720" aria-label="아침 10시 싱크대 밑 누수에서 시작해 수리 반장이 새 수전을 달고 물이 그치는 10초 이야기">
         <source src="guide/hanbit_hero.mp4" type="video/mp4">
       </video>
       <span class="hero__shade" aria-hidden="true"></span>
-      <span class="hero__cap" aria-hidden="true"><i class="p1">아침 10시 · 싱크대 밑</i><i class="p2">수리 반장 도착 · 수전 교체</i><i class="p3">물이 그쳤습니다 · 수전 1개 교체</i></span>
-      <span class="hero__badge" aria-hidden="true">6초 이야기</span>
+      <span class="hero__cap" aria-hidden="true"><i class="p1">아침 10시 · 싱크대 밑</i><i class="p2">수리 반장 도착 · 수전 교체</i><i class="p3">물이 그쳤습니다 · 30,000원 정찰가 도장</i></span>
+      <span class="hero__badge" aria-hidden="true">10초 이야기</span>
+      <button type="button" class="hero__sound" id="heroSound" aria-pressed="false" aria-label="영상 소리 켜기">🔊 소리 켜기</button>
       <span class="hero__worry" aria-hidden="true">“출장비? 가봐야 알아요”</span>
       <span class="hero__arrive" aria-hidden="true">값부터 아는 반장 도착</span>
       <span class="hero__stamp" aria-hidden="true"><b>30,000원</b><em>정찰가 · 추가금 없음<small>공임 기준 · 부품·자재비는 별도</small></em></span>
@@ -556,9 +570,9 @@
 
   <!-- ============ 예약·연결 — 우리동네반장 한 창구 ============ -->
   <section class="calls" id="connect">
-    <p class="callnote">예약·문의는 <b>우리동네반장 한 창구</b>로만 받습니다. 매장 직통 번호로는 받지 않습니다. 문자 접수는 아래 <b>💬 문자 접수</b> 버튼으로 받습니다.<br><b>첫 연결은 우리동네반장이 도와드리고</b>, 연결 뒤의 현장 진행·추가 비용 안내·A/S는 사장님과 직접 편하게 조율하시면 됩니다.</p>
-    <a class="btn call" id="goMaster" href="https://wooribanjang.kr/?go=master">🛠️ 우리동네반장에서 예약·연결하기</a>
-    <a class="btn light" href="sms:010-7932-5711?body=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%86%B5%ED%95%B4%20%ED%95%9C%EB%B9%9B%EC%B2%A0%EB%AC%BC%EB%A7%88%ED%8A%B8%20%EC%97%B0%EA%B2%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 접수 (010-7932-5711)</a>
+    <p class="callnote"><b>첫 의뢰는 우리동네반장 앱으로 접수·연결해 드리며, 연결 후에는 마스터 사장님이 직접 상황을 확인하고 견적을 안내해 드립니다.</b><br>예약·문의는 <b>우리동네반장 한 창구</b>로만 받습니다. 매장 직통 번호로는 받지 않습니다. 아래 <b>💬 1초 문자 신청</b>을 누르면 신청 양식이 미리 채워진 문자창이 열립니다.</p>
+    <a class="btn call" id="goMaster" href="https://wooribanjang.kr/?go=master">🛠️ 우리동네반장에서 첫 연결 신청</a>
+    <a class="btn light" href="sms:010-7932-5711?body=%5B%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%95%9C%EB%B9%9B%20%EC%B2%AB%20%EC%97%B0%EA%B2%B0%20%EC%8B%A0%EC%B2%AD%5D%20%ED%9D%AC%EB%A7%9D%20%EC%9E%91%EC%97%85%3A%20%2F%20%EB%8F%99%C2%B7%ED%98%B8%EC%88%98%3A%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A">💬 1초 문자 신청</a>
     <p class="calltel">한빛철물마트 덕소점 · 경기 남양주시 와부읍 수레로 6 1층 · 덕소역 1번 출구 358m</p>
   </section>
 
@@ -572,8 +586,8 @@
 <!-- 하단 고정 -->
 <div class="sticky">
   <div class="sticky__in">
-    <a class="sbtn coral" href="https://wooribanjang.kr/?go=master">🛠️ 예약·연결하기</a>
-    <a class="sbtn out" href="sms:010-7932-5711?body=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%86%B5%ED%95%B4%20%ED%95%9C%EB%B9%9B%EC%B2%A0%EB%AC%BC%EB%A7%88%ED%8A%B8%20%EC%97%B0%EA%B2%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 접수</a>
+    <a class="sbtn coral" href="https://wooribanjang.kr/?go=master">🛠️ 첫 연결 신청</a>
+    <a class="sbtn out" href="sms:010-7932-5711?body=%5B%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%95%9C%EB%B9%9B%20%EC%B2%AB%20%EC%97%B0%EA%B2%B0%20%EC%8B%A0%EC%B2%AD%5D%20%ED%9D%AC%EB%A7%9D%20%EC%9E%91%EC%97%85%3A%20%2F%20%EB%8F%99%C2%B7%ED%98%B8%EC%88%98%3A%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A">💬 1초 문자 신청</a>
   </div>
 </div>
 
@@ -702,7 +716,7 @@
 
 
   /* ---------- 🎬 공감 영상 — 영상 길이를 세 토막으로 나눠 자막·도장을 맞춤 ----------
-     (2026-12-18: 영상이 6초에서 10초 낮 장면으로 바뀌어도 어긋나지 않게 길이를 읽어 씁니다) */
+     (2026-12-18: 영상이 10초 낮 장면으로 바뀌어도 어긋나지 않게 길이를 읽어 씁니다) */
   var heroFrame = document.getElementById('heroFrame');
   var heroVideo = document.getElementById('heroVideo');
   var heroBar = document.getElementById('heroBar');
@@ -756,6 +770,25 @@
         else { heroFit(); heroStart(); }
       }, 700);
     }
+  }
+
+  /* ---------- 🔊 히어로 영상 소리 켜기/끄기 (2026-12-18 관호님 지시) ----------
+     자동재생은 브라우저 정책상 무음으로 시작하고, 손님이 이 버튼을 누른 순간에만 소리를 켭니다. */
+  var heroSound = document.getElementById('heroSound');
+  if (heroSound && heroVideo) {
+    heroSound.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var wantSound = !!heroVideo.muted;               /* 지금 무음이면 → 소리 켜기 */
+      heroVideo.muted = !wantSound;
+      heroVideo.volume = 1;
+      if (wantSound && heroVideo.play) {
+        try { var hsp = heroVideo.play(); if (hsp && hsp.catch) hsp.catch(function(){}); } catch(err){}
+      }
+      heroSound.classList.toggle('on', wantSound);
+      heroSound.textContent = wantSound ? '🔇 소리 끄기' : '🔊 소리 켜기';
+      heroSound.setAttribute('aria-pressed', wantSound ? 'true' : 'false');
+      heroSound.setAttribute('aria-label', wantSound ? '영상 소리 끄기' : '영상 소리 켜기');
+    });
   }
 
   /* ---------- 🔢 신뢰 배지 숫자 카운트업 ---------- */
