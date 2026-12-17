@@ -701,14 +701,28 @@
   }
 
 
-  /* ---------- 🎬 6초 공감 영상 — 영상 시간(0~2 · 2~4 · 4~6초)에 맞춰 자막·도장 ---------- */
+  /* ---------- 🎬 공감 영상 — 영상 길이를 세 토막으로 나눠 자막·도장을 맞춤 ----------
+     (2026-12-18: 영상이 6초에서 10초 낮 장면으로 바뀌어도 어긋나지 않게 길이를 읽어 씁니다) */
   var heroFrame = document.getElementById('heroFrame');
   var heroVideo = document.getElementById('heroVideo');
   var heroBar = document.getElementById('heroBar');
+  var heroBadge = document.querySelector('.hero__badge');
+  var heroDur = 6;   /* 영상 메타데이터를 읽기 전 기본값 */
   function heroPhase(t){
-    var ph = t < 2 ? '1' : (t < 4 ? '2' : '3');
+    var third = heroDur / 3;
+    var ph = t < third ? '1' : (t < third * 2 ? '2' : '3');
     if (heroFrame && heroFrame.getAttribute('data-phase') !== ph) heroFrame.setAttribute('data-phase', ph);
-    if (heroBar) heroBar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, t / 6)) + ')';
+    if (heroBar) heroBar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, t / heroDur)) + ')';
+  }
+  function heroFit(){
+    var d = heroVideo ? heroVideo.duration : 0;
+    if (isFinite(d) && d > 1) {
+      heroDur = d;
+      if (heroBadge) heroBadge.textContent = Math.round(d) + '초 이야기';
+      try {
+        heroVideo.setAttribute('aria-label', '아침 10시 싱크대 밑 누수에서 시작해 수리 반장이 새 수전을 달고 물이 그치는 ' + Math.round(d) + '초 이야기');
+      } catch(e){}
+    }
   }
   if (heroFrame && heroVideo) {
     if (reduce) {
@@ -726,7 +740,7 @@
         if (!heroRaf) heroRaf = requestAnimationFrame(heroLoop);
       };
       ['loadedmetadata', 'play', 'playing', 'seeked'].forEach(function(ev){
-        heroVideo.addEventListener(ev, heroStart);
+        heroVideo.addEventListener(ev, function(){ heroFit(); heroStart(); });
       });
       heroVideo.addEventListener('pause', function(){
         if (heroRaf) { cancelAnimationFrame(heroRaf); heroRaf = 0; }
@@ -739,7 +753,7 @@
       } catch(e){}
       setTimeout(function(){
         if (heroVideo.paused) heroFrame.setAttribute('data-phase', '3');
-        else heroStart();
+        else { heroFit(); heroStart(); }
       }, 700);
     }
   }
