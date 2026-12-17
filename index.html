@@ -4929,6 +4929,16 @@ body{ font-size:16px; line-height:1.62; }
 .ms-open:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ms-more{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
 .ms-more[hidden]{display:none}
+/* 📖 1호 마스터 스토리 — 우리동네반장 웹의 홍보관(master-guide.html)으로 이어지는 한 줄 */
+.ms-story{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  margin-top:8px;min-height:42px;padding:9px 10px;border-radius:10px;
+  border:1px dashed rgba(198,161,91,.75);
+  background:linear-gradient(160deg,rgba(198,161,91,.16),rgba(198,161,91,.05));
+  font-size:12.5px;font-weight:900;color:var(--ink-2);text-align:center;line-height:1.25;word-break:keep-all;
+}
+.ms-story:active{transform:scale(.985)}
+.msd-story{margin:0 0 10px;min-height:44px;font-size:13px}
 
 /* ---------- 🏪 마스터 반장 매장 상세 페이지 ---------- */
 body.msd-lock{overflow:hidden}
@@ -7085,7 +7095,7 @@ body.wbm-lock{overflow:hidden}
               </ul>
               <div class="ms-tier-mock" aria-hidden="true">
                 <img src="master01_store.jpg" alt="" loading="lazy" decoding="async">
-                <img src="master01_card_front.jpg" alt="" loading="lazy" decoding="async">
+                <img src="master01_card_front_web.jpg" alt="" loading="lazy" decoding="async">
                 <img src="master01_card_back.jpg" alt="" loading="lazy" decoding="async">
                 <span>사진 최대 3장</span>
               </div>
@@ -12793,7 +12803,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
   /* 🏆 마스터 반장 게시 업체 — 공개 웹(백엔드 없음)은 빌드할 때 api/load 의 masters 를 이 자리에 박습니다.
      (web/build.py → web/masters_baked.json · python3 web/masters_bake.py) 앱은 서버 api/load 에서 바로 읽습니다. */
-  var MASTERS_BAKED = [{"approved_at": "2026-12-17T01:28:29+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "폽업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌즈 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "lihn7410@naver.com", "fax": "031-577-0949", "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 무료 시범 등록 업체 (정식 계약 협의 중)", "phone": "010-4310-2930", "photos": ["master01_store.jpg", "master01_card_front.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "tel": "031-577-0472", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
+  var MASTERS_BAKED = [{"approved_at": "2026-12-17T01:28:29+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "폽업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌즈 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "lihn7410@naver.com", "fax": "031-577-0949", "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 1개월 무료 시범 등록 업체 (정식 계약 협의 중)", "phone": "010-4310-2930", "photos": ["master01_store.jpg", "master01_card_front_web.jpg", "master01_card_back.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "tel": "", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -22188,6 +22198,33 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 🏆 입점 등급 — 3단 가격 차이 쇼케이스(2026-12-16): 기본형 · 추천형 · 프리미엄형 */
   var MS_TIER_LABEL = { basic: '기본형', recommended: '추천형', premium: '프리미엄형' };
   function msTierOf(m){ return (m && MS_TIER_LABEL[m.tier]) ? m.tier : ''; }
+  /* 📖 1호 한빛철물마트 스토리·28품목 — 우리동네반장 웹의 홍보관(master-guide.html).
+     앱은 외부 인터넷을 쓰지 않으므로 이 링크만 브라우저로 넘깁니다(손님이 확인 후 열림). */
+  var MS_STORY = { 'ms-hanbit01': 'https://wooribanjang.kr/master-guide.html' };
+  function msStoryUrl(m){
+    if(!m || m.is_sample) return '';
+    var u = String(m.story_url || '') || MS_STORY[String(m.id || '')] || '';
+    return /^https:\/\//i.test(u) ? u : '';
+  }
+  function msStoryLink(m, cls){
+    var u = msStoryUrl(m);
+    if(!u) return '';
+    var no = parseInt(m.master_no || 0, 10) || 0;
+    var nm = String(m.biz_name || '').replace(/\s*(점|지점)$/, '');
+    var label = (no > 0 ? (nm || '1호') + ' ' + no + '호' : (nm || '이 업체')) + ' 스토리·28품목 보기';
+    return '<a class="' + (cls || 'ms-story') + '" href="' + esc(u) + '" target="_blank" rel="noopener"' +
+      ' aria-label="' + esc(label + ' (새 화면에서 열림)') + '">📖 ' + esc(label) + '</a>';
+  }
+  /* 우리동네반장을 거치지 않고 매장으로 바로 빠지는 직통 번호는 고객 화면에 그리지 않습니다(1호 한빛). */
+  var MS_HIDE_TEL = { '0315770472': 1 };
+  /* 명함 사진에 찍힌 연락처(직통 번호·대표 휴대폰·팩스·메일)도 내보내지 않습니다 — 연락처 자리를
+     '예약·문의 : 우리동네반장' 으로 바꾼 판본(master01_card_front_web.jpg)을 고객 화면에 씁니다. */
+  var MS_PHOTO_SWAP = { 'master01_card_front.jpg': 'master01_card_front_web.jpg' };
+  function msPhotoPublic(u){
+    var s = String(u || '');
+    var name = s.split('/').pop();
+    return MS_PHOTO_SWAP[name] ? s.replace(/[^/]+$/, MS_PHOTO_SWAP[name]) : s;
+  }
   function msIsLockedCall(){
     try{ return (typeof prelaunchBlocked === 'function') && prelaunchBlocked(); }catch(e){ return false; }
   }
@@ -22239,7 +22276,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(tier) badges += '<span class="ms-tierchip t-' + tier + '">' + MS_TIER_LABEL[tier] + '</span>';
     var lic = (!ex && m.license_info) ? '<p class="ms-lic">🪪 ' + esc(m.license_info) + '</p>' : '';
     /* 추천형·프리미엄형(그리고 등급 미정 기존 업체) — 매장 사진 최대 3장을 카드에 바로. 기본형은 명함만. */
-    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }) : [];
+    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
     var shots = '';
     if(!ex && ph.length && (tier === 'recommended' || tier === 'premium' || !tier)){
       shots = '<div class="ms-photos" role="group" aria-label="' + esc(m.biz_name || '매장') + ' 사진 ' + Math.min(ph.length, 3) + '장">' +
@@ -22264,7 +22301,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
         '<div class="ms-badges">' + badges + '</div>' +
         '<p class="ms-area">📍 ' + esc(m.area || '남양주시') + '</p>' +
-        lic + shots + introLine + price + vplay + bookBtn +
+        lic + shots + introLine + price + vplay + bookBtn + msStoryLink(m) +
         '<div class="ms-acts">' +
           '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
             '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
@@ -22493,13 +22530,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var ex = !!m.is_sample;
     var tel = msDigits(m.phone);
     var addr = String(m.biz_addr || m.area || '').trim();
-    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }) : [];
+    var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
     var rows = Array.isArray(m.price_table) ? m.price_table : [];
     var out = '';
 
     if(ex){
       out += '<p class="msd-ex">이 화면은 <b>예시</b>입니다 · 사업자 정보·금액은 입점한 실제 업체의 것으로 바뀝니다</p>';
     }
+    /* 📖 1호 스토리·28품목 — 카드와 같은 자리(상세 맨 위)에서 우리동네반장 홍보관으로 */
+    out += msStoryLink(m, 'ms-story msd-story');
 
     /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진 */
     var gal;
@@ -22620,7 +22659,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
     /* ⑥ 사업자 정보 — 전자상거래법 제20조②(청약 전 고지) + 명함 기본사항(2026-12-16) */
     var telTxt = tel ? fmtPhone(tel) : '';
-    var storeTel = msDigits(m.tel), faxTel = msDigits(m.fax), email = String(m.email || '').trim();
+    var storeTel = msDigits(m.tel);
+    if(MS_HIDE_TEL[storeTel]) storeTel = '';
+    var faxTel = msDigits(m.fax), email = String(m.email || '').trim();
     var biz = '<dl class="msd-biz">' +
         '<div><dt>상호</dt><dd>' + esc(m.biz_name || '상호 미정') + '</dd></div>' +
         '<div><dt>대표자</dt><dd>' + esc(m.rep_name || (ex ? '예시 대표' : '미등록')) + '</dd></div>' +
