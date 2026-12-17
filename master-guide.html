@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="밤 11시, 싱크대 밑에서 물이 샜을 때 — “출장비 얼마예요?”에 “가봐야 알아요” 대신, 부르기 전에 값부터 보여 드립니다. 한빛철물마트 덕소점 · 기본 출장·설치 30,000원 · 수전 1개 교체 30,000원 · LED 1개 30,000원 · 2개 50,000원 (공임 기준). 예약·문의는 우리동네반장에서만 받습니다.">
+<meta name="description" content="아침 10시, 싱크대 밑에서 물이 샜을 때 — “출장비 얼마예요?”에 “가봐야 알아요” 대신, 부르기 전에 값부터 보여 드립니다. 한빛철물마트 덕소점 · 기본 출장·설치 30,000원 · 수전 1개 교체 30,000원 · LED 1개 30,000원 · 2개 50,000원 (공임 기준). 예약·문의는 우리동네반장에서만 받습니다.">
 <meta name="theme-color" content="#FBF3E6">
 <title>“출장비 얼마예요?” → “가봐야 알아요” · 한빛철물마트 덕소점 | 우리동네반장 1호 매장</title>
 <link rel="canonical" href="https://wooribanjang.kr/master-guide.html">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://wooribanjang.kr/guide/og-master-guide.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="밤 11시 싱크대 밑에서 물이 새는 그림 — 출장비 얼마예요? 가봐야 알아요. 한빛철물마트 덕소점">
+<meta property="og:image:alt" content="아침 10시 싱크대 밑에서 물이 새는 그림 — 출장비 얼마예요? 가봐야 알아요. 한빛철물마트 덕소점">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wooribanjang.kr/guide/og-master-guide.png?v=2">
@@ -73,50 +73,27 @@
   }
   .chips button[aria-pressed="true"]{background:var(--coral); border-color:var(--coral); color:#fff}
 
-  .stage{position:relative; margin:0; border-radius:18px; overflow:hidden; background:#E7D6BC; box-shadow:var(--sh)}
-  .stage__img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; transition:filter .45s ease}
-  .stage__dim{
-    position:absolute; inset:0; background:var(--night); opacity:0; transition:opacity .25s ease-out;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px;
+  /* ---------- 상황 → 값 한 줄 (2026-12-18: 히어로 영상과 겹치는 큰 정적 그림(.stage) 삭제) ---------- */
+  .sitstate{
+    margin:12px 0 0; min-height:46px; padding:11px 14px;
+    display:flex; align-items:center; gap:9px; border-radius:14px;
+    background:linear-gradient(180deg,#FFFDF8,#FFF6E9); border:1px solid rgba(232,219,197,.95);
+    box-shadow:0 1px 0 #ffffff inset, 0 10px 18px -16px rgba(58,40,20,.5);
+    font-size:13.5px; font-weight:800; color:#5B5145; letter-spacing:-.025em; line-height:1.35;
+    transition:background .3s ease, border-color .3s ease, color .3s ease;
   }
-  .stage.is-dark .stage__dim{opacity:.76}
-  .stage.is-darker .stage__dim{opacity:.93}
-  .stage.is-done .stage__img{filter:saturate(1.05) brightness(1.03)}
-  .stage.is-dark .stage__img,.stage.is-darker .stage__img{filter:saturate(.35) brightness(.62)}
-  .mark{
-    min-width:96px; min-height:66px; padding:10px 16px; border-radius:16px;
-    background:rgba(20,20,31,.86); border:1px solid rgba(255,255,255,.14);
-    color:#FFFDF8; font-size:34px; font-weight:900; letter-spacing:-.02em;
+  .sitstate[data-on="1"]{background:linear-gradient(180deg,#F4FBF5,#EAF6EA); border-color:#BFE1BF; color:#1F4B22}
+  .sitstate__mk{
+    flex:0 0 auto; min-width:26px; height:26px; padding:0 8px; border-radius:9px;
     display:flex; align-items:center; justify-content:center;
+    background:rgba(20,20,31,.86); color:#FFFDF8; font-size:13.5px; font-weight:900; letter-spacing:-.02em;
+    transition:background .3s ease;
   }
-  .mark:empty{display:none}
-  .stage.is-darker .mark{background:#0B0B12; font-size:30px}
-  .mark.pop{animation:pop .35s cubic-bezier(.2,1.6,.3,1) both}
+  .sitstate[data-on="1"] .sitstate__mk{background:var(--green)}
+  .sitstate__mk.pop{animation:pop .35s cubic-bezier(.2,1.6,.3,1) both}
   @keyframes pop{0%{transform:scale(.6) rotate(-4deg); opacity:0} 100%{transform:scale(1) rotate(0); opacity:1}}
-  .mark-note{margin:0; color:#D9D2C6; font-size:12.5px; font-weight:700; text-align:center; letter-spacing:-.01em}
-  .mark-note:empty{display:none}
-  .stage__cap{
-    position:absolute; left:10px; top:10px; z-index:3;
-    background:rgba(20,20,31,.82); color:#FFFDF8; font-size:12px; font-weight:800;
-    letter-spacing:-.01em; border-radius:8px; padding:6px 10px;
-  }
-  .stage__badge{
-    position:absolute; right:10px; top:10px; z-index:4;
-    background:var(--coral); color:#fff; font-size:22px; font-weight:900; letter-spacing:-.03em;
-    border-radius:12px; padding:5px 13px 7px; box-shadow:0 6px 16px -6px rgba(209,69,34,.7);
-    transform:scale(.7); opacity:0; transition:transform .3s cubic-bezier(.2,1.5,.3,1), opacity .25s ease;
-  }
-  .stage__badge[data-on="1"]{transform:scale(1); opacity:1}
-  .stage__check{
-    position:absolute; left:10px; bottom:10px; z-index:4; max-width:calc(100% - 20px);
-    background:var(--green); color:#fff; font-size:13px; font-weight:800; letter-spacing:-.02em;
-    border-radius:999px; padding:9px 14px; text-align:left;
-    display:inline-flex; align-items:center; gap:6px;
-    transform:scale(.92); opacity:0; filter:blur(4px);
-    transition:transform .4s cubic-bezier(.2,1.5,.3,1), opacity .3s ease, filter .4s ease;
-  }
-  .stage__check[data-on="1"]{transform:scale(1); opacity:1; filter:none}
-  .stage__check:empty{display:none}
+  .sitstate b{font-weight:900; color:var(--coral-dk)}
+  .sitstate[data-on="1"] b{color:#1F4B22}
 
   .hook{padding:18px 2px 0}
   .hook p{margin:0}
@@ -177,6 +154,27 @@
   .grp li{font-size:11.5px; font-weight:800; color:var(--ink-2); background:var(--cream-2); border-radius:6px; padding:3px 6px; letter-spacing:-.02em}
   .itemsum{margin:10px 2px 0; font-size:12px; font-weight:700; color:var(--muted); line-height:1.55}
 
+  /* ---------- 28품목 접고 펼치기 (2026-12-18 관호님 지시: "접었다 필수 있게") ---------- */
+  .foldbtn{
+    width:100%; margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:11px 14px; border:1.5px solid #EBC9B4; border-radius:14px; cursor:pointer;
+    background:linear-gradient(180deg,#FFFFFF,#FFF5E7); color:var(--ink);
+    font-size:13.5px; font-weight:900; letter-spacing:-.035em; line-height:1.3; text-align:left;
+    box-shadow:0 1px 0 #ffffff inset, 0 10px 18px -14px rgba(58,40,20,.55);
+    transition:transform .14s ease, border-color .16s ease, box-shadow .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .foldbtn__tx{display:flex; flex-direction:column; gap:2px; align-items:flex-start; min-width:0}
+  .foldbtn__tx em{font-style:normal; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-.025em; line-height:1.25}
+  .foldbtn:active{transform:translateY(1px) scale(.995); border-color:var(--coral)}
+  @media (hover:hover){ .foldbtn:hover{border-color:#F3C5AE; box-shadow:0 1px 0 #ffffff inset, 0 16px 22px -16px rgba(209,69,34,.5)} }
+  .foldbtn .arw{flex:0 0 auto; font-size:11.5px; color:var(--coral-dk); transition:transform .32s cubic-bezier(.25,1.2,.3,1)}
+  .foldbtn[aria-expanded="true"] .arw{transform:rotate(180deg)}
+  .fold{margin-top:2px; height:0; overflow:hidden; transition:height .36s cubic-bezier(.25,.9,.3,1)}
+  .fold[data-open="1"]{height:auto}
+  .fold__in{padding-bottom:2px}
+  @media (prefers-reduced-motion: reduce){ .fold{transition:none} }
+
   /* ---------- ③ 왜 여기 ---------- */
   .why{margin-top:38px; padding:22px 16px 20px; margin-left:-16px; margin-right:-16px; background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .why h2{margin:0; font-size:clamp(24px,6.8vw,29px); letter-spacing:-.045em; line-height:1.2; font-weight:900}
@@ -225,7 +223,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important; transition:none !important}
-    .stage__dim{opacity:0 !important}
     .plist li{opacity:1 !important; transform:none !important}
   }
 
@@ -347,8 +344,6 @@
   @keyframes grpin{from{opacity:0; transform:translateY(10px) scale(.95)} to{opacity:1; transform:none}}
 
   /* --- 입체 카드 · 버튼 · 깊이감 --- */
-  .stage{border-radius:20px; border:1px solid rgba(255,255,255,.6);
-    box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 16px 28px -16px rgba(46,28,10,.5), 0 30px 46px -30px rgba(209,69,34,.32)}
   .sit{background:linear-gradient(180deg,#FFFEFB,#FFF8EC);
     box-shadow:0 1px 0 #fff inset, 0 2px 5px rgba(58,40,20,.06), 0 14px 22px -18px rgba(58,40,20,.55);
     transition:transform .16s ease, border-color .15s ease, box-shadow .2s ease}
@@ -386,6 +381,7 @@
     transition-delay:calc(var(--d, 0) * 70ms)}
   html.anim .rv.in{opacity:1; transform:none}
 </style>
+<noscript><style>.fold{height:auto !important}.foldbtn{display:none !important}</style></noscript>
 </head>
 <body>
 
@@ -403,11 +399,11 @@
   <!-- ============ 0. 🎬 6초 공감 영상 (히어로) ============ -->
   <section class="hero" id="hero" aria-label="한빛철물마트 6초 공감 영상">
     <figure class="hero__frame" id="heroFrame" data-phase="3">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="guide/hb_hook.jpg" width="1280" height="720" aria-label="밤 11시 싱크대 밑 누수에서 시작해 수리 반장이 새 수전을 달고 물이 그치는 6초 이야기">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="guide/hb_hook.jpg" width="1280" height="720" aria-label="아침 10시 싱크대 밑 누수에서 시작해 수리 반장이 새 수전을 달고 물이 그치는 6초 이야기">
         <source src="guide/hanbit_hero.mp4" type="video/mp4">
       </video>
       <span class="hero__shade" aria-hidden="true"></span>
-      <span class="hero__cap" aria-hidden="true"><i class="p1">밤 11시 · 싱크대 밑</i><i class="p2">수리 반장 도착 · 수전 교체</i><i class="p3">물이 그쳤습니다 · 수전 1개 교체</i></span>
+      <span class="hero__cap" aria-hidden="true"><i class="p1">아침 10시 · 싱크대 밑</i><i class="p2">수리 반장 도착 · 수전 교체</i><i class="p3">물이 그쳤습니다 · 수전 1개 교체</i></span>
       <span class="hero__badge" aria-hidden="true">6초 이야기</span>
       <span class="hero__worry" aria-hidden="true">“출장비? 가봐야 알아요”</span>
       <span class="hero__arrive" aria-hidden="true">값부터 아는 반장 도착</span>
@@ -435,16 +431,10 @@
     <button type="button" data-sit="lamp" aria-pressed="false">조명</button>
   </div>
 
-  <figure class="stage" id="stage">
-    <img class="stage__img" id="stageImg" src="guide/hb_hook.jpg" alt="밤 11시, 열린 수납장 아래로 물이 떨어지고 바닥에 물이 고인 싱크대 — 옆에 놓인 핸드폰" width="960" height="720">
-    <div class="stage__dim" aria-hidden="true">
-      <div class="mark" id="stageMark"></div>
-      <p class="mark-note" id="stageNote"></p>
-    </div>
-    <span class="stage__cap" id="stageCap">밤 11시 · 싱크대 밑</span>
-    <span class="stage__badge" id="stageBadge" data-on="0" aria-live="polite"></span>
-    <span class="stage__check" id="stageCheck" data-on="0" aria-live="polite"></span>
-  </figure>
+  <p class="sitstate" id="sitState" data-on="0" aria-live="polite">
+    <span class="sitstate__mk" id="sitStateMk" aria-hidden="true">₩</span>
+    <span id="sitStateTx">아래에서 고르면 <b>값</b>부터 보입니다</span>
+  </p>
 
   <div class="ask">
     <h2>우리 집, 지금 어디가 불편하세요?</h2>
@@ -499,25 +489,33 @@
       <button type="button" class="tab" data-cat="door" aria-pressed="false">도어 <b>6</b></button>
       <button type="button" class="tab" data-cat="etc" aria-pressed="false">기타 <b>8</b></button>
     </div>
-    <div class="items" id="itemBoard" data-filter="all">
-      <article class="grp rv" data-cat="elec" style="--d:0">
-        <h3>전기<em>7</em></h3>
-        <ul><li>LED 조명등</li><li>콘센트</li><li>환풍기</li><li>차단기</li><li>인터폰</li><li>전기배선</li><li>센서등</li></ul>
-      </article>
-      <article class="grp rv" data-cat="water" style="--d:1">
-        <h3>수도<em>7</em></h3>
-        <ul><li>샤워·싱크수전</li><li>세면기 수전</li><li>양변기</li><li>수도계량기</li><li>수도부속교체</li><li>팝업·트랩</li><li>욕실실리콘</li></ul>
-      </article>
-      <article class="grp rv" data-cat="door" style="--d:2">
-        <h3>도어<em>6</em></h3>
-        <ul><li>디지털도어록</li><li>현관도어록</li><li>방문도어록</li><li>현관보조키</li><li>안전고리</li><li>스토퍼</li></ul>
-      </article>
-      <article class="grp rv" data-cat="etc" style="--d:3">
-        <h3>기타<em>8</em></h3>
-        <ul><li>천장건조대</li><li>커튼봉</li><li>현관방충망</li><li>창문방충망</li><li>문고리</li><li>베란다 선반</li><li>렌지 후드</li><li>다용도실앵글</li></ul>
-      </article>
-    </div>
+    <button type="button" class="foldbtn" id="itemFoldBtn" aria-expanded="false" aria-controls="itemFold">
+      <span class="foldbtn__tx"><span id="itemFoldLbl">📋 28가지 전체 품목 펼쳐 보기</span><em id="itemFoldCnt">전기 7 · 수도 7 · 도어 6 · 기타 8</em></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="fold" id="itemFold" data-open="0" aria-hidden="true">
+      <div class="fold__in" id="itemFoldIn">
+      <div class="items" id="itemBoard" data-filter="all">
+        <article class="grp rv" data-cat="elec" style="--d:0">
+          <h3>전기<em>7</em></h3>
+          <ul><li>LED 조명등</li><li>콘센트</li><li>환풍기</li><li>차단기</li><li>인터폰</li><li>전기배선</li><li>센서등</li></ul>
+        </article>
+        <article class="grp rv" data-cat="water" style="--d:1">
+          <h3>수도<em>7</em></h3>
+          <ul><li>샤워·싱크수전</li><li>세면기 수전</li><li>양변기</li><li>수도계량기</li><li>수도부속교체</li><li>팝업·트랩</li><li>욕실실리콘</li></ul>
+        </article>
+        <article class="grp rv" data-cat="door" style="--d:2">
+          <h3>도어<em>6</em></h3>
+          <ul><li>디지털도어록</li><li>현관도어록</li><li>방문도어록</li><li>현관보조키</li><li>안전고리</li><li>스토퍼</li></ul>
+        </article>
+        <article class="grp rv" data-cat="etc" style="--d:3">
+          <h3>기타<em>8</em></h3>
+          <ul><li>천장건조대</li><li>커튼봉</li><li>현관방충망</li><li>창문방충망</li><li>문고리</li><li>베란다 선반</li><li>렌지 후드</li><li>다용도실앵글</li></ul>
+        </article>
+      </div>
     <p class="itemsum">목록에 없는 품목은 우리동네반장으로 물어보시면 확인해 드립니다. · 부품·자재비는 별도입니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ============ ③ 왜 여기 ============ -->
@@ -584,49 +582,23 @@
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('anim');
 
-  var stage = document.getElementById('stage');
-  var img = document.getElementById('stageImg');
-  var mark = document.getElementById('stageMark');
-  var note = document.getElementById('stageNote');
-  var badge = document.getElementById('stageBadge');
-  var check = document.getElementById('stageCheck');
-  var cap = document.getElementById('stageCap');
   var chips = document.getElementById('sitChips');
+  var satEl = document.getElementById('sitState');
+  var satMk = document.getElementById('sitStateMk');
+  var satTx = document.getElementById('sitStateTx');
   var rows = document.querySelectorAll('.plist li');
   var nums = document.querySelectorAll('.num');
   var pcard = document.getElementById('priceCard');
   var running = false, counted = false;
 
   var SIT = {
-    leak: {
-      before:'guide/hb_hook.jpg', after:'guide/hb_relief.jpg',
-      cap:'밤 11시 · 싱크대 밑',
-      badge:'3만',
-      status:'물이 그쳤습니다 · 수전 1개 교체',
-      row:'faucet1',
-      alt:'물이 그친 싱크대 — 새 배관과 공구함, 정리된 수납장'
-    },
-    door: {
-      before:'guide/hb_doorlock.jpg', after:'guide/hb_doorlock.jpg',
-      cap:'밤 11시 · 현관문 앞',
-      badge:'3만',
-      status:'문이 열렸습니다 · 도어락 시공',
-      row:'visit',
-      alt:'불이 들어온 현관 도어락 — 손이 잠금을 풀어 문이 열린 상태'
-    },
-    lamp: {
-      before:'guide/hb_lamp.jpg', after:'guide/hb_lamp.jpg',
-      cap:'밤 11시 · 거실 천장',
-      badge:'3만',
-      status:'불이 들어왔습니다 · LED 1개 교체',
-      row:'led1',
-      alt:'불이 켜진 거실 — 천장 조명이 밝아진 방'
-    }
+    leak: { badge:'3만', status:'물이 그쳤습니다 · 수전 1개 교체', row:'faucet1' },
+    door: { badge:'3만', status:'문이 열렸습니다 · 도어락 시공', row:'visit' },
+    lamp: { badge:'3만', status:'불이 들어왔습니다 · LED 1개 교체', row:'led1' }
   };
 
-  function scrollStage(){
-    var anchor = (chips.getAttribute('data-on') === '1') ? chips : stage;
-    var y = anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 60;
+  function scrollToChips(){
+    var y = chips.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 60;
     if (y < 0) y = 0;
     try { window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); }
     catch(e){ window.scrollTo(0, y); }
@@ -655,14 +627,9 @@
   }
 
   function finish(s){
-    stage.classList.remove('is-dark', 'is-darker');
-    stage.classList.add('is-done');
-    mark.textContent = '';
-    note.textContent = '';
-    badge.textContent = s.badge;
-    badge.setAttribute('data-on', '1');
-    check.innerHTML = '✓ ' + s.status;
-    check.setAttribute('data-on', '1');
+    if (satEl) satEl.setAttribute('data-on', '1');
+    if (satMk) satMk.textContent = '✓';
+    if (satTx) satTx.innerHTML = s.status + ' · <b>' + s.badge + '</b>';
     Array.prototype.forEach.call(rows, function(li){
       li.classList.toggle('on', li.getAttribute('data-key') === s.row);
     });
@@ -686,41 +653,30 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-sit') === key ? 'true' : 'false');
     });
 
-    /* 0.0초 — 어두워지고 '?' */
-    stage.classList.remove('is-done');
-    badge.setAttribute('data-on', '0');
-    check.setAttribute('data-on', '0');
-    badge.textContent = '';
-    check.innerHTML = '';
-    mark.textContent = '?';
-    note.textContent = '지금 — 얼마일지 몰라 못 부릅니다';
-    mark.classList.remove('pop');
-    stage.classList.add('is-dark');
-    cap.textContent = s.cap;
-    img.src = s.before;
-    img.alt = '밤 11시, 아직 고치기 전 — ' + s.cap;
-    scrollStage();
+    /* 0.0초 — '?' 로 시작 */
+    if (satEl) satEl.setAttribute('data-on', '0');
+    if (satMk) {
+      satMk.textContent = '?';
+      satMk.classList.remove('pop');
+      void satMk.offsetWidth;
+      satMk.classList.add('pop');
+    }
+    if (satTx) satTx.innerHTML = '지금 — 얼마일지 몰라 못 부릅니다';
+    scrollToChips();
 
     if (reduce) { finish(s); return; }
 
-    /* 0.3초 — 더 어두워지고 '얼마?' */
+    /* 0.3초 — '얼마?' */
     setTimeout(function(){
-      stage.classList.add('is-darker');
-      mark.textContent = '얼마?';
-      note.textContent = '';
-      void mark.offsetWidth;
-      mark.classList.add('pop');
+      if (satMk) {
+        satMk.textContent = '얼마?';
+        satMk.classList.remove('pop');
+        void satMk.offsetWidth;
+        satMk.classList.add('pop');
+      }
     }, 300);
 
-    /* 0.55초 — 가장 어두울 때 해결된 같은 장면으로 교체 */
-    setTimeout(function(){
-      if (img.getAttribute('src') !== s.after) {
-        img.src = s.after;
-        img.alt = s.alt;
-      }
-    }, 550);
-
-    /* 0.9초 — 값이 적히며 밝아집니다 */
+    /* 0.9초 — 값이 적히며 풀립니다 */
     setTimeout(function(){ finish(s); }, 900);
   }
 
@@ -825,6 +781,7 @@
   var tabsWrap = document.getElementById('itemTabs');
   var board = document.getElementById('itemBoard');
   var tabInd = document.getElementById('tabInd');
+  var applyTab = null;   /* 접기 버튼이 '전체'로 되돌릴 때 다시 쓴다 */
   if (tabsWrap && board) {
     var tabs = tabsWrap.querySelectorAll('.tab');
     var moveInd = function(btn){
@@ -832,7 +789,8 @@
       tabInd.style.width = btn.offsetWidth + 'px';
       tabInd.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
     };
-    var pickTab = function(btn){
+    applyTab = function(btn){
+      if (!btn) return;
       Array.prototype.forEach.call(tabs, function(b){
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
@@ -845,6 +803,11 @@
       }
       moveInd(btn);
     };
+    var pickTab = function(btn){
+      applyTab(btn);
+      /* 접힌 상태에서 분야를 누르면 자동으로 펼칩니다 (2026-12-18 지시) */
+      if (!foldOpen()) setFold(true);
+    };
     Array.prototype.forEach.call(tabs, function(b){
       b.addEventListener('click', function(){ pickTab(b); });
     });
@@ -852,6 +815,59 @@
     moveInd(curTab());
     window.addEventListener('resize', function(){ moveInd(curTab()); });
     window.addEventListener('load', function(){ moveInd(curTab()); });
+  }
+
+  /* ---------- 🔽 28품목 접고 펼치기 (2026-12-18 관호님 지시) ---------- */
+  var foldEl = document.getElementById('itemFold');
+  var foldIn = document.getElementById('itemFoldIn');
+  var foldBtn = document.getElementById('itemFoldBtn');
+  var foldLbl = document.getElementById('itemFoldLbl');
+  var foldCnt = document.getElementById('itemFoldCnt');
+  var FOLD_OPEN_LBL = '📋 28가지 전체 품목 접기';
+  var FOLD_SHUT_LBL = '📋 28가지 전체 품목 펼쳐 보기';
+  var foldTimer = 0;
+
+  function foldOpen(){ return !!(foldEl && foldEl.getAttribute('data-open') === '1'); }
+  function foldNaturalH(){ return foldIn ? foldIn.offsetHeight : 0; }
+
+  function setFold(open){
+    if (!foldEl || !foldBtn) return;
+    clearTimeout(foldTimer);
+    foldBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    foldEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (foldLbl) foldLbl.textContent = open ? FOLD_OPEN_LBL : FOLD_SHUT_LBL;
+    if (foldCnt) foldCnt.hidden = open;
+
+    if (open) {
+      Array.prototype.forEach.call(foldEl.querySelectorAll('.grp'), function(g){ g.classList.add('in'); });
+      foldEl.setAttribute('data-open', '1');
+      if (reduce) { foldEl.style.height = ''; return; }
+      foldEl.style.height = foldNaturalH() + 'px';
+      /* 펼침이 끝나면 높이를 풀어 두어 분야를 바꿔도 잘리지 않게 합니다 */
+      foldTimer = setTimeout(function(){ if (foldOpen()) foldEl.style.height = ''; }, 430);
+    } else {
+      if (reduce) { foldEl.setAttribute('data-open', '0'); foldEl.style.height = ''; return; }
+      foldEl.style.height = foldNaturalH() + 'px';
+      void foldEl.offsetHeight;
+      foldEl.setAttribute('data-open', '0');
+      foldEl.style.height = '0px';
+      /* 접을 때는 분야를 '전체'로 되돌려 다음에 열면 28가지가 다 보이게 합니다 */
+      var allBtn = tabsWrap ? tabsWrap.querySelector('.tab[data-cat="all"]') : null;
+      if (allBtn && allBtn.getAttribute('aria-pressed') !== 'true' && applyTab) applyTab(allBtn);
+    }
+  }
+
+  if (foldBtn) {
+    foldBtn.addEventListener('click', function(){ setFold(!foldOpen()); });
+  }
+  if (foldEl && foldIn) {
+    /* 화면 폭이 바뀌면(회전·글자 확대) 펼친 높이를 다시 잡습니다 */
+    window.addEventListener('resize', function(){
+      if (reduce || !foldOpen()) return;
+      foldEl.style.height = foldNaturalH() + 'px';
+      clearTimeout(foldTimer);
+      foldTimer = setTimeout(function(){ if (foldOpen()) foldEl.style.height = ''; }, 380);
+    });
   }
 
   /* ---------- 🃏 입체 카드 스크롤 등장 ---------- */
