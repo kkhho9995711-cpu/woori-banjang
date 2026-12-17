@@ -192,7 +192,7 @@
   .close{margin:24px 0 0; font-size:19px; font-weight:900; letter-spacing:-.04em; color:var(--coral-dk); line-height:1.35}
   .src{margin:10px 0 0; font-size:11.5px; font-weight:700; color:#8B7E6C; line-height:1.55}
 
-  /* ---------- 전화 ---------- */
+  /* ---------- 예약·문자 ---------- */
   .calls{margin-top:26px}
   .callnote{background:#FFF4EC; border:1.5px solid #F6C6AE; border-radius:16px; padding:12px 13px; font-size:13.5px; font-weight:700; color:#6B3A26; line-height:1.55; letter-spacing:-.02em}
   .callnote b{color:var(--coral-dk)}
@@ -203,46 +203,13 @@
   }
   .btn:active{transform:scale(.985)}
   .btn.call{background:var(--coral); color:#fff}
-  .btn.dark{background:var(--ink); color:#FFFDF8}
   .btn.light{background:var(--paper); color:var(--ink); border:1.5px solid var(--line); box-shadow:none}
   .btn+.btn{margin-top:9px}
   .calltel{margin:9px 2px 0; font-size:12px; font-weight:700; color:var(--muted); text-align:center}
   .mapbtn{margin-top:12px}
 
-  /* ---------- 입점 ---------- */
-  .join{margin-top:30px; background:var(--cream-2); border:1px solid var(--line); border-radius:20px; padding:18px 15px 17px}
-  .join h2{margin:0; font-size:20px; font-weight:900; letter-spacing:-.04em; line-height:1.3}
-  .join .big{margin:5px 0 0; font-size:15px; font-weight:800; color:var(--coral-dk); letter-spacing:-.02em}
-  .join ul{list-style:none; margin:11px 0 0; padding:0; display:grid; gap:5px}
-  .join li{position:relative; padding-left:18px; font-size:13.5px; font-weight:700; color:#4E453A; line-height:1.5; letter-spacing:-.02em}
-  .join li::before{content:"·"; position:absolute; left:5px; top:-1px; color:var(--coral); font-weight:900}
-  .join li.warn{color:#867A69; font-size:12px}
-  /* 💎 광고 상품 2가지 — 일반 연결 / 가이드 연결 (2026-12-17 관호님 확정) */
-  .jp-grid{display:grid; gap:8px; margin:12px 0 0}
-  .jp-card{background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:11px 12px 10px}
-  .jp-card.jp-prem{border-color:rgba(209,69,34,.5); background:linear-gradient(160deg,rgba(209,69,34,.07),var(--paper))}
-  .jp-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
-  .jp-h b{font-size:15px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
-  .jp-p{flex:0 0 auto; font-size:14px; font-weight:900; color:var(--coral-dk); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
-  .jp-p em{font-style:normal; font-size:11.5px; font-weight:800; color:var(--muted)}
-  .jp-d{margin:4px 0 0; font-size:12.5px; font-weight:700; color:#4E453A; line-height:1.5; letter-spacing:-.02em}
   footer{margin:22px 0 6px; padding:0 2px; font-size:11px; font-weight:700; color:#8B7E6C; line-height:1.65}
   footer .nb{white-space:nowrap}
-
-  /* ---------- 안내 모달 ---------- */
-  .modal{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center}
-  .modal[hidden]{display:none}
-  .modal__bg{position:absolute; inset:0; background:rgba(20,16,10,.55)}
-  .modal__box{position:relative; width:100%; max-width:480px; background:var(--paper); border-radius:22px 22px 0 0;
-    padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px)); animation:up .22s ease-out both; box-shadow:0 -14px 40px rgba(0,0,0,.22)}
-  .modal__x{position:absolute; top:10px; right:12px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
-    background:var(--cream-2); font-size:15px; font-weight:900; color:var(--ink); cursor:pointer}
-  .modal__box h3{margin:0 36px 0 0; font-size:19px; letter-spacing:-.03em}
-  .modal__msg{margin:11px 0 14px; background:var(--ink); color:#FFFDF8; border-radius:14px; padding:13px; font-size:15px; font-weight:700; line-height:1.55; letter-spacing:-.02em}
-  .modal__msg b{color:#FFD9C6}
-  .modal__tel{display:block; text-align:center; margin-top:10px; font-size:12.5px; font-weight:800; color:var(--muted)}
-  body.modal-open{overflow:hidden}
-  @keyframes up{from{transform:translateY(24px); opacity:.5} to{transform:none; opacity:1}}
 
   /* ---------- 하단 고정 ---------- */
   .sticky{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(251,243,230,.97); backdrop-filter:blur(8px);
@@ -252,7 +219,7 @@
     font-size:14.5px; font-weight:900; letter-spacing:-.03em; cursor:pointer; line-height:1.2; text-align:center}
   .sbtn.coral{background:var(--coral); color:#fff; box-shadow:0 8px 18px -12px rgba(209,69,34,.9)}
   .sbtn.out{background:var(--paper); color:var(--ink); border:1.5px solid var(--line)}
-  /* 두 칸에 '우리동네반장 예약·연결' 과 '연결 문의' 를 나눠 넣어 360px 에서도 한 줄에 앉힙니다 */
+  /* 두 칸에 '우리동네반장 예약·연결' 과 '문자 접수' 를 나눠 넣어 360px 에서도 한 줄에 앉힙니다 */
   .sticky__in .sbtn{font-size:13.5px; letter-spacing:-.045em; padding:14px 6px}
 
   @media (prefers-reduced-motion: reduce){
@@ -404,64 +371,24 @@
 
   <!-- ============ 예약·연결 — 우리동네반장 한 창구 ============ -->
   <section class="calls" id="connect">
-    <p class="callnote">☎ 예약과 문의는 <b>우리동네반장 한 창구</b>로만 받습니다. 매장 직통 번호로는 받지 않습니다.<br><b>첫 연결은 우리동네반장이 도와드리고</b>, 연결 뒤의 현장 진행·추가 비용 안내·A/S는 사장님과 직접 편하게 조율하시면 됩니다.</p>
+    <p class="callnote">예약·문의는 <b>우리동네반장 한 창구</b>로만 받습니다. 매장 직통 번호로는 받지 않습니다. 문자 접수는 아래 <b>💬 문자 접수</b> 버튼으로 받습니다.<br><b>첫 연결은 우리동네반장이 도와드리고</b>, 연결 뒤의 현장 진행·추가 비용 안내·A/S는 사장님과 직접 편하게 조율하시면 됩니다.</p>
     <a class="btn call" id="goMaster" href="https://wooribanjang.kr/?go=master">🛠️ 우리동네반장에서 예약·연결하기</a>
-    <a class="btn dark js-call" id="callBtn" href="tel:010-7932-5711">📞 우리동네반장 연결 문의 (010-7932-5711)</a>
     <a class="btn light" href="sms:010-7932-5711?body=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%86%B5%ED%95%B4%20%ED%95%9C%EB%B9%9B%EC%B2%A0%EB%AC%BC%EB%A7%88%ED%8A%B8%20%EC%97%B0%EA%B2%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 접수 (010-7932-5711)</a>
     <p class="calltel">한빛철물마트 덕소점 · 경기 남양주시 와부읍 수레로 6 1층 · 덕소역 1번 출구 358m</p>
-  </section>
-
-  <!-- ============ 입점 문의 ============ -->
-  <section class="join" id="join">
-    <h2>우리 가게도 이렇게 만들어 드립니다</h2>
-    <p class="big">사진 8~10장만 주시면 2~3일 완성</p>
-    <div class="jp-grid">
-      <article class="jp-card">
-        <div class="jp-h"><b>① 일반 연결</b><span class="jp-p">월 39,000원</span></div>
-        <p class="jp-d">동네 마스터 카드 등록 + 우리동네반장 첫 연결 안내 · 1개월 시범 · 플랫폼 수수료 0원</p>
-      </article>
-      <article class="jp-card jp-prem">
-        <div class="jp-h"><b>② 가이드 연결</b><span class="jp-p">월 50,000원 <em>/ 3개월 120,000원</em></span></div>
-        <p class="jp-d">이 페이지 같은 전용 실생활 공감 가이드 + 정찰가·품목표 제작·연동 · 1개월 시범 · 플랫폼 수수료 0원</p>
-      </article>
-    </div>
-    <ul>
-      <li>사진 8~10장만 보내주시면, 손님이 값을 먼저 보는 페이지가 됩니다</li>
-      <li>정찰가 카드 · 상황 3버튼 · 네이버 지도 연결까지</li>
-      <li>고객 연결은 우리동네반장 한 창구로만 — 매장 직통 번호는 페이지에 쓰지 않습니다</li>
-      <li>1개월 시범 · 플랫폼 수수료 0원 · 위약금 0원(남은 기간 일할 환불)</li>
-      <li class="warn">노출·문의 건수는 보장하지 않습니다</li>
-    </ul>
-    <a class="btn dark" href="tel:010-7932-5711" style="margin-top:12px">📞 입점 문의 전화 (010-7932-5711)</a>
-    <a class="btn light" href="sms:010-7932-5711?body=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%EC%9E%85%EC%A0%90%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%82%AC%EC%A7%84%208~10%EC%9E%A5%20%EB%B3%B4%EB%82%B4%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4.">💬 문자로 사진 보내기 (010-7932-5711)</a>
   </section>
 
   <footer>
     우리동네반장 · 지역 업체 연결을 돕는 통신판매중개자<br>
     대표 권관호 · <span class="nb">010-7932-5711</span><br>
-    정식 오픈 전에는 전화·문자로 접수합니다. · 노출·문의 건수는 보장하지 않습니다.
+    정식 오픈 전에는 문자로 접수합니다. · 노출·문의 건수는 보장하지 않습니다.
   </footer>
 </main>
-
-<!-- 안내 모달 -->
-<div class="modal" id="callModal" hidden>
-  <div class="modal__bg" data-close></div>
-  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
-    <button type="button" class="modal__x" aria-label="닫기" data-close>✕</button>
-    <h3 id="callModalTitle">우리동네반장 연결 안내</h3>
-    <p class="modal__msg">직통 번호가 아닌 <b>우리동네반장</b>을 통해 접수해 주시면, [우리동네반장] 안내와 함께 <b>한빛철물마트</b>로 바로 연결해 드립니다.</p>
-    <a class="btn call" id="callGo" href="tel:010-7932-5711">📞 010-7932-5711 로 연결 문의</a>
-    <a class="btn light" href="https://wooribanjang.kr/?go=master">🛠️ 우리동네반장에서 예약하기</a>
-    <button type="button" class="btn light" data-close>닫기</button>
-    <span class="modal__tel">한빛철물마트 · 경기 남양주시 와부읍 수레로 6 1층</span>
-  </div>
-</div>
 
 <!-- 하단 고정 -->
 <div class="sticky">
   <div class="sticky__in">
     <a class="sbtn coral" href="https://wooribanjang.kr/?go=master">🛠️ 예약·연결하기</a>
-    <a class="sbtn out js-call" href="tel:010-7932-5711">📞 연결 문의</a>
+    <a class="sbtn out" href="sms:010-7932-5711?body=%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EB%B0%98%EC%9E%A5%20%ED%86%B5%ED%95%B4%20%ED%95%9C%EB%B9%9B%EC%B2%A0%EB%AC%BC%EB%A7%88%ED%8A%B8%20%EC%97%B0%EA%B2%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 접수</a>
   </div>
 </div>
 
@@ -624,30 +551,6 @@
     Array.prototype.forEach.call(rows, function(li){ li.classList.add('in'); });
   }
 
-  /* 전화 안내 모달 — JS가 없으면 tel: 링크가 그대로 동작합니다 */
-  var modal = document.getElementById('callModal');
-  var lastFocus = null;
-  function openModal(){
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    var go = document.getElementById('callGo');
-    if (go) { try { go.focus({preventScroll:true}); } catch(e){} }
-  }
-  function closeModal(){
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.js-call'), function(b){
-    b.addEventListener('click', function(ev){ ev.preventDefault(); openModal(); });
-  });
-  modal.addEventListener('click', function(ev){
-    if (ev.target && ev.target.closest && ev.target.closest('[data-close]')) closeModal();
-  });
-  document.addEventListener('keydown', function(ev){
-    if (ev.key === 'Escape' && !modal.hidden) closeModal();
-  });
 })();
 </script>
 </body>
