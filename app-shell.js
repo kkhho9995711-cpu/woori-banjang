@@ -3,6 +3,7 @@
    1) 노안 배려 큰 글씨 — 기본 모드 + 🔍 큰글씨 토글(특대 1.2배), localStorage wb.bigfont 유지
    2) 하단 고정 탭바(.switch)를 body 로 옮겨 화면 맨 아래 고정 + 높이 실측(--pv-nav-live)
    3) 헤더 도구 단추 개수에 맞춰 한 줄 폭 보정(data-tools)
+   4) 2026-12-18 3안 '포근한 동네가게' 톤 표시(data-design="warm-shop")
    ※ PWA 설치 배너·안내 시트·서비스워커 등록은 공개 웹 전용(pwa-install.js).
    ================================================================== */
 (function () {
@@ -177,6 +178,8 @@
      시작
      ================================================================== */
   function boot() {
+    /* 3안 포근한 동네가게 톤 — CSS·검증이 같은 기준을 보도록 루트에 표시 */
+    html.setAttribute('data-design', 'warm-shop');
     /* 하단 탭바를 topbar 바깥(body)으로 옮겨 화면 맨 아래 고정 — 지도 시트·모달 위에 항상 보이게 */
     var sw = $('.switch');
     if (sw && sw.parentElement !== document.body) {

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 심부름 10개 분야. ⚡ 6,000원 초간단 10가지 · 🤝 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10%·당일 정산.">
-<meta name="theme-color" content="#1F5140">
+<meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10%·당일 정산.">
+<meta name="theme-color" content="#D96E22">
 <title>우리동네반장 · 와부읍 | 6,000원 초간단 · 지인 소개 6,000원 쿠폰</title>
 <link rel="canonical" href="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 6,000원 초간단 · 지인 소개 6,000원 쿠폰">
-<meta property="og:description" content="세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
+<meta property="og:description" content="청소·정리부터 빨래·세탁, 택배·반품, 병원·공공 접수, 대형폐기물·배출, 벌레·해충까지 15개 생활 분야 + ⚡ 6천원 행사. 세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/hub.html">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card3">
@@ -236,6 +236,46 @@
   .sheet-card .row{display:flex; gap:8px; margin-top:10px}
   .sheet-card .row button{flex:1 1 0; min-height:52px; border-radius:12px; border:1px solid var(--line); background:#fff; font-size:16px; font-weight:900; cursor:pointer}
   .sheet-card .row button.pri{background:var(--green); color:#fff; border-color:var(--green)}
+
+  /* ===== 2026-12-18 3안 · 포근한 동네가게 톤 (공개 웹 허브 공용) ===== */
+  @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+  :root{
+    --paper:#FFF6E8; --paper-2:#FFF1D2; --ink:#4A3322; --ink-2:#6B4F3B;
+    --muted:#7A6350; --line:#F0DDBE; --green:#B85312; --green-2:#D96E22;
+    --green-soft:#FFF1D2; --seal:#B4432F; --gold:#D9A44B;
+    --font:'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --round:'Jua','Pretendard','Apple SD Gothic Neo',sans-serif;
+  }
+  body{
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(214,160,90,.10) 1px, transparent 1.4px);
+    background-size:16px 16px;
+  }
+  .brand b, .pickguide, .bigbtn .b1, .card .cn, .sheet-card h3, #toast{font-family:var(--round);font-weight:400}
+  .brand img{border:0;border-radius:12px;box-shadow:0 2px 0 #F0DDBE}
+  .trustline{background:#FFF8E3;border:1px solid #FFE1B0;color:#8A4310}
+  .trustline .tl2{color:#A65A1F}
+  .trustline .tk{background:#B85412}
+  .hubai{border:2px solid #FFE1B0;border-radius:999px;padding-left:14px;background:#FFFDF8;box-shadow:0 10px 18px -16px rgba(190,120,45,.55)}
+  .hubai:focus-within{border-color:#F08A3C;box-shadow:0 0 0 3px rgba(240,138,60,.18)}
+  .hai-find{border-radius:999px;background:linear-gradient(180deg,#D06A20,#B85412);color:#fff}
+  .pre-bar{background:#FFF1D2;border-color:#FFD28A;color:#7A4A12}
+  .benefit{border:0;box-shadow:0 2px 0 #F0DDBE, 0 12px 24px -18px rgba(150,100,40,.42)}
+  .vlink,.wlink{border-color:#FFE1B0;background:#FFFDF8;box-shadow:0 2px 0 #F0DDBE}
+  .wlink.leader{background:linear-gradient(180deg,#FFF7E4,#FFEAC4);border-color:#F0C77E}
+  .pickguide{color:#B85312}
+  .card{border:0;border-radius:18px;background:#FFFDF8;box-shadow:0 2px 0 #F0DDBE, 0 12px 24px -18px rgba(150,100,40,.42)}
+  .card.hot{background:linear-gradient(135deg,#FFD27F 0%,#FF9B47 100%);box-shadow:0 14px 22px -16px rgba(217,120,40,.8)}
+  .card.hot .cn{color:#3F250E}
+  .card.hot .cp{color:#6E4417}
+  .card.hot .ci{background:#FFF8E3;border-radius:15px;width:46px;height:46px;display:grid;place-items:center;font-size:23px}
+  .badge{position:absolute;top:9px;right:10px;z-index:2;font-size:11px;font-weight:900;padding:3px 7px;border-radius:999px;background:#F08A3C;color:#fff}
+  .badge.hot{background:#FFF8E3;color:#A3480E}
+  .card .cp{color:#B85312}
+  .cbtn{border:0;background:#FFF1D2;color:#7B5B3A;box-shadow:0 2px 0 #F0DDBE}
+  .cbtn:active{background:#FFE8BF}
+  .hubcopy button{background:#FFFDF8;border:1.5px dashed #E7CFA9}
+  footer{border-top-color:#F0DDBE}
 </style>
 </head>
 <body>
@@ -271,17 +311,9 @@
        정식 오픈으로 바뀌면(대표자 앱 스위치 → 다시 배포) 이 줄은 저절로 사라집니다. -->
   <p class="pre-bar" id="hubPreBar" role="status">🚧 정식 오픈 준비 중 · 둘러보기 전용 (일반 신청/등록 오픈 후 가능)</p>
 
-  <!-- 화면을 열면 스크롤 없이 이 버튼이 먼저 보입니다 -->
-  <div class="top3">
-    <a class="bigbtn micro" href="./?cat=micro" id="microCard">
-      <span class="b1">⚡ <b>6,000원</b> 초간단 바로 신청</span>
-      <span class="b2">세탁소 · 종량제 · 음식물 · 번호표 등 10가지 규격</span>
-    </a>
-  </div>
-
   <!-- 📢 고객용 혜택 두 줄 — 2026-12-18 관호님 승인(공지 팝업과 같은 문구) -->
   <p class="benefit" id="hubBenefit">
-    <span><span class="bf-ico" aria-hidden="true">⚡</span><span>세탁소·종량제·음식물·번호표 등 10가지 심부름은 <b>딱 6,000원 정액</b></span></span>
+    <span><span class="bf-ico" aria-hidden="true">⚡</span><span>첫 칸 <b>⚡ 6천원 행사</b> — 세탁소·종량제·음식물·번호표 등 10가지 심부름은 <b>딱 6,000원 정액</b></span></span>
     <span><span class="bf-ico" aria-hidden="true">🤝</span><span>지인에게 소개하면 친구는 첫 주문에 <b>6,000원 쿠폰</b> · 완료 확정되면 나도 <b>6,000원 쿠폰</b></span></span>
   </p>
 
@@ -306,88 +338,142 @@
     <span class="vlink-go" aria-hidden="true">›</span>
   </a>
 
-  <p class="pickguide"><span aria-hidden="true">📋</span> 아래 10개 분야 중 골라 바로 신청하세요</p>
+  <p class="pickguide"><span aria-hidden="true">📋</span> 아래 16개 분야 중 골라 바로 신청하세요</p>
 
   <ul class="cats" id="cats">
     <li class="cw">
-      <a class="card" href="./?cat=study" data-copy="./?cat=study">
-        <span class="ci" aria-hidden="true">📚</span>
-        <span class="cn">자녀학습·등하원</span>
-        <span class="cp">30분 9,900원</span>
+      <a class="card hot micro" id="microCard" href="./?cat=micro" data-copy="./?cat=micro">
+        <span class="badge hot" aria-hidden="true">행사</span>
+        <span class="ci" aria-hidden="true">⚡</span>
+        <span class="cn">6천원 행사</span>
+        <span class="cp">6,000원 · 10가지</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=study" aria-label="자녀학습·등하원 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=micro" aria-label="6천원 행사 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=clean" data-copy="./?cat=clean">
         <span class="ci" aria-hidden="true">🧹</span>
-        <span class="cn">집안일·청소</span>
+        <span class="cn">청소·정리</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=clean" aria-label="집안일·청소 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=phone" data-copy="./?cat=phone">
-        <span class="ci" aria-hidden="true">🧓</span>
-        <span class="cn">어르신·스마트폰 도움</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=phone" aria-label="어르신·스마트폰 도움 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=cook" data-copy="./?cat=cook">
-        <span class="ci" aria-hidden="true">🍳</span>
-        <span class="cn">반찬·집밥</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=cook" aria-label="반찬·집밥 링크 복사" title="링크 복사">🔗</button>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=errand" data-copy="./?cat=errand">
-        <span class="ci" aria-hidden="true">🛍️</span>
-        <span class="cn">생활 심부름</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=errand" aria-label="생활 심부름 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=clean" aria-label="청소·정리 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
         <span class="ci" aria-hidden="true">🔧</span>
-        <span class="cn">조립·간단 수리</span>
+        <span class="cn">고치고·설치</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=repair" aria-label="조립·간단 수리 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=repair" aria-label="고치고·설치 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
-      <a class="card" href="./?cat=hobby" data-copy="./?cat=hobby">
-        <span class="ci" aria-hidden="true">🏸</span>
-        <span class="cn">취미·운동 동행</span>
+      <a class="card" href="./?cat=move" data-copy="./?cat=move">
+        <span class="ci" aria-hidden="true">📦</span>
+        <span class="cn">짐·운반</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=hobby" aria-label="취미·운동 동행 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=move" aria-label="짐·운반 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=errand" data-copy="./?cat=errand">
+        <span class="ci" aria-hidden="true">🛒</span>
+        <span class="cn">장보기·심부름</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=errand" aria-label="장보기·심부름 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=pet" data-copy="./?cat=pet">
         <span class="ci" aria-hidden="true">🐶</span>
-        <span class="cn">반려·화분·돌봄</span>
+        <span class="cn">반려동물</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=pet" aria-label="반려·화분·돌봄 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=pet" aria-label="반려동물 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=car" data-copy="./?cat=car">
+        <span class="ci" aria-hidden="true">🚗</span>
+        <span class="cn">세차·차량</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=car" aria-label="세차·차량 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=farm" data-copy="./?cat=farm">
-        <span class="ci" aria-hidden="true">🌾</span>
-        <span class="cn">농촌·텃밭 일손</span>
+        <span class="ci" aria-hidden="true">🌱</span>
+        <span class="cn">농촌·텃밭</span>
         <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=farm" aria-label="농촌·텃밭 일손 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=farm" aria-label="농촌·텃밭 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=digital" data-copy="./?cat=digital">
+        <span class="ci" aria-hidden="true">💻</span>
+        <span class="cn">스마트폰·컴퓨터</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=digital" aria-label="스마트폰·컴퓨터 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=care" data-copy="./?cat=care">
+        <span class="ci" aria-hidden="true">🤝</span>
+        <span class="cn">어르신·병원동행</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=care" aria-label="어르신·병원동행 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=laundry" data-copy="./?cat=laundry">
+        <span class="badge" aria-hidden="true">new</span>
+        <span class="ci" aria-hidden="true">👕</span>
+        <span class="cn">빨래·세탁</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=laundry" aria-label="빨래·세탁 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=parcel" data-copy="./?cat=parcel">
+        <span class="badge" aria-hidden="true">new</span>
+        <span class="ci" aria-hidden="true">📮</span>
+        <span class="cn">택배·반품·중고</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=parcel" aria-label="택배·반품·중고 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=clinic" data-copy="./?cat=clinic">
+        <span class="badge" aria-hidden="true">new</span>
+        <span class="ci" aria-hidden="true">🏥</span>
+        <span class="cn">병원·공공 접수</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=clinic" aria-label="병원·공공 접수 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=waste" data-copy="./?cat=waste">
+        <span class="badge" aria-hidden="true">new</span>
+        <span class="ci" aria-hidden="true">🪑</span>
+        <span class="cn">대형폐기물·배출</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=waste" aria-label="대형폐기물·배출 링크 복사" title="링크 복사">🔗</button>
+    </li>
+    <li class="cw">
+      <a class="card" href="./?cat=pest" data-copy="./?cat=pest">
+        <span class="badge" aria-hidden="true">new</span>
+        <span class="ci" aria-hidden="true">🐜</span>
+        <span class="cn">벌레·해충</span>
+        <span class="cp">30분 9,900원</span>
+      </a>
+      <button type="button" class="cbtn" data-copy-link="./?cat=pest" aria-label="벌레·해충 링크 복사" title="링크 복사">🔗</button>
     </li>
     <li class="cw">
       <a class="card" href="./?cat=etc" data-copy="./?cat=etc">
-        <span class="ci" aria-hidden="true">💬</span>
-        <span class="cn">기타·직접 요청</span>
-        <span class="cp mut">금액 직접 적기</span>
+        <span class="ci" aria-hidden="true">📝</span>
+        <span class="cn">직접 미션주기</span>
+        <span class="cp">30분 9,900원</span>
       </a>
-      <button type="button" class="cbtn" data-copy-link="./?cat=etc" aria-label="기타·직접 요청 링크 복사" title="링크 복사">🔗</button>
+      <button type="button" class="cbtn" data-copy-link="./?cat=etc" aria-label="직접 미션주기 링크 복사" title="링크 복사">🔗</button>
     </li>
   </ul>
 
