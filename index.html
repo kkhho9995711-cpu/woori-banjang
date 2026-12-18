@@ -17348,6 +17348,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
 
     var creBlock = (st === 'done' || st === 'confirmed') ? creviewHTML(m.id) : '';
+    /* 🛡️ 고객 신뢰점수(B안 제한 공개) — 수락 전 카드에만. 완료 3건 미만은 '🌱 새 이웃'(점수 숨김) ·
+       낮은 평가 사유는 절대 표시하지 않음 · 참고용이며 수락 거절의 유일한 근거로 쓰지 않아요. */
+    var custBrief = '';
+    (function(){
+      if(st !== 'new' || m.mine) return;
+      var rr = srvRow(m.id) || {};
+      var b = rr.customer_brief;
+      if(!b) return;
+      if(b.visible){
+        custBrief = '<div class="m-cust-brief"><span class="bx-chip" title="완료 3건 이상 고객 · 참고용이며 수락 거절의 유일한 근거로 쓰지 않아요">🛡️ 고객 신뢰점수 ' + Math.round(Number(b.score || 70)) + '점 · 완료 ' + Number(b.done || 0) + '건</span></div>';
+      } else {
+        custBrief = '<div class="m-cust-brief"><span class="bx-chip" title="완료 3건 미만 신규 고객 · 점수는 완료 3건부터 보여요">🌱 새 이웃</span></div>';
+      }
+    })();
 
     /* 요약줄 — 금액 · 내 정산 · 지금 할 일(버튼 1개) · 상세 보기 */
     var toggle = '<button type="button" class="m-toggle' + (boardOn ? ' on-board' : '') + '" data-mopen="' + esc(m.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -17382,6 +17396,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       elevFront +
       /* 📷 사진 없이 접수된 요청 — 반장이 수락 전에 이유를 알고 판단합니다(2026-12-16 고객 D). */
       (photoSkipOf(m) ? '<p class="m-meta">📷 사진 없이 접수 · 반장 확인 후 진행</p>' : '') +
+      custBrief +
       ovlHTML +
       summary +
       '<div class="m-more" data-mmore="' + esc(m.id) + '"' + (open ? '' : ' hidden') + '>' +
