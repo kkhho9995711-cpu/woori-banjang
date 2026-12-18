@@ -1,9 +1,10 @@
 /* ==================================================================
-   우리동네반장 · 앱 설치 스마트 배너 + 홈 화면 추가 안내 시트 + 서비스워커 (공개 웹 전용)
-   2026-12-18 관호님 승인 시안(scratch/app_pwa_preview) 반영
+   우리동네반장 · 앱 설치 스마트 배너 + 기종별 단계 그림 안내 시트 + 서비스워커 (공개 웹 전용)
+   2026-12-18 관호님 지시: "갤럭시용 아이폰용 어플 까는 방법 초보자도 알기쉽게 그림으로 단계별 안내"
    - 안드로이드 크롬: beforeinstallprompt 를 잡아 두었다가 1탭으로 설치 창 호출
-   - 아이폰 사파리: 홈 화면에 추가 3단계 안내 시트
-   - 카톡 인앱 브라우저: 다른 브라우저로 열기 안내
+   - 아이폰 사파리: 홈 화면에 추가 3단계 그림 안내
+   - 카톡·인앱 브라우저: 맨 위에 '다른 브라우저로 열기' 그림 카드 강조
+   - 기종 자동 감지: 안드로이드 → 🤖 갤럭시 안내, 아이폰·아이패드 → 🍎 아이폰 안내가 기본(탭으로 바꿔 보기)
    - 피클 미니앱에는 이 파일이 들어가지 않습니다(web/build.py 가 공개 웹에만 주입).
    ================================================================== */
 (function () {
@@ -14,7 +15,10 @@
 
   var UA = navigator.userAgent || '';
   var isKakao = /KAKAOTALK/i.test(UA);
+  /* 카톡 말고도 인스타·페이스북·네이버·라인 등 앱 안 브라우저에서 열면 설치가 막혀요 */
+  var isInApp = isKakao || /(FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Twitter|LinkedInApp|Snapchat|MicroMessenger|TikTok|KAKAOSTORY|; wv\))/i.test(UA);
   var isIOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/i.test(UA) && navigator.maxTouchPoints > 1);
+  var device = isIOS ? 'ios' : 'android';
   var isPickle = /Pickle/i.test(UA) || !!window.PickleApp || !!window.pickleNative;
   var standalone = false;
   try {
@@ -31,7 +35,9 @@
   var banner = $('#pvInstall');
   var guide = $('#pvGuide');
   var prevOverflow = '';
+  var guideTab = device;
 
+  /* 배너 문구 결정용 모드 — 카톡만 'kakao'(기존 문구 유지), 나머지는 기종 */
   function installMode() {
     if (isKakao) return 'kakao';
     if (isIOS) return 'ios';
@@ -75,17 +81,37 @@
     if (remember) { try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {} }
   }
 
+  /* 기종 탭 전환 — 갤럭시(#pvAndroid) / 아이폰(#pvIos) 패널 하나만 보여 줍니다 */
+  function setGuideTab(kind) {
+    kind = kind === 'ios' ? 'ios' : 'android';
+    guideTab = kind;
+    var tabA = $('#pvTabAndroid'), tabI = $('#pvTabIos');
+    var panA = $('#pvAndroid'), panI = $('#pvIos');
+    if (tabA) {
+      tabA.classList.toggle('on', kind === 'android');
+      tabA.setAttribute('aria-selected', kind === 'android' ? 'true' : 'false');
+      tabA.tabIndex = kind === 'android' ? 0 : -1;
+    }
+    if (tabI) {
+      tabI.classList.toggle('on', kind === 'ios');
+      tabI.setAttribute('aria-selected', kind === 'ios' ? 'true' : 'false');
+      tabI.tabIndex = kind === 'ios' ? 0 : -1;
+    }
+    if (panA) panA.hidden = kind !== 'android';
+    if (panI) panI.hidden = kind !== 'ios';
+  }
+
   function openGuide(hiKakao) {
     if (!guide) return;
-    var mode = installMode();
-    var k = $('#pvKakao');
-    if (k) k.classList.toggle('hi', mode === 'kakao' || !!hiKakao);
-    var ios = $('#pvIos'), and = $('#pvAndroid');
-    if (ios) ios.classList.toggle('hi', mode === 'ios');
-    if (and) and.classList.toggle('hi', mode === 'android');
+    var esc = $('#pvKakao');
+    if (esc) esc.hidden = !(isInApp || !!hiKakao);
+    /* 열 때마다 기종에 맞는 안내를 기본으로: 안드로이드 → 갤럭시, 아이폰·아이패드 → 아이폰 */
+    setGuideTab(device);
     guide.hidden = false;
     prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    var sh = guide.querySelector('.pv-sheet');
+    if (sh) sh.scrollTop = 0;
   }
   function closeGuide() {
     if (!guide) return;
@@ -106,7 +132,7 @@
       } catch (e) { openGuide(false); }
       return;
     }
-    openGuide(mode === 'kakao');
+    openGuide(isInApp);
   }
 
   function bindInstall() {
@@ -124,6 +150,26 @@
       if (gc) gc.addEventListener('click', closeGuide);
       if (gok) gok.addEventListener('click', closeGuide);
       guide.addEventListener('click', function (e) { if (e.target === guide) closeGuide(); });
+      var tabA = $('#pvTabAndroid'), tabI = $('#pvTabIos');
+      if (tabA) tabA.addEventListener('click', function () {
+        setGuideTab('android');
+        var sh = guide.querySelector('.pv-sheet'); if (sh) sh.scrollTop = 0;
+      });
+      if (tabI) tabI.addEventListener('click', function () {
+        setGuideTab('ios');
+        var sh = guide.querySelector('.pv-sheet'); if (sh) sh.scrollTop = 0;
+      });
+      /* 왼쪽/오른쪽 화살표로도 기종 탭을 바꿀 수 있게 */
+      var tabsEl = guide.querySelector('.pv-tabs');
+      if (tabsEl) tabsEl.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          setGuideTab(guideTab === 'android' ? 'ios' : 'android');
+          var next = $(guideTab === 'android' ? '#pvTabAndroid' : '#pvTabIos');
+          if (next) next.focus();
+          e.preventDefault();
+        }
+      });
+      setGuideTab(device);
     }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
@@ -151,6 +197,9 @@
     bindSW();
     window.PV = {
       installMode: installMode,
+      device: device,
+      isInApp: isInApp,
+      setGuideTab: setGuideTab,
       openGuide: openGuide,
       closeGuide: closeGuide,
       showBanner: showBanner,

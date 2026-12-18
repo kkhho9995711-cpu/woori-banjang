@@ -26008,38 +26008,250 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
 <script src="app-shell.js"></script>
 
-<!-- 📲 홈 화면에 추가 안내 시트 (2026-12-18 승인 시안 · 공개 웹 전용) -->
+<!-- 📲 앱 설치 단계별 그림 안내 시트 (2026-12-18 관호님 지시 · 기종별 그림 가이드 · 공개 웹 전용) -->
 <div class="pv-ov" id="pvGuide" data-pv-skip hidden role="dialog" aria-modal="true" aria-labelledby="pvGuideTitle">
   <div class="pv-sheet" role="document">
     <div class="pv-sheet-head">
       <img class="pv-sheet-ico" src="icons/icon.svg" alt="">
       <div>
-        <h2 id="pvGuideTitle">홈 화면에 추가 방법</h2>
-        <p>한 번만 해 두면 다음부터 1탭에 열려요</p>
+        <h2 id="pvGuideTitle">앱 설치 그림 안내</h2>
+        <p>그림 따라 누르면 끝나요</p>
       </div>
       <button type="button" class="pv-sheet-x" id="pvGuideClose" aria-label="안내 닫기">✕</button>
     </div>
-    <div class="pv-step" id="pvIos">
-      <span class="pv-step-no">1</span>
-      <div><b>사파리 아래 가운데 <i class="pv-share" aria-hidden="true">⬆️</i> 공유 버튼을 누르세요</b><p>네모에서 화살표가 나오는 버튼이에요</p></div>
+
+    <!-- 카톡·인앱에서 열었을 때 맨 위 강조 카드 -->
+    <section class="pv-escape" id="pvKakao" hidden aria-label="카톡·인앱에서 다른 브라우저로 열기">
+      <h3><span aria-hidden="true">💬</span> 카톡 안에서 열었어요?</h3>
+      <p>카톡 안에서는 앱 설치가 안 돼요.<br>그림처럼 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b> 버튼을 누르세요.</p>
+      <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="카톡 오른쪽 위 점 세 개를 누르고 메뉴에서 다른 브라우저로 열기를 누르는 그림">
+        <rect x="4" y="8" width="120" height="134" rx="14" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+        <text x="13" y="35" font-size="16" font-weight="900" fill="#7A6350">‹</text>
+        <text x="57" y="35" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4A3322">우리동네반장</text>
+        <rect x="14" y="48" width="98" height="9" rx="4.5" fill="#FFF1D2"/>
+        <rect x="14" y="64" width="74" height="9" rx="4.5" fill="#FFF1D2"/>
+        <rect x="14" y="80" width="90" height="9" rx="4.5" fill="#FFF1D2"/>
+        <rect x="14" y="96" width="60" height="9" rx="4.5" fill="#FFF1D2"/>
+        <circle cx="105" cy="33" r="13" fill="#E5482B" fill-opacity=".14" stroke="#E5482B" stroke-width="3.2"/>
+        <circle cx="105" cy="26" r="2.2" fill="#4A3322"/>
+        <circle cx="105" cy="33" r="2.2" fill="#4A3322"/>
+        <circle cx="105" cy="40" r="2.2" fill="#4A3322"/>
+        <path d="M122 40 C132 42 141 48 148 54" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="152,56 141,54 146,45" fill="#E5482B"/>
+        <rect x="154" y="8" width="142" height="134" rx="14" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+        <text x="166" y="31" font-size="10.5" font-weight="700" fill="#7A6350">새 탭에서 열기</text>
+        <text x="166" y="53" font-size="10.5" font-weight="700" fill="#7A6350">복사하기</text>
+        <rect x="160" y="63" width="130" height="30" rx="9" fill="#FFE0BF" stroke="#E5482B" stroke-width="2.5"/>
+        <text x="225" y="82" text-anchor="middle" font-size="10.5" font-weight="900" fill="#7A2A10">다른 브라우저로 열기</text>
+        <text x="166" y="114" font-size="10.5" font-weight="700" fill="#7A6350">공유하기</text>
+        <text x="166" y="134" font-size="10.5" font-weight="700" fill="#7A6350">닫기</text>
+      </svg>
+    </section>
+
+    <!-- 기종 전환 탭: 안드로이드=갤럭시 안내, 아이폰·아이패드=아이폰 안내가 기본 -->
+    <div class="pv-tabs" role="tablist" aria-label="휴대폰 기종 고르기">
+      <button type="button" class="pv-tab on" id="pvTabAndroid" role="tab" aria-selected="true" aria-controls="pvAndroid">
+        <span class="pv-tab-top"><span class="pv-tab-ico" aria-hidden="true">🤖</span><span class="pv-tab-t">갤럭시</span></span>
+        <span class="pv-tab-s">안드로이드</span>
+      </button>
+      <button type="button" class="pv-tab" id="pvTabIos" role="tab" aria-selected="false" aria-controls="pvIos" tabindex="-1">
+        <span class="pv-tab-top"><span class="pv-tab-ico" aria-hidden="true">🍎</span><span class="pv-tab-t">아이폰</span></span>
+        <span class="pv-tab-s">아이패드도 같아요</span>
+      </button>
     </div>
-    <div class="pv-step">
-      <span class="pv-step-no">2</span>
-      <div><b>목록에서 '홈 화면에 추가'를 누르세요</b><p>아래로 조금 내리면 보여요</p></div>
+
+    <!-- 🤖 갤럭시(안드로이드 크롬) 3단계 -->
+    <div class="pv-panel" id="pvAndroid" role="tabpanel" aria-labelledby="pvTabAndroid">
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">1</span>
+          <div><b>크롬 오른쪽 위 <span class="pv-inl">⋮</span> 점 세 개 누르기</b><p>점 세 개(⋮)가 메뉴 버튼이에요</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="크롬 오른쪽 위 점 세 개를 빨간 동그라미로 강조한 그림">
+          <rect x="8" y="4" width="200" height="160" rx="18" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+          <text x="20" y="18" font-size="8.5" font-weight="700" fill="#7A6350">9:41</text>
+          <rect x="166" y="10" width="16" height="7" rx="2" fill="none" stroke="#7A6350" stroke-width="1.2"/>
+          <rect x="16" y="22" width="158" height="24" rx="12" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="28" y="37" font-size="9.5" font-weight="700" fill="#6B4F3B">wooribanjang.kr</text>
+          <circle cx="192" cy="34" r="15" fill="#E5482B" fill-opacity=".14" stroke="#E5482B" stroke-width="3.2"/>
+          <circle cx="192" cy="26" r="2.5" fill="#4A3322"/>
+          <circle cx="192" cy="34" r="2.5" fill="#4A3322"/>
+          <circle cx="192" cy="42" r="2.5" fill="#4A3322"/>
+          <text x="18" y="68" font-size="13.5" font-weight="900" fill="#4A3322">우리동네반장</text>
+          <rect x="16" y="78" width="40" height="28" rx="9" fill="#FFE7B0" stroke="#F0DDBE"/>
+          <text x="36" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">청소</text>
+          <rect x="62" y="78" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="82" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">수리</text>
+          <rect x="108" y="78" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="128" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">이사</text>
+          <rect x="154" y="78" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="174" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">심부름</text>
+          <rect x="16" y="112" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="36" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">빨래</text>
+          <rect x="62" y="112" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="82" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">택배</text>
+          <rect x="108" y="112" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="128" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">병원</text>
+          <rect x="154" y="112" width="40" height="28" rx="9" fill="#FFF1D2" stroke="#F0DDBE"/>
+          <text x="174" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#7A6350">기타</text>
+          <text x="254" y="48" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">오른쪽 위</text>
+          <text x="254" y="66" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">⋮ 점 세 개</text>
+          <text x="254" y="84" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">누르세요</text>
+          <path d="M240 100 C230 98 222 86 219 70 C217 58 214 48 210 42" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="210,40 222,47 212,53" fill="#E5482B"/>
+        </svg>
+      </div>
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">2</span>
+          <div><b>메뉴에서 '홈 화면에 추가' 또는 '앱 설치' 누르기</b><p>둘 중 보이는 것을 누르면 돼요</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="크롬 메뉴에서 홈 화면에 추가와 앱 설치 줄을 강조한 그림">
+          <rect x="8" y="4" width="200" height="160" rx="18" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+          <rect x="11" y="7" width="194" height="44" rx="14" fill="#4A3322" fill-opacity=".16"/>
+          <rect x="12" y="16" width="192" height="148" rx="16" fill="#FFFDF8" stroke="#4A3322" stroke-width="1.8"/>
+          <text x="26" y="34" font-size="10.5" font-weight="800" fill="#7A6350">메뉴</text>
+          <text x="30" y="56" font-size="12" font-weight="700" fill="#4A3322">새 탭에서 열기</text>
+          <rect x="20" y="66" width="176" height="28" rx="9" fill="#FFF1D2" stroke="#F08A3C" stroke-width="2"/>
+          <text x="34" y="85" font-size="12.5" font-weight="800" fill="#7A3A0C">홈 화면에 추가</text>
+          <rect x="20" y="98" width="176" height="28" rx="9" fill="#FFE0BF" stroke="#E5482B" stroke-width="3"/>
+          <text x="34" y="117" font-size="12.5" font-weight="900" fill="#7A2A10">앱 설치</text>
+          <text x="30" y="144" font-size="12" font-weight="700" fill="#7A6350">설정</text>
+          <text x="254" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#B2402F">여기를</text>
+          <text x="254" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#B2402F">누르세요</text>
+          <path d="M248 120 C246 124 226 124 204 120" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="198,119 209,114 208,125" fill="#E5482B"/>
+        </svg>
+      </div>
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">3</span>
+          <div><b>'추가' 또는 '설치' 누르기</b><p>바탕화면에 우리동네반장 아이콘이 생겨요!</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="추가를 누르면 홈 화면에 우리동네반장 아이콘이 생기는 그림">
+          <rect x="8" y="4" width="200" height="160" rx="18" fill="#FFE9C4" stroke="#4A3322" stroke-width="2.5"/>
+          <rect x="14" y="12" width="188" height="40" rx="12" fill="#FFFDF8" stroke="#F0DDBE"/>
+          <text x="22" y="28" font-size="10" font-weight="800" fill="#4A3322">홈 화면에 추가할까요?</text>
+          <rect x="108" y="32" width="38" height="16" rx="7" fill="#F6EAD2"/>
+          <text x="127" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4F3B">취소</text>
+          <rect x="150" y="31" width="44" height="18" rx="8" fill="#F08A3C"/>
+          <text x="172" y="44.5" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">추가</text>
+          <rect x="145" y="26" width="54" height="28" rx="11" fill="none" stroke="#E5482B" stroke-width="3"/>
+          <rect x="33" y="62" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="48" cy="77" r="6" fill="#FFD9A0"/>
+          <rect x="73" y="62" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="88" cy="77" r="6" fill="#FFD9A0"/>
+          <rect x="113" y="62" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="128" cy="77" r="6" fill="#FFD9A0"/>
+          <rect x="153" y="62" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="168" cy="77" r="6" fill="#FFD9A0"/>
+          <rect x="53" y="104" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="68" cy="119" r="6" fill="#FFD9A0"/>
+          <image href="icons/icon.svg" x="93" y="104" width="30" height="30"/>
+          <rect x="133" y="104" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="148" cy="119" r="6" fill="#FFD9A0"/>
+          <rect x="87" y="98" width="42" height="42" rx="13" fill="none" stroke="#E5482B" stroke-width="3"/>
+          <text x="108" y="149" text-anchor="middle" font-size="9.5" font-weight="900" fill="#7A2A10">우리동네반장</text>
+          <text x="256" y="58" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">추가 누르면</text>
+          <text x="256" y="76" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">아이콘 생김!</text>
+          <path d="M246 86 C226 92 160 96 134 104" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="129,106 141,97 138,109" fill="#E5482B"/>
+        </svg>
+      </div>
+      <div class="pv-note"><b>삼성 인터넷이면</b> 맨 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></div>
     </div>
-    <div class="pv-step">
-      <span class="pv-step-no">3</span>
-      <div><b>오른쪽 위 '추가'를 누르면 끝!</b><p>홈 화면에 우리동네반장 아이콘이 생겨요</p></div>
+
+    <!-- 🍎 아이폰(사파리) 3단계 -->
+    <div class="pv-panel" id="pvIos" role="tabpanel" aria-labelledby="pvTabIos" hidden>
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">1</span>
+          <div><b>사파리 맨 아래 가운데 공유 <span class="pv-inl">↑</span> 누르기</b><p>네모에서 화살표가 나오는 버튼이에요</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="사파리 맨 아래 가운데 공유 버튼을 빨간 동그라미로 강조한 그림">
+          <rect x="8" y="2" width="200" height="164" rx="22" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+          <rect x="86" y="5" width="44" height="8" rx="4" fill="#4A3322"/>
+          <text x="30" y="24" font-size="8.5" font-weight="700" fill="#7A6350">9:41</text>
+          <text x="108" y="46" text-anchor="middle" font-size="13.5" font-weight="900" fill="#4A3322">우리동네반장</text>
+          <rect x="22" y="54" width="172" height="28" rx="10" fill="#FFE7B0"/>
+          <rect x="22" y="86" width="172" height="10" rx="5" fill="#FFF1D2"/>
+          <rect x="54" y="100" width="108" height="16" rx="8" fill="#F3EDE3" stroke="#E2CBA8"/>
+          <text x="108" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6B4F3B">wooribanjang.kr</text>
+          <text x="28" y="142" font-size="18" font-weight="900" fill="#7A6350">‹</text>
+          <circle cx="108" cy="133" r="16" fill="#E5482B" fill-opacity=".14" stroke="#E5482B" stroke-width="3.2"/>
+          <rect x="102" y="127" width="12" height="12" rx="2.5" fill="none" stroke="#4A3322" stroke-width="1.8"/>
+          <path d="M108 131 V122" stroke="#4A3322" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="108,117 103.5,124 112.5,124" fill="#4A3322"/>
+          <text x="254" y="100" text-anchor="middle" font-size="13" font-weight="900" fill="#B2402F">맨 아래</text>
+          <text x="254" y="118" text-anchor="middle" font-size="13" font-weight="900" fill="#B2402F">가운데 공유</text>
+          <path d="M214 133 H 131" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="125,133 137,127 137,139" fill="#E5482B"/>
+        </svg>
+      </div>
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">2</span>
+          <div><b>목록을 아래로 내려 '홈 화면에 추가' 누르기</b><p>아래쪽에 '＋ 네모' 아이콘과 함께 있어요</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="사파리 공유 목록에서 홈 화면에 추가 줄을 강조한 그림">
+          <rect x="8" y="2" width="200" height="164" rx="22" fill="#FFFDF8" stroke="#4A3322" stroke-width="2.5"/>
+          <rect x="11" y="5" width="194" height="40" rx="17" fill="#4A3322" fill-opacity=".18"/>
+          <rect x="12" y="28" width="192" height="140" rx="16" fill="#FFFDF8" stroke="#4A3322" stroke-width="1.8"/>
+          <rect x="92" y="34" width="32" height="4" rx="2" fill="#E2CBA8"/>
+          <circle cx="46" cy="58" r="10" fill="#FFE7B0"/>
+          <circle cx="80" cy="58" r="10" fill="#FFE7B0"/>
+          <circle cx="114" cy="58" r="10" fill="#FFE7B0"/>
+          <circle cx="148" cy="58" r="10" fill="#FFE7B0"/>
+          <circle cx="182" cy="58" r="10" fill="#FFE7B0"/>
+          <rect x="24" y="79" width="14" height="14" rx="4" fill="#FFE7B0"/>
+          <text x="46" y="91" font-size="12" font-weight="700" fill="#4A3322">복사</text>
+          <rect x="18" y="102" width="180" height="30" rx="10" fill="#FFE0BF" stroke="#E5482B" stroke-width="3"/>
+          <rect x="26" y="110" width="14" height="14" rx="4" fill="#F08A3C"/>
+          <path d="M33 113 V121 M29 117 H37" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <text x="48" y="123" font-size="12.5" font-weight="900" fill="#7A2A10">홈 화면에 추가</text>
+          <text x="254" y="68" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">목록에서</text>
+          <text x="254" y="86" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">홈 화면에</text>
+          <text x="254" y="104" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">추가 누르기</text>
+          <path d="M238 112 C230 116 216 117 206 117" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="200,117 211,111.5 211,122.5" fill="#E5482B"/>
+        </svg>
+      </div>
+      <div class="pv-card">
+        <div class="pv-card-head">
+          <span class="pv-step-no">3</span>
+          <div><b>오른쪽 위 '추가' 누르기</b><p>홈 화면에 우리동네반장 아이콘이 생겨요!</p></div>
+        </div>
+        <svg class="pv-ill" data-pv-skip viewBox="0 0 300 150" role="img" aria-label="오른쪽 위 추가를 누르면 홈 화면에 아이콘이 생기는 그림">
+          <rect x="8" y="4" width="200" height="160" rx="22" fill="#FFE9C4" stroke="#4A3322" stroke-width="2.5"/>
+          <rect x="14" y="12" width="188" height="42" rx="12" fill="#FFFDF8" stroke="#F0DDBE"/>
+          <text x="22" y="28" font-size="10.5" font-weight="800" fill="#4A3322">홈 화면에 추가</text>
+          <text x="22" y="44" font-size="9" font-weight="600" fill="#7A6350">wooribanjang.kr</text>
+          <rect x="150" y="21" width="44" height="22" rx="8" fill="#F08A3C"/>
+          <text x="172" y="36.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFFFF">추가</text>
+          <rect x="145" y="16" width="54" height="32" rx="11" fill="none" stroke="#E5482B" stroke-width="3"/>
+          <rect x="33" y="64" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="48" cy="79" r="6" fill="#FFD9A0"/>
+          <rect x="73" y="64" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="88" cy="79" r="6" fill="#FFD9A0"/>
+          <rect x="113" y="64" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="128" cy="79" r="6" fill="#FFD9A0"/>
+          <rect x="153" y="64" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="168" cy="79" r="6" fill="#FFD9A0"/>
+          <rect x="53" y="104" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="68" cy="119" r="6" fill="#FFD9A0"/>
+          <image href="icons/icon.svg" x="93" y="104" width="30" height="30"/>
+          <rect x="133" y="104" width="30" height="30" rx="9" fill="#FFFDF8" stroke="#E2CBA8"/>
+          <circle cx="148" cy="119" r="6" fill="#FFD9A0"/>
+          <rect x="87" y="98" width="42" height="42" rx="13" fill="none" stroke="#E5482B" stroke-width="3"/>
+          <text x="108" y="149" text-anchor="middle" font-size="9.5" font-weight="900" fill="#7A2A10">우리동네반장</text>
+          <text x="256" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">추가 누르면</text>
+          <text x="256" y="78" text-anchor="middle" font-size="12.5" font-weight="900" fill="#B2402F">아이콘 생김!</text>
+          <path d="M246 88 C226 92 160 96 134 104" fill="none" stroke="#E5482B" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="129,106 141,97 138,109" fill="#E5482B"/>
+        </svg>
+      </div>
     </div>
-    <div class="pv-or">안드로이드 크롬이면</div>
-    <div class="pv-step" id="pvAndroid">
-      <span class="pv-step-no">⋮</span>
-      <div><b>오른쪽 위 ⋮ → '앱 설치'를 누르세요</b><p>'홈 화면에 추가'를 눌러도 똑같아요</p></div>
-    </div>
-    <div class="pv-kakao" id="pvKakao">
-      <b>🗨️ 카톡 안에서 열었나요?</b>
-      <p>카톡 안에서는 설치가 안 돼요.<br>오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b> → 크롬·사파리에서 다시 열어 주세요.</p>
-    </div>
+
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
