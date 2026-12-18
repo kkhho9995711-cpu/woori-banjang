@@ -1068,9 +1068,12 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   white-space:nowrap;transition:background .2s,color .2s;
 }
 .bc-badge i{font-style:normal}
+.bc-badge.lv-1{color:#4E5D6B;background:rgba(120,135,148,.12);border-color:rgba(120,135,148,.42)}
 .bc-badge.lv-2{color:var(--green);background:rgba(44,107,84,.18);border-color:rgba(44,107,84,.55)}
 .bc-badge.lv-3{color:#8A6A24;background:rgba(198,161,91,.2);border-color:rgba(198,161,91,.6)}
-.bc-badge.lv-4{
+.bc-badge.lv-4{color:#1F4E7A;background:rgba(74,136,196,.16);border-color:rgba(74,136,196,.5)}
+.bc-badge.lv-5{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:rgba(138,106,36,.45)}
+.bc-badge.lv-6{
   color:#F4E3B6;background:linear-gradient(150deg,#2E2413,#5A4419);
   border-color:rgba(214,180,120,.6);box-shadow:0 3px 12px -9px rgba(138,106,36,.95);
 }
@@ -1083,7 +1086,10 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .bc-biztag[hidden]{display:none}
 @media (prefers-color-scheme: dark){
   .bc-biztag,.bc-badge.lv-3{color:#E0C489}
-  .bc-badge.lv-4{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:rgba(138,106,36,.5)}
+  .bc-badge.lv-1{color:#C3CED8}
+  .bc-badge.lv-4{color:#BFDCFF}
+  .bc-badge.lv-5{color:#2A1F0C;border-color:rgba(138,106,36,.5)}
+  .bc-badge.lv-6{color:#2A1F0C;background:linear-gradient(150deg,#F3DDA6,#D9AE62);border-color:rgba(138,106,36,.5)}
 }
 .bc-badge.pro{
   color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);
@@ -2470,7 +2476,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .ad-check.on span em{color:var(--green);opacity:.8}
 @media (min-width:1000px){ #panel-admin{grid-column:1 / -1} }
 
-/* ---------- 동네 매너온도 · 4등급 ---------- */
+/* ---------- 동네 매너온도 · 6단계 등급(군 계급순 1안) ---------- */
 .bc-temp{
   display:inline-flex;align-items:center;gap:3px;
   font-size:11px;font-weight:900;letter-spacing:-.01em;
@@ -2497,10 +2503,16 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 }
 .bc-tier i{font-style:normal}
 .bc-tier em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted);white-space:normal;text-align:right;line-height:1.3}
+.bc-tier.lv-1{color:#4E5D6B;border-color:rgba(120,135,148,.4);background:rgba(120,135,148,.08)}
+.bc-tier.lv-1 em{color:#6B7A88}
+.bc-tier.lv-2{color:var(--green);border-color:rgba(44,107,84,.4);background:var(--green-soft)}
 .bc-tier.lv-3{color:#8A6A24;border-color:rgba(198,161,91,.45);background:rgba(198,161,91,.1)}
-.bc-tier.lv-4{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:rgba(138,106,36,.4)}
-.bc-tier.lv-4 em{color:rgba(42,31,12,.68)}
-@media (prefers-color-scheme: dark){ .bc-tier.lv-3{color:#E0C489} }
+.bc-tier.lv-4{color:#1F4E7A;border-color:rgba(74,136,196,.45);background:rgba(74,136,196,.1)}
+.bc-tier.lv-5{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:rgba(138,106,36,.4)}
+.bc-tier.lv-5 em{color:rgba(42,31,12,.68)}
+.bc-tier.lv-6{color:#F4E3B6;background:linear-gradient(150deg,#2E2413,#5A4419);border-color:rgba(214,180,120,.6)}
+.bc-tier.lv-6 em{color:rgba(244,227,182,.8)}
+@media (prefers-color-scheme: dark){ .bc-tier.lv-1{color:#C3CED8} .bc-tier.lv-1 em{color:#9FAFBD} .bc-tier.lv-3{color:#E0C489} .bc-tier.lv-4{color:#BFDCFF} }
 .bc-guide-p{margin:7px 0 0;font-size:10px;line-height:1.55;color:var(--muted);word-break:keep-all}
 .bc-guide-p b{font-weight:800;color:var(--ink-2)}
 /* 창립 1기 30명 특별 혜택 안내 */
@@ -2532,7 +2544,12 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   color:#F4E3B6;background:rgba(226,205,160,.16);
   border:1px solid rgba(226,205,160,.45);border-radius:999px;padding:2px 7px;
 }
-.sp-tier.lv-4{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:transparent}
+.sp-tier.lv-1{color:#D5DEE6;background:rgba(255,255,255,.1);border-color:rgba(213,222,230,.4)}
+.sp-tier.lv-2{color:#D6F2E4;background:rgba(94,190,150,.2);border-color:rgba(140,215,180,.5)}
+.sp-tier.lv-3{color:#F6E3B0;background:rgba(226,205,160,.22);border-color:rgba(226,205,160,.6)}
+.sp-tier.lv-4{color:#CFE4FF;background:rgba(110,165,235,.22);border-color:rgba(150,195,250,.55)}
+.sp-tier.lv-5{color:#2A1F0C;background:linear-gradient(150deg,#E7CE95,#C6A15B);border-color:transparent}
+.sp-tier.lv-6{color:#2A1F0C;background:linear-gradient(150deg,#FFE9A8,#F0B84B);border-color:transparent;box-shadow:0 0 12px -3px rgba(240,184,75,.7)}
 .sp-temp{
   font-size:9.5px;font-weight:900;letter-spacing:-.01em;color:#F3D9A6;
   font-variant-numeric:tabular-nums;white-space:nowrap;
@@ -6832,7 +6849,7 @@ body.wbm-lock{overflow:hidden}
             <div class="spot-track" id="spotTrack">
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="repair" data-sub="전구·LED 교체" data-leader="김반장" data-label="조립·간단 수리"
-                        aria-label="김반장 설비·수리 전문가 예시 프로필 · 쓰리스타 반장 · 매너온도 38.9도 · 조립·간단 수리 분야로 요청하기">
+                        aria-label="김반장 설비·수리 전문가 예시 프로필 · 대령 반장 · 매너온도 38.9도 · 조립·간단 수리 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🔧</span>
                     <span class="sp-id">
@@ -6840,7 +6857,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">와부읍 덕소 · 경력 10년 · 평일 09~19시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-3">⭐⭐⭐ 쓰리스타 반장</span><span class="sp-temp">🌡️ 38.9℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-5">🌟 대령 반장</span><span class="sp-temp">🌡️ 38.9℃</span></span>
                   <span class="sp-quote">“전등·수전·선반, 작은 고장은 그날 안에 끝내 드려요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">조립·간단 수리</span><span class="sp-tag">선반·커튼</span><span class="sp-tag">가구 조립</span>
@@ -6853,7 +6870,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="cook" data-sub="함께 반찬 만들기 (2~3가지)" data-leader="박반장" data-label="반찬·집밥"
-                        aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 투스타 반장 · 매너온도 37.9도 · 반찬·집밥 분야로 요청하기">
+                        aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 소위 반장 · 매너온도 37.9도 · 반찬·집밥 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🍳</span>
                     <span class="sp-id">
@@ -6861,7 +6878,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 도심 · 경력 7년 · 평일 10~17시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.9℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-4">🥇 소위 반장</span><span class="sp-temp">🌡️ 37.9℃</span></span>
                   <span class="sp-quote">“부엌 정리부터 반찬 두 가지까지, 같이 하면서 알려 드려요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">반찬·집밥</span><span class="sp-tag">냉장고 정리</span><span class="sp-tag">옷장 정리수납</span>
@@ -6874,7 +6891,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="pet" data-sub="🐶 반려견 산책·화분 물주기" data-leader="한반장" data-label="반려·화분·돌봄"
-                        aria-label="한반장 반려·화분 돌봄 예시 프로필 · 투스타 반장 · 매너온도 37.5도 · 반려·화분·돌봄 분야로 요청하기">
+                        aria-label="한반장 반려·화분 돌봄 예시 프로필 · 하사 반장 · 매너온도 37.5도 · 반려·화분·돌봄 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🐶</span>
                     <span class="sp-id">
@@ -6882,7 +6899,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">와부읍 덕소 · 경력 5년 · 주말 포함 08~20시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-2">⭐⭐ 투스타 반장</span><span class="sp-temp">🌡️ 37.5℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-3">🏅 하사 반장</span><span class="sp-temp">🌡️ 37.5℃</span></span>
                   <span class="sp-quote">“아침 저녁 강아지 산책, 화분 물주기, 집 보기까지 꼼꼼히 다녀올게요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">반려견 산책</span><span class="sp-tag">화분 물주기</span><span class="sp-tag">집 보기</span>
@@ -6895,7 +6912,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="study" data-sub="숙제·준비물 챙기기" data-leader="최반장" data-label="자녀학습·등하원"
-                        aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 원스타 반장 · 매너온도 37.1도 · 자녀학습·등하원 분야로 요청하기">
+                        aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 병장 반장 · 매너온도 37.1도 · 자녀학습·등하원 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">📚</span>
                     <span class="sp-id">
@@ -6903,7 +6920,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 · 경력 4년 · 평일 13~19시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-1">⭐ 원스타 반장</span><span class="sp-temp">🌡️ 37.1℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-2">🎖️ 병장 반장</span><span class="sp-temp">🌡️ 37.1℃</span></span>
                   <span class="sp-quote">“초등 저학년 등하원과 숙제, 손잡고 같이 해요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">등하원·숙제</span><span class="sp-tag">숙제 보조</span><span class="sp-tag">돌봄</span>
@@ -6916,7 +6933,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="care" data-sub="🏸 배드민턴·족구 같이 하기" data-leader="정반장" data-label="취미·운동 동행"
-                        aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 동네 히어로 · 매너온도 39.7도 · 취미·운동 동행 분야로 요청하기">
+                        aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 원스타 반장 · 매너온도 39.7도 · 취미·운동 동행 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🏸</span>
                     <span class="sp-id">
@@ -6924,7 +6941,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 덕소 한강권 · 경력 6년 · 평일 08~18시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-4">🦸 동네 히어로</span><span class="sp-temp">🌡️ 39.7℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-6">⭐ 원스타 반장</span><span class="sp-temp">🌡️ 39.7℃</span></span>
                   <span class="sp-quote">“배드민턴·족구는 콕 맞춰 드리고, 한강길은 같이 걷고, 종이접기는 손이 느려도 같이 접어요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">배드민턴·족구</span><span class="sp-tag">등산·둘레길</span><span class="sp-tag">종이접기·그림</span><span class="sp-tag">여성·어르신 안심 매칭</span>
@@ -7037,26 +7054,29 @@ body.wbm-lock{overflow:hidden}
            값은 서버(api/orders/unassigned-push)가 계산해 내려 줍니다(2026-12-16 1안). -->
       <div class="pushbar" id="pushBar" role="status" aria-live="polite" hidden></div>
 
-      <!-- 상단 안내는 기본 접힘 — 1기 30명 특혜 · 4등급 승급표 · 품질 보호 기준 -->
+      <!-- 상단 안내는 기본 접힘 — 1기 30명 특혜 · 6단계 군 계급순 승급표 · 품질 보호 기준 -->
       <details class="fold fold-batch" id="batchFold">
         <summary class="fold-sum">
           <span class="fold-mark" aria-hidden="true">▸</span>
           <span class="fold-txt">
-            <span class="fold-t">🎉 1기 30명 특혜 · 4등급 승급 안내</span>
+            <span class="fold-t">🎉 1기 30명 특혜 · 6단계 승급 안내</span>
             <span class="fold-s">전 분야 즉시 활동 · 매너온도 · 품질 보호 기준</span>
           </span>
         </summary>
         <div class="fold-body">
           <div class="bc-priv">
             <b>🏅 창립 1기 선착순 30명 특별 혜택</b> — 주특기 제한 없이 <b>전 분야 즉시 활동</b>, 완료 실적은 등급에 <b>100% 소급 인정</b>.
-            <em>31번째 반장부터 4등급 승급·주특기 단계 제한을 정식 적용해요. 아래 품질 보호 조정은 1기 30명에게도 똑같이 적용됩니다.</em>
+            <em>31번째 반장부터 6단계 승급·주특기 단계 제한을 정식 적용해요. 아래 품질 보호 조정은 1기 30명에게도 똑같이 적용됩니다.</em>
           </div>
           <div class="bc-tiers">
-            <span class="bc-tier lv-1"><i>⭐</i>원스타 반장<em>0~2건 · 기본 심부름 + 주특기 1개</em></span>
-            <span class="bc-tier lv-2"><i>⭐⭐</i>투스타 반장<em>3건 이상 · 주특기 2개</em></span>
-            <span class="bc-tier lv-3"><i>⭐⭐⭐</i>쓰리스타 반장<em>5건 이상 · 주특기 4개</em></span>
-            <span class="bc-tier lv-4"><i>🦸</i>동네 히어로<em>15건 이상 · 전 분야 + 우선 노출</em></span>
+            <span class="bc-tier lv-1"><i>🪖</i>이등병 반장<em>0건 · 기본 심부름 + 주특기 1개</em></span>
+            <span class="bc-tier lv-2"><i>🎖️</i>병장 반장<em>2건 이상 · 주특기 2개</em></span>
+            <span class="bc-tier lv-3"><i>🏅</i>하사 반장<em>5건 이상 · 주특기 3개</em></span>
+            <span class="bc-tier lv-4"><i>🥇</i>소위 반장<em>10건 이상 · 주특기 4개</em></span>
+            <span class="bc-tier lv-5"><i>🌟</i>대령 반장<em>20건 이상 · 전 분야 개방</em></span>
+            <span class="bc-tier lv-6"><i>⭐</i>원스타 반장<em>30건 이상 · 전 분야 개방 + 우선 노출</em></span>
           </div>
+          <p class="bc-guide-p"><b>초기 1기 활성화 기준</b> — 이 0·2·5·10·20·30건 승급 기준은 초기 1기 활성화 기준이며, 지역 인원이 일정 기준점에 도달하면 승급 기준을 상향 조정할 수 있어요(사전 공지 · 기존 달성 등급은 유지).</p>
           <p class="bc-guide-p"><b>동네 매너온도</b>는 36.5℃에서 시작해 완료 1건에 +0.1℃, 매우 만족(5점) 후기 1건에 +0.05℃(최대 +1.0℃)씩 쌓여요. 지금 내 온도는 <b id="bcGuideTemp">🌡️ 36.5℃</b>이고, <b>활동이 뜸해도 내려가지 않아요.</b></p>
           <p class="bc-guide-p">등급은 잘한 활동을 쌓아 보여 주는 <b>우수 활동 배지</b>예요. 등급이 낮아도 정산금이 깎이거나 불이익을 받지 않아요.</p>
           <p class="bc-sub-h">🛡️ 품질 보호 3단계 — 대표자가 사실을 확인한 유효 클레임만</p>
@@ -7066,7 +7086,7 @@ body.wbm-lock{overflow:hidden}
             <div class="bc-ql-r q4"><span class="bc-ql-k">3차</span><span class="bc-ql-d">🚫 해촉 (영구 제외) · 수락 영구 차단</span><em>고객 분쟁 · 규정 위반 · 직거래 유도 · 폭언·범죄 · 개인정보 유출</em></div>
           </div>
           <p class="bc-guide-p">신고가 들어오면 대표자가 사실을 확인한 뒤에만 단계가 올라가고, 무혐의면 제재 없이 닫혀요. 2차 정지는 기간이 끝나면 자동으로 풀리고, 이미 맡은 미션은 그대로 진행할 수 있어요. 사유와 기간은 앱·문자로 먼저 알려 드리고 <b>7일 안에 소명</b>할 수 있어요.</p>
-          <p class="bc-guide-p">1기 잠정 기준 · 31번째 반장부터 정식 적용하고, 1기 실적이 쌓이면 다시 맞춰요.</p>
+          <p class="bc-guide-p">1기 잠정 기준 · 31번째 반장부터 6단계 승급을 정식 적용하고, 1기 실적이 쌓이면 다시 맞춰요.</p>
         </div>
       </details>
 
@@ -7144,7 +7164,7 @@ body.wbm-lock{overflow:hidden}
           </div>
         </div>
         <div class="bc-tags">
-          <span class="bc-badge" id="pfBadge"><i>⭐</i>원스타 반장</span>
+          <span class="bc-badge lv-1" id="pfBadge"><i>🪖</i>이등병 반장</span>
           <span class="bc-temp" id="pfTemp" aria-label="동네 매너온도 36.5도">🌡️ 36.5℃</span>
           <span class="bc-donechip" id="pfDoneChip">완료 <b id="pfDoneLine">0</b>건</span>
           <span class="bc-rate" id="pfRate" hidden></span>
@@ -7159,8 +7179,8 @@ body.wbm-lock{overflow:hidden}
 
         <div class="bc-grow" id="bcGrow">
           <div class="bg-row">
-            <span id="growMsg">다음 등급(⭐⭐ 투스타 반장)까지 3건 남음</span>
-            <b id="growNum">0 / 3</b>
+            <span id="growMsg">다음 등급(🎖️ 병장 반장)까지 2건 남음</span>
+            <b id="growNum">0 / 2</b>
           </div>
           <div class="bg-track"><i id="growBar" style="width:0%"></i></div>
         </div>
@@ -7186,7 +7206,7 @@ body.wbm-lock{overflow:hidden}
             <div class="bc-foot">
               <label class="bc-chk"><input type="checkbox" id="pfBiz"><span>사업자 보유</span></label>
             </div>
-            <p class="bc-guide-p" style="margin:2px 2px 0">완료 <b id="pfDone">0<small>건</small></b> · 매너온도·등급 기준은 위 <b>🎉 1기 30명 특혜 · 4등급 승급 안내</b>에서 볼 수 있어요.</p>
+            <p class="bc-guide-p" style="margin:2px 2px 0">완료 <b id="pfDone">0<small>건</small></b> · 매너온도·등급 기준은 위 <b>🎉 1기 30명 특혜 · 6단계 승급 안내</b>에서 볼 수 있어요.</p>
           </div>
         </details>
       </div>
@@ -7904,7 +7924,7 @@ body.wbm-lock{overflow:hidden}
       </div>
       <div class="notice-item">
         <p class="notice-h">🤝 이웃에게 소개하면 3,000원 할인!</p>
-        <p class="notice-t">지인에게 우리동네반장을 소개하고 일반 미션(30분 9,900원~)을 이용하시면 <b>3,000원 할인 쿠폰</b>이 바로 챙겨져요.</p>
+        <p class="notice-t">지인에게 우리동네반장을 소개하고 일반 미션(15,000원 이상 첫 주문)을 이용하시면 <b>3,000원 할인 쿠폰</b>이 바로 챙겨져요.</p>
       </div>
       <p class="notice-fine">※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요</p>
     </div>
@@ -8539,7 +8559,7 @@ body.wbm-lock{overflow:hidden}
       <span class="ap-doc-ar" aria-hidden="true">▼</span>
     </button>
     <div class="ap-doc-body" id="apDocContractBody" hidden>
-      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>출발 전 100% 환불</span><span>작업 시작 전 100% 환불(노쇼 포함)</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>4등급 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
+      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>출발 전 100% 환불</span><span>작업 시작 전 100% 환불(노쇼 포함)</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>6단계 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
 
       <p class="ap-doc-p"><b>[계약서] 와부읍 1기 반장님 위촉 및 정산 약정서</b></p>
       <p class="ap-doc-p">우리동네반장(이하 “갑”)과 남양주시 와부읍 1기 반장으로 위촉되는 자(이하 “을”)는, 을이 갑의 플랫폼에서 가정·생활 밀착 미션을 수행하고 그 대가를 정산받는 데 필요한 사항을 아래와 같이 약정한다.</p>
@@ -8683,10 +8703,12 @@ body.wbm-lock{overflow:hidden}
       <h4 class="ap-doc-h">제10조의2 (활동 등급·주특기 단계 및 품질 보호 조정)</h4>
       <p class="ap-doc-p">(1) 갑은 을의 누적 완료 건수에 따라 아래와 같이 활동 등급을 부여하고, 등급별로 수락할 수 있는 미션 분야(이하 “주특기”)의 수를 정한다. 등급은 우수 활동을 보여 주는 표시이며, 등급이 낮다는 이유로 정산금을 깎거나 수수료율을 달리 적용하지 않는다.</p>
       <ul class="ap-doc-dash">
-        <li><b>1단계 원스타 반장</b> — 누적 0~2건 · 기본 심부름 + 주특기 1개</li>
-        <li><b>2단계 투스타 반장</b> — 누적 3건 이상 · 주특기 2개</li>
-        <li><b>3단계 쓰리스타 반장</b> — 누적 5건 이상 · 주특기 4개</li>
-        <li><b>4단계 동네 히어로</b> — 누적 15건 이상 · 전 분야 개방 + 우선 노출</li>
+        <li><b>1단계 이등병 반장</b> — 누적 0건 · 기본 심부름 + 주특기 1개</li>
+        <li><b>2단계 병장 반장</b> — 누적 2건 이상 · 주특기 2개</li>
+        <li><b>3단계 하사 반장</b> — 누적 5건 이상 · 주특기 3개</li>
+        <li><b>4단계 소위 반장</b> — 누적 10건 이상 · 주특기 4개</li>
+        <li><b>5단계 대령 반장</b> — 누적 20건 이상 · 전 분야 개방</li>
+        <li><b>6단계 원스타 반장</b> — 누적 30건 이상 · 전 분야 개방 + 우선 노출</li>
       </ul>
       <p class="ap-doc-p">(2) <b>창립 1기 특별 혜택</b> — 1기로 위촉되는 <b>선착순 30명까지</b>는 제1항의 주특기 제한을 적용하지 않고 전 분야 미션을 즉시 수락할 수 있다. 이 기간에 완료한 실적은 제1항의 등급 산정에 <b>100% 소급 반영</b>한다. <b>31번째 위촉자부터</b> 제1항의 등급·주특기 단계 제한을 정식 적용한다.</p>
       <p class="ap-doc-p">(3) 제2항의 특별 혜택과 관계없이, 갑은 고객의 클레임에 대해 대표자가 사실관계를 확인한 뒤 을의 귀책으로 인정되는 경우에 한하여 아래 범위에서 매칭 범위를 조정할 수 있다. 이는 징계가 아니라 고객 보호와 매칭 품질 유지를 위한 계약상 조정이며, 같은 사유로 정산금을 추가로 공제하지 않는다.</p>
@@ -8699,6 +8721,7 @@ body.wbm-lock{overflow:hidden}
       <p class="ap-doc-p">(4) 갑은 조정 전에 그 사유와 기간을 앱 또는 문자로 을에게 알린다. 을은 통지받은 날부터 7일 이내에 소명할 수 있고, 갑은 소명 내용을 확인하여 조정을 변경하거나 취소할 수 있다.</p>
       <p class="ap-doc-p">(5) 제3항의 치명 사유가 제6조·제7조 위반으로 확인된 경우에는 제10조 제2항에 따라 위촉을 해지하며, 이미 완료된 미션의 정산금은 제4조에 따라 지급한다.</p>
       <p class="ap-doc-p">(6) 조정 기간이 지나면 별도의 절차 없이 자동으로 해제되며, 조정 사실만으로 제1항의 등급이 낮아지지 않는다.</p>
+      <p class="ap-doc-p">(7) 제1항의 승급 기준(누적 0·2·5·10·20·30건)은 초기 1기 활성화 기준이다. 지역 인원이 일정 기준점에 도달하면 갑은 위 승급 기준을 상향 조정할 수 있으며, 이 경우 변경 내용을 사전에 공지하고 기존 달성 등급은 그대로 유지한다.</p>
 
       <h4 class="ap-doc-h">제10조 (기타)</h4>
       <ol class="ap-doc-ol num">
@@ -18081,13 +18104,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var sv = (ME.card && ME.card.score) ? Number(ME.card.score.done || 0) : 0;
     return Math.max(n, sv);
   }
-  /* 4등급 성장 트랙 · 동네 매너온도 (확정 기준: 3건→5건→15건 · 31번째 반장부터 정식 적용) */
+  /* 6단계 군 계급순 성장 트랙 · 동네 매너온도 (확정 1안: 0→2→5→10→20→30건 · 31번째 반장부터 정식 적용 · 초기 1기 활성화 기준) */
   var TEMP_START = 36.5;
   var TIERS = [
-    { lv: 1, ico: '⭐',   label: '원스타 반장',   min: 0,  spec: '주특기 1개' },
-    { lv: 2, ico: '⭐⭐',  label: '투스타 반장',   min: 3,  spec: '주특기 2개' },
-    { lv: 3, ico: '⭐⭐⭐', label: '쓰리스타 반장', min: 5,  spec: '주특기 4개' },
-    { lv: 4, ico: '🦸',   label: '동네 히어로',   min: 15, spec: '전 분야 + 우선 노출' }
+    { lv: 1, ico: '🪖', label: '이등병 반장', min: 0,  spec: '기본 심부름 + 주특기 1개' },
+    { lv: 2, ico: '🎖️', label: '병장 반장',   min: 2,  spec: '주특기 2개' },
+    { lv: 3, ico: '🏅', label: '하사 반장',   min: 5,  spec: '주특기 3개' },
+    { lv: 4, ico: '🥇', label: '소위 반장',   min: 10, spec: '주특기 4개' },
+    { lv: 5, ico: '🌟', label: '대령 반장',   min: 20, spec: '전 분야 개방' },
+    { lv: 6, ico: '⭐', label: '원스타 반장', min: 30, spec: '전 분야 개방 + 우선 노출' }
   ];
   function tierOf(n){
     var v = Number(n) || 0;
@@ -18099,7 +18124,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function badgeOf(n){ return tierOf(n); }
   function growthOf(n){
     var v = Number(n) || 0, t = tierOf(v), nx = TIERS[t.lv];
-    if(!nx) return { msg: '🦸 동네 히어로 달성 · 동네 최고 배지', num: '15 / 15', pct: 100 };
+    if(!nx) return { msg: '⭐ 원스타 반장 달성 · 최고 등급 배지', num: '30 / 30', pct: 100 };
     var span = nx.min - t.min;
     var pct = span > 0 ? Math.round((v - t.min) / span * 100) : 100;
     return {
@@ -18660,7 +18685,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 딱 6,000원 정액으로 부담 없이 불러 보세요.',
     '',
     '🤝 이웃에게 소개하면 3,000원 할인!',
-    '지인에게 우리동네반장을 소개하고 일반 미션(30분 9,900원~)을 이용하시면 3,000원 할인 쿠폰이 바로 챙겨져요.',
+    '지인에게 우리동네반장을 소개하고 일반 미션(15,000원 이상 첫 주문)을 이용하시면 3,000원 할인 쿠폰이 바로 챙겨져요.',
     '(※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요)',
     '',
     '👉 ' + NOTICE_SHARE_BASE
