@@ -1253,7 +1253,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .m-priv.open{background:var(--green-soft);color:var(--ink-2)}
 .m-priv b{font-weight:800;color:var(--ink-2)}
 /* 📞 2026-12-16 — 수락 후에도 상대 전화번호·전화 걸기 버튼은 두지 않습니다(실번호 비공개).
-   연락은 카드의 💬 1:1 대화로만 합니다. */
+   연락은 카드의 💬 반장님과 대화로만 합니다. */
 /* 📍 수락 후에만 열리는 길찾기 — 고객이 적은 상세 주소(동·호수)로 바로 이동 */
 .m-dir-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
 .m-dir-row .m-dir-lbl{font-size:10px;font-weight:800;color:var(--muted)}
@@ -6046,38 +6046,54 @@ body.wbm-lock{overflow:hidden}
   background:rgba(44,107,84,.08);color:#1F5140;font-size:11.5px;font-weight:800}
 .ibx-pay button.done{border-color:rgba(44,107,84,.3);background:transparent;color:var(--muted)}
 
-/* ---------- 💬 미션 1:1 대화 (당근마켓 형태 · 2026-12-16) ---------- */
-.chat-sheet{display:flex;flex-direction:column;max-height:86vh}
-.chat-sheet h3{display:flex;align-items:center;gap:6px;font-size:16px}
-.chat-sheet h3 em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:0}
-.chat-guide{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:rgba(31,81,64,.07);border:1px solid rgba(31,81,64,.16);
-  font-size:11px;font-weight:800;color:#1F5140;line-height:1.45;word-break:keep-all}
-.chat-body{flex:1 1 auto;min-height:180px;max-height:46vh;overflow-y:auto;margin:9px 0 0;padding:10px 2px;display:flex;flex-direction:column;gap:8px;
+/* ---------- 💬 수락 후 1:1 대화 + 직거래 자동 차단 (2026-12-18 1안) ---------- */
+.chat-sheet{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.chat-head{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.chat-head h3{flex:1 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:16px}
+.chat-head h3 em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+.chat-x{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:17px;font-weight:900;cursor:pointer}
+.chat-x:active{transform:scale(.96)}
+.chat-task{margin:2px 2px 0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+.chat-guard{margin:7px 0 0;padding:9px 11px;border-radius:10px;background:#FFF4E8;border:1.5px solid rgba(240,138,60,.5);
+  font-size:11.5px;font-weight:900;color:#8A4A12;line-height:1.45;word-break:keep-all}
+.chat-body{flex:1 1 auto;min-height:120px;max-height:34vh;overflow-y:auto;margin:9px 0 0;padding:10px 2px;display:flex;flex-direction:column;gap:8px;
   border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);-webkit-overflow-scrolling:touch}
 .chat-empty{margin:14px 4px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.6;text-align:center}
 .chat-row{display:flex;flex-direction:column;gap:2px;max-width:86%}
 .chat-row.me{align-self:flex-end;align-items:flex-end}
 .chat-row.other{align-self:flex-start;align-items:flex-start}
 .chat-who{font-size:10px;font-weight:900;color:var(--muted);letter-spacing:-.02em}
-.chat-bub{padding:8px 11px;border-radius:13px;font-size:13px;font-weight:700;line-height:1.45;white-space:pre-wrap;word-break:break-word;letter-spacing:-.02em}
+.chat-bub{padding:8px 11px;border-radius:13px;font-size:13.5px;font-weight:700;line-height:1.45;white-space:pre-wrap;word-break:break-word;letter-spacing:-.02em}
 .chat-row.other .chat-bub{background:var(--paper-2,#F3F1EA);color:var(--ink);border-top-left-radius:4px}
 .chat-row.me .chat-bub{background:var(--green,#1F5140);color:#fff;border-top-right-radius:4px}
 .chat-row.admin .chat-bub{background:rgba(198,161,91,.18);color:#6B4E12;border:1px solid rgba(198,161,91,.45);border-radius:10px}
 .chat-row.admin{align-self:center;align-items:center;max-width:94%}
 .chat-at{font-size:9.5px;font-weight:700;color:var(--muted)}
-.chat-in{display:flex;gap:6px;align-items:center;margin:9px 0 0}
-.chat-in .inp{flex:1 1 auto;min-width:0}
-.chat-send{flex:0 0 auto;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--green,#1F5140);
-  background:var(--green,#1F5140);color:#fff;font-size:12.5px;font-weight:900;cursor:pointer}
-.chat-send:active{transform:scale(.98)}
 .chat-state{margin:8px 2px 0;padding:8px 10px;border-radius:10px;background:var(--paper-2,#F3F1EA);font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.5}
+.chat-alert{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#FDECEA;border:1.5px solid rgba(180,67,47,.55);
+  font-size:12px;font-weight:900;color:#8E2F21;line-height:1.5;word-break:keep-all}
+.chat-alert[hidden],.chat-task[hidden],.chat-state[hidden],.chat-chips[hidden],.chat-in[hidden]{display:none}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.chat-chip{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(240,138,60,.55);background:#FFF6E8;
+  color:#8A4A12;font-size:12.5px;font-weight:900;cursor:pointer}
+.chat-chip:active{transform:scale(.97)}
+.chat-in{display:flex;gap:6px;align-items:center;margin:9px 0 0}
+.chat-in .inp{flex:1 1 auto;min-width:0;min-height:44px}
+.chat-send{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:10px;border:1.5px solid var(--green,#1F5140);
+  background:var(--green,#1F5140);color:#fff;font-size:13px;font-weight:900;cursor:pointer}
+.chat-send:active{transform:scale(.98)}
+html.big-font .chat-body{min-height:84px;max-height:24vh}
+html.big-font .chat-guard{padding:7px 9px}
+html.big-font .chat-task{font-size:11.5px}
+html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
 /* 카드 안 💬 대화 버튼 + 미읽음 배지 */
 .mym-tools button.chat-btn,.m-chat-btn{position:relative}
 .chat-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-left:4px;
   border-radius:999px;background:#B4432F;color:#fff;font-size:9.5px;font-weight:900;font-style:normal;line-height:1}
 .chat-badge[hidden]{display:none}
 .m-chat-row{display:flex;gap:6px;margin:6px 0 0}
-.m-chat-btn{flex:1 1 auto;min-height:34px;padding:0 10px;border-radius:9px;border:1.5px solid rgba(31,81,64,.35);
+.m-chat-btn{flex:1 1 auto;min-height:44px;padding:0 10px;border-radius:9px;border:1.5px solid rgba(31,81,64,.35);
   background:rgba(31,81,64,.06);color:#1F5140;font-size:11.5px;font-weight:900;cursor:pointer}
 .m-chat-btn:active{transform:scale(.99)}
 </style>
@@ -8670,17 +8686,28 @@ body.wbm-lock{overflow:hidden}
   </div>
 </div>
 
-<!-- ---------- 💬 미션 1:1 대화 (당근마켓 형태 · 실제 전화번호 비공개) ---------- -->
+<!-- ---------- 💬 수락 후 1:1 대화 (고객·배정 반장 · 직거래 자동 차단) ---------- -->
 <div class="sheet-wrap" id="chatSheet" hidden>
   <div class="sheet-bd" data-close="chatSheet"></div>
   <div class="sheet chat-sheet" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
-    <h3 id="chatTitle">💬 미션 대화 <em id="chatNo"></em></h3>
-    <p class="chat-guide" id="chatGuide">📍 도착 후 연락은 이 대화로 진행돼요 · 📞 통화가 꼭 필요하면 CS 상담 · 실제 전화번호는 서로 비공개예요</p>
+    <div class="chat-head">
+      <h3 id="chatTitle">💬 <span id="chatWho">반장님과 대화</span> <em id="chatNo"></em></h3>
+      <button type="button" class="chat-x" id="chatClose" aria-label="대화 닫기" data-close="chatSheet">✕</button>
+    </div>
+    <p class="chat-task" id="chatTask" hidden></p>
+    <p class="chat-guard" id="chatGuard">🛡️ 연락처·계좌·외부 메신저 교환은 자동 차단됩니다</p>
     <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="주고받은 메시지"></div>
     <p class="chat-state" id="chatState" hidden></p>
+    <p class="chat-alert" id="chatAlert" role="alert" hidden></p>
+    <div class="chat-chips" id="chatChips" hidden>
+      <button type="button" class="chat-chip" data-chattxt="지금 출발합니다">지금 출발합니다</button>
+      <button type="button" class="chat-chip" data-chattxt="도착했습니다">도착했습니다</button>
+      <button type="button" class="chat-chip" data-chattxt="확인 부탁드려요">확인 부탁드려요</button>
+      <button type="button" class="chat-chip" data-chattxt="감사합니다">감사합니다</button>
+    </div>
     <div class="chat-in" id="chatIn" hidden>
-      <input id="chatText" class="inp" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="메시지를 입력해 주세요 (전화번호는 보낼 수 없어요)" aria-label="메시지 입력">
+      <input id="chatText" class="inp" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="메시지를 입력해 주세요 (연락처·계좌·링크는 자동 차단)" aria-label="메시지 입력">
       <button type="button" id="chatSend" class="chat-send">보내기</button>
     </div>
     <div class="sheet-acts" style="grid-template-columns:1fr">
@@ -17481,7 +17508,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
          동·호수는 오직 고객이 적은 주소 글자로만 표시합니다(지어내지 않음). */
       var where = m.addr || thr.addr || m.detail || '';
       /* 📞 고객님의 실제 전화번호는 2026-12-16부터 반장 화면에 나가지 않습니다.
-         번호는 대표자·본인 확인용으로만 쓰고, 연락은 카드의 💬 1:1 대화로만 합니다. */
+         번호는 대표자·본인 확인용으로만 쓰고, 연락은 카드의 💬 반장님과 대화로만 합니다. */
       priv = '<div class="m-priv open" data-priv="' + esc(m.id) + '">📍 ' + esc(where || '상세 주소 미등록') +
         (meetTxt ? ' · 🤝 ' + esc(meetTxt) : '') + (meetNoteTxt ? ' · ' + esc(meetNoteTxt) : '') +
         ' · 💬 연락은 1:1 대화로' + '</div>' +
@@ -17512,7 +17539,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var payNow = set.pass ? fee : Number((settleInfoOf(m) || {}).net || fee);
     /* 💬 고객님과의 연락은 전화번호 대신 이 대화로 — 카드 앞면 요약 바로 아래에 둡니다. */
     var chatRow = (st !== 'new' && st !== 'cancelled')
-      ? '<div class="m-chat-row"><button type="button" class="m-chat-btn" data-chatopen="' + esc(m.id) + '" data-chatrole="leader">💬 고객님과 1:1 대화' + chatBadgeHTML(m.id, 'leader') + '</button></div>'
+      ? '<div class="m-chat-row"><button type="button" class="m-chat-btn" data-chatopen="' + esc(m.id) + '" data-chatrole="leader">💬 고객님과 대화' + chatBadgeHTML(m.id, 'leader') + '</button></div>'
       : '';
     var summary = '<div class="m-sum">' +
       '<span class="m-price">' + won(set.net) + '원</span>' +
@@ -19224,12 +19251,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var el = document.getElementById(k);
       if(el) el.hidden = (k !== id);
     });
+    if(id !== 'chatSheet'){ try{ chatStopPoll(); }catch(e){} }
   }
   function closeSheets(){
     SHEETS.forEach(function(k){
       var el = document.getElementById(k);
       if(el) el.hidden = true;
     });
+    try{ chatStopPoll(); CHAT.id = ''; chatSetAlert(''); }catch(e){}
     try{ boxForget(); }catch(e){}
   }
 
@@ -19651,14 +19680,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
-  /* ================= 💬 미션 1:1 대화 (당근마켓 형태 · 2026-12-16 1안) =================
-     · 고객·배정 반장은 서로의 실제 전화번호를 모른 채 이 대화로만 이야기합니다.
-       (번호는 대표자·본인 확인용으로만 남고 카드·보드·대화 어디에도 나가지 않습니다)
-     · 대화는 서버(mission_messages)에 남고, 창을 열어 둔 동안 10초마다 맞춰 봅니다.
-     · 번호·계좌·메일이 적히면 서버가 거절합니다(직거래·사생활 노출 방지).
-     · 완료·취소된 미션은 읽기 전용 — 입력칸이 사라집니다. */
+  /* ================= 💬 수락 후 1:1 대화 + 직거래 자동 차단 (2026-12-18 1안) =================
+     · 반장님이 미션을 수락한 뒤(배정 완료·이동 중·작업 중) 고객과 배정 반장이 이 창에서만 대화합니다.
+     · 서로의 실제 전화번호는 비공개 — 번호·계좌·외부 메신저·외부 링크가 적히면 서버가 400(blocked)로 막고
+       이 창 안의 빨간 안내 배너로 이유를 보여 줍니다. 차단 시도는 원문 없이 '안전 안내'로만 기록됩니다.
+     · 완료(확인 대기·완료)·취소된 미션은 읽기 전용 — 입력칸·빠른 답장이 사라집니다.
+     · 창을 열어 둔 동안 5초마다 맞춰 보고, 보내자마자 바로 새로 그립니다.
+     · 일반폰 웹(WBW_OFFLINE)에는 서버가 없어 WBW.chatDemo 미리보기로 같은 창을 체험합니다. */
   var CHAT = { id: '', role: '', roles: {}, last: {}, timer: null, badgeT: null, busy: false, cache: {}, read: {}, pollAt: 0 };
-  var CHAT_PRIVATE_RE = /0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/;
+  var CHAT_TX_MSG = '안전거래를 위해 연락처·계좌번호·외부 메신저 교환은 제한됩니다. 앱 내 대화창과 안전결제를 이용해 주세요.';
   function chatReadKey(id){ return 'wb.chatread.' + id; }
   function chatReadOf(id){
     if(CHAT.read[id] != null) return String(CHAT.read[id] || '');
@@ -19683,7 +19713,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     for(var j = start + 1; j < list.length; j++){
       var m = list[j];
       if(!m) continue;
-      if(m.role === 'admin') continue;
+      if(m.role === 'admin' || m.role === 'system') continue;
       if(mine && m.role === mine) continue;
       n++;
     }
@@ -19727,30 +19757,53 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     st.hidden = !txt;
     st.textContent = txt || '';
   }
+  function chatSetAlert(msg){
+    var a = document.getElementById('chatAlert');
+    if(!a) return;
+    a.textContent = msg ? String(msg) : '';
+    a.hidden = !msg;
+  }
   function chatPaint(list, d){
     var body = document.getElementById('chatBody');
     if(!body) return;
     var role = (d && d.party) || CHAT.role || '';
+    var who = document.getElementById('chatWho');
+    if(who) who.textContent = (role === 'leader') ? '고객님과 대화' : '반장님과 대화';
+    var task = document.getElementById('chatTask');
+    if(task){
+      var tt = (d && d.title) ? String(d.title) : '';
+      var cp = (d && d.counterparty) ? String(d.counterparty) : '';
+      task.textContent = tt ? ('📋 ' + tt + (cp ? ' · ' + cp : '')) : (cp ? ('💬 ' + cp) : '');
+      task.hidden = !task.textContent;
+    }
     if(!list || !list.length){
       body.innerHTML = '<p class="chat-empty">아직 주고받은 말이 없어요.<br>' +
-        '필요한 것(주차 위치·문 비밀번호 말고 연락 방법·장비 등)을 이 대화로 바로 물어보세요.</p>';
+        '반장님이 수락한 미션의 대화는 이 창에서만 오가요. 필요한 것을 바로 물어보세요.</p>';
     } else {
       body.innerHTML = list.map(function(m){
-        if(m.role === 'admin'){
-          return '<div class="chat-row admin"><span class="chat-bub">' + esc(m.body) + '</span>' +
-            '<span class="chat-at">운영 안내 · ' + esc(chatClock(m.at)) + '</span></div>';
+        if(m.role === 'admin' || m.role === 'system'){
+          var sys = (m.role === 'system');
+          return '<div class="chat-row admin"><span class="chat-bub">' + (sys ? '🛡️ ' : '') + esc(m.body) + '</span>' +
+            '<span class="chat-at">' + (sys ? '안전 안내' : '운영 안내') + ' · ' + esc(chatClock(m.at)) + '</span></div>';
         }
         var me = (m.role === role);
         return '<div class="chat-row ' + (me ? 'me' : 'other') + '">' +
-          (me ? '' : '<span class="chat-who">' + esc(m.name || (m.role === 'leader' ? '반장' : '고객')) + '</span>') +
+          '<span class="chat-who">' + (me ? '나' : esc(m.name || (m.role === 'leader' ? '반장님' : '고객님'))) + '</span>' +
           '<span class="chat-bub">' + esc(m.body) + '</span>' +
           '<span class="chat-at">' + esc(chatClock(m.at)) + '</span></div>';
       }).join('');
     }
     try{ body.scrollTop = body.scrollHeight; }catch(e){}
+    var can = !!(d && d.can_post);
     var inp = document.getElementById('chatIn');
-    if(inp) inp.hidden = !(d && d.can_post);
-    chatStateMsg(d && d.can_post ? '' : ((d && d.locked_reason) || ''));
+    if(inp) inp.hidden = !can;
+    var chips = document.getElementById('chatChips');
+    if(chips) chips.hidden = !can;
+    var stMsg = '';
+    if(d && d.demo) stMsg = '📱 미리보기예요 · 실제 1:1 대화는 피클 앱에서 반장님이 수락한 뒤 열립니다';
+    else if(d && !can) stMsg = d.locked_reason || (d.chat_status === 'locked' ? '반장님이 미션을 수락하면 대화할 수 있어요'
+      : (d.read_only ? '끝난 미션의 대화는 읽기 전용이에요' : ''));
+    chatStateMsg(stMsg);
   }
   function chatPaintFromCache(id){
     var d = CHAT.last[id] || {};
@@ -19761,7 +19814,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(CHAT.id !== id) return;
       var d = r.data || {};
       if(!d || !d.ok){
-        chatStateMsg((d && d.error) || '대화를 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요');
+        chatStateMsg((d && (d.message || d.error)) || '대화를 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요');
         return;
       }
       CHAT.last[id] = d;
@@ -19785,24 +19838,46 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(role) CHAT.roles[id] = role;
     var no = document.getElementById('chatNo');
     if(no) no.textContent = orderNo(id);
+    var who = document.getElementById('chatWho');
+    if(who) who.textContent = (CHAT.role === 'leader') ? '고객님과 대화' : '반장님과 대화';
+    var task = document.getElementById('chatTask');
+    if(task){ task.textContent = ''; task.hidden = true; }
     var body = document.getElementById('chatBody');
     if(body) body.innerHTML = '<p class="chat-empty">대화를 불러오는 중…</p>';
     chatStateMsg('');
+    chatSetAlert('');
     var inp = document.getElementById('chatIn');
     if(inp) inp.hidden = true;
+    var chips = document.getElementById('chatChips');
+    if(chips) chips.hidden = true;
+    var txt = document.getElementById('chatText');
+    if(txt) txt.value = '';
     openSheet('chatSheet');
-    chatLoad(id, true);
     chatStopPoll();
-    CHAT.timer = setInterval(function(){ if(!document.hidden && CHAT.id) chatLoad(CHAT.id, false); }, 10000);
+    if(wbIsOffline() && window.WBW && window.WBW.chatDemo){
+      var oo = orderOf(id) || {};
+      var demo = window.WBW.chatDemo(id, CHAT.role || 'customer', oo.task || oo.title || '');
+      CHAT.last[id] = demo;
+      CHAT.roles[id] = demo.party;
+      CHAT.cache[id] = demo.messages || [];
+      chatPaint(CHAT.cache[id], demo);
+      return;
+    }
+    chatLoad(id, true);
+    CHAT.timer = setInterval(function(){ if(!document.hidden && CHAT.id) chatLoad(CHAT.id, false); }, 5000);
   }
-  function chatSend(){
+  function chatSendText(raw){
     var id = CHAT.id;
     if(!id || CHAT.busy) return;
-    var inp = document.getElementById('chatText');
-    var txt = inp ? String(inp.value || '').trim() : '';
+    var txt = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
     if(!txt){ toast('보낼 내용을 적어 주세요'); return; }
-    if(CHAT_PRIVATE_RE.test(txt) || txt.indexOf('@') >= 0){
-      toast('전화번호·이메일은 보낼 수 없어요 · 연락은 이 대화창으로, 긴급한 일은 CS 상담으로');
+    chatSetAlert('');
+    if(wbIsOffline() && window.WBW && window.WBW.chatDemoSend){
+      var res = window.WBW.chatDemoSend(id, CHAT.role || 'customer', txt);
+      if(res && res.blocked){ chatSetAlert(res.message || CHAT_TX_MSG); return; }
+      var t0 = document.getElementById('chatText');
+      if(t0) t0.value = '';
+      if(res && res.messages){ CHAT.cache[id] = res.messages; CHAT.last[id] = res.state || CHAT.last[id]; chatPaint(res.messages, res.state || CHAT.last[id]); }
       return;
     }
     CHAT.busy = true;
@@ -19810,6 +19885,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       CHAT.busy = false;
       var d = (r && r.data) || {};
       if(r && r.ok && d.ok){
+        var inp = document.getElementById('chatText');
         if(inp) inp.value = '';
         CHAT.last[id] = d;
         CHAT.roles[id] = d.party || CHAT.roles[id] || '';
@@ -19817,13 +19893,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         chatPaint(CHAT.cache[id], d);
         chatMarkRead(id, d.last_id || '');
         chatPaintBadges();
+        chatSetAlert('');
+      } else if(d && d.blocked){
+        chatSetAlert(d.message || CHAT_TX_MSG);
+        chatLoad(id, false);
       } else {
-        toast(d.error || '메시지를 보내지 못했어요 · 잠시 뒤 다시');
+        toast(d.message || d.error || '메시지를 보내지 못했어요 · 잠시 뒤 다시');
       }
     }, function(){
       CHAT.busy = false;
       toast('서버에 연결되지 않았어요 · 잠시 뒤 다시 보내 주세요');
     });
+  }
+  function chatSend(){
+    var inp = document.getElementById('chatText');
+    chatSendText(inp ? inp.value : '');
   }
   (function bindChat(){
     var send = document.getElementById('chatSend');
@@ -19832,6 +19916,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(inp) inp.addEventListener('keydown', function(e){
       if(e.key === 'Enter'){ e.preventDefault(); chatSend(); }
     });
+    var chips = document.getElementById('chatChips');
+    if(chips) chips.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-chattxt]') : null;
+      if(!b) return;
+      e.preventDefault();
+      chatSendText(b.getAttribute('data-chattxt') || '');
+    });
     document.addEventListener('click', function(e){
       var b = e.target && e.target.closest ? e.target.closest('[data-chatopen]') : null;
       if(!b) return;
@@ -19839,9 +19930,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       chatOpen(b.getAttribute('data-chatopen') || '', b.getAttribute('data-chatrole') || '');
     });
   })();
-  /* 미읽음 배지 — 진행 중인 미션의 대화를 15초에 한 번 가볍게 맞춰 봅니다(최대 4건). */
+  /* 미읽음 배지 — 진행 중인 미션의 대화를 8초에 한 번 가볍게 맞춰 봅니다(최대 4건). */
   function chatPollActive(){
-    if(document.hidden || !SRV.ok) return;
+    if(document.hidden || wbIsOffline() || !SRV.ok) return;
     /* 카드가 다시 그려질 때마다 부르므로 8초에 한 번만 실제로 묻습니다. */
     if(Date.now() - (CHAT.pollAt || 0) < 8000) return;
     CHAT.pollAt = Date.now();
@@ -21771,11 +21862,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '</div>';
     }
 
-    /* 🛡️ 사후 안심 센터 · 💬 1:1 대화 · 🧾 영수증 · 💬 CS 상담 — 모든 상태에서 늘 같은 자리에 */
-    /* 💬 2026-12-16 — 실제 전화번호 대신 미션 안 1:1 대화로만 이야기합니다(당근마켓 형태). */
+    /* 🛡️ 사후 안심 센터 · 💬 반장님과 대화 · 🧾 영수증 · 💬 CS 상담 — 모든 상태에서 늘 같은 자리에 */
+    /* 💬 2026-12-18 1안 — 반장님이 수락한 미션(진행 중·완료 읽기 전용)에서 이 버튼으로 1:1 대화를 엽니다.
+       일반폰 웹(WBW_OFFLINE)에는 서버가 없어 같은 창을 미리보기로 체험할 수 있게 늘 보여 줍니다. */
     var chatTool = (st !== 'new' && st !== 'cancelled')
-      ? '<button type="button" class="chat-btn" data-chatopen="' + esc(o.id) + '" data-chatrole="customer">💬 1:1 대화' + chatBadgeHTML(o.id, 'customer') + '</button>'
-      : '';
+      ? '<button type="button" class="chat-btn" data-chatopen="' + esc(o.id) + '" data-chatrole="customer">💬 반장님과 대화' + chatBadgeHTML(o.id, 'customer') + '</button>'
+      : (wbIsOffline()
+        ? '<button type="button" class="chat-btn" data-chatopen="' + esc(o.id) + '" data-chatrole="customer">💬 반장님과 대화 · 미리보기' + chatBadgeHTML(o.id, 'customer') + '</button>'
+        : '');
     var tools = '<div class="mym-tools">' +
       chatTool +
       '<button type="button" data-safeopen="' + esc(o.id) + '">🛡️ 사후 안심 센터</button>' +
@@ -27329,6 +27423,75 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
+  /* ---------- 10-c. 💬 수락 후 1:1 대화 — 일반폰 웹 미리보기 (2026-12-18 1안) ----------
+     공개 웹에는 백엔드가 없어 실제 대화는 피클 앱에서만 오갑니다.
+     같은 대화 창·같은 직거래 차단 규칙을 이 브라우저 안에서 그대로 체험할 수 있게 미리보기를 답니다. */
+  var CHAT_GUARD_MSG = '안전거래를 위해 연락처·계좌번호·외부 메신저 교환은 제한됩니다. 앱 내 대화창과 안전결제를 이용해 주세요.';
+  var CHAT_LABEL = { phone: '연락처', kakao: '외부 메신저', account: '계좌·직접송금', url: '외부 링크', email: '이메일' };
+  var CHAT_NUM = { '공': '0', '영': '0', '빵': '0', '일': '1', '이': '2', '삼': '3', '사': '4', '오': '5', '육': '6', '칠': '7', '팔': '8', '구': '9' };
+  var CHAT_DEMO = {}, CHAT_DEMO_TITLE = {};
+  function chatNorm(t){
+    var s = String(t || '');
+    try { s = s.normalize('NFKC'); } catch(e){}
+    s = s.replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, '');
+    s = s.replace(/\d{4}\s*[-./]\s*\d{1,2}\s*[-./]\s*\d{1,2}/g, ' ').replace(/\d{1,2}:\d{2}/g, ' ');
+    s = s.replace(/[공영빵일이삼사오육칠팔구]{3,}/g, function(w){
+      return w.split('').map(function(c){ return CHAT_NUM[c] || c; }).join('');
+    });
+    return s.replace(/(\d)[\s\-.]+(?=\d)/g, '$1');
+  }
+  function chatBlockReason(t){
+    var raw = String(t || ''), low = raw.toLowerCase(), norm = chatNorm(raw);
+    if (/(카톡|카카오톡|카카오\s*아이디|카카오id|오픈채팅|오픈톡|톡\s*아이디|kakao|텔레그램|텔그|telegram|라인\s*아이디|라인id|line\s*id|밴드\s*초대|band\.us)/i.test(low)
+        || /(^|[^a-z0-9_.])@[a-z0-9_.]{3,}/.test(low)) return 'kakao';
+    if (/(계좌이체|계좌\s*이체|계좌번호|계좌\s*번호|계좌로|계좌\s*알려|직접\s*입금|직접입금|직접\s*송금|직접송금|수수료\s*빼고|수수료\s*없이|현금\s*결제|현금결제|현금으로|통장으로|송금해|송금\s*하|입금해|입금\s*해|입금하세요|입금\s*부탁)/.test(low)) return 'account';
+    if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw)) return 'email';
+    if (/(https?:\/\/|www\.)/i.test(raw) || /([a-z0-9-]+\.)+(com|net|kr|ly|me|io|app|link|shop|xyz|gg|to|cc|tv)(\/|\b)/i.test(raw.replace(/wooribanjang\.kr/g, ''))) return 'url';
+    if (raw.indexOf('공일공') >= 0) return 'phone';
+    var mm, re = /\d{9,16}/g;
+    while ((mm = re.exec(norm))){
+      var d = mm[0];
+      if (/^01[016789]\d{7,8}$/.test(d) || (/^(02|03|04|05|06|07)/.test(d) && d.length >= 9 && d.length <= 11)) return 'phone';
+      if (d.length >= 9) return 'account';
+    }
+    if (/0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/.test(raw)) return 'phone';
+    if (/(^|[^\d])010([^\d]|$)/.test(norm) && /(전화|번호|연락|문자|핸드폰|휴대폰|콜)/.test(norm)) return 'phone';
+    if (/(농협|국민은행|신한은행|하나은행|우리은행|기업은행|카카오뱅크|케이뱅크|토스뱅크|우체국|새마을금고)/.test(low) && /\d{4,}/.test(norm)) return 'account';
+    return '';
+  }
+  function chatDemoState(id, role, title){
+    role = role || 'customer';
+    if (!CHAT_DEMO[id]){
+      CHAT_DEMO[id] = (role === 'leader')
+        ? [{ id: 'd1', role: 'customer', name: '고객님', body: '안녕하세요! 준비는 다 돼 있어요. 편하게 오세요.', at: new Date().toISOString() }]
+        : [{ id: 'd1', role: 'leader', name: '반장님', body: '안녕하세요! 확인했습니다. 곧 출발할게요.', at: new Date().toISOString() }];
+    }
+    if (title) CHAT_DEMO_TITLE[id] = String(title).slice(0, 80);
+    return {
+      ok: true, demo: true, party: role, chat_status: 'open', can_post: true,
+      order_id: id, title: CHAT_DEMO_TITLE[id] || (role === 'leader' ? '고객님이 맡기신 미션' : '수락된 미션'),
+      counterparty: role === 'leader' ? '고객님' : '반장님',
+      messages: CHAT_DEMO[id]
+    };
+  }
+  function chatDemo(id, role, title){
+    return chatDemoState(id, role || 'customer', title || '');
+  }
+  function chatDemoSend(id, role, text){
+    role = role || 'customer';
+    if (!CHAT_DEMO[id]) chatDemoState(id, role, '');
+    var list = CHAT_DEMO[id], now = new Date().toISOString(), why = chatBlockReason(text);
+    if (why){
+      list.push({ id: 'b' + Date.now(), role: 'system', name: '안전거래',
+                  body: '직거래 유도 문구가 자동 차단되었습니다 · ' + (CHAT_LABEL[why] || '안전 안내'),
+                  blocked_reason: why, at: now });
+      return { blocked: true, message: CHAT_GUARD_MSG, messages: list, state: chatDemoState(id, role, '') };
+    }
+    list.push({ id: 'd' + Date.now(), role: role, name: role === 'leader' ? '반장님' : '고객님',
+                body: String(text || ''), at: now });
+    return { blocked: false, messages: list, state: chatDemoState(id, role, '') };
+  }
+
   window.WBW = {
     offline: true,
     copyLink: copyLink,
@@ -27340,6 +27503,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     csSubmit: csSubmit,
     claimSubmit: claimSubmit,
     waitlistSubmit: waitlistSubmit,
+    chatDemo: chatDemo,
+    chatDemoSend: chatDemoSend,
     csUrgency: csUrgency,
     payNoteHTML: payNoteHTML,
     toast: toast,
