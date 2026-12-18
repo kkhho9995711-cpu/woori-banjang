@@ -4795,7 +4795,7 @@ body{ font-size:16px; line-height:1.62; }
 .opt-fold .load-note{margin-top:6px}
 /* 누가 도와드릴까요? — 한 줄 접기 + 버튼 2개 (2026-12-18) */
 .role-fold{margin-top:2px}
-.role-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px;flex-wrap:nowrap;white-space:nowrap;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:12px;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
+.role-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;white-space:nowrap;padding:10px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:11px;font-weight:900;color:var(--ink);letter-spacing:-.045em;line-height:1.45;overflow:hidden}
 .role-fold>summary::-webkit-details-marker{display:none}
 .role-fold>summary::after{content:'▾';margin-left:auto;color:var(--muted);font-size:12px}
 .role-fold[open]>summary::after{content:'▴'}
@@ -4833,8 +4833,8 @@ body{ font-size:16px; line-height:1.62; }
 /* 무게·작업 강도 — 한 줄 접힌 단계 (필요 분야만) */
 .st-slim{padding-top:10px}
 .st-slim .opt-fold{border-top:0;margin-top:0;padding-top:0}
-.st-slim .opt-fold>summary{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:11.5px;color:var(--ink-2)}
-.st-slim .opt-fold>summary em{font-size:10px}
+.st-slim .opt-fold>summary{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap;font-size:11px;color:var(--ink-2);letter-spacing:-.03em}
+.st-slim .opt-fold>summary em{font-size:9.5px;letter-spacing:-.03em}
 .st-slim .st-n{font-size:10.5px;height:21px;padding:0 7px}
 .photo-top{margin-top:8px}
 .photo-top:empty{display:none}
@@ -6760,7 +6760,7 @@ body.wbm-lock{overflow:hidden}
         <section class="st" id="stepWho" aria-labelledby="stepWhoT">
           <h4 class="st-h" id="stepWhoT"><span class="st-n">2단계</span>누가 도와드릴까요?<em class="st-q">누가</em></h4>
           <details class="role-fold" id="roleFold">
-            <summary id="roleSum">🙋 일반 반장 선택됨 · <b>🏆 마스터(전문가)로 바꾸기</b></summary>
+            <summary id="roleSum">🙋 일반 반장 선택됨 · <b>🏆 마스터로 바꾸기</b></summary>
             <div class="wbr" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 반장 또는 마스터 반장" hidden></div>
           </details>
           <!-- 🛡️ 전문 기술·시공 안내 — 🔧 고치고·설치에서 일반 반장을 고르면 한 줄로 보입니다 -->
@@ -6886,7 +6886,7 @@ body.wbm-lock{overflow:hidden}
              2026-12-18 — 짐·운반·대형폐기물·청소·농촌에만 보입니다. 기본: 가벼움 -->
         <section class="st st-slim" id="stepLoad" hidden>
           <details class="opt-fold load-fold" id="loadFold">
-            <summary id="loadSum"><span class="st-n" id="loadStepNo">5단계</span> <span id="loadSumTxt">무게·작업 강도 선택 <em>(기본: 가벼움 · 필요 시 변경)</em></span></summary>
+            <summary id="loadSum"><span class="st-n" id="loadStepNo">5단계</span> <span id="loadSumTxt">무게·강도 선택 <em>(기본 가벼움 · 변경)</em></span></summary>
             <div class="load" id="loadChips" role="radiogroup" aria-label="업무강도 3단계 선택">
               <button type="button" class="load-c" data-load="light" role="radio" aria-checked="false">
                 <i aria-hidden="true">🪶</i><b>가벼움</b><small>혼자 가능 · 30분~</small>
@@ -14667,8 +14667,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 고치고·설치처럼 마스터 추천 분야라도, 손님이 '일반 반장'을 고르면 요약도 일반으로 바뀝니다. */
     var pro = wbProRecommended(curCat) && !wbNbPicked;
     return pro
-      ? '🏆 마스터 반장(선택) · <b>🙋 일반 반장으로 바꾸기</b>'
-      : '🙋 일반 반장 선택됨 · <b>🏆 마스터(전문가)로 바꾸기</b>';
+      ? '🏆 마스터 반장 추천 · <b>🙋 일반 반장으로 바꾸기</b>'
+      : '🙋 일반 반장 선택됨 · <b>🏆 마스터로 바꾸기</b>';
   }
   function paintRoleSum(){
     var sm = $('#roleSum');
@@ -15056,6 +15056,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     setTimeout(function(){
       var el = document.getElementById(WHEN_PANELS[step] || '');
       if(!el) return;
+      /* 시작 시각 칸 — 지금 골라 둔 시각(기본 10:00 등)이 보이도록 안쪽 스크롤을 맞춥니다. */
+      if(step === 'time'){
+        var tc = document.getElementById('timeChips');
+        var on = tc ? tc.querySelector('.time-c.on') : null;
+        if(tc && on) tc.scrollTop = Math.max(0, on.offsetTop - tc.clientHeight / 2 + on.offsetHeight / 2);
+      }
       var r = el.getBoundingClientRect();
       if(r.top < 150 || r.bottom > innerHeight - 80){
         try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
@@ -15284,8 +15290,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var lt = $('#loadSumTxt');
     if(lt){
       lt.innerHTML = (workLoad === 'light')
-        ? '무게·작업 강도 선택 <em>(기본: 가벼움 · 필요 시 변경)</em>'
-        : '무게·작업 강도 · <b>' + LOAD_TEXT[workLoad] + '</b> <em>(눌러서 변경)</em>';
+        ? '무게·강도 선택 <em>(기본 가벼움 · 변경)</em>'
+        : '무게·강도 · <b>' + LOAD_TEXT[workLoad] + '</b> <em>(눌러서 변경)</em>';
     }
     var ls = $('#loadSum');
     if(ls) ls.classList.toggle('on', workLoad !== 'light');
