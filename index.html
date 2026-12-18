@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 심부름. 6,000원 초간단 10가지 · 지인 소개하면 3,000원 할인 쿠폰. 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
+<meta name="description" content="와부읍 생활 심부름. 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#1F5140">
-<meta property="og:title" content="우리동네반장 · 와부읍 — 6,000원 초간단 · 지인 소개 3,000원 할인">
-<meta property="og:description" content="세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 3,000원 할인 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
+<meta property="og:title" content="우리동네반장 · 와부읍 — 6,000원 초간단 · 지인 소개 6,000원 쿠폰">
+<meta property="og:description" content="세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰(6,000원 초간단은 0원 결제). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card3">
@@ -2476,7 +2476,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .ad-check.on span em{color:var(--green);opacity:.8}
 @media (min-width:1000px){ #panel-admin{grid-column:1 / -1} }
 
-/* ---------- 동네 매너온도 · 6단계 등급(군 계급순 1안) ---------- */
+/* ---------- 동네 신뢰점수 · 6단계 등급(군 계급순 1안) ---------- */
 .bc-temp{
   display:inline-flex;align-items:center;gap:3px;
   font-size:11px;font-weight:900;letter-spacing:-.01em;
@@ -2555,7 +2555,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 
-/* ---------- 반장 → 고객 매너 평가(내부 기록) ---------- */
+/* ---------- 반장 → 고객 신뢰 평가(신뢰점수 반영 · 낮은 평가 비공개) ---------- */
 .crev{
   margin-top:10px;padding:10px 11px 11px;border-radius:12px;
   background:var(--paper-2);border:1px dashed var(--line);
@@ -4933,7 +4933,7 @@ body{ font-size:16px; line-height:1.62; }
 .nbe-fold > summary::-webkit-details-marker{display:none}
 .nbe-fold p{margin:3px 0 0;padding:8px 10px;border-radius:9px;background:var(--paper-2);font-size:11px;line-height:1.55;color:var(--muted);word-break:keep-all}
 
-/* 🪪 반장 능력치 한 줄 뱃지 (등급 · 완료 · 매너온도) */
+/* 🪪 반장 능력치 한 줄 뱃지 (등급 · 완료 · 신뢰점수) */
 .mym-leader{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0 0;line-height:1.3}
 .ml-name{font-size:10.5px;font-weight:900;color:var(--ink-2)}
 .ml-stat{font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -6324,6 +6324,88 @@ body.wbm-lock{overflow:hidden}
 .wl-adm-cap{font-style:normal;background:var(--green-soft);color:var(--green);padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800}
 .wl-adm-w{flex-basis:100%;color:var(--muted);font-size:10.5px}
 
+/* ---------- 🧰 고객 공구함 · 🎁 선물함 · 대표자 선물 쿠폰 ---------- */
+/* 상단 바: 🧰 + 💬 + ⚙️ 아이콘 3개여도 390px에서 제목이 두 줄로 접히지 않게 — CS 글자 숨김 */
+@media (max-width:440px){
+  .brand{gap:8px}
+  .brand h1{font-size:20px;white-space:nowrap}
+  .brand-tools{gap:4px}
+  .brand-tools .adm-btn{padding:8px 9px}
+  .cs-btn .cs-t{display:none}
+}
+#boxSheet .sheet{max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.box-btn{position:relative}
+.box-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#C2412D;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
+.box-badge[hidden]{display:none}
+.mbox{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;box-sizing:border-box}
+.mbox b{font-size:14px}
+.mbox .mbox-mid{font-size:12px;color:var(--muted);font-weight:700}
+.mbox .mbox-go{color:var(--green);font-weight:800;font-size:12px;white-space:nowrap}
+.bx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.bx-head h3{margin:0;font-size:18px}
+.bx-sub{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.bx-sec{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.bx-sec-t{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bx-temp-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bx-score{font-size:30px;font-weight:900;color:var(--green);letter-spacing:-.5px}
+.bx-score-d{font-size:12px;color:var(--muted);font-weight:700}
+.bx-lines{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 0;padding:0;list-style:none}
+.bx-lines li{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#EAF3EE;color:#2F4A3C;font-weight:700}
+.bx-lines li.minus{background:#FBE9E5;color:#8E2F21}
+.bx-sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.bx-sum3 div{padding:8px 2px;border-radius:10px;background:#EAF3EE}
+.bx-sum3 b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
+.bx-sum3 span{font-size:11px;color:var(--muted);font-weight:700}
+.bx-note{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.bx-card{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-top:6px;font:inherit;color:var(--ink);box-sizing:border-box}
+.bx-card .bc-t{font-weight:800;font-size:13.5px;line-height:1.35}
+.bx-card .bc-m{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.bx-card .bc-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12px}
+.bx-chip{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;background:#EAF3EE;color:#1F5140}
+.bx-chip.cnl{background:#F1F1F1;color:#666}
+.bx-chip.live{background:#FFF3D6;color:#7A5600}
+.bx-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bx-btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);min-height:38px;cursor:pointer}
+.bx-btn.solid{background:#1F5140;border-color:#1F5140;color:#fff}
+.bx-btn[disabled]{opacity:.5}
+.bx-empty{padding:12px 4px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+.bx-coupon{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #D9C28A;border-radius:12px;background:#FFFBF0;padding:10px 12px;margin-top:6px}
+.bx-coupon b{font-size:13px}
+.bx-coupon em{font-style:normal;display:block;font-size:11px;color:#7A6A45;margin-top:2px}
+.bx-coupon.used{background:#F6F6F6;border-style:solid;border-color:#DDD}
+.bx-coupon button{flex:none}
+.cpick{margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.cpick-h{font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.cpick-row{display:flex;gap:6px;flex-wrap:wrap}
+.cpick-b{appearance:none;border:1px solid #D9C28A;background:#FFFBF0;border-radius:10px;padding:9px 10px;font:inherit;font-size:12px;font-weight:800;color:#5B4A1E;min-height:42px;cursor:pointer}
+.cpick-b.on{background:#1F5140;border-color:#1F5140;color:#fff}
+.cpick-x{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);min-height:42px;cursor:pointer}
+.gadm{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.gadm-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gadm-h h3{margin:0;font-size:14.5px}
+.gadm-sum{margin:8px 0;font-size:12px;font-weight:800;color:var(--ink-2)}
+.gadm-sum em{font-style:normal;color:var(--muted);font-weight:700}
+.gadm-amt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.gadm-amt button,.gadm-go,.gadm-cp{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);min-height:40px;cursor:pointer}
+.gadm-amt button.on{background:#1F5140;border-color:#1F5140;color:#fff}
+.gadm-inp{width:100%;box-sizing:border-box;margin-bottom:6px}
+.gadm-go{background:#1F5140;border-color:#1F5140;color:#fff;width:100%}
+.gadm-res{margin-top:8px;border:1px dashed #D9C28A;border-radius:12px;background:#FFFBF0;padding:10px;font-size:12px;line-height:1.55;word-break:break-all}
+.gadm-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 0;border-top:1px dashed var(--line);font-size:11.5px}
+.gadm-row b{font-size:12.5px}
+.gadm-row em{font-style:normal;color:var(--muted)}
+.gadm-row .gadm-st{margin-left:auto;font-weight:800}
+.gadm-row .gadm-st.used{color:#1F5140}
+.gadm-row .gadm-st.void,.gadm-row .gadm-st.expired{color:#999}
+@media (prefers-color-scheme: dark){
+  .mbox,.bx-sec,.bx-card,.gadm,.cpick{background:#18242F;border-color:rgba(255,255,255,.14)}
+  .bx-lines li,.bx-sum3 div,.bx-chip{background:rgba(90,160,130,.2);color:#CFE8DC}
+  .bx-lines li.minus{background:rgba(200,90,70,.22);color:#F2B49A}
+  .bx-coupon,.cpick-b,.gadm-res{background:rgba(120,100,50,.22);border-color:rgba(217,194,138,.45);color:#F0DCB0}
+  .cpick-b.on,.bx-btn.solid,.gadm-amt button.on,.gadm-go{background:#2E6B57;border-color:#2E6B57;color:#fff}
+  .gadm-row .gadm-st.used{color:#9FD8C0}
+}
+
 </style>
 </head>
 <body>
@@ -6337,6 +6419,7 @@ body.wbm-lock{overflow:hidden}
         <p>와부읍 1기 · 생활 심부름</p>
       </div>
       <div class="brand-tools">
+        <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장">🧰<span class="box-badge" id="boxBadge" hidden>0</span></button>
         <button type="button" class="adm-btn cs-btn" id="csBtn" aria-haspopup="dialog" aria-controls="csSheet" aria-label="CS 상담 · 파손·부상·분쟁 접수">💬<span class="cs-t"> CS 상담</span></button>
         <button type="button" class="adm-btn" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기">⚙️ 운영</button>
       </div>
@@ -6368,6 +6451,12 @@ body.wbm-lock{overflow:hidden}
         <span class="wn-ico" aria-hidden="true">📢</span>
         <span class="wn-t" id="noticeText"></span>
       </div>
+
+      <!-- 🧰 내 공구함 1줄 요약 바 — 신뢰점수 · 쿠폰 · 지난 이용 건수. 누르면 서랍(#boxSheet)이 열립니다. -->
+      <button type="button" class="mbox" id="mbox" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기">
+        <span><b>🧰 내 공구함</b> <span class="mbox-mid" id="mboxMid">🛡️ 70점 · 🎁 0장</span></span>
+        <span class="mbox-go" id="mboxGo">보기 ›</span>
+      </button>
 
       <!-- ① 슬림 4단계 안심 스트립 — 돈이 언제 나가고 어떻게 돌려받는지만 한 줄로 -->
       <div class="flow-strip" role="list" aria-label="이용 흐름 4단계 · 미션 등록 → 반장 배정 → 안심 선결제(시작 전 100% 환불) → 완료·당일 정산">
@@ -6762,20 +6851,20 @@ body.wbm-lock{overflow:hidden}
           <p class="pick-hint">🙋 혼자 사는 여성·주부 고객은 여성 반장님을, 힘쓰는 작업은 남성 반장님을 골라 요청할 수 있어요. 희망은 배정 때 우선 반영되고, 해당 반장님이 없으면 상관없음으로 안내드려요.</p>
         </div>
 
-        <!-- 🎁 친구 소개 리워드 · 추천 쿠폰(첫 결제 1회 · 15,000원 이상) -->
+        <!-- 🎁 지인 소개 6,000원 쿠폰 — 추천 코드·링크 공유 · 피추천인 첫 미션 완료 확정 시 성사 -->
         <div class="refcard" id="refCard">
           <div class="ref-top">
-            <span class="ref-kicker">🎁 친구 소개 리워드</span>
+            <span class="ref-kicker">🎁 지인 소개 6,000원 쿠폰</span>
             <span class="ref-stamp" id="refStamp" hidden>적용 중</span>
           </div>
-          <h3 class="ref-title">친구 소개하고 <em>3,000원</em> 받기</h3>
-          <p class="ref-sub">친구는 첫 주문 <b>3,000원 할인</b>, 나는 <b>3,000원 쿠폰</b>.<br>15,000원 이상 첫 결제에만 적용돼요.</p>
+          <h3 class="ref-title">친구 소개하고 <em>6,000원</em> 쿠폰 받기</h3>
+          <p class="ref-sub">친구는 첫 주문 <b>6,000원 쿠폰</b>이 선물함에 자동으로 담겨요.<br>친구의 첫 미션이 완료 확정되면 나도 <b>6,000원 쿠폰</b>(반장은 면제권)이 들어와요.</p>
           <div class="ref-who" id="refWho" hidden></div>
           <div class="ref-acts">
-            <button type="button" class="ref-btn solid" id="refOpen">추천인 입력</button>
-            <button type="button" class="ref-btn ghost" id="copyCustomer">카톡 소개 문구 복사</button>
+            <button type="button" class="ref-btn solid" id="refOpen">추천 코드 입력</button>
+            <button type="button" class="ref-btn ghost" id="copyCustomer">내 추천 코드·문구 복사</button>
           </div>
-          <p class="ref-fine">추천 쿠폰은 첫 결제 1회만 적용되고, 할인액은 회사와 수행 반장이 절반씩 나눠 부담해요. 반장님께는 수락 전에 미리 보여 드립니다.<br>오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)</p>
+          <p class="ref-fine">쿠폰은 회사가 100% 부담해요 · 반장님 정산은 할인 전 정가 기준 그대로 · 한 주문에 쿠폰 1장(원터치 적용) · 유효 60일 · 친구 첫 미션 <b>완료 확정</b> 시에만 성사 · 월 3명 · 누적 5명까지(1단계 ~2027.01.31)<br>추천 보상은 1단계 일반 3건·초간단 5건 → 2단계(2/1~2/28) 2·3건 → 3단계(3/1~) 1·2건으로 줄어요.</p>
         </div>
 
             </div>
@@ -6817,6 +6906,11 @@ body.wbm-lock{overflow:hidden}
           </div>
           <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
         </div>
+          <!-- 🎁 보유 쿠폰 — 코드 입력칸 없이 1번 터치로 −6,000원. 접수 전 마지막 확인은 그대로. -->
+          <div class="cpick" id="couponPick" hidden>
+            <div class="cpick-h">🎁 보유 쿠폰 — 한 번 누르면 바로 할인이 적용돼요 (1주문 1장)</div>
+            <div class="cpick-row" id="couponPickRow"></div>
+          </div>
           <div class="call-sum" id="callSum">
             <span>결제 예정</span><b id="callAmt">—</b>
           </div>
@@ -6849,7 +6943,7 @@ body.wbm-lock{overflow:hidden}
             <div class="spot-track" id="spotTrack">
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="repair" data-sub="전구·LED 교체" data-leader="김반장" data-label="조립·간단 수리"
-                        aria-label="김반장 설비·수리 전문가 예시 프로필 · 대령 반장 · 매너온도 38.9도 · 조립·간단 수리 분야로 요청하기">
+                        aria-label="김반장 설비·수리 전문가 예시 프로필 · 대령 반장 · 신뢰점수 92점 · 조립·간단 수리 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🔧</span>
                     <span class="sp-id">
@@ -6857,7 +6951,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">와부읍 덕소 · 경력 10년 · 평일 09~19시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-5">🌟 대령 반장</span><span class="sp-temp">🌡️ 38.9℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-5">🌟 대령 반장</span><span class="sp-temp">🛡️ 92점</span></span>
                   <span class="sp-quote">“전등·수전·선반, 작은 고장은 그날 안에 끝내 드려요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">조립·간단 수리</span><span class="sp-tag">선반·커튼</span><span class="sp-tag">가구 조립</span>
@@ -6870,7 +6964,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="cook" data-sub="함께 반찬 만들기 (2~3가지)" data-leader="박반장" data-label="반찬·집밥"
-                        aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 소위 반장 · 매너온도 37.9도 · 반찬·집밥 분야로 요청하기">
+                        aria-label="박반장 집밥·정리수납 여성 반장 예시 프로필 · 소위 반장 · 신뢰점수 84점 · 반찬·집밥 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🍳</span>
                     <span class="sp-id">
@@ -6878,7 +6972,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 도심 · 경력 7년 · 평일 10~17시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-4">🥇 소위 반장</span><span class="sp-temp">🌡️ 37.9℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-4">🥇 소위 반장</span><span class="sp-temp">🛡️ 84점</span></span>
                   <span class="sp-quote">“부엌 정리부터 반찬 두 가지까지, 같이 하면서 알려 드려요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">반찬·집밥</span><span class="sp-tag">냉장고 정리</span><span class="sp-tag">옷장 정리수납</span>
@@ -6891,7 +6985,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="pet" data-sub="🐶 반려견 산책·화분 물주기" data-leader="한반장" data-label="반려·화분·돌봄"
-                        aria-label="한반장 반려·화분 돌봄 예시 프로필 · 하사 반장 · 매너온도 37.5도 · 반려·화분·돌봄 분야로 요청하기">
+                        aria-label="한반장 반려·화분 돌봄 예시 프로필 · 하사 반장 · 신뢰점수 80점 · 반려·화분·돌봄 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🐶</span>
                     <span class="sp-id">
@@ -6899,7 +6993,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">와부읍 덕소 · 경력 5년 · 주말 포함 08~20시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-3">🏅 하사 반장</span><span class="sp-temp">🌡️ 37.5℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-3">🏅 하사 반장</span><span class="sp-temp">🛡️ 80점</span></span>
                   <span class="sp-quote">“아침 저녁 강아지 산책, 화분 물주기, 집 보기까지 꼼꼼히 다녀올게요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">반려견 산책</span><span class="sp-tag">화분 물주기</span><span class="sp-tag">집 보기</span>
@@ -6912,7 +7006,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="study" data-sub="숙제·준비물 챙기기" data-leader="최반장" data-label="자녀학습·등하원"
-                        aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 병장 반장 · 매너온도 37.1도 · 자녀학습·등하원 분야로 요청하기">
+                        aria-label="최반장 등하원·숙제 도우미 여성 반장 예시 프로필 · 병장 반장 · 신뢰점수 76점 · 자녀학습·등하원 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">📚</span>
                     <span class="sp-id">
@@ -6920,7 +7014,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 · 경력 4년 · 평일 13~19시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-2">🎖️ 병장 반장</span><span class="sp-temp">🌡️ 37.1℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-2">🎖️ 병장 반장</span><span class="sp-temp">🛡️ 76점</span></span>
                   <span class="sp-quote">“초등 저학년 등하원과 숙제, 손잡고 같이 해요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">등하원·숙제</span><span class="sp-tag">숙제 보조</span><span class="sp-tag">돌봄</span>
@@ -6933,7 +7027,7 @@ body.wbm-lock{overflow:hidden}
               </div>
               <div class="sp-slide">
                 <button type="button" class="sp-card" data-cat="care" data-sub="🏸 배드민턴·족구 같이 하기" data-leader="정반장" data-label="취미·운동 동행"
-                        aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 원스타 반장 · 매너온도 39.7도 · 취미·운동 동행 분야로 요청하기">
+                        aria-label="정반장 배드민턴·등산 취미 동행 여성 반장 예시 프로필 · 원스타 반장 · 신뢰점수 96점 · 취미·운동 동행 분야로 요청하기">
                   <span class="sp-top">
                     <span class="sp-ava" aria-hidden="true">🏸</span>
                     <span class="sp-id">
@@ -6941,7 +7035,7 @@ body.wbm-lock{overflow:hidden}
                       <span class="sp-meta">여성 반장 · 와부읍 덕소 한강권 · 경력 6년 · 평일 08~18시</span>
                     </span>
                   </span>
-                  <span class="sp-trust"><span class="sp-tier lv-6">⭐ 원스타 반장</span><span class="sp-temp">🌡️ 39.7℃</span></span>
+                  <span class="sp-trust"><span class="sp-tier lv-6">⭐ 원스타 반장</span><span class="sp-temp">🛡️ 96점</span></span>
                   <span class="sp-quote">“배드민턴·족구는 콕 맞춰 드리고, 한강길은 같이 걷고, 종이접기는 손이 느려도 같이 접어요.”</span>
                   <span class="sp-tags">
                     <span class="sp-tag">배드민턴·족구</span><span class="sp-tag">등산·둘레길</span><span class="sp-tag">종이접기·그림</span><span class="sp-tag">여성·어르신 안심 매칭</span>
@@ -7060,7 +7154,7 @@ body.wbm-lock{overflow:hidden}
           <span class="fold-mark" aria-hidden="true">▸</span>
           <span class="fold-txt">
             <span class="fold-t">🎉 1기 30명 특혜 · 6단계 승급 안내</span>
-            <span class="fold-s">전 분야 즉시 활동 · 매너온도 · 품질 보호 기준</span>
+            <span class="fold-s">전 분야 즉시 활동 · 신뢰점수 · 품질 보호 기준</span>
           </span>
         </summary>
         <div class="fold-body">
@@ -7077,12 +7171,12 @@ body.wbm-lock{overflow:hidden}
             <span class="bc-tier lv-6"><i>⭐</i>원스타 반장<em>30건 이상 · 전 분야 개방 + 우선 노출</em></span>
           </div>
           <p class="bc-guide-p"><b>초기 1기 활성화 기준</b> — 이 0·2·5·10·20·30건 승급 기준은 초기 1기 활성화 기준이며, 지역 인원이 일정 기준점에 도달하면 승급 기준을 상향 조정할 수 있어요(사전 공지 · 기존 달성 등급은 유지).</p>
-          <p class="bc-guide-p"><b>동네 매너온도</b>는 36.5℃에서 시작해 완료 1건에 +0.1℃, 매우 만족(5점) 후기 1건에 +0.05℃(최대 +1.0℃)씩 쌓여요. 지금 내 온도는 <b id="bcGuideTemp">🌡️ 36.5℃</b>이고, <b>활동이 뜸해도 내려가지 않아요.</b></p>
+          <p class="bc-guide-p"><b>동네 신뢰점수</b>는 70점에서 시작해 완료 1건에 +1점, 매우 만족(4.5점 이상) 후기 1건에 +0.5점(최대 +10점)씩 쌓여요. 지금 내 점수는 <b id="bcGuideTemp">🛡️ 70점</b>이고, <b>활동이 뜸해도 내려가지 않아요.</b></p>
           <p class="bc-guide-p">등급은 잘한 활동을 쌓아 보여 주는 <b>우수 활동 배지</b>예요. 등급이 낮아도 정산금이 깎이거나 불이익을 받지 않아요.</p>
           <p class="bc-sub-h">🛡️ 품질 보호 3단계 — 대표자가 사실을 확인한 유효 클레임만</p>
           <div class="bc-ql">
-            <div class="bc-ql-r q1"><span class="bc-ql-k">1차</span><span class="bc-ql-d">⚠️ 주의 · 매너온도 -1.5℃</span><em>지각 · 연락 지연</em></div>
-            <div class="bc-ql-r q2"><span class="bc-ql-k">2차</span><span class="bc-ql-d">⏸️ 7일 정지 · 온도 -3.0℃ · 7일간 새 미션 수락 정지</span><em>무단 불참(노쇼) · 작업 미흡</em></div>
+            <div class="bc-ql-r q1"><span class="bc-ql-k">1차</span><span class="bc-ql-d">⚠️ 주의 · 신뢰점수 -10점</span><em>지각 · 연락 지연</em></div>
+            <div class="bc-ql-r q2"><span class="bc-ql-k">2차</span><span class="bc-ql-d">⏸️ 7일 정지 · 신뢰점수 -20점 · 7일간 새 미션 수락 정지</span><em>무단 불참(노쇼) · 작업 미흡</em></div>
             <div class="bc-ql-r q4"><span class="bc-ql-k">3차</span><span class="bc-ql-d">🚫 해촉 (영구 제외) · 수락 영구 차단</span><em>고객 분쟁 · 규정 위반 · 직거래 유도 · 폭언·범죄 · 개인정보 유출</em></div>
           </div>
           <p class="bc-guide-p">신고가 들어오면 대표자가 사실을 확인한 뒤에만 단계가 올라가고, 무혐의면 제재 없이 닫혀요. 2차 정지는 기간이 끝나면 자동으로 풀리고, 이미 맡은 미션은 그대로 진행할 수 있어요. 사유와 기간은 앱·문자로 먼저 알려 드리고 <b>7일 안에 소명</b>할 수 있어요.</p>
@@ -7165,7 +7259,7 @@ body.wbm-lock{overflow:hidden}
         </div>
         <div class="bc-tags">
           <span class="bc-badge lv-1" id="pfBadge"><i>🪖</i>이등병 반장</span>
-          <span class="bc-temp" id="pfTemp" aria-label="동네 매너온도 36.5도">🌡️ 36.5℃</span>
+          <span class="bc-temp" id="pfTemp" aria-label="동네 신뢰점수 70점">🛡️ 70점</span>
           <span class="bc-donechip" id="pfDoneChip">완료 <b id="pfDoneLine">0</b>건</span>
           <span class="bc-rate" id="pfRate" hidden></span>
           <span class="bc-biztag" id="pfBizTag" hidden>🏢 사업자 보유</span>
@@ -7206,7 +7300,7 @@ body.wbm-lock{overflow:hidden}
             <div class="bc-foot">
               <label class="bc-chk"><input type="checkbox" id="pfBiz"><span>사업자 보유</span></label>
             </div>
-            <p class="bc-guide-p" style="margin:2px 2px 0">완료 <b id="pfDone">0<small>건</small></b> · 매너온도·등급 기준은 위 <b>🎉 1기 30명 특혜 · 6단계 승급 안내</b>에서 볼 수 있어요.</p>
+            <p class="bc-guide-p" style="margin:2px 2px 0">완료 <b id="pfDone">0<small>건</small></b> · 신뢰점수·등급 기준은 위 <b>🎉 1기 30명 특혜 · 6단계 승급 안내</b>에서 볼 수 있어요.</p>
           </div>
         </details>
       </div>
@@ -7509,6 +7603,25 @@ body.wbm-lock{overflow:hidden}
         <div class="wl-adm-zones" id="wlAdmZones"></div>
         <div class="wl-adm-recent-t">최근 신청 내역</div>
         <div class="wl-adm-recent" id="wlAdmRecent"></div>
+      </section>
+
+      <!-- §03-B 🎁 지인 선물 쿠폰 (대표자 사비) — 대표자 전용 -->
+      <section class="gadm" id="giftAdmin" aria-label="지인 선물 쿠폰 대표자 사비">
+        <div class="gadm-h">
+          <h3>🎁 지인 선물 쿠폰 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 사비 · 1회용</em></h3>
+          <button type="button" class="ibx-refresh" id="giftAdminRefresh">🔄 새로고침</button>
+        </div>
+        <p class="gadm-sum" id="giftSumTop">불러오는 중…</p>
+        <div class="gadm-amt" id="giftAmtBtns" role="group" aria-label="선물 쿠폰 금액 선택">
+          <button type="button" data-gamt="3000">3,000원</button>
+          <button type="button" data-gamt="6000" class="on">6,000원</button>
+          <button type="button" data-gamt="9900">9,900원</button>
+        </div>
+        <input id="giftAmtCustom" class="inp gadm-inp" type="number" inputmode="numeric" min="1000" max="50000" step="1000" placeholder="직접 입력 (1,000~50,000원) · 비워 두면 위 금액">
+        <input id="giftMemo" class="inp gadm-inp" type="text" maxlength="120" autocomplete="off" placeholder="대상자 메모 (대표자만 보여요) · 예: 덕소 101동 김사장님 · 12/20 인사">
+        <button type="button" class="gadm-go" id="giftIssue">쿠폰 코드 발급</button>
+        <div class="gadm-res" id="giftResult" hidden></div>
+        <div class="gadm-list" id="giftList"></div>
       </section>
 
       <!-- 🚨 2026-12-16 — 고객·반장 긴급 요청을 접수함과 섞지 않고 최상단에 별도 박스로 분리 -->
@@ -7923,8 +8036,8 @@ body.wbm-lock{overflow:hidden}
         <p class="notice-t">세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 <b>딱 6,000원 정액</b>으로 부담 없이 불러 보세요.</p>
       </div>
       <div class="notice-item">
-        <p class="notice-h">🤝 이웃에게 소개하면 3,000원 할인!</p>
-        <p class="notice-t">지인에게 우리동네반장을 소개하고 일반 미션(15,000원 이상 첫 주문)을 이용하시면 <b>3,000원 할인 쿠폰</b>이 바로 챙겨져요.</p>
+        <p class="notice-h">🤝 이웃에게 소개하면 6,000원 쿠폰!</p>
+        <p class="notice-t">지인에게 우리동네반장을 소개하면 친구는 첫 주문에 <b>6,000원 쿠폰</b>이 선물함에 자동으로 담겨요. 친구의 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 받아요.</p>
       </div>
       <p class="notice-fine">※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요</p>
     </div>
@@ -7998,22 +8111,18 @@ body.wbm-lock{overflow:hidden}
   <div class="sheet-bd" data-close="referSheet"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="referTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
-    <h3 id="referTitle">추천인을 넣어 주세요</h3>
-    <p class="sheet-sub">추천해 준 이웃 이름을 넣으면 <b>15,000원 이상 첫 주문에서 3,000원</b>이 바로 빠져요. 추천인에게도 3,000원 쿠폰이 가요.</p>
-    <div class="field" style="margin:11px 0 0">
-      <label for="referName">추천인 이름</label>
-      <input id="referName" class="inp" type="text" autocomplete="off" placeholder="예: 덕소 102동 김사장님">
-    </div>
-    <p class="ref-fine" style="border-top:0;padding-top:0;margin-top:8px">추천 쿠폰은 첫 결제 1회 · 오픈 한시 프로모션(2026.12.10~2027.02.28, 조기 종료 가능)이에요.</p>
+    <h3 id="referTitle">친구 추천 코드를 넣어 주세요</h3>
+    <p class="sheet-sub">지인에게 받은 <b>8자리 추천 코드</b>를 넣으면 선물함에 <b>6,000원 쿠폰</b>이 자동으로 담겨요. 본인 코드·이미 소개받은 번호는 쓸 수 없어요.</p>
+    <label for="referName">추천 코드</label>
+    <input id="referName" class="sheet-inp" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="예: 7K3M9Q2X">
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="referSheet">닫기</button>
-      <button type="button" class="sheet-btn solid" id="referSave">추천인 저장</button>
+      <button type="button" class="sheet-btn solid" id="referSave">코드 확인</button>
     </div>
-    <button type="button" class="sheet-clear" id="referClear">추천인 없이 주문할게요</button>
+    <button type="button" class="sheet-clear" id="referClear">추천 코드 없이 주문할게요</button>
   </div>
 </div>
 
-<!-- ---------- 문구 복사 시트 ---------- -->
 <div class="sheet-wrap" id="copySheet" hidden>
   <div class="sheet-bd" data-close="copySheet"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
@@ -8160,6 +8269,7 @@ body.wbm-lock{overflow:hidden}
         <li>예약 확정, 결제 확인, 정산과 환불</li>
         <li>반장 지원자의 신분·계좌 확인과 위촉 관리</li>
         <li>문의·분쟁 처리와 서비스 개선</li>
+        <li>고객 신뢰점수 산정·표시(완료·정시 인계·취소·평가 기록) 및 쿠폰·추천 보상 운영</li>
       </ul>
 
       <h4>2. 수집하는 개인정보 항목</h4>
@@ -8168,6 +8278,7 @@ body.wbm-lock{overflow:hidden}
         <li><b>결제·정산</b> 입금자명, 환불 계좌(환불을 요청한 경우)</li>
         <li><b>반장 지원(필수)</b> 이름, 연락처, 거주 지역, 정산 계좌, 신분증 사본, 프로필 사진, 경력·보유 장비, 본인 서약</li>
         <li><b>자동 수집</b> 접속 일시, 기기·브라우저 정보, 서비스 화면에 입력한 내용의 기기 저장값</li>
+        <li><b>신뢰점수·쿠폰</b> 미션 완료·취소·평가 기록(고객 신뢰점수), 추천 코드·성사 기록, 선물함 쿠폰(사용·만료 기록), 대표자 선물 쿠폰의 수령·사용 기록 · 휴대폰 번호는 동일 번호 중복 소개 차단을 위해 <b>해시(복원 불가 변환값)</b>로만 보관합니다.</li>
       </ul>
 
       <h4>3. 보유·이용 기간</h4>
@@ -8178,12 +8289,14 @@ body.wbm-lock{overflow:hidden}
         <li>소비자 불만 또는 분쟁 처리에 관한 기록: 3년</li>
         <li>반장 신분증 사본·계좌 정보: 위촉 종료 시 즉시 파기</li>
         <li>미션 전·후 사진: 완료·정산 후 1년(분쟁 대응), 이후 파기</li>
+        <li>고객 신뢰점수·평가 원장: 3년(분쟁 대응) 후 파기 · 쿠폰(사용·만료): 사용 후 1년</li>
       </ul>
 
       <h4>4. 개인정보의 제3자 제공</h4>
       <ul>
         <li><b>반장에게</b> 미션 수행을 위해 이름, 연락처, 주소(동·호수까지), 요청 내용, 현장 사진을 전달합니다.</li>
         <li><b>고객에게</b> 배정된 반장님의 활동 닉네임과 <b>캐릭터 프로필·✅ 대표자 대면·신원 확인 완료 배지</b>를 보여 드립니다. <b>실물 사진은 고객 화면에 공개하지 않습니다.</b></li>
+        <li><b>배정 전 반장에게</b> 미션을 수락하기 전에 고객의 <b>신뢰점수(70~100점 단일 점수)와 완료 건수</b>만 보여 드립니다. 완료 3건 미만은 <b>‘새 이웃’</b>으로만 표시하며, 이름·연락처·주소와 낮은 평가 사유는 제공하지 않습니다.</li>
         <li>법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우</li>
         <li>그 밖의 경우에는 동의 없이 제공하지 않습니다.</li>
       </ul>
@@ -8241,7 +8354,7 @@ body.wbm-lock{overflow:hidden}
       <p>서비스 화면은 주문 진행 상황과 선택한 내용을 기기의 브라우저 저장 공간(로컬 저장소)에 보관합니다. 이 값은 화면 표시를 위해 쓰이며, 브라우저나 앱의 저장 공간을 삭제하면 함께 지워집니다. 접수된 미션 정보는 회사 서버에 저장됩니다.</p>
 
       <h4>13. 고지의 의무</h4>
-      <p>내용이 추가·삭제·수정되면 시행 7일 전에 화면에 공지합니다. 이 방침은 2026년 12월 10일부터 시행하며, 1기 파일럿 기준으로 정식 오픈 전 법률 검토를 거쳐 개정될 수 있습니다.</p>
+      <p>내용이 추가·삭제·수정되면 시행 7일 전에 화면에 공지합니다. 고객 신뢰점수는 완료 1건 +1점, 정시 인계 +0.5점(최대 +5점), 반장 ‘신뢰 이웃’ 평가 +0.5점(최대 +10점), 출발 후 취소 −3점(월 −6점), 대표가 확인한 고객 귀책 −10점(월 −30점), 확정 노쇼 −20점으로 70점에서 시작합니다(0~100점 · 활동이 없어도 내려가지 않음). 이의는 💬 CS 상담으로 접수하면 대표가 확인해 정정합니다. 이 방침은 2026년 12월 10일부터 시행하며(2026년 12월 18일 개정), 1기 파일럿 기준으로 정식 오픈 전 법률 검토를 거쳐 개정될 수 있습니다.</p>
 
       <p class="legal-note">본 방침은 1기 파일럿 운영을 위한 요약본입니다. 정식 서비스 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
     </div>
@@ -8347,7 +8460,8 @@ body.wbm-lock{overflow:hidden}
 
       <h4>3. 개인정보 수집·이용 및 국외 이전</h4>
       <ul>
-        <li><b>수집 항목</b> — 연락처, 동네·방문 위치(상세 주소·동·호수), 요청 내용, 첨부 사진, 결제·정산 기록</li>
+        <li><b>수집 항목</b> — 연락처, 동네·방문 위치(상세 주소·동·호수), 요청 내용, 첨부 사진, 결제·정산 기록, 미션 완료·취소·평가 기록(고객 신뢰점수)</li>
+        <li><b>고객 신뢰점수 이의</b> — 점수·기록이 사실과 다르면 💬 CS 상담으로 알려 주세요. 대표가 확인해 정정합니다.</li>
         <li><b>이용 목적</b> — 반장 배정과 연락, 작업 진행, 정산·환불, 분쟁 처리, 접수·응답 기록 보관</li>
         <li><b>보유 기간</b> — 접수·응답 시트 보관 목적 달성 시까지(관련 법령에 정한 기간 포함)</li>
         <li><b>국외 이전</b> — 접수 내용은 접수와 응답 시트 보관을 위해 <b>Google LLC(미국 서버)</b>로 이전됩니다. 이전 항목은 위 수집 항목과 같습니다.</li>
@@ -8426,6 +8540,41 @@ body.wbm-lock{overflow:hidden}
 </div>
 
 <!-- ---------- 💬 CS 상담 · 문의 접수 → 담당자 검토 후 문자 답변 (2026-12-17 · 자동 응답 6버튼 삭제) ---------- -->
+<!-- 🧰 내 공구함 서랍 — ① 신뢰점수 ② 이용 요약 ③ 내가 시킨 일 ④ 내 선물함 -->
+<div class="sheet-wrap" id="boxSheet" hidden>
+  <div class="sheet-bd" data-close="boxSheet"></div>
+  <div class="sheet box-sheet" role="dialog" aria-modal="true" aria-labelledby="boxTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="bx-head">
+      <div>
+        <h3 id="boxTitle">🧰 내 공구함</h3>
+        <p class="bx-sub" id="boxWho">이 계정에서만 보여요 · 열 때마다 새로 불러와요</p>
+      </div>
+      <button type="button" class="legal-x" data-close="boxSheet" aria-label="공구함 닫기">✕</button>
+    </div>
+    <section class="bx-sec" id="boxTemp" aria-label="내 신뢰점수"></section>
+    <section class="bx-sec" id="boxSum" aria-label="내 이용 요약"></section>
+    <section class="bx-sec" id="boxHist" aria-label="내가 시킨 일"></section>
+    <section class="bx-sec" id="boxGift" aria-label="내 선물함"></section>
+  </div>
+</div>
+
+<!-- 🎁 선물쿠폰 받기 (?gift=CODE) -->
+<div class="sheet-wrap" id="giftSheet" hidden>
+  <div class="sheet-bd" data-close="giftSheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="giftTitle">🎁 선물 쿠폰이 도착했어요</h3>
+    <p class="sheet-sub" id="giftSub">대표님이 보내 드린 1회용 선물 쿠폰이에요. [받기]를 누르면 선물함에 담겨요.</p>
+    <input id="giftCodeIn" class="sheet-inp" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="선물 쿠폰 코드 (WBG-XXXX-XXXX)">
+    <p class="bx-note" id="giftNote">받은 쿠폰은 결제 화면에서 한 번 눌러 바로 사용할 수 있어요 · 1회용 · 사용 시 자동 만료</p>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn" data-close="giftSheet">닫기</button>
+      <button type="button" class="sheet-btn solid" id="giftClaimBtn">받기</button>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-wrap" id="csSheet" hidden>
   <div class="sheet-bd" data-close="csSheet"></div>
   <div class="sheet cs-sheet" role="dialog" aria-modal="true" aria-labelledby="csTitle">
@@ -8628,13 +8777,13 @@ body.wbm-lock{overflow:hidden}
         <li>정산계좌 변경은 을이 서면 또는 앱을 통해 갑에 통지한 때부터 적용한다.</li>
         <li>갑의 수수료율 변경이 있는 경우 30일 전에 앱 또는 문자로 안내한다.</li>
         <li><b>정산 산식</b>: 정산금 = 고객 결제금 − 플랫폼 수수료 − 사업소득 원천징수(3.3%). 플랫폼 수수료는 기본 15%이며, 오픈 한시 프로모션 기간(2026년 12월 10일 ~ 2027년 2월 28일, 조기 종료될 수 있음)에 완료 처리된 미션은 10%를 적용한다.</li>
-        <li><b>고객 추천 쿠폰</b>: 소개받은 신규 고객의 첫 주문에 3,000원 할인 쿠폰을 적용한다. 주문금액이 15,000원 이상이고 첫 결제가 완료된 경우에만 적용하며, 소개한 고객에게도 같은 조건으로 3,000원 쿠폰을 지급한다.</li>
-        <li><b>쿠폰 부담</b>: 할인액 3,000원은 갑 50%(1,500원)와 해당 주문을 수행하는 을 50%(1,500원)가 공동 부담한다. 갑은 쿠폰이 적용된 주문임을 을이 수락하기 전에 앱 화면에 표시하며, 을은 이를 확인한 뒤 수락 여부를 스스로 정할 수 있다. 수락을 거절한 경우 을에게 불이익을 주지 않는다.</li>
-        <li><b>쿠폰 적용 정산</b>: 정산금 = (결제금 − 추천 쿠폰 3,000원) × (1 − 수수료율) − 을 부담분 1,500원 − 원천징수(3.3%). 예: 18,900원 주문에 쿠폰을 적용하면 결제 15,900원, 오픈 10% 수수료 1,590원, 을 부담 1,500원 → 정산 12,810원.</li>
+        <li><b>지인 소개 6,000원 쿠폰</b>: 추천 코드로 연결된 신규 고객의 선물함에 6,000원 쿠폰 1장(유효 60일)을 자동 지급한다. 친구의 첫 미션 <b>완료 확정(confirmed)</b> 시 소개가 성사되어 추천인에게 6,000원 쿠폰 1장(반장은 일반·초간단 수수료 면제권)을 지급한다. 성사 시점 단계에 따라 1단계(~2027-01-31) 일반 3건·초간단 5건, 2단계(2/1~2/28) 2·3건, 3단계(3/1~) 1·2건으로 줄어들며, 1인당 월 3명·누적 5명까지 인정한다. 본인·동일 번호(해시)·중복 소개는 차단하고, 완료 전 취소 시 지급하지 않는다.</li>
+        <li><b>쿠폰 부담</b>: 지인 소개 쿠폰은 회사(갑)가 100% 부담하며, 대표자 사비 선물 쿠폰은 대표자가 100% 부담한다. 반장(을) 정산은 <b>할인 전 정가 기준</b>으로 계산하여 쿠폰 사용으로 을의 실수령이 줄어들지 않는다. 1주문에 쿠폰 1장만 적용하며, 쿠폰 금액이 주문금액보다 크면 주문금액까지만 할인한다.</li>
+        <li><b>쿠폰 적용 정산</b>: 정산금 = 할인 전 정가 × (1 − 수수료율) − 원천징수(3.3%). 예: 9,900원 주문에 6,000원 쿠폰을 적용하면 고객 결제 3,900원, 오픈 10% 수수료 990원, 원천징수 294원 → 반장 정산 8,616원(정상과 동일). 6,000원 초간단에 6,000원 쿠폰을 적용하면 고객 결제 0원, 반장 정산 5,222원(10% 기준).</li>
         <li><b>반장 소개 리워드</b>: 을이 소개한 신규 반장이 첫 미션 3건을 완료(클리어)하면, 소개한 을의 다음 3건의 <b>일반 미션(30분 9,900원~ 이상)</b>은 플랫폼 수수료 0%로 정산한다. <b>6,000원 초간단 미션에는 적용하지 않는다.</b> 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%). 면제는 완료 처리 순서대로 자동 적용되며 현금으로 지급하지 않는다.</li>
         <li><b>반장 5건 수수료 면제</b>: 반장 승인 후 <b>6,000원 초간단 미션 5건</b>에 한해 플랫폼 수수료를 0%로 정산한다(6,000원 초간단 미션 전용 · <b>일반 미션에는 적용하지 않는다</b>). 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%).</li>
         <li><b>면제 중복·합산 불가</b>: 반장 5건 수수료 면제와 반장 소개 리워드(동료 3건 클리어 시 3건 면제)는 서로 다른 제도이며, 미션 1건에는 그 미션 종류에 맞는 면제 <b>1종만</b> 적용한다. 두 면제를 합산하거나 다른 종류의 미션에 전환해 적용하지 않는다.</li>
-        <li><b>한시적 운영</b>: 오픈 수수료 10%와 추천 리워드·수수료 면제 2종(고객 3,000원 쿠폰·반장 5건 초간단 전용 면제·동료 3건 클리어 일반 미션 전용 면제)은 모두 한시적 프로모션으로, 2027년 2월 28일에 종료되거나 운영 사정에 따라 조기 종료될 수 있다. 종료 시 갑은 30일 전에 앱 또는 문자로 안내한다.</li>
+        <li><b>한시적 운영</b>: 오픈 수수료 10%와 추천 리워드·수수료 면제 2종(고객 지인 소개 6,000원 쿠폰·반장 5건 초간단 전용 면제·동료 3건 클리어 일반 미션 전용 면제)은 모두 한시적 프로모션으로, 2027년 2월 28일에 종료되거나 운영 사정에 따라 조기 종료될 수 있다. 종료 시 갑은 30일 전에 앱 또는 문자로 안내한다.</li>
       </ol>
 
       <h4 class="ap-doc-h">제5조 (취소·노쇼 및 정산 기준)</h4>
@@ -8802,7 +8951,7 @@ body.wbm-lock{overflow:hidden}
 
       <h4 class="ap-doc-h">제5조 【필수】 개인정보의 제3자 제공 동의</h4>
       <ul class="ap-doc-dash">
-        <li><b>미션이 배정된 고객</b> — 반장 닉네임 또는 성씨(예: 김 반장), 성별, <b>캐릭터 프로필·대면·신원 확인 완료 배지</b>, 매너온도·경력 배지, 안내 전용 최소 연락 수단 <em>(미션 완료 후 30일 이내 파기)</em></li>
+        <li><b>미션이 배정된 고객</b> — 반장 닉네임 또는 성씨(예: 김 반장), 성별, <b>캐릭터 프로필·대면·신원 확인 완료 배지</b>, 신뢰점수·경력 배지, 안내 전용 최소 연락 수단 <em>(미션 완료 후 30일 이내 파기)</em></li>
         <li><b>보험회사·보험대리점·중개사</b>(단체 배상책임보험 가입 시) — 성명, 생년월일, 성별, 연락처, 활동 분야, 위촉 기간 <em>(보험 계약 종료 후 관계 법령이 정한 기간)</em></li>
         <li><b>세무 대리인·세무사</b>(선정 시) — 성명, 주민등록번호, 소득 금액, 계좌 정보 <em>(위촉 종료일부터 5년)</em></li>
         <li><b>수사기관 등 법령상 요청 기관</b> — 법령이 정한 범위와 기간</li>
@@ -10514,6 +10663,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* 🧰 고객 공구함 · 🎁 선물함 상태 (2026-12-18) — 닫으면 비웁니다 */
+  var BOX = { open: false, data: null, items: [], total: 0, all: false, at: 0 };
+  var WALLET = { list: [], active: 0, used: 0, expired: 0, at: 0, loading: false };
+  var pickCouponId = '';
+  var REF_CODE = '';
+  var GIFT = { list: [], summary: null, at: 0, loading: false, amount: 6000, last: null };
+
   /* 실기기에서 JS 오류가 한 번이라도 나면 마지막 한 줄만 기기에 남겨 둡니다(다음 점검 때 원인 확인용).
      개인정보·화면 내용은 담지 않고, 메시지·줄 번호·시각만 저장합니다. */
   window.addEventListener('error', function(e){
@@ -10649,7 +10805,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ME.name = (d && d.leader && d.leader.name) || '';
       /* 🪪 내 캐릭터 프로필·대면 확인 배지(내 화면용) — 내 명함을 그릴 때 씁니다. */
       ME.card = (d && d.leader) || null;
-      /* 🛡️ 서버 점수(완료·후기·매너온도)가 바뀌면 명함을 바로 다시 그립니다. */
+      /* 🛡️ 서버 점수(완료·후기·신뢰점수)가 바뀌면 명함을 바로 다시 그립니다. */
       if(JSON.stringify((ME.card && ME.card.score) || null) !== wasScore){
         try{ paintProfile(); }catch(e){}
       }
@@ -11056,6 +11212,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       renderAdmin();
       renderMasterAdmin();
       loadWaitlist(true);
+      try{ giftLoad(true); }catch(e){}
       return true;
     }).catch(function(err){
       adminBusy = false;
@@ -11148,6 +11305,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       boost_won: boostOf(o),
       boost_count: boostCountOf(o),
       coupon: Math.max(0, Number(o.coupon || 0) || 0),
+      /* 🎁 선물함 쿠폰 원터치 사용 — 1주문 1쿠폰 · 서버가 지갑 금액만 적용 */
+      wallet_coupon_id: o.walletCouponId || '',
+      /* 🎁 지인 소개 추천 코드 — 첫 주문에만 연결(피추천인 6,000원 쿠폰 자동 적립) */
+      ref_code: o.refCode || '',
       recurrence: o.recur === 'weekly' ? 'weekly' : '',
       recur_days: o.recur === 'weekly' ? String(o.recurDays || '') : '',
       /* 🧰 필요 장비·준비물 · 이웃(비전문가) 반장 확인 동의 */
@@ -11506,8 +11667,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var CLAIM_LABEL_ADM = { refund: '환불 요청', damage: '파손·배상', delay: '지연·노쇼', call: '전화 상담' };
   /* 🛡️ 3단계 제재 표기 — 반장 명단·신고 카드·배너가 같은 말을 쓸니다. */
   var SANCTION_STEPS = [
-    { s: 1, ico: '⚠️', label: '1차 주의', desc: '매너온도 -1.5℃ · 주의 배지' },
-    { s: 2, ico: '⏸️', label: '2차 7일 정지', desc: '7일간 새 미션 수락 정지 · 온도 -3.0℃' },
+    { s: 1, ico: '⚠️', label: '1차 주의', desc: '신뢰점수 -10점 · 주의 배지' },
+    { s: 2, ico: '⏸️', label: '2차 7일 정지', desc: '7일간 새 미션 수락 정지 · 신뢰점수 -20점' },
     { s: 3, ico: '🚫', label: '3차 해촉', desc: '영구 해촉 · 수락 영구 차단' }
   ];
   var SANCTION_LABEL_CL = { 0: '', 1: '⚠️ 1차 주의', 2: '⏸️ 2차 7일 정지', 3: '🚫 3차 해촉' };
@@ -11840,7 +12001,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ? '<b>' + esc(now.ico + ' ' + now.label) + '</b>'
           + (stage === 2 && st.until ? ' · 해제 예정 ' + esc(String(st.until).slice(0, 10)) : '')
           + (stage === 2 && st.left ? ' (' + esc(st.left) + ' 남음)' : '')
-          + (st.penalty ? ' · 온도 -' + Number(st.penalty).toFixed(1) + '℃' : '')
+          + (st.penalty ? ' · 신뢰점수 -' + Math.round(Number(st.penalty)) + '점' : '')
         : '<b>없음</b>') + '</span>' +
       (st.reason ? '<span class="lgr-sanc-r">사유 · ' + esc(st.reason) + '</span>' : '') +
     '</div>';
@@ -11857,7 +12018,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     h += '<button type="button" class="lgr-sanc-b rel" data-lgsanction="0" data-lgsid="' + esc(L.id) + '"' +
       (stage ? '' : ' disabled') + '>✅ 제재 해제</button>';
     h += '</div>';
-    h += '<p class="lgr-hint">누르면 한 번 더 확인한 뒤 적용돼요 · 1차 주의(온도 -1.5℃) → 2차 7일 정지(온도 -3.0℃) → 3차 해촉(영구)</p>';
+    h += '<p class="lgr-hint">누르면 한 번 더 확인한 뒤 적용돼요 · 1차 주의(신뢰점수 -10점) → 2차 7일 정지(신뢰점수 -20점) → 3차 해촉(영구)</p>';
     if(Number(L.claimed_n || 0) > 0){
       h += '<p class="lgr-hint">📄 유효 클레임 확정 ' + Number(L.claimed_n) + '건으로 올라간 단계예요.</p>';
     }
@@ -14604,21 +14765,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       sub.textContent = (curCat === 'micro'
         ? '10가지 규격 중 1개 · 6,000원 정액 (무게·부피·시간 조건 확인)'
         : (durText(rollSelectedDur()) + ' 기준 · ' + won(priceOf(curCat, rollSelectedDur())) + '원 (30분 9,900원 · 1시간 18,900원)'))
-        + (cou ? ' · 추천 쿠폰 −' + won(COUPON_AMT) + '원' : '');
+        + (cou ? ' · 🎁 선물함 쿠폰 −' + won(cou) + '원' : '');
     }
     if(callAmt) callAmt.textContent = won(paid) + '원';
-    if(cp && referOf()){
-      cp.hidden = false;
-      if(cou){
-        cp.textContent = '🎟 ' + won(base) + '원 → ' + won(paid) + '원 (추천인 ' + referOf() + ')';
-      } else if(couponUsed()){
-        cp.className = 'cta-coupon warn';
-        cp.textContent = '🎟 추천 쿠폰은 이미 사용했어요 (첫 주문 1회)';
+    if(cp){
+      var pwc = pickedWalletCoupon();
+      if(pwc && cou){
+        cp.hidden = false;
+        cp.className = 'cta-coupon';
+        cp.textContent = '🎁 ' + won(pwc.amount) + ' 쿠폰 적용 → ' + won(paid) + '원';
       } else {
-        cp.className = 'cta-coupon warn';
-        cp.textContent = '🎟 추천 쿠폰은 15,000원 이상 주문에서 −' + won(COUPON_AMT) + '원';
+        cp.hidden = true;
+        cp.className = 'cta-coupon';
+        cp.textContent = '';
       }
     }
+    paintCouponPick();
   }
 
   /* ---------------- date & time picker ---------------- */
@@ -16835,7 +16997,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 반장 미션 카드 — 기본은 제목 · 금액 · 상태 · 지금 할 일(버튼 1개)만,
-     '상세 보기 ▾'에 진행 단계 · 주소·연락처 · 준비물 · 사진 인증 · 매너 평가가 들어갑니다. */
+     '상세 보기 ▾'에 진행 단계 · 주소·연락처 · 준비물 · 사진 인증 · 고객 신뢰 평가가 들어갑니다. */
   /* 🎟 추천 쿠폰 안내 — 목록·상세 어느 순서에서도 같은 문구 */
   function couponHTML(m, set, st){
     return '<div class="m-coupon"><b>🎟 추천 쿠폰 ' + won(set.coupon) + '원 적용 주문</b>' +
@@ -16953,11 +17115,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var price = Number((m && m.price) || 0) + Number((extOfOrder(m) || {}).price || 0) + Number(boostOf(m) || 0);
     var coupon = Math.min(Number((m && m.coupon) || 0), Math.max(0, price));
     var gross = Math.max(0, price - coupon);
+    var paybase = Math.max(0, price);   /* 🎟 반장 정산은 할인 전 정가 기준(쿠폰은 회사/대표자 부담) */
     var pk = passKindOf(m);
-    var fee = pk ? 0 : Math.round(gross * 0.1);
-    var wh = Math.round(Math.max(0, gross - fee) * 0.033);
-    return { price: price, coupon: coupon, gross: gross, fee_rate: pk ? 0 : 10, fee_rate_base: 15,
-             promo: true, fee: fee, withholding: wh, net: Math.max(0, gross - fee - wh),
+    var fee = pk ? 0 : Math.round(paybase * 0.1);
+    var wh = Math.round(Math.max(0, paybase - fee) * 0.033);
+    return { price: price, coupon: coupon, gross: gross, paybase: paybase, fee_rate: pk ? 0 : 10, fee_rate_base: 15,
+             promo: true, fee: fee, withholding: wh, net: Math.max(0, paybase - fee - wh),
              fee_exempt: pk, used_minutes: usedMinOf(m), status: '' };
   }
   function usedMinOf(m){
@@ -17772,7 +17935,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         (o.phone ? '<br><span>☎ ' + esc(fmtPhone(o.phone)) + '</span>' : '') +
         '</div>' +
       (Number(o.coupon || 0) > 0
-        ? '<div class="r-coupon">🎟 추천 쿠폰 −' + won(o.coupon) + '원 · 추천인 ' + esc(o.referrer || '지인') + ' (15,000원 이상)</div>'
+        ? '<div class="r-coupon">🎁 선물함 쿠폰 −' + won(o.coupon) + '원' + (o.referrer ? ' · ' + esc(o.referrer) : '') + '</div>'
         : '') +
       payHTML(o) +
       '<p class="pick-hint">결제(입금) 확인 전에는 반장님께 주문이 전달되지 않아요. 영수증·정산 내역은 📋 미션 진행중 카드의 <b>🧾 영수증</b>에서 언제든 볼 수 있어요.</p>' +
@@ -17959,7 +18122,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       price: basePrice,
       coupon: cou,
       total: basePrice - cou,
-      referrer: cou ? referOf() : '',
+      walletCouponId: cou ? pickCouponId : '',
+      refCode: referOf(),
+      referrer: cou ? '선물함 쿠폰' : '',
       pref: prefLeader,
       prefLabel: prefLabel(prefLeader),
       /* 🔄 ''(1회성) 또는 'weekly' · 희망 요일 '화·목'. 자동결제는 없습니다. */
@@ -18018,7 +18183,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           : (isEtc
             ? '✏️ 직접 요청 미션 접수! 📋 미션 진행중에서 진행 상황을 볼 수 있어요'
             : '접수 완료 · ' + orderNo(id) + ' · 결제(입금) 확인 뒤에 반장님께 전달돼요' +
-              (cou ? ' (추천 쿠폰 ' + won(cou) + '원 적용)' : '')));
+              (cou ? ' (🎁 선물함 쿠폰 ' + won(cou) + '원 적용)' : '')));
+        if(cou){ pickCouponId = ''; }
+        if(!wbIsOffline()){ setTimeout(function(){ walletLoad(); boxLoad(); }, 500); }
         return;
       }
       holdOrder(id);
@@ -18104,8 +18271,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var sv = (ME.card && ME.card.score) ? Number(ME.card.score.done || 0) : 0;
     return Math.max(n, sv);
   }
-  /* 6단계 군 계급순 성장 트랙 · 동네 매너온도 (확정 1안: 0→2→5→10→20→30건 · 31번째 반장부터 정식 적용 · 초기 1기 활성화 기준) */
-  var TEMP_START = 36.5;
+  /* 6단계 군 계급순 성장 트랙 · 동네 신뢰점수 (확정 1안: 0→2→5→10→20→30건 · 31번째 반장부터 정식 적용 · 초기 1기 활성화 기준) */
+  var TEMP_START = 70;   /* 🛡️ 신뢰점수 시작 70점 · 최대 100점 */
   var TIERS = [
     { lv: 1, ico: '🪖', label: '이등병 반장', min: 0,  spec: '기본 심부름 + 주특기 1개' },
     { lv: 2, ico: '🎖️', label: '병장 반장',   min: 2,  spec: '주특기 2개' },
@@ -18145,20 +18312,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var sv = (ME.card && ME.card.score) ? Number(ME.card.score.happy || 0) : 0;
     return Math.max(c, sv);
   }
-  /* 매너온도: 36.5℃ + 완료 1건×0.1℃ + 매우 만족 후기 1건×0.05℃(최대 +1.0℃) · 내려가지 않음 */
+  /* 신뢰점수: 70점 + 완료 1건×1점 + 매우 만족 후기 1건×0.5점(최대 +10점) · 내려가지 않음 */
   function mannersOf(){
     var n = completedCount();
     var rs = reviewStats();
     var happy = happyReviewCount();
-    var starBonus = Math.min(1, happy * 0.05);
-    var t = TEMP_START + n * 0.1 + starBonus;
+    var starBonus = Math.min(10, happy * 0.5);
+    var t = TEMP_START + n * 1 + starBonus;
     /* 🛡️ 대표자가 확정한 유효 클레임으로 차감된 온도는 서버 점수(score.temp)에 이미 반영돼 있어요.
        서버 값이 있으면 그대로 쓰고, 없으면(로그아웃·오프라인) 화면 계산값을 씁니다. */
     var svTemp = Number((ME.card && ME.card.score && ME.card.score.temp) || 0);
     if(svTemp > 0) t = svTemp;
-    return { temp: Math.round(Math.min(99, t) * 10) / 10, done: n, reviews: rs.count, avg: rs.avg, happy: happy };
+    return { temp: Math.round(Math.min(100, t) * 10) / 10, done: n, reviews: rs.count, avg: rs.avg, happy: happy };
   }
-  function tempText(t){ return '🌡️ ' + (Number(t) || TEMP_START).toFixed(1) + '℃'; }
+  function tempText(t){ return '🛡️ ' + Math.round(Number(t) || TEMP_START) + '점'; }
 
   /* 🛡️ 내 제재 상태(서버 api/me → leader.sanction) — 배너·수락 잠금의 기준입니다. */
   function sanctionMe(){
@@ -18192,7 +18359,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     el.hidden = false;
     el.innerHTML = '<span class="lsanc-ico" aria-hidden="true">' + step.ico + '</span>' +
       '<span class="lsanc-txt"><b class="lsanc-t">' + esc(step.label) + '</b>' +
-        (st.penalty ? ' <em class="lsanc-p">매너온도 -' + Number(st.penalty).toFixed(1) + '℃</em>' : '') +
+        (st.penalty ? ' <em class="lsanc-p">신뢰점수 -' + Math.round(Number(st.penalty)) + '점</em>' : '') +
         '<span class="lsanc-b">' + body +
           (st.reason ? '<br><span class="lsanc-r">사유 · ' + esc(st.reason) + '</span>' : '') +
         '</span></span>';
@@ -18213,7 +18380,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(badge){ badge.className = badgeCls; badge.innerHTML = badgeHTML; }
     var mt = mannersOf(), tt = tempText(mt.temp);
     var tp = $('#pfTemp');
-    if(tp){ tp.textContent = tt; tp.setAttribute('aria-label', '동네 매너온도 ' + mt.temp.toFixed(1) + '도'); }
+    if(tp){ tp.textContent = tt; tp.setAttribute('aria-label', '동네 신뢰점수 ' + Math.round(mt.temp) + '점'); }
     var gt = $('#bcGuideTemp');
     if(gt) gt.textContent = tt;
     var dn = $('#pfDone');
@@ -18294,16 +18461,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   /* ---------------- referral & reward ---------------- */
-  var COUPON_AMT = 3000;
-  /* 2026-12-11 관호님 추가 확정: 추천 쿠폰은 15,000원 이상 첫 주문에서 3,000원 할인 */
-  var COUPON_MIN = 15000;
-  var COUPON_SHARE = 1500;
+  var COUPON_AMT = 6000;
+  /* 2026-12-18 신뢰점수·선물함 개편: 지인 소개 6,000원 쿠폰(선물함 지갑 · 원터치 · 주문금액 상한 · 최소금액 조건 없음) */
+  var COUPON_MIN = 0;
+  var COUPON_SHARE = 0;   /* 쿠폰은 회사/대표자 100% 부담 — 반장 부담 없음 */
   var PROMO = '오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)';
 
   var KAKAO_CUSTOMER = [
     "우리 동네에 '만능 반장님' 생긴 거 알아요? 👀",
     "집안일·청소·반찬·집밥·심부름·등하원·학습·동행까지 30분 9,900원부터, 필요한 만큼만 불러요. 반려·화분 돌봄·텃밭 일손·스마트폰 도움까지 열 가지 분야예요. 딱 맞는 항목이 없으면 '기타·직접 요청'에 일을 적어서 맡기면 돼요.",
-    "제 이름으로 추천하면 첫 이용 3,000원 할인되고 저도 3,000원 쿠폰 받아요. (15,000원 이상 첫 호출 시)",
+    "제 추천 코드로 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨요 (6,000원 초간단은 0원 결제!).",
     "👉 당근에서 '우리동네반장' 검색해 보세요"
   ].join('\n');
 
@@ -18316,10 +18483,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function referOf(){
     var v = get('wb.refer', '');
-    return typeof v === 'string' ? v.trim() : '';
+    return typeof v === 'string' ? v.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) : '';
   }
   function setRefer(name){
-    var v = String(name == null ? '' : name).trim();
+    var v = String(name == null ? '' : name).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8);
     if(v) set('wb.refer', v); else del('wb.refer');
     paintRefer();
     updateCta();
@@ -18333,9 +18500,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     return false;
   }
+  /* 🎁 결제 화면에서 고른 선물함 쿠폰 1장만 적용 — 서버가 지갑 금액으로 다시 확인합니다 */
+  function pickedWalletCoupon(){
+    if(!pickCouponId) return null;
+    var list = (typeof WALLET !== 'undefined' && WALLET && WALLET.list) ? WALLET.list : [];
+    for(var i = 0; i < list.length; i++){
+      var c = list[i];
+      if(c && c.id === pickCouponId && c.status === 'active' && Number(c.amount || 0) > 0) return c;
+    }
+    return null;
+  }
   function couponFor(price){
-    if(couponUsed()) return 0;
-    return (referOf() && Number(price || 0) >= COUPON_MIN) ? COUPON_AMT : 0;
+    var c = pickedWalletCoupon();
+    if(!c) return 0;
+    return Math.max(0, Math.min(Number(c.amount || 0), Number(price || 0)));
   }
   function netOf(o){
     var price = Number(o && o.price || 0) + boostOf(o);
@@ -18369,43 +18547,525 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return passUsed(m.id) ? 'referral3' : '';
   }
   function settleOf(m){
-    /* 시간 연장으로 더해진 금액·고객이 직접 올린 금액까지 포함한 결제 총액으로 정산합니다. */
+    /* 시간 연장으로 더해진 금액·고객이 직접 올린 금액까지 포함한 결제 총액.
+       🎟 쿠폰(지인 소개·선물함·대표자 선물)은 회사/대표자 100% 부담 —
+       반장 정산은 **할인 전 정가 기준**으로 계산합니다(2026-12-18 정산 버그 수정). */
     var price = Number(m && m.price || 0) + extOfOrder(m).price + boostOf(m);
     var cou = Math.min(Number(m && m.coupon || 0), price);
     var net = Math.max(0, price - cou);
-    var share = cou ? Math.round(cou / 2) : 0;
+    var share = 0;
     var kind = passKindOf(m);
     var pass = kind !== '';
-    var base = Math.round(net * 0.9);
-    var pay = Math.max(0, (pass ? net : base) - share);
+    var base = Math.round(price * 0.9);
+    var pay = Math.max(0, pass ? price : base);
     return { price: price, coupon: cou, net: net, base: base, share: share, pass: pass, passKind: kind, pay: pay };
   }
 
   function paintRefer(){
-    var who = referOf(), used = couponUsed();
+    var code = referOf();
     var box = $('#refWho');
     if(box){
-      box.hidden = !who;
-      if(who){
-        box.innerHTML = '<span>' + (used
-          ? '🎟 추천인 <b>' + esc(who) + '</b> · 추천 쿠폰 사용 완료 (첫 주문 1회)'
-          : '🎟 추천인 <b>' + esc(who) + '</b> · 15,000원 이상 주문에서 −' + won(COUPON_AMT) + '원') + '</span>' +
+      box.hidden = !code;
+      if(code){
+        box.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>' +
           '<button type="button" data-ref="change">변경</button>';
       }
     }
     var stamp = $('#refStamp');
     if(stamp){
-      stamp.hidden = !who;
-      stamp.textContent = used ? '사용 완료' : '적용 중';
+      stamp.hidden = !code;
+      stamp.textContent = code ? '받음' : '';
     }
     var btn = $('#refOpen');
-    if(btn) btn.textContent = who ? '추천인 변경' : '추천인 입력';
+    if(btn) btn.textContent = code ? '추천 코드 변경' : '추천 코드 입력';
   }
 
+  /* ==================================================================
+     🧰 고객 공구함 · 🎁 선물함 · 💳 결제 원터치 쿠폰 · 대표자 선물 쿠폰 (2026-12-18)
+     · 신원은 헤더(X-User)로만 — 서버가 creator_user 필터·남의 것 404 를 보장
+     · 일반폰 웹(WBW_OFFLINE=true)은 서버를 부르지 않고 '이 기기에서 신청한 내역'만 정직하게 보여 줍니다
+     ================================================================== */
+  function wbIsOffline(){ return !!(window.WBW_OFFLINE || (typeof WBW !== 'undefined' && WBW && WBW.offline)); }
+  function boxWon(n){ return won(Number(n) || 0) + '원'; }
+  function boxScoreTxt(v){ var n = Number(v || 70); return (Math.round(n * 10) % 10 === 0) ? String(Math.round(n)) : n.toFixed(1); }
+
+  /* 서버 호출 도우미 — 실패(401·404·오프라인)해도 화면이 죽지 않게 항상 같은 모양으로 돌려줍니다. */
+  function boxReq(path, body){
+    if(wbIsOffline()) return Promise.resolve({ status: 0, ok: false, offline: true, data: {} });
+    var opts = body !== undefined
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }
+      : { cache: 'no-store' };
+    return apiFetch('api/' + path, opts).then(function(r){
+      return r.json().then(function(d){
+        return { status: r.status, ok: !!(r.ok && d && d.ok), data: d || {} };
+      }).catch(function(){ return { status: r.status, ok: false, data: {} }; });
+    }, function(){ return { status: 0, ok: false, offline: true, data: {} }; });
+  }
+
+  function boxForget(){ BOX.data = null; BOX.items = []; BOX.total = 0; BOX.all = false; BOX.open = false; }
+
+  /* ---------- 🎁 선물함(지갑) ---------- */
+  function walletLoad(){
+    if(wbIsOffline()) return Promise.resolve(false);
+    if(WALLET.loading) return Promise.resolve(false);
+    WALLET.loading = true;
+    return boxReq('wallet').then(function(r){
+      WALLET.loading = false;
+      if(!r.ok) return false;
+      var d = r.data || {};
+      WALLET.list = Array.isArray(d.coupons) ? d.coupons : [];
+      WALLET.active = Number(d.active || 0);
+      WALLET.used = Number(d.used || 0);
+      WALLET.expired = Number(d.expired || 0);
+      WALLET.at = Date.now();
+      if(pickCouponId){
+        var keep = false;
+        for(var i = 0; i < WALLET.list.length; i++){
+          if(WALLET.list[i].id === pickCouponId && WALLET.list[i].status === 'active') keep = true;
+        }
+        if(!keep) pickCouponId = '';
+      }
+      paintCouponPick(); paintMbox(); paintBoxGift();
+      return true;
+    });
+  }
+
+  /* ---------- 🧰 공구함 데이터 ---------- */
+  function boxLoad(){
+    if(wbIsOffline()) return Promise.resolve(false);
+    return boxReq('me/box').then(function(r){
+      if(!r.ok){
+        if(r.status === 401){ BOX.data = { unauthorized: true }; paintBox(); }
+        return false;
+      }
+      BOX.data = r.data || {};
+      BOX.at = Date.now();
+      BOX.items = Array.isArray(r.data.orders) ? r.data.orders.slice() : [];
+      BOX.total = Number(r.data.total_orders || BOX.items.length);
+      BOX.all = BOX.items.length >= BOX.total;
+      paintMbox(); paintBox();
+      return true;
+    });
+  }
+  function boxMore(){
+    if(wbIsOffline()) return;
+    var before = BOX.items.length ? (BOX.items[BOX.items.length - 1].created_at || '') : '';
+    var btn = document.querySelector('[data-boxmore]');
+    if(btn) btn.disabled = true;
+    boxReq('me/orders?limit=20' + (before ? '&before=' + encodeURIComponent(before) : '')).then(function(r){
+      if(btn) btn.disabled = false;
+      if(!r.ok) return;
+      var list = (r.data && r.data.orders) || [];
+      var seen = {};
+      BOX.items.forEach(function(x){ seen[(x.kind || 'order') + ':' + x.id] = 1; });
+      list.forEach(function(x){ if(!seen[(x.kind || 'order') + ':' + x.id]){ BOX.items.push(x); seen[(x.kind || 'order') + ':' + x.id] = 1; } });
+      if(!list.length) BOX.all = true;
+      paintBox();
+    });
+  }
+
+  /* ---------- 그리기 ---------- */
+  function paintMbox(){
+    var mid = $('#mboxMid'), badge = $('#boxBadge'), btn = $('#boxBtn');
+    var d = BOX.data;
+    if(wbIsOffline()){
+      if(mid) mid.textContent = '🛡️ 신뢰점수 · 🎁 선물함은 앱에서';
+      if(badge) badge.hidden = true;
+      if(btn) btn.setAttribute('aria-label', '내 공구함 열기');
+      return;
+    }
+    var sc = (d && d.score) ? d.score.score : 70;
+    var act = WALLET.active || (d && d.wallet ? d.wallet.active : 0) || 0;
+    if(mid) mid.textContent = '🛡️ ' + boxScoreTxt(sc) + '점 · 🎁 ' + act + '장';
+    if(badge){ badge.hidden = !act; badge.textContent = String(act); }
+    if(btn) btn.setAttribute('aria-label', '내 공구함 열기 · 보유 쿠폰 ' + act + '장');
+  }
+
+  function paintCouponPick(){
+    var box = $('#couponPick'), row = $('#couponPickRow');
+    if(!box || !row) return;
+    if(wbIsOffline()){ box.hidden = true; row.innerHTML = ''; return; }
+    var list = (WALLET.list || []).filter(function(c){ return c && c.status === 'active' && Number(c.amount || 0) > 0; });
+    if(!list.length){ box.hidden = true; row.innerHTML = ''; return; }
+    box.hidden = false;
+    row.innerHTML = list.map(function(c){
+      var on = (pickCouponId === c.id);
+      var dl = (c.days_left !== null && c.days_left !== undefined) ? (' · D-' + c.days_left) : '';
+      return '<button type="button" class="cpick-b' + (on ? ' on' : '') + '" data-cpick="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '🎁 ' + boxWon(c.amount) + ' 쿠폰' + dl + (on ? ' ✓' : '') + '</button>';
+    }).join('') + (pickCouponId ? '<button type="button" class="cpick-x" data-cpick="">적용 취소</button>' : '');
+  }
+
+  function boxPaintTemp(){
+    var el = $('#boxTemp'); if(!el) return;
+    if(wbIsOffline()){
+      el.innerHTML = '<div class="bx-sec-t"><span>🛡️ 내 신뢰점수</span></div>' +
+        '<p class="bx-empty">신뢰점수(기본 70점 · 최대 100점)와 선물함은 <b>피클 앱</b>에서 볼 수 있어요.<br>일반폰 웹에서는 이 기기에서 신청한 내역만 보여 드려요.</p>';
+      return;
+    }
+    if(!BOX.data){ el.innerHTML = '<div class="bx-sec-t"><span>🛡️ 내 신뢰점수</span></div><p class="bx-empty">불러오는 중…</p>'; return; }
+    if(BOX.data.unauthorized){
+      el.innerHTML = '<div class="bx-sec-t"><span>🛡️ 내 신뢰점수</span></div>' +
+        '<p class="bx-empty">앱에서 열어 주세요 · 이 기기에서는 내역을 볼 수 없어요</p>';
+      return;
+    }
+    var sc = BOX.data.score || {};
+    var lines = (sc.lines || []).map(function(l){
+      var v = Number(l.delta || 0);
+      var r = Math.round(v * 10) / 10;
+      return '<li' + (v < 0 ? ' class="minus"' : '') + '>' + esc(l.label) + ' ' + (r > 0 ? '+' : '') + r + '점</li>';
+    }).join('');
+    el.innerHTML = '<div class="bx-sec-t"><span>🛡️ 내 신뢰점수</span><span class="bx-score-d">70점에서 시작 · 최대 100점</span></div>' +
+      '<div class="bx-temp-row"><b class="bx-score">🛡️ ' + boxScoreTxt(sc.score) + '점</b>' +
+        '<span class="bx-score-d">완료 ' + Number(sc.done || 0) + '건</span></div>' +
+      (lines ? '<ul class="bx-lines">' + lines + '</ul>'
+             : '<p class="bx-note">아직 쌓인 기록이 없어요 · 첫 미션을 마치면 70점에서 시작해요</p>') +
+      '<p class="bx-note">쌓인 기록으로만 오르내려요 · 활동이 없어도 내려가지 않아요 · 확인된 귀책·노쇼만 대표 확인 뒤 반영되고 사유는 비공개예요 · 사실과 다르면 💬 CS 상담으로 정정해 드려요</p>';
+  }
+  function boxPaintSum(){
+    var el = $('#boxSum'); if(!el) return;
+    if(wbIsOffline()){ el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
+    var s = (BOX.data && BOX.data.summary) || { total: 0, done: 0, active: 0, cancelled: 0, refund: 0, saved: 0 };
+    if(BOX.data && BOX.data.unauthorized){ el.innerHTML = ''; el.hidden = true; return; }
+    el.innerHTML = '<div class="bx-sec-t"><span>📊 내 이용 요약</span></div>' +
+      '<div class="bx-sum3">' +
+        '<div><b>' + Number(s.total || 0) + '</b><span>총 이용</span></div>' +
+        '<div><b>' + Number(s.done || 0) + '</b><span>완료</span></div>' +
+        '<div><b>' + Number(s.active || 0) + '</b><span>진행 중</span></div>' +
+      '</div>' +
+      (Number(s.saved || 0) ? '<p class="bx-note">🎁 쿠폰·할인으로 아낀 금액 <b>' + boxWon(s.saved) + '</b></p>' : '') +
+      (Number(s.cancelled || 0) ? '<p class="bx-note">취소 ' + Number(s.cancelled) + '건 · 환불 ' + boxWon(s.refund || 0) + '</p>' : '') +
+      (!Number(s.total || 0) ? '<p class="bx-note">첫 미션을 맡겨 보세요 · 아래에서 분야를 골라 접수할 수 있어요</p>' : '');
+  }
+  function boxStatusChip(o){
+    if(o.kind === 'booking') return '<span class="bx-chip">예약 접수</span>';
+    var st = String(o.status || '');
+    if(st === '취소됨') return '<span class="bx-chip cnl">취소됨' + (Number(o.refund_amount || 0) ? ' · 환불 ' + boxWon(o.refund_amount) : '') + '</span>';
+    if(st === 'confirmed') return '<span class="bx-chip">완료</span>';
+    if(st === '확인 대기') return '<span class="bx-chip live">확인 대기</span>';
+    if(st === '모집 중') return '<span class="bx-chip live">모집 중</span>';
+    if(st === '배정 완료' || st === '이동 중' || st === '작업 중') return '<span class="bx-chip live">' + esc(st) + '</span>';
+    return '<span class="bx-chip">' + esc(st || '접수') + '</span>';
+  }
+  function boxCardHTML(o){
+    var when = [o.date || '', o.time || ''].join(' ').trim();
+    var pay = (Number(o.coupon || 0) > 0)
+      ? '<span><s>' + boxWon(o.price) + '</s> → <b>' + boxWon(o.paid) + '</b> <em style="font-style:normal;color:#7A6A45">🎁 쿠폰 −' + boxWon(o.coupon) + '</em></span>'
+      : '<span><b>' + boxWon(o.price) + '</b></span>';
+    var st = String(o.status || '');
+    var active = (o.kind !== 'booking' && (st === '모집 중' || st === '배정 완료' || st === '이동 중' || st === '작업 중' || st === '확인 대기'));
+    var canAgain = (o.kind === 'booking' || st === 'confirmed' || st === '취소됨');
+    return '<div class="bx-card">' +
+      '<div class="bc-t">' + esc((o.category ? o.category + ' · ' : '') + (o.title || '미션')) + '</div>' +
+      '<div class="bc-m">' + (when ? esc(when) + ' · ' : '') + esc(o.area || '와부읍') +
+        (o.leader ? ' · 담당 ' + esc(o.leader) : '') + '</div>' +
+      '<div class="bc-row">' + pay + boxStatusChip(o) + '</div>' +
+      (canAgain || active ? '<div class="bx-acts">' +
+        (canAgain ? '<button type="button" class="bx-btn solid" data-boxagain="' + esc(o.id) + '" data-bxkind="' + esc(o.kind || 'order') + '">다시 맡기기</button>' : '') +
+        (active ? '<button type="button" class="bx-btn" data-boxgo="1">진행 중 보기 →</button>' : '') +
+        '</div>' : '') +
+      '</div>';
+  }
+  function boxPaintHist(){
+    var el = $('#boxHist'); if(!el) return;
+    if(wbIsOffline()){
+      var locals = (typeof myOrders === 'function') ? myOrders() : [];
+      locals = locals.slice().sort(function(a, b){ return Number(b.ts || 0) - Number(a.ts || 0); });
+      el.innerHTML = '<div class="bx-sec-t"><span>📋 내가 시킨 일</span><span class="bx-score-d">이 기기에서 신청한 내역</span></div>' +
+        (locals.length ? locals.slice(0, 5).map(function(o){
+          var st = statusOf(o.id);
+          return '<div class="bx-card"><div class="bc-t">' + esc(o.task || '미션') + '</div>' +
+            '<div class="bc-m">' + esc((o.slot || '') + ' · ' + (o.area || '와부읍')) + '</div>' +
+            '<div class="bc-row"><span><b>' + boxWon(o.total != null ? o.total : (Number(o.price || 0) - Number(o.coupon || 0))) + '</b></span>' +
+            '<span class="bx-chip">' + esc(MY_NB_FLAGS[st] || FLAGS[st] || '접수') + '</span></div></div>';
+        }).join('') : '<p class="bx-empty">아직 시킨 일이 없어요 · 아래에서 첫 미션을 골라 보세요</p>') +
+        '<p class="bx-note">신뢰점수·전체 내역·다시 맡기기는 <b>피클 앱</b>에서 볼 수 있어요.</p>';
+      return;
+    }
+    if(!BOX.data){ el.innerHTML = '<div class="bx-sec-t"><span>📋 내가 시킨 일</span></div><p class="bx-empty">불러오는 중…</p>'; return; }
+    if(BOX.data.unauthorized){
+      el.innerHTML = '<div class="bx-sec-t"><span>📋 내가 시킨 일</span></div><p class="bx-empty">앱에서 열어 주세요 · 이 기기에서는 내역을 볼 수 없어요</p>';
+      return;
+    }
+    var items = BOX.all ? BOX.items : BOX.items.slice(0, 3);
+    var more = BOX.items.length < BOX.total;
+    el.innerHTML = '<div class="bx-sec-t"><span>📋 내가 시킨 일</span><span class="bx-score-d">최근 ' + Math.min(3, BOX.items.length) + '건</span></div>' +
+      (BOX.items.length ? items.map(boxCardHTML).join('')
+        : '<p class="bx-empty">아직 시킨 일이 없어요 · 아래에서 첫 미션을 골라 보세요</p>') +
+      (more ? '<button type="button" class="bx-btn" data-boxmore="1" style="width:100%;margin-top:8px">전체 내역 보기 (' + BOX.total + '건) ⌄</button>'
+            : (BOX.items.length > 3 ? '<p class="bx-note">전체 ' + BOX.total + '건을 보고 있어요</p>' : ''));
+  }
+  function boxCouponCard(c){
+    var used = c.status === 'used';
+    var label = c.kind === 'exemption'
+      ? ('🎫 수수료 면제권 · 일반 ' + Number(c.n_general || 0) + '건 · 초간단 ' + Number(c.n_micro || 0) + '건')
+      : ('🎁 ' + boxWon(c.amount) + ' 쿠폰');
+    var sub = esc(c.label || '쿠폰') +
+      (c.status === 'active' && c.days_left !== null && c.days_left !== undefined ? ' · D-' + c.days_left : '') +
+      (used ? ' · 사용 완료' : '');
+    var act = '';
+    if(c.status === 'active' && Number(c.amount || 0) > 0){
+      act = '<button type="button" class="bx-btn solid" data-bxcoupon="' + esc(c.id) + '">결제에서 사용</button>';
+    }
+    return '<div class="bx-coupon' + (used ? ' used' : '') + '"><span><b>' + label + '</b><em>' + sub + '</em></span>' + act + '</div>';
+  }
+  function paintBoxGift(){
+    var el = $('#boxGift'); if(!el) return;
+    if(wbIsOffline()){
+      el.innerHTML = '<div class="bx-sec-t"><span>🎁 내 선물함</span></div>' +
+        '<p class="bx-empty">선물함·6,000원 쿠폰 원터치 사용은 <b>피클 앱</b>에서 볼 수 있어요.<br>지인을 소개하면 친구와 나에게 6,000원 쿠폰이 들어와요.</p>';
+      return;
+    }
+    var list = WALLET.list || [];
+    var act = list.filter(function(c){ return c.status === 'active'; });
+    var used = list.filter(function(c){ return c.status === 'used'; });
+    el.innerHTML = '<div class="bx-sec-t"><span>🎁 내 선물함</span><span class="bx-score-d">사용 가능 ' + act.length + '장 · 사용 완료 ' + used.length + '장</span></div>' +
+      (act.length || used.length
+        ? act.concat(used).slice(0, 6).map(boxCouponCard).join('')
+        : '<p class="bx-empty">받은 쿠폰이 없어요 · 지인을 소개하면 6,000원 쿠폰이 들어와요</p>') +
+      '<p class="bx-note">[결제에서 사용]을 누르면 주문 화면으로 이동해 그 쿠폰이 골라진 상태가 돼요 · 실제 차감은 접수할 때 서버가 한 번만 처리해요(두 기기 동시 사용 시 한쪽만 성공) · 쿠폰은 회사/대표자 100% 부담, 반장님 정산은 할인 전 정가 기준 그대로예요</p>';
+  }
+  function paintBox(){ boxPaintTemp(); boxPaintSum(); boxPaintHist(); paintBoxGift(); }
+
+  function boxOpen(){
+    openSheet('boxSheet');
+    BOX.open = true;
+    var who = $('#boxWho');
+    if(who) who.textContent = wbIsOffline() ? '이 기기에서 신청한 내역 · 전체 기능은 피클 앱에서' : '이 계정에서만 보여요 · 열 때마다 새로 불러와요';
+    paintBox();
+    if(!wbIsOffline()){
+      /* 열 때마다 새로 조회 — 캐시된 목록을 재사용하지 않습니다 */
+      boxLoad().then(function(){ return walletLoad(); }).then(function(){ paintBox(); });
+    }
+  }
+
+  function boxCouponUse(id){
+    var c = null;
+    (WALLET.list || []).forEach(function(x){ if(x && x.id === id) c = x; });
+    if(!c || c.status !== 'active') return;
+    pickCouponId = id;
+    closeSheets();
+    try{ setMode('customer', true); }catch(e){}
+    paintCouponPick();
+    try{ updateCta(); }catch(e){}
+    setTimeout(function(){
+      var el = $('#couponPick') || $('#priceCard');
+      if(el){ try{ scrollToEl(el); }catch(e){ try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e2){} } }
+    }, 140);
+    toast('🎁 쿠폰을 골랐어요 · 결제 화면에서 금액을 확인한 뒤 반장 부르기를 눌러 주세요');
+  }
+
+  function boxAgain(id, kind){
+    if(kind === 'booking'){ closeSheets(); try{ setMode('masters', true); }catch(e){} toast('마스터 반장 예약 화면으로 이동했어요'); return; }
+    function apply(d){
+      if(!d){ toast('불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요'); return; }
+      try{ closeSheets(); setMode('customer', true); }catch(e){}
+      var catName = String(d.category || '');
+      var isMicro = !!(d.is_micro || catName.indexOf('초간단') >= 0);
+      var catKey = isMicro ? 'micro' : '';
+      if(!catKey){
+        for(var k in CATS){ if(CATS.hasOwnProperty(k) && CATS[k] && CATS[k].name === catName){ catKey = k; break; } }
+      }
+      setTimeout(function(){
+        try{
+          if(isMicro){ selectMicro(MICRO_TASKS[0].k, null); }
+          else if(catKey){ selectCat(catKey, null, document.querySelector('.cat[data-cat="' + catKey + '"]')); }
+        }catch(e){}
+        try{ if(d.title) setQuickTitle(String(d.title).slice(0, 40)); }catch(e){}
+        var det = $('#detail'); if(det) det.value = '';
+        try{ if(d.area_raw) ADDR.text = d.area_raw; }catch(e){}
+        var ad = $('#addrInput'); if(ad) ad.value = d.addr || '';
+        var dur = String(d.duration || '');
+        if(dur.indexOf('30') >= 0) curDur = '30';
+        else if(dur.indexOf('1시간') >= 0) curDur = '60';
+        else if(dur.indexOf('2시간') >= 0) curDur = '120';
+        try{ paintLoad(); }catch(e){}
+        try{ renderSurvey(); }catch(e){}
+        try{ updateCta(); }catch(e){}
+        var eqv = String(d.equipment || '');
+        if(eqv){
+          var chip = document.querySelector('.eq-chip[data-eq="' + eqv.replace(/"/g, '') + '"]');
+          if(chip){ try{ chip.click(); }catch(e){} }
+        }
+        var em = $('#eqMemo'); if(em && d.equipment_note) em.value = d.equipment_note;
+        var t2 = dayStart(new Date());
+        try{
+          selDate = new Date(t2.getFullYear(), t2.getMonth(), t2.getDate() + 1);
+          selTime = (d.time && d.time >= '09:00') ? d.time : '10:00';
+          viewY = selDate.getFullYear(); viewM = selDate.getMonth();
+          renderPicker();
+        }catch(e){}
+        try{ scrollToEl($('#stepWhen') || $('#reqHead')); }catch(e){}
+        toast('지난 요청을 채워 두었어요 · 날짜·시간과 사진만 새로 골라 주세요');
+      }, 90);
+    }
+    if(wbIsOffline()){
+      var o = get('wb.order.' + id, null);
+      apply(o ? { is_micro: isMicroOrder(o), category: o.cat, title: o.task, area_raw: o.area, addr: o.addr,
+                  duration: o.dur, equipment: o.equipment, equipment_note: o.equipmentNote, time: o.time } : null);
+      return;
+    }
+    boxReq('me/orders/' + encodeURIComponent(id)).then(function(r){
+      if(!r.ok){ toast(r.status === 404 ? '찾을 수 없어요' : '불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요'); return; }
+      apply(r.data.order);
+    });
+  }
+
+  /* ---------- 🎁 대표자 사비 선물 쿠폰 받기 (?gift=CODE) ---------- */
+  function openGift(code){
+    var inp = $('#giftCodeIn');
+    if(inp) inp.value = String(code || '').toUpperCase();
+    openSheet('giftSheet');
+  }
+  function claimGift(code){
+    if(wbIsOffline()){ toast('선물 쿠폰은 피클 앱에서 받을 수 있어요'); return; }
+    var raw = String(code || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if(raw.replace(/^WBG/, '').length < 6){ toast('선물 쿠폰 코드를 확인해 주세요'); return; }
+    var btn = $('#giftClaimBtn'); if(btn) btn.disabled = true;
+    boxReq('gift-coupons/claim', { code: code }).then(function(r){
+      if(btn) btn.disabled = false;
+      if(!r.ok){ toast((r.data && r.data.error) || '사용할 수 없는 코드예요'); return; }
+      toast('🎁 ' + boxWon(r.data.amount) + ' 선물 쿠폰을 선물함에 담았어요');
+      closeSheets();
+      walletLoad().then(function(){ return boxLoad(); }).then(function(){ setTimeout(boxOpen, 160); });
+    });
+  }
+
+  /* ---------- 🎁 운영 탭 · 대표자 사유 선물 쿠폰 발급/목록 ---------- */
+  function giftLoad(quiet){
+    if(wbIsOffline()) return;
+    if(GIFT.loading) return;
+    if(quiet && GIFT.at && Date.now() - GIFT.at < 3000) return;
+    GIFT.loading = true;
+    boxReq('admin/gift-coupons').then(function(r){
+      GIFT.loading = false;
+      if(!r.ok) return;
+      GIFT.list = (r.data && r.data.coupons) || [];
+      GIFT.summary = (r.data && r.data.summary) || {};
+      GIFT.at = Date.now();
+      giftPaint();
+    });
+  }
+  function giftPaint(){
+    var sum = $('#giftSumTop'), list = $('#giftList');
+    if(sum && GIFT.summary){
+      var s = GIFT.summary;
+      sum.innerHTML = '발급 <b>' + Number(s.issued || 0) + '건</b> · 사용 완료 <b>' + Number(s.used || 0) + '건</b> · 대표자 부담 누적 <b>' + boxWon(s.used_amount || 0) + '</b>' +
+        '<br><em>미사용 ' + boxWon(s.unused_amount || 0) + ' · 실질 부담(사용분, PG 3.3% 절감 가정) ' + boxWon(s.real_burden || 0) + '</em>';
+    }
+    if(!list) return;
+    if(!GIFT.list.length){ list.innerHTML = '<p class="bx-empty">아직 발급한 선물 쿠폰이 없어요 · 위에서 금액과 대상자 메모를 넣고 발급해 보세요</p>'; return; }
+    list.innerHTML = GIFT.list.map(function(g){
+      var stTxt = g.status === 'used' ? '사용 완료' : (g.status === 'issued' ? '사용 가능' : (g.status === 'claimed' ? '수령됨' : (g.status === 'void' ? '취소' : (g.status === 'expired' ? '만료' : g.status))));
+      var dl = (g.status === 'issued' || g.status === 'claimed') && g.days_left !== null && g.days_left !== undefined ? ' · D-' + g.days_left : '';
+      return '<div class="gadm-row"><b>' + esc(g.code) + '</b><span>' + boxWon(g.amount) + '</span>' +
+        (g.memo ? '<em>' + esc(g.memo) + '</em>' : '') +
+        '<span class="gadm-st ' + esc(g.status) + '">' + stTxt + dl + '</span>' +
+        ((g.status === 'issued' || g.status === 'claimed') ? '<button type="button" class="bx-btn" data-gvoid="' + esc(g.code) + '">취소</button>' : '') +
+        '</div>';
+    }).join('');
+  }
+  function giftIssue(){
+    var custom = Number((($('#giftAmtCustom') || {}).value || '') || 0);
+    var amount = custom > 0 ? Math.round(custom) : Number(GIFT.amount || 6000);
+    var memo = String((($('#giftMemo') || {}).value) || '').trim();
+    if(!(amount >= 1000 && amount <= 50000)){ toast('금액은 1,000원 ~ 50,000원 사이로 정해 주세요'); return; }
+    var btn = $('#giftIssue'); if(btn) btn.disabled = true;
+    boxReq('admin/gift-coupons', { amount: amount, memo: memo }).then(function(r){
+      if(btn) btn.disabled = false;
+      if(!r.ok){ toast((r.data && r.data.error) || '발급하지 못했어요 · 대표자 계정에서만 발급돼요'); return; }
+      GIFT.last = r.data;
+      var res = $('#giftResult');
+      if(res){
+        res.hidden = false;
+        res.innerHTML = '<b>' + esc(r.data.coupon.code) + '</b> · ' + boxWon(r.data.coupon.amount) + ' · ' + esc(r.data.coupon.memo || '메모 없음') + ' · D-' + Number(r.data.coupon.days_left || 30) +
+          '<br><button type="button" class="gadm-cp" data-gcopy="1">📋 카톡·문자 문구 복사</button>';
+      }
+      var ac = $('#giftAmtCustom'); if(ac) ac.value = '';
+      var mm = $('#giftMemo'); if(mm) mm.value = '';
+      GIFT.at = 0; giftLoad(true);
+      toast('🎁 선물 쿠폰 코드를 발급했어요');
+    });
+  }
+  function giftVoid(code){
+    if(!code) return;
+    boxReq('admin/gift-coupons/' + encodeURIComponent(code) + '/void', {}).then(function(r){
+      if(!r.ok){ toast((r.data && r.data.error) || '취소하지 못했어요'); return; }
+      toast('선물 쿠폰을 취소했어요');
+      GIFT.at = 0; giftLoad(true);
+    });
+  }
+  (function bindGiftAdmin(){
+    var wr = $('#giftAdminRefresh'); if(wr) wr.addEventListener('click', function(){ GIFT.at = 0; giftLoad(true); });
+    var ab = $('#giftAmtBtns');
+    if(ab) ab.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-gamt]') : null;
+      if(!b) return;
+      GIFT.amount = Number(b.getAttribute('data-gamt')) || 6000;
+      $$('#giftAmtBtns button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      var ci = $('#giftAmtCustom'); if(ci) ci.value = '';
+    });
+    var gi = $('#giftIssue'); if(gi) gi.addEventListener('click', giftIssue);
+    var gl = $('#giftList');
+    if(gl) gl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-gvoid]') : null;
+      if(b) giftVoid(b.getAttribute('data-gvoid'));
+    });
+    var gr = $('#giftResult');
+    if(gr) gr.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-gcopy]') : null;
+      if(!b || !GIFT.last) return;
+      if(writeClipboard(GIFT.last.text || '')) toast('복사했어요 · 카톡·문자에 붙여넣기 하세요');
+      else toast('문구를 길게 눌러 복사해 주세요');
+    });
+  })();
+
+  (function boxBoot(){
+    var btn = $('#boxBtn'); if(btn) btn.addEventListener('click', boxOpen);
+    var mbox = $('#mbox'); if(mbox) mbox.addEventListener('click', boxOpen);
+    try{
+      var q = new URLSearchParams(String(location.search || '').replace(/^\?/, ''));
+      var rf = q.get('ref');
+      if(rf && !wbIsOffline()){
+        var code = String(rf).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8);
+        if(code.length === 8){ setRefer(code); toast('🎁 추천 코드를 받았어요 · 첫 주문에 자동으로 연결돼요'); }
+      }
+      var gf = q.get('gift');
+      if(gf){ setTimeout(function(){ openGift(gf); }, 420); }
+    }catch(e){}
+    var sheet = $('#boxSheet');
+    if(sheet) sheet.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('[data-boxagain],[data-boxgo],[data-boxmore],[data-bxcoupon]') : null;
+      if(!t) return;
+      if(t.hasAttribute('data-boxagain')) boxAgain(t.getAttribute('data-boxagain'), t.getAttribute('data-bxkind') || 'order');
+      else if(t.hasAttribute('data-boxgo')){ closeSheets(); try{ setMode('my', true); }catch(e2){} }
+      else if(t.hasAttribute('data-boxmore')) boxMore();
+      else if(t.hasAttribute('data-bxcoupon')) boxCouponUse(t.getAttribute('data-bxcoupon'));
+    });
+    var gb = $('#giftClaimBtn');
+    if(gb) gb.addEventListener('click', function(){ claimGift(($('#giftCodeIn') || {}).value || ''); });
+    /* 결제 화면 보유 쿠폰 — 1번 터치로 적용/해제 */
+    document.addEventListener('click', function(e){
+      var p = e.target.closest ? e.target.closest('[data-cpick]') : null;
+      if(!p) return;
+      var v = p.getAttribute('data-cpick') || '';
+      pickCouponId = (v && pickCouponId !== v) ? v : '';
+      paintCouponPick();
+      try{ updateCta(); }catch(e2){}
+      toast(pickCouponId ? '🎁 쿠폰을 적용했어요 · 접수 전 결제 금액을 확인해 주세요' : '쿠폰 적용을 풀었어요');
+    });
+    if(!wbIsOffline()){ boxLoad(); walletLoad(); } else { paintMbox(); }
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && !wbIsOffline() && BOX.open){ boxLoad(); walletLoad(); }
+    });
+  })();
+
   var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
-    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet'];
+    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet'];
 
   function openSheet(id){
+    if(id !== 'boxSheet' && id !== 'giftSheet'){ try{ boxForget(); }catch(e){} }
     SHEETS.forEach(function(k){
       var el = document.getElementById(k);
       if(el) el.hidden = (k !== id);
@@ -18416,6 +19076,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var el = document.getElementById(k);
       if(el) el.hidden = true;
     });
+    try{ boxForget(); }catch(e){}
   }
 
   /* ==================================================================
@@ -18640,21 +19301,36 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   });
   $('#referSave').addEventListener('click', function(){
     var el = $('#referName');
-    var v = el ? String(el.value || '').trim() : '';
-    if(!v){ toast('추천인 이름을 적어 주세요'); if(el && el.focus) el.focus(); return; }
+    var v = el ? String(el.value || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase() : '';
+    if(v.length !== 8){ toast('추천 코드는 8자리예요 (예: 7K3M9Q2X)'); if(el && el.focus) el.focus(); return; }
+    if(wbIsOffline()){ closeSheets(); toast('추천 코드는 피클 앱에서 등록할 수 있어요 · 일반폰 웹은 구글 설문으로 접수돼요'); return; }
     setRefer(v);
     closeSheets();
-    toast(couponUsed() ? '추천인 저장 · 쿠폰은 이미 사용했어요' : '추천인 저장 · 15,000원 이상 주문에서 −3,000원');
+    toast('🎁 추천 코드 저장 · 첫 주문에 연결되고 6,000원 쿠폰이 선물함에 담겨요');
   });
   $('#referClear').addEventListener('click', function(){
     setRefer('');
     closeSheets();
-    toast('추천인을 비웠어요');
+    toast('추천 코드를 지웠어요');
   });
   $('#referName').addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); $('#referSave').click(); }
   });
-  $('#copyCustomer').addEventListener('click', function(){ openCopySheet('카톡 소개 문구 · 친구에게 보내기', KAKAO_CUSTOMER); });
+  $('#copyCustomer').addEventListener('click', function(){
+    if(wbIsOffline()){ openCopySheet('카톡 소개 문구 · 친구에게 보내기', KAKAO_CUSTOMER); return; }
+    boxReq('referral/code').then(function(r){
+      if(!r.ok){ openCopySheet('카톡 소개 문구 · 친구에게 보내기', KAKAO_CUSTOMER); return; }
+      var d = r.data || {}; REF_CODE = d.code || '';
+      var txt = [
+        "우리 동네에 '만능 반장님' 생긴 거 알아요? 👀",
+        "집안일·청소·반찬·집밥·심부름·등하원·학습·동행까지 30분 9,900원부터, 필요한 만큼만 불러요.",
+        "제 추천 코드로 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨요 (6,000원 초간단은 0원 결제!).",
+        "추천 코드: " + d.code,
+        "👉 " + (d.link || ('https://wooribanjang.kr/?ref=' + d.code))
+      ].join('\n');
+      openCopySheet('내 추천 코드 · 카톡 소개 문구', txt);
+    });
+  });
   $('#copyLeader').addEventListener('click', function(){ openCopySheet('카톡 소개 문구 · 반장님 초대용', KAKAO_LEADER); });
   $('#copyDo').addEventListener('click', function(){
     var ta = $('#copyBody');
@@ -18684,9 +19360,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '⚡ 바쁠 땐 6,000원 초간단!',
     '세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 딱 6,000원 정액으로 부담 없이 불러 보세요.',
     '',
-    '🤝 이웃에게 소개하면 3,000원 할인!',
-    '지인에게 우리동네반장을 소개하고 일반 미션(15,000원 이상 첫 주문)을 이용하시면 3,000원 할인 쿠폰이 바로 챙겨져요.',
-    '(※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요)',
+    '🤝 이웃에게 소개하면 6,000원 쿠폰!',
+    '지인에게 우리동네반장을 소개하면 친구는 첫 주문에 6,000원 쿠폰이 선물함에 자동으로 담겨요. 친구 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 받아요.',
+    '(쿠폰은 1주문 1장 · 6,000원 초간단 0원 결제 가능 · 유효 60일)',
     '',
     '👉 ' + NOTICE_SHARE_BASE
   ].join('\n');
@@ -19388,7 +20064,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var cc = $('#cpCount');
     if(cc) cc.textContent = list.length + '건';
     var cb = $('#cpBear');
-    if(cb) cb.textContent = won(list.length * COUPON_SHARE) + '원';
+    if(cb) cb.textContent = '회사 100% 부담';
   }
 
   $('#invDemo').addEventListener('click', function(){
@@ -19861,10 +20537,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return s;
   }
 
-  /* ---------------- 반장 → 고객 매너 평가 (내부 기록) ---------------- */
+  /* ---------------- 반장 → 고객 신뢰 평가 (신뢰점수 반영 · 낮은 평가 비공개) ---------------- */
   var CREV_KEY = 'wb.creview.';
   var CREV_OPTS = [
-    { k: 'good',   ico: '😊', label: '매너 좋은 이웃' },
+    { k: 'good',   ico: '😊', label: '신뢰 이웃' },
     { k: 'normal', ico: '😐', label: '보통이에요' },
     { k: 'avoid',  ico: '🛡️', label: '다음엔 안 맞아요', sub: '재매칭 제외' }
   ];
@@ -19882,13 +20558,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return null;
   }
   function creviewFineHTML(){
-    return '<p class="crev-fine">낮은 평가·사유는 외부에 공개되지 않으며 운영자 확인 및 해당 반장님 재매칭 제외 용도로만 안전하게 쓰여요.</p>';
+    return '<p class="crev-fine">신뢰 이웃 평가는 고객님의 신뢰점수에 반영돼요. 낮은 평가와 사유는 공개되지 않고 운영자 확인·재매칭 제외 용도로만 쓰여요.</p>';
   }
   function creviewHTML(id){
     var saved = creviewOf(id);
     var editing = !saved || !!creEdit[id];
     var head = '<div class="crev">' +
-      '<div class="crev-t">🙋 고객 매너 평가 <em>내부 기록</em></div>';
+      '<div class="crev-t">🙋 고객 신뢰 평가 <em>신뢰점수 반영</em></div>';
     if(!editing){
       var o = crevOpt(saved.manner) || CREV_OPTS[1];
       return head +
@@ -19908,7 +20584,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).join('');
     return head +
       '<p class="crev-s">이번 미션에서 고객님이 어떠셨는지 남겨 주세요. 고객이 남긴 반장님 별점과는 따로 저장돼요.</p>' +
-      '<div class="crev-opts" role="group" aria-label="고객 매너 선택">' + opts + '</div>' +
+      '<div class="crev-opts" role="group" aria-label="고객 신뢰 평가 선택">' + opts + '</div>' +
       '<input class="inp crev-inp" id="crevIn_' + esc(id) + '" type="text" maxlength="80" autocomplete="off" placeholder="한 줄 메모 (선택) · 예: 시간 약속을 잘 지켜 주셨어요" value="' + esc(saved ? saved.memo : '') + '">' +
       '<button type="button" class="crev-save" data-crevsave="' + esc(id) + '">내부 기록 저장</button>' +
       creviewFineHTML() +
@@ -19916,7 +20592,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function saveCreview(id){
     var pick = creDraft[id];
-    if(!pick){ toast('고객 매너를 먼저 골라 주세요'); return; }
+    if(!pick){ toast('고객 신뢰 평가를 먼저 골라 주세요'); return; }
     var inp = document.getElementById('crevIn_' + id);
     var memo = inp ? String(inp.value || '').trim() : '';
     set(CREV_KEY + id, { manner: pick, memo: memo.slice(0, 80), ts: Date.now() });
@@ -19926,8 +20602,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     delete creEdit[id];
     renderFeed();
     toast(pick === 'avoid'
-      ? '내부 기록 저장 · 운영자 확인 후 이 고객과는 재매칭하지 않도록 관리해요'
-      : (pick === 'good' ? '내부 기록 저장 · 고객 요청 카드에 ✨ 매너 이웃 배지가 붙었어요' : '내부 기록 저장 · 외부에는 공개되지 않아요'));
+      ? '저장 · 낮은 평가와 사유는 공개되지 않고 운영자 확인·재매칭 제외에만 쓰여요'
+      : (pick === 'good' ? '저장 · 고객 신뢰점수에 반영되고 요청 카드에 ✨ 신뢰 이웃 배지가 붙어요' : '저장 · 고객 신뢰점수에는 반영되지 않아요'));
   }
 
   /* ============ 🙋 고객 확인 — 이용 시간 · 총 금액 · 완료 내용을 확인하고 별점·만족도 체크 ============
@@ -20728,9 +21404,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     };
   }
 
-  /* ---------- 🪪 반장 능력치 — 있는 값만 표기(신규 반장 0건 · 36.5℃) ----------
+  /* ---------- 🪪 반장 능력치 — 있는 값만 표기(신규 반장 0건 · 70점) ----------
      완료 건수: 서버 공개 스냅샷 + 이 기기 주문 중 같은 반장 이름으로 '확인 완료'된 건만 셉니다.
-     매너온도: 정해진 공식 그대로 36.5℃ + 완료 1건×0.1℃ (후기 보너스는 내 명함에서만).
+     신뢰점수: 정해진 공식 그대로 70점 + 완료 1건×1점 (후기 보너스는 내 명함에서만).
      주특기: 대표자 승인서·내 명함에 등록된 값이 있을 때만 보여 줍니다. */
   function leaderDoneCount(name){
     var nm = String(name || '').trim();
@@ -20774,15 +21450,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     return [];
   }
-  /* 한 줄 능력치 — 🙋 이름 · ⭐등급 · 완료 N건 · 36.5℃ */
+  /* 한 줄 능력치 — 🙋 이름 · ⭐등급 · 완료 N건 · 70점 */
   function leaderStatHTML(name){
     var nm = String(name || '').trim();
     if(!nm) return '';
     var done = leaderDoneCount(nm), t = tierOf(done);
-    var temp = (TEMP_START + done * 0.1).toFixed(1);
+    var temp = Math.round(TEMP_START + done * 1);
     return '<span class="ml-name">🙋 ' + esc(nm) + '</span>' +
       '<span class="ml-stat"><span class="lt-tier">' + t.ico + ' ' + esc(t.label) + '</span>' +
-        ' · 완료 ' + done + '건 · 🌡️ ' + temp + '℃</span>';
+        ' · 완료 ' + done + '건 · 🛡️ ' + temp + '점</span>';
   }
 
   /* 🪪 고객 화면의 배정 반장 카드 — 캐릭터 프로필(크게·깔끔히) + ✅ 대면·신원 확인 배지 + 능력치.
@@ -20878,7 +21554,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var set = settleOf(o);
     var live = (st !== 'confirmed' && st !== 'new' && st !== 'cancelled');
     var cr = creviewOf(o.id);
-    var manner = (cr && cr.manner === 'good') ? '<span class="mym-manner" title="매너 좋은 이웃 · 반장님들이 다시 만나고 싶어 한 고객님">✨ 매너 이웃</span>' : '';
+    var manner = (cr && cr.manner === 'good') ? '<span class="mym-manner" title="신뢰 이웃 · 반장님들이 다시 만나고 싶어 한 고객님">✨ 신뢰 이웃</span>' : '';
     var flagCls = st === 'cancelled' ? ' cnl-flag' : (live ? ' live' : '');
     var recBadge = (o.recur === 'weekly')
       ? '<span class="mym-rec" title="매주 정기 희망 · 결제는 매회 시작 전 1회씩 선결제">🔄 매주 정기' +
