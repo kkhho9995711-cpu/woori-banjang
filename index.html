@@ -867,6 +867,10 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   transition:transform .12s,filter .15s;
 }
 .pay-act:active{transform:scale(.985);filter:brightness(.97)}
+a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.payapp-check{background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
+.payapp-box{margin-top:8px}
+#payappRes a.payapp-go{display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}
 .acct{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:9px 11px}
 .acct-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 0;font-size:11.5px}
 .acct-row span{color:var(--muted);font-weight:700;flex:0 0 auto}
@@ -4805,10 +4809,13 @@ body{ font-size:16px; line-height:1.62; }
 .role-fold[open]>summary::after{content:'▴'}
 .role-fold>summary b{color:var(--green);font-weight:900}
 .role-fold[open]>summary{border-color:var(--green-2);background:var(--green-soft)}
-.role-fold .wbr{margin:8px 0 0;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--paper);box-shadow:none}
+.role-fold .wbr{margin:8px 0 0;padding:2px;border-radius:12px;border:0;background:transparent;box-shadow:none}
 .role-fold .wbr[hidden]{display:none}
-.role-fold .wbr-grid{grid-template-columns:1fr;gap:6px}
-.role-fold .wbr-c{flex-direction:row;align-items:center;gap:6px;padding:10px 12px;min-height:44px;flex-wrap:wrap;border-radius:12px}
+.role-fold .wbr-grid{grid-template-columns:1fr;gap:10px}
+.role-fold .wbr-c{flex-direction:row;align-items:center;gap:6px;padding:11px 12px;min-height:44px;flex-wrap:wrap;border-radius:12px;background:#FFFDF9;border:1.5px solid #D6C0A6}
+.role-fold .wbr-c.pro{background:#FFFDF9;border-color:#D6C0A6}
+.role-fold .wbr-c[aria-pressed="true"],.role-fold .wbr-c.on{border:2px solid var(--green);background:var(--green-soft)}
+.role-fold .wbr-c[aria-pressed="true"].pro,.role-fold .wbr-c.on.pro{border-color:var(--green);background:var(--green-soft)}
 .role-fold .wbr-n{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:12.5px}
 .role-fold .wbr-n em{display:inline;margin:0;font-size:11px}
 /* 언제 할까요? — 날짜 → 시작 시각 → 이용 시간 단일 전환 패널 (2026-12-18) */
@@ -4833,6 +4840,17 @@ body{ font-size:16px; line-height:1.62; }
 .when-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:188px;overflow-y:auto;padding:2px}
 .when-times .when-chip{padding:6px 4px;text-align:center;font-size:12px;min-height:34px;border-radius:10px;font-variant-numeric:tabular-nums}
 .when-durs{display:flex;flex-wrap:wrap;gap:6px}
+.dur-custom{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding:6px 8px;border:1px dashed var(--line);border-radius:10px;background:var(--paper-2)}
+.dur-custom[hidden]{display:none}
+.dur-cf{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.dur-cf input{width:52px;min-height:32px;padding:3px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:800;text-align:center;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+.dur-cf input::-webkit-outer-spin-button,.dur-cf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dur-cf em{font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
+.dur-go{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px solid var(--green);background:var(--green-soft);color:var(--green);font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.dur-go:active{transform:scale(.98)}
+.dur-go:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.dur-cw{flex:1 1 100%;margin:0;font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.35}
+.dur-cw:empty{display:none}
 .cal-head{margin-top:10px}
 /* 무게·작업 강도 — 한 줄 접힌 단계 (필요 분야만) */
 .st-slim{padding-top:10px}
@@ -6836,6 +6854,12 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           <div class="when-panel" id="whenPanelDur" data-wpanel="dur" hidden>
             <p class="when-cap">얼마 동안 이용할까요? <em>30분 단위</em></p>
             <div class="when-durs" id="durChips" role="group" aria-label="이용 시간 선택"></div>
+            <div class="dur-custom" id="durCustom" hidden>
+              <label class="dur-cf"><input id="durCH" type="number" inputmode="numeric" min="0" max="24" step="1" value="2" aria-label="직접 입력 · 시간"><em>시간</em></label>
+              <label class="dur-cf"><input id="durCM" type="number" inputmode="numeric" min="0" max="59" step="5" value="30" aria-label="직접 입력 · 분"><em>분</em></label>
+              <button type="button" class="dur-go" id="durCGo">적용</button>
+              <p class="dur-cw" id="durCw" aria-live="polite"></p>
+            </div>
           </div>
 
           <p class="roll-sum" id="winSum" aria-live="polite">📅 날짜를 골라 주세요</p>
@@ -6949,9 +6973,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <section class="st" id="stepCall" aria-labelledby="stepCallT">
           <h4 class="st-h" id="stepCallT"><span class="st-n">7단계</span>반장 부르기<em class="st-q">부르기</em></h4>
         <div class="field" id="phoneField">
-          <label for="phone" class="sub-label">연락처(전화번호) <span class="hint">(선택 · 반장님이 방문 전에 연락드려요)</span></label>
+          <label for="phone" class="sub-label">연락처 <span class="hint">(선택 · 반장님이 방문 전에 연락드려요)</span></label>
           <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
-          <p class="pick-hint" id="phoneHint">📞 전화번호 9~11자리 · 비워 두어도 접수돼요 (수락 후 앱 대화로 연락해요)</p>
+          <p class="pick-hint" id="phoneHint">📞 비워 두어도 접수돼요 (수락 후 앱 대화로 연락해요)</p>
           <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
           <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
         </div>
@@ -7678,6 +7702,25 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <button type="button" class="gadm-go" id="giftIssue">쿠폰 코드 발급</button>
         <div class="gadm-res" id="giftResult" hidden></div>
         <div class="gadm-list" id="giftList"></div>
+      </section>
+
+      <!-- 💳 2026-12-19 — 페이앱 결제 연동 점검 (대표자 전용) · 1,000원 실결제 → 전액/부분 취소 -->
+      <section class="gadm" id="payappAdmin" aria-label="페이앱 결제 연동 점검">
+        <div class="gadm-h">
+          <h3>💳 페이앱 결제 연동 점검 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 전용 · 1,000원 실결제 → 전액/부분 취소</em></h3>
+          <button type="button" class="ibx-refresh" id="payappRefresh">🔄 새로고침</button>
+        </div>
+        <p class="gadm-sum" id="payappCfgTxt">페이앱 연동 상태를 확인하고 있어요…</p>
+        <p class="ibx-sub"><b>1,000원 테스트 결제 만들기</b>를 누르면 페이앱 결제 페이지가 만들어져요(누르는 것만으로는 돈이 나가지 않아요). 결제 페이지에서 직접 결제한 뒤 <b>상태 확인</b> · <b>전액 취소</b> · <b>부분 취소</b>로 연동을 점검합니다.</p>
+        <div class="sheet-acts">
+          <button type="button" class="gadm-go" id="payappReqBtn">1,000원 테스트 결제 만들기</button>
+        </div>
+        <div class="gadm-res" id="payappRes" hidden></div>
+        <div class="sheet-acts">
+          <button type="button" class="gadm-go" id="payappStatusBtn">🔄 상태 확인</button>
+          <button type="button" class="gadm-go" id="payappFullBtn">💸 전액 취소</button>
+          <button type="button" class="gadm-go" id="payappPartBtn">✂️ 부분 취소(100원 환불)</button>
+        </div>
       </section>
 
       <!-- 🚨 2026-12-16 — 고객·반장 긴급 요청을 접수함과 섞지 않고 최상단에 별도 박스로 분리 -->
@@ -8754,7 +8797,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
   </div>
 </div>
 
-<!-- ---------- 🏦 결제 진행 (PG 연동 전 · 계좌이체 + 담당자 확인) ---------- -->
+<!-- ---------- 💳 결제 진행 (페이앱 · 카드·간편결제 / 계좌이체) ---------- -->
 <div class="sheet-wrap" id="paySheet" hidden>
   <div class="sheet-bd" data-close="paySheet"></div>
   <div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
@@ -8763,15 +8806,15 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
     <p class="sheet-sub" id="payTask">—</p>
     <div class="rc-rows">
       <div><span>결제 금액</span><b id="payAmt">0원</b></div>
-      <div><span>결제 방법</span><b>계좌이체 · 담당자 확인</b></div>
+      <div><span>결제 방법</span><b>페이앱 · 카드·간편결제</b></div>
       <div><span>진행 상태</span><b id="payStateTxt">결제 전</b></div>
     </div>
-    <p class="safe-fine">지금은 카드 결제(PG) 연동 전이라 <b>계좌이체만</b> 받아요. 담당자가 입금을 확인하면 <b>반장님께 주문이 전달</b>되고, 그전에는 누구도 배정·진행할 수 없어요.</p>
-    <p class="safe-fine" id="payGuide">🏦 입금 계좌는 담당자가 <b>문자로</b> 안내드려요. 아래에 입금자명을 적고 <b>입금 확인 요청</b>을 눌러 주세요.</p>
-    <input class="inp" id="payDep" type="text" maxlength="20" autocomplete="off" placeholder="입금자명 (예: 홍길동)" aria-label="입금자명">
+    <p class="safe-fine">페이앱 결제 페이지에서 <b>신용카드·간편결제(네이버페이·애플페이·페이코)·계좌이체</b>로 결제할 수 있어요. 결제가 확인되면 <b>반장님께 주문이 전달</b>되고, 그전에는 누구도 배정·진행할 수 없어요.</p>
+    <p class="safe-fine" id="payGuide">💳 <b>카드·간편결제로 결제</b>를 누르면 페이앱 결제 페이지가 열려요. 결제를 마치고 이 화면으로 돌아오면 자동으로 확인돼요.</p>
+    <div id="payLinkBox" hidden></div>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="paySheet">나중에 할게요</button>
-      <button type="button" class="sheet-btn solid" id="payGo">입금 확인 요청</button>
+      <button type="button" class="sheet-btn solid" id="payGo">💳 카드·간편결제로 결제</button>
     </div>
   </div>
 </div>
@@ -11308,6 +11351,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       renderMasterAdmin();
       loadWaitlist(true);
       try{ giftLoad(true); }catch(e){}
+      try{ if(!PAYAPP_T.loaded) payappAdminLoad(true); }catch(e){}
       return true;
     }).catch(function(err){
       adminBusy = false;
@@ -12773,7 +12817,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ⏱ 이용 시간 — 30분 단위(최대 12시간 = 하루 근무 기준)
      2026-12-16 1안: 시간은 2단계 3열 롤에서 고르고, 화면 어디에도 '가격 협의·희망가'는 없습니다. */
-  var DUR_MIN = 30, DUR_MAX = 720, DUR_STEP = 30;
+  var DUR_MIN = 30, DUR_MAX = 1440, DUR_STEP = 30;
   var P30 = 9900, P60 = 18900;    /* 서버 단가표(app.py _table_price)와 같은 값 */
   function durText(m){
     /* 30분 단위가 기본이지만 ⚡ 6,000원 초간단(10분 이내)도 그대로 읽어야 합니다. */
@@ -12788,7 +12832,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!v) return 0;
     if(v <= 30) return P30;
     if(v <= 60) return P60;
-    return Math.round(P60 * v / 60 / 100) * 100;
+    /* 서버 app.py _table_price 와 같은 계산 — 파이썬 round(짝수 반올림)와 같게 맞춥니다(예: 150분 → 47,200원). */
+    var x = P60 * v / 60 / 100, f = Math.floor(x), d = x - f;
+    var rr = d > 0.5 ? f + 1 : (d < 0.5 ? f : (f % 2 === 0 ? f : f + 1));
+    return rr * 100;
   }
 
   /* 2026-12-11 관호님 최종 확정: 전 업종 30분 시작가 9,900원 · 1시간 18,900원
@@ -14810,6 +14857,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     wbNbPicked = false;
     curAns = {};
     curDur = '10';
+    durCustomOpen = false;
     workLoad = 'light';
     elevYN = '';
     (function(){ var rf = $('#roleFold'); if(rf) rf.open = false; })();
@@ -15063,9 +15111,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return ROLL_DURS.slice();
   }
   function rollSelectedDur(){
-    var list = rollDurList();
-    var m = Number(curDur) || 30;
-    if(list.indexOf(m) < 0) m = list[0];
+    if(curCat === 'micro') return 10;
+    /* ✏️ 직접 입력(예: 150분 = 2시간 30분 · 300분 = 5시간 · 45분)도 프리셋으로 덮어쓰지 않고 그대로 유지합니다. */
+    var m = Math.round(Number(curDur) || 30);
+    if(m < DUR_MIN) m = DUR_MIN;
+    if(m > DUR_MAX) m = DUR_MAX;
     return m;
   }
   function rollDateList(){
@@ -15180,8 +15230,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(dc){
       dc.innerHTML = rollDurList().map(function(m){
         return '<button type="button" class="when-chip dur-c" data-rdur="' + m + '" aria-pressed="false">' + durText(m) + '</button>';
-      }).join('');
+      }).join('') + (curCat === 'micro' ? ''
+        : '<button type="button" class="when-chip dur-c dur-manual" id="durManualBtn" aria-pressed="false" aria-expanded="false" aria-controls="durCustom">✏️ 직접 입력</button>');
     }
+    paintDurCustom();
+  }
+
+  /* ✏️ 직접 입력 칸 — #whenPanelDur 안에서 조그맣게 열고 닫습니다(⚡ 6천원 행사는 10분 고정이라 없음). */
+  var durCustomOpen = false;
+  function paintDurCustom(){
+    var box = $('#durCustom'), mb = $('#durManualBtn');
+    var show = !!(durCustomOpen && curCat && curCat !== 'micro' && box);
+    if(box) box.hidden = !show;
+    if(mb) mb.setAttribute('aria-expanded', show ? 'true' : 'false');
   }
 
   function paintRoll(){
@@ -15205,11 +15266,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       el.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     var selM = rollSelectedDur();
+    var presetHit = false;
     $$('#durChips [data-rdur]').forEach(function(el){
       var on = Number(el.getAttribute('data-rdur')) === selM;
+      if(on) presetHit = true;
       el.classList.toggle('on', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var mBtn = $('#durManualBtn');
+    if(mBtn){
+      var customOn = (curCat !== 'micro' && !presetHit);
+      mBtn.classList.toggle('on', customOn);
+      mBtn.setAttribute('aria-pressed', customOn ? 'true' : 'false');
+    }
     var dt = $('#wtDate');
     if(dt) dt.textContent = (selDate.getMonth() + 1) + '/' + selDate.getDate() + '(' + DOW[selDate.getDay()] + ')';
     var tt = $('#wtTime');
@@ -15271,10 +15340,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* 이용 시간을 고르면 바로 아래 줄 예상 요금(#stepPrice)이 한눈에 들어오게 합니다. */
   function rollPickDur(m, opts){
-    var list = rollDurList();
-    var v = Number(m) || 30;
-    if(list.indexOf(v) < 0) return;
+    var v = Math.round(Number(m) || 30);
+    if(curCat === 'micro') v = 10;
+    else if(v < DUR_MIN || v > DUR_MAX) return;
     curDur = String(v);
+    durCustomOpen = false;
+    paintDurCustom();
     paintRoll(); updateCta();
     if(!(opts && opts.silent) && curCat !== 'micro' && !isWide()){
       whenOpenOnly('done');
@@ -15284,6 +15355,59 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         else if(pr){ try{ pr.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
       }, 120);
     }
+  }
+
+  /* ✏️ 직접 입력 — 시간(0~24) · 분(0~59)을 받아 총 분(curDur)으로 바꿉니다.
+     최소 30분 · 최대 1,440분(24시간). 10분은 ⚡ 6천원 행사 전용이므로 일반 분야는 30분으로 보정합니다. */
+  function durCustomVals(){
+    var hi = $('#durCH'), mi = $('#durCM');
+    var hs = hi ? String(hi.value || '').trim() : '', ms = mi ? String(mi.value || '').trim() : '';
+    return { hs: hs, ms: ms, h: Math.round(Number(hs) || 0), m: Math.round(Number(ms) || 0) };
+  }
+  function durCustomMsg(txt){ var w = $('#durCw'); if(w) w.textContent = txt || ''; }
+  function durCustomApply(close){
+    if(!curCat || curCat === 'micro') return;
+    var v = durCustomVals();
+    if(!v.hs && !v.ms){ durCustomMsg('시간과 분을 입력해 주세요 (예: 2시간 30분)'); return; }
+    var raw = Math.max(0, v.h) * 60 + Math.max(0, v.m);
+    var total = Math.min(DUR_MAX, Math.max(DUR_MIN, raw)), msg = '';
+    if(raw > DUR_MAX){ total = DUR_MAX; msg = '최대 24시간까지 입력할 수 있어요 · 24시간으로 맞췄어요'; }
+    else if(raw === 10){ total = DUR_MIN; msg = '10분은 ⚡ 6천원 행사 전용이에요 · 30분으로 맞췄어요'; }
+    else if(raw < DUR_MIN){ total = DUR_MIN; msg = '최소 30분부터 선택할 수 있어요 · 30분으로 맞췄어요'; }
+    if(close){
+      var hi = $('#durCH'), mi = $('#durCM');
+      if(hi) hi.value = String(Math.floor(total / 60));
+      if(mi) mi.value = String(total % 60);
+      durCustomMsg(msg);
+      curDur = String(total);
+      durCustomOpen = false;
+      paintDurCustom();
+      paintRoll(); updateCta();
+      if(curCat !== 'micro' && !isWide()){
+        whenOpenOnly('done');
+        setTimeout(function(){
+          var pr = $('#stepPrice');
+          if(pr && typeof scrollToEl === 'function') scrollToEl(pr);
+          else if(pr){ try{ pr.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+        }, 120);
+      }
+      return;
+    }
+    durCustomMsg(msg);
+    if(String(curDur) !== String(total)){ curDur = String(total); paintRoll(); updateCta(); }
+  }
+  function durCustomOpenUI(){
+    if(!curCat || curCat === 'micro') return;
+    durCustomOpen = !durCustomOpen;
+    if(durCustomOpen){
+      var sel = rollSelectedDur();
+      var hi = $('#durCH'), mi = $('#durCM');
+      if(hi) hi.value = String(Math.floor(sel / 60));
+      if(mi) mi.value = String(sel % 60);
+      durCustomMsg('');
+    }
+    paintDurCustom();
+    if(durCustomOpen){ var hf = $('#durCH'); if(hf && hf.focus){ try{ hf.focus({ preventScroll:true }); }catch(e){} } }
   }
 
   /* 날짜 칩(오늘·내일) · 시작 시각 · 이용 시간 — 모두 눌러서 바로 고릅니다. */
@@ -15305,10 +15429,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     rollPickStart(b.getAttribute('data-rstart'));
   });
   $('#durChips').addEventListener('click', function(e){
+    var mb = e.target.closest ? e.target.closest('#durManualBtn') : null;
+    if(mb){ durCustomOpenUI(); return; }
     var b = e.target.closest ? e.target.closest('[data-rdur]') : null;
     if(!b) return;
     rollPickDur(b.getAttribute('data-rdur'));
   });
+  (function bindDurCustom(){
+    var hi = $('#durCH'), mi = $('#durCM'), go = $('#durCGo');
+    [hi, mi].forEach(function(inp){
+      if(!inp) return;
+      inp.addEventListener('input', function(){ durCustomApply(false); });
+      inp.addEventListener('change', function(){ durCustomApply(false); });
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); durCustomApply(true); } });
+    });
+    if(go) go.addEventListener('click', function(){ durCustomApply(true); });
+  })();
 
   function updatePickSum(){
     var el = $('#winSum');
@@ -15432,10 +15568,45 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return p;
   }
 
-  /* ================= 💳 결제 진행 — PG 연동 전 '계좌이체 + 담당자 확인' =================
-     · 고객: 입금자명을 적고 '입금 확인 요청' → 서버 pay_status='waiting'
-     · 담당자(대표자): 운영 탭에서 '결제 확인' → 'done' → 이때 반장 피드에 열립니다
-     · 돈이 확인되기 전에는 수락·도착·완수·정산이 모두 잠깁니다(서버 409). */
+  /* ================= 💳 결제 진행 — 페이앱(PayApp) 카드·간편결제 =================
+     · 고객: '카드·간편결제로 결제' → 서버 payrequest(결제요청) → payurl(페이앱 결제 페이지)
+     · 결제 후 '결제 확인'(또는 화면 복귀 시 자동) → 서버 payinfo 조회 → pay_status='done'
+     · 취소: 서버가 paycancel — 도착 전 전액취소 · 도착 후(일반 2,970원 공제) 부분취소
+     · 결제(입금) 확인 전에는 수락·도착·완수·정산이 모두 잠깁니다(서버 409). */
+  function payOf(id){
+    var p = get('wb.pay.' + id, null);
+    if(!p || typeof p !== 'object') p = {};
+    return {
+      amount: (p.amount === 'full' || p.amount === 'basic') ? p.amount : null,
+      method: (p.method === 'card' || p.method === 'transfer') ? p.method : null,
+      status: (p.status === 'done' || p.status === 'waiting') ? p.status : 'none',
+      depositor: typeof p.depositor === 'string' ? p.depositor : OWNER_NAME,
+      payapp: (p.payapp && typeof p.payapp === 'object') ? p.payapp : null
+    };
+  }
+  function setPay(id, patch){
+    var p = payOf(id);
+    for(var k in patch){ if(patch.hasOwnProperty(k)) p[k] = patch[k]; }
+    set('wb.pay.' + id, p);
+    return p;
+  }
+
+  function payappInfo(id){
+    var p = payOf(id);
+    return (p && p.payapp && typeof p.payapp === 'object') ? p.payapp : null;
+  }
+  function payappPatch(id, patch){
+    var p = payOf(id);
+    var a = (p.payapp && typeof p.payapp === 'object') ? p.payapp : {};
+    for(var k in patch){ if(patch.hasOwnProperty(k)) a[k] = patch[k]; }
+    setPay(id, { payapp: a });
+    return a;
+  }
+  function payappSafeUrl(u){
+    u = String(u || '');
+    return (u.indexOf('https://') === 0 && u.indexOf('payapp.kr') >= 0) ? u : '';
+  }
+
   function srvPay(id, status, done){
     var path = 'orders/' + encodeURIComponent(id) + '/pay';
     function ok(res){ SRV.ok = true; paintServer(true); if(res.order) afterChange(res.order); if(done) done(true, res); }
@@ -15480,64 +15651,153 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
+  function payappPaid(id, d){
+    setPay(id, { status: 'done', method: 'card' });
+    if(d && d.order){ afterChange(d.order); }
+    renderMyMissions(); renderFeed();
+    if(receiptId === id) renderReceiptById(id);
+    if(paySheetId === id){ applySheetPay(id); closeSheets(); paySheetId = null; }
+    toast('💳 결제가 확인됐어요 · 반장님께 주문이 전달됩니다');
+  }
+
+  function startPayApp(id){
+    var o = orderOf(id);
+    if(!o){ toast('주문 정보를 찾지 못했어요 · 📋 미션 진행중에서 다시 열어 주세요'); return; }
+    if(payStatusOf(id) === 'done'){ toast('이미 결제가 확인된 주문이에요'); return; }
+    if(typeof wbIsOffline === 'function' && wbIsOffline()){ toast('담당자가 내용을 확인한 뒤 결제 방법을 문자로 안내드려요'); return; }
+    var btn = paySheetId ? $('#payGo') : null;
+    if(btn){ btn.disabled = true; btn.textContent = '결제 페이지 준비 중…'; }
+    srvPostP('orders/' + encodeURIComponent(id) + '/payapp/request', {}).then(function(r){
+      if(btn){ btn.disabled = false; btn.textContent = '💳 카드·간편결제로 결제'; }
+      var d = (r && r.data) || {};
+      if(!(r && r.ok && d.ok)){
+        toast((d && d.error) || '결제 페이지를 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+        return;
+      }
+      if(d.paid){ payappPaid(id, d); return; }
+      var url = payappSafeUrl(d.payurl);
+      if(!url){ toast('결제 주소를 받지 못했어요 · 잠시 후 다시 시도해 주세요'); return; }
+      payappPatch(id, { url: url, mul: String(d.mul_no || ''), amount: Number(d.amount || 0) || 0, state: '1' });
+      if(d.order) afterChange(d.order);
+      renderMyMissions(); renderFeed();
+      if(receiptId === id) renderReceiptById(id);
+      if(paySheetId === id) applySheetPay(id);
+      toast('💳 페이앱 결제 페이지가 준비됐어요 · 결제를 마치면 결제 확인을 눌러 주세요');
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = '💳 카드·간편결제로 결제'; }
+      toast('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    });
+  }
+
+  function checkPayApp(id, silent){
+    if(!id) return;
+    if(payStatusOf(id) === 'done'){ if(!silent) toast('이미 결제가 확인된 주문이에요'); return; }
+    var info = payappInfo(id);
+    if(!info || !info.mul){ if(!silent) toast('먼저 결제하기를 눌러 주세요'); return; }
+    var cbtn = $('#payAppCheck');
+    if(cbtn){ cbtn.disabled = true; cbtn.textContent = '확인 중…'; }
+    srvPostP('orders/' + encodeURIComponent(id) + '/payapp/check', {}).then(function(r){
+      if(cbtn){ cbtn.disabled = false; cbtn.textContent = '🔄 결제 확인'; }
+      var d = (r && r.data) || {};
+      if(r && r.ok && d.ok){
+        if(d.paid){ payappPaid(id, d); return; }
+        if(d.order) afterChange(d.order);
+        payappPatch(id, { state: String(d.state || '1') });
+        if(paySheetId === id) applySheetPay(id);
+        if(!silent) toast(d.state === '1' ? '아직 결제 전이에요 · 페이앱 결제를 마치고 다시 확인해 주세요' : ('페이앱 상태 · ' + (d.state_txt || '결제 전')));
+        return;
+      }
+      toast((d && d.error) || '결제 상태를 확인하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    }, function(){
+      if(cbtn){ cbtn.disabled = false; cbtn.textContent = '🔄 결제 확인'; }
+      if(!silent) toast('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    });
+  }
+
   var paySheetId = null;
   function applySheetPay(id){
-    var st = payOf(id).status;
-    var el = $('#payStateTxt'), go = $('#payGo'), guide = $('#payGuide');
+    var p = payOf(id);
+    var st = p.status;
+    var info = (p.payapp && typeof p.payapp === 'object') ? p.payapp : null;
+    var url = info ? payappSafeUrl(info.url) : '';
+    var hasLink = !!(url && st !== 'done');
+    var el = $('#payStateTxt'), go = $('#payGo'), guide = $('#payGuide'), box = $('#payLinkBox');
     if(el) el.textContent = st === 'done' ? '결제 확인 완료 · 반장님께 전달됨'
-      : (st === 'waiting' ? '입금 확인 중 · 담당자 확인 대기' : '결제 전 · 아직 반장님께 전달되지 않음');
+      : (st === 'waiting' ? '입금 확인 중 · 담당자 확인 대기'
+        : (hasLink ? '결제 대기 · 페이앱 결제 페이지에서 결제해 주세요' : '결제 전 · 아직 반장님께 전달되지 않음'));
     if(go){
       go.disabled = (st === 'done' || st === 'waiting');
-      go.textContent = st === 'done' ? '결제 확인 완료' : (st === 'waiting' ? '담당자 확인 중' : '입금 확인 요청');
+      go.hidden = hasLink;
+      go.textContent = st === 'done' ? '결제 확인 완료' : (st === 'waiting' ? '담당자 확인 중' : '💳 카드·간편결제로 결제');
     }
-    if(guide) guide.hidden = (st !== 'none');
-    var dep = $('#payDep');
-    if(dep) dep.disabled = (st !== 'none');
+    if(guide) guide.hidden = (st !== 'none' || hasLink);
+    if(box){
+      if(st === 'done' || !hasLink){ box.hidden = true; box.innerHTML = ''; }
+      else {
+        box.hidden = false;
+        box.innerHTML = '<a class="pay-act payapp-go" href="' + esc(url) + '">💳 페이앱 결제 페이지 열기</a>' +
+          '<button type="button" class="pay-act payapp-check" id="payAppCheck">🔄 결제 확인</button>' +
+          '<p class="pay-note">결제를 마치고 이 화면으로 돌아오면 자동으로 확인돼요. 안 되면 <b>결제 확인</b>을 눌러 주세요.</p>';
+      }
+    }
   }
   function openPaySheet(id){
     var o = orderOf(id);
     if(!o){ toast('주문 정보를 찾지 못했어요 · 📋 미션 진행중에서 다시 열어 주세요'); return; }
+    if(typeof wbIsOffline === 'function' && wbIsOffline()){ toast('담당자가 내용을 확인한 뒤 결제 방법을 문자로 안내드려요'); return; }
     paySheetId = id;
     var t = $('#payTask');
     if(t) t.textContent = String(o.task || '') + (o.slot ? ' · ' + o.slot : '');
     var a = $('#payAmt');
     if(a) a.textContent = won(netOf(o)) + '원';
-    var dep = $('#payDep');
-    if(dep) dep.value = payOf(id).depositor || '';
     applySheetPay(id);
     openSheet('paySheet');
+    var info = payappInfo(id);
+    if(info && info.mul && payOf(id).status !== 'done') checkPayApp(id, true);
   }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState && document.visibilityState !== 'visible') return;
+    if(!paySheetId) return;
+    var info = payappInfo(paySheetId);
+    if(info && info.mul && payOf(paySheetId).status !== 'done') checkPayApp(paySheetId, true);
+  });
 
   function payBadgeHTML(id){
     var p = payOf(id);
     if(p.status === 'done') return '<span class="m-pay done">💳 선결제 완료</span>';
     if(p.status === 'waiting') return '<span class="m-pay wait">🏦 입금 대기</span>';
+    if(p.payapp && p.payapp.url) return '<span class="m-pay wait">💳 결제 대기</span>';
     return '<span class="m-pay">결제 전</span>';
   }
 
   function payBodyHTML(p, amt, o){
+    var info = (p && p.payapp && typeof p.payapp === 'object') ? p.payapp : null;
+    var url = info ? payappSafeUrl(info.url) : '';
     if(p.status === 'done'){
       return '<div class="pay-done">✅ 결제 확인 완료 · ' + won(amt) + '원' +
-        '<span>담당자가 입금을 확인해 반장님께 주문이 전달됐어요.</span></div>';
+        '<span>결제가 확인돼 반장님께 주문이 전달됐어요.</span></div>';
     }
     if(p.status === 'waiting'){
       return '<div class="pay-done wait">🏦 입금 확인 요청을 보냈어요' +
-        '<span>담당자가 확인하면 결제 완료로 바뀌고 반장님께 전달됩니다 · 보통 10분 이내</span></div>' +
-        '<p class="pay-note">확인이 늦으면 이 화면의 <b>💬 CS 상담</b>에 접수번호를 남겨 주세요 — 확인해서 바로 연락드려요.</p>';
+        '<span>담당자가 확인하면 결제 완료로 바뀌고 반장님께 전달됩니다 · 보통 10분 이내</span></div>';
     }
-    /* PG 연동 전 — 카드 결제 버튼은 고객에게 보여 주지 않습니다. */
+    if(url){
+      return '<div class="acct">' +
+          '<div class="acct-row"><span>결제 방법</span><b>페이앱 · 카드·간편결제</b></div>' +
+          '<div class="acct-row"><span>결제 금액</span><b>' + won(amt) + '원</b></div>' +
+        '</div>' +
+        '<div class="payapp-box">' +
+          '<a class="pay-act payapp-go" href="' + esc(url) + '">💳 페이앱 결제 페이지 열기</a>' +
+          '<button type="button" class="pay-act payapp-check" data-act="payappCheck">🔄 결제 확인</button>' +
+        '</div>' +
+        '<p class="pay-note">결제를 마치고 돌아오면 자동으로 확인돼요. 안 되면 <b>결제 확인</b>을 눌러 주세요.</p>';
+    }
     return '<div class="acct">' +
-        '<div class="acct-row"><span>결제 방법</span><b>계좌이체 · 담당자 확인</b></div>' +
-        '<div class="acct-row"><span>보낼 금액</span><b>' + won(amt) + '원</b></div>' +
-        '<div class="acct-row"><span>입금 계좌</span><b>담당자가 문자로 안내</b></div>' +
+        '<div class="acct-row"><span>결제 방법</span><b>페이앱 · 카드·간편결제·계좌이체</b></div>' +
+        '<div class="acct-row"><span>결제 금액</span><b>' + won(amt) + '원</b></div>' +
       '</div>' +
-      '<input class="acct-inp" id="depName" type="text" autocomplete="off" value="' + esc(p.depositor) + '" placeholder="입금자명을 적어 주세요" aria-label="입금자명">' +
-      '<p class="pay-note">입금자명·금액을 적어 보내면 담당자가 바로 확인할 수 있어요. <b>확인 전에는 반장님께 주문이 전달되지 않아요.</b></p>' +
-      '<div class="pay-copy">' +
-        '<button type="button" data-copy="name">입금자명 복사</button>' +
-        '<button type="button" data-copy="amount">금액 복사</button>' +
-      '</div>' +
-      '<button type="button" class="pay-act" data-act="payTransfer">입금 확인 요청</button>';
+      '<p class="pay-note">결제하기를 누르면 페이앱 결제 페이지가 열려요. <b>결제가 확인되면 반장님께 주문이 전달됩니다.</b></p>' +
+      '<button type="button" class="pay-act" data-act="payapp">💳 카드·간편결제로 결제</button>';
   }
 
   function payHTML(o){
@@ -15549,12 +15809,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ? '<span class="pay-state done">💳 결제 확인 완료</span>'
       : p.status === 'waiting'
         ? '<span class="pay-state wait">🏦 입금 확인 중</span>'
-        : '<span class="pay-state">결제 전 · 담당자 확인 대기</span>';
+        : '<span class="pay-state">결제 전 · 페이앱 카드·간편결제</span>';
     return '<div class="pay" data-id="' + esc(o.id) + '">' +
       '<div class="pay-head"><span class="pay-step">결제</span>' + state + '</div>' +
       '<div class="pay-full"><span>전액 선결제</span><b>' + won(amt) + '원</b><small>주문 금액 전체</small></div>' +
       '<p class="pay-cancel">도착 전 취소 <b>100% 전액 환불</b> · 현장 도착 후 취소(노쇼 포함) 일반 미션 <b>2,970원 공제 후 전액 환불</b> · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
-      '<p class="pay-cancel">현재는 <b>계좌이체 + 담당자 확인</b>만 받아요. 카드·간편결제는 PG 연동 준비 중입니다.</p>' +
+      '<p class="pay-cancel">결제는 <b>페이앱</b>의 신용카드·간편결제·계좌이체로 도와드려요. 취소·환불은 결제한 수단으로 그대로 돌려드립니다.</p>' +
       '<div class="pay-body">' + payBodyHTML(p, amt, o) + '</div>' +
       '</div>';
   }
@@ -15633,8 +15893,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var actBtn = t.closest('[data-act]');
     if(actBtn){
       var act = actBtn.getAttribute('data-act');
-      if(act === 'payCard'){
-        toast('카드 결제는 PG 연동 준비 중이에요 · 지금은 계좌이체로 도와드려요');
+      if(act === 'payapp'){
+        startPayApp(receiptId);
+      } else if(act === 'payappCheck'){
+        checkPayApp(receiptId);
       } else if(act === 'payTransfer'){
         startPayWaiting(receiptId);
       }
@@ -17141,6 +17403,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* 서버(다른 기기) 주문 → 미션 카드 모양. 전화·상세 주소는 공개 피드에 없고,
      수락 뒤 공유 보드에서만 열립니다. */
+  /* 📷 목록 응답(GET api/load · api/feed)에는 base64 사진을 싣지 않습니다(192KB 상한).
+     사진이 있는 주문은 GET api/orders/<id>/photos/<번호> 주소로 <img> 가 그때그때 받아 옵니다. */
+  function photoUrlsOf(r){
+    var l = (r && Array.isArray(r.photo_urls)) ? r.photo_urls.filter(function(u){ return !!u; }) : [];
+    if(l.length) return l;
+    var n = Math.min(SPEC_SHOT_MAX, Math.max(0, Number((r && r.photo_n) || 0) || 0));
+    if(!n || wbIsOffline()) return [];
+    var a = [];
+    for(var i = 0; i < n; i++) a.push('api/orders/' + encodeURIComponent(r.id) + '/photos/' + i);
+    return a;
+  }
   function srvMission(r){
     return {
       id: r.id,
@@ -17156,8 +17429,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       meetPoint: r.meet_point || '',
       equipment: r.equipment || '',
       equipmentNote: r.equipment_note || '',
-      /* 📷 고객이 올린 사진·기본 정보 — 서버가 내려 준 값 그대로(다른 폰의 반장도 같은 카드를 봅니다). */
-      photoList: Array.isArray(r.photo_urls) ? r.photo_urls : [],
+      /* 📷 고객이 올린 사진·기본 정보 — 목록에는 base64 사진을 싣지 않아 주문별 주소로 받아 옵니다. */
+      photoList: photoUrlsOf(r),
       photos: Number(r.photo_n || 0) || 0,
       /* 📷 사진 없이 접수(반장 확인 후 진행) — 서버가 표시만 내려 줍니다(메모 본문 비공개 유지). */
       photoSkip: !!r.photo_skip,
@@ -18326,7 +18599,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var phoneVal = String($('#phone').value || '').trim();
     if(phoneVal && !phoneOk(phoneVal)){
       phoneErr(true);
-      toast('연락처(전화번호)를 정확히 적어 주세요 · 예: 010-1234-5678');
+      toast('연락처를 정확히 적어 주세요 · 예: 010-1234-5678');
       try{ $('#phoneField').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       var pe = $('#phone');
       if(pe && pe.focus) pe.focus();
@@ -18476,7 +18749,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
 
     /* 폼 초기화 */
-    curCat = null; curAns = {}; curDur = '30'; workLoad = 'normal';
+    curCat = null; curAns = {}; curDur = '30'; durCustomOpen = false; workLoad = 'normal';
     curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
     prefLeader = 'any'; paintPref();
@@ -19427,6 +19700,84 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
+  /* 💳 페이앱 결제 연동 점검 (대표자 전용) — 1,000원 실결제·상태확인·전액/부분 취소 */
+  var PAYAPP_T = { loaded: false, busy: false, last: null, cfg: null };
+  function payappAdminPaint(cfg, test, note){
+    var ct = $('#payappCfgTxt');
+    if(ct){
+      ct.textContent = cfg && cfg.ready
+        ? ('페이앱 연동 준비됨 · 판매자 ' + (cfg.userid || '') + ' · 최소 결제 1,000원')
+        : '페이앱 연동이 아직 준비되지 않았어요 (연동 KEY·VALUE·결제 KEY 필요)';
+    }
+    var box = $('#payappRes');
+    if(!box) return;
+    var t = test || null;
+    if(!t || !t.mul_no){
+      box.hidden = true; box.innerHTML = '';
+      return;
+    }
+    var stTxt = t.state_txt || (t.state === '4' ? '결제완료' : (t.state === '1' ? '결제요청' : '—'));
+    var url = payappSafeUrl(t.payurl);
+    box.hidden = false;
+    box.innerHTML = '<b>테스트 결제 ' + won(Number(t.price || 1000)) + '원</b> · 상태 <b>' + esc(stTxt) + '</b>' +
+      ' <span class="ibx-sub">(결제요청번호 ' + esc(String(t.mul_no)) + ')</span>' +
+      (t.pay_type_txt ? '<br>결제수단 ' + esc(t.pay_type_txt) : '') +
+      (t.paydate ? ' · 승인 ' + esc(t.paydate) : '') +
+      (t.cancel_result ? '<br>취소 결과 <b>' + esc(t.cancel_result) + '</b>' + (t.canceled_at ? ' · ' + esc(t.canceled_at) : '') : '') +
+      (note ? '<br>' + esc(note) : '') +
+      (url ? '<br><a class="payapp-go" href="' + esc(url) + '" target="_blank" rel="noopener">💳 테스트 결제 페이지 열기 (1,000원)</a>' : '');
+  }
+  function payappAdminLoad(quiet){
+    if(wbIsOffline()) return;
+    if(PAYAPP_T.busy) return;
+    PAYAPP_T.busy = true;
+    Promise.all([
+      srvGet('admin/payapp/config').catch(function(){ return null; }),
+      srvPostP('admin/payapp/test', { action: 'status' }).catch(function(){ return null; })
+    ]).then(function(res){
+      PAYAPP_T.busy = false;
+      var cfg = res[0] || null, tr = res[1];
+      var test = (tr && tr.data && tr.data.test) ? tr.data.test : null;
+      PAYAPP_T.loaded = true; PAYAPP_T.cfg = cfg; PAYAPP_T.last = test;
+      payappAdminPaint(cfg, test, (tr && tr.data && tr.data.note) || '');
+    }, function(){ PAYAPP_T.busy = false; });
+  }
+  function payappAdminAct(action, extra, btn){
+    if(wbIsOffline()) return;
+    if(PAYAPP_T.busy) return;
+    PAYAPP_T.busy = true;
+    var label = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+    var body = { action: action };
+    if(extra){ for(var k in extra){ if(extra.hasOwnProperty(k)) body[k] = extra[k]; } }
+    srvPostP('admin/payapp/test', body).then(function(r){
+      PAYAPP_T.busy = false;
+      if(btn){ btn.disabled = false; btn.textContent = label; }
+      var d = (r && r.data) || {};
+      if(r && r.ok && d.ok){
+        PAYAPP_T.last = d.test || null;
+        payappAdminPaint(PAYAPP_T.cfg || null, d.test || null, d.note || '');
+        toast(action === 'request' ? '💳 1,000원 테스트 결제 페이지를 만들었어요'
+          : action === 'status' ? ('페이앱 상태 · ' + ((d.test && d.test.state_txt) || '—'))
+          : '페이앱 취소 결과 · ' + ((d.test && d.test.cancel_result) || '완료'));
+        return;
+      }
+      payappAdminPaint(PAYAPP_T.cfg || null, PAYAPP_T.last || null, (d && d.error) || '처리하지 못했어요');
+      toast((d && d.error) || '페이앱 처리를 하지 못했어요');
+    }, function(){
+      PAYAPP_T.busy = false;
+      if(btn){ btn.disabled = false; btn.textContent = label; }
+      toast('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요');
+    });
+  }
+  (function bindPayappAdmin(){
+    var r = $('#payappRefresh'); if(r) r.addEventListener('click', function(){ payappAdminLoad(true); });
+    var req = $('#payappReqBtn'); if(req) req.addEventListener('click', function(){ payappAdminAct('request', {}, req); });
+    var st = $('#payappStatusBtn'); if(st) st.addEventListener('click', function(){ payappAdminAct('status', {}, st); });
+    var full = $('#payappFullBtn'); if(full) full.addEventListener('click', function(){ payappAdminAct('cancel_full', {}, full); });
+    var part = $('#payappPartBtn'); if(part) part.addEventListener('click', function(){ payappAdminAct('cancel_part', { refund: 100 }, part); });
+  })();
+
   (function boxBoot(){
     var btn = $('#boxBtn'); if(btn) btn.addEventListener('click', boxOpen);
     try{
@@ -20253,16 +20604,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(go) go.addEventListener('click', doCancel);
   })();
 
-  /* 💳 결제 시트 — 입금자명 + 입금 확인 요청 */
+  /* 💳 결제 시트 — 페이앱 카드·간편결제 + 결제 확인 */
   (function bindPaySheet(){
     var go = $('#payGo');
     if(go) go.addEventListener('click', function(){
       if(!paySheetId) return;
-      startPayWaiting(paySheetId);
+      startPayApp(paySheetId);
     });
-    var dep = $('#payDep');
-    if(dep) dep.addEventListener('change', function(){
-      if(paySheetId && String(dep.value || '').trim()) setPay(paySheetId, { depositor: String(dep.value).trim() });
+    var box = $('#payLinkBox');
+    if(box) box.addEventListener('click', function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest('#payAppCheck')){ if(paySheetId) checkPayApp(paySheetId); }
     });
     $$('#paySheet [data-close]').forEach(function(el){
       el.addEventListener('click', function(){ paySheetId = null; });
@@ -20491,7 +20843,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ['진행 상태', MY_NB_FLAGS[st] || '접수'],
       ['결제 금액', won(set.net) + '원' + (set.coupon ? ' (쿠폰 −' + won(set.coupon) + '원)' : '')],
       ['결제 상태', p.status === 'done' ? '결제 확인 완료' : (p.status === 'waiting' ? '입금 확인 중' : '결제 전')],
-      ['결제 방법', '계좌이체 · 담당자 확인'],
+      ['결제 방법', (p.payapp && p.payapp.url) ? '페이앱 · 카드·간편결제' : '페이앱 · 카드·간편결제·계좌이체'],
       ['취소·환불', st === 'cancelled'
         ? (won(o.cancelAmount || 0) + '원 환불 예정 (' + (o.cancelRate || 0) + '%)')
         : '도착 전 100% 환불 · 도착 후 일반 2,970원 공제 · 6천원 행사 도착 후 취소 불가 · 착수 후 30분 단위 공제'],
@@ -22141,7 +22493,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<div><b>' + (paySt === 'waiting' ? '🏦 입금 확인 중 · 담당자 확인 대기' : '💳 결제 전 · 아직 반장님께 전달되지 않았어요') + '</b><br>' +
           '<span>' + (paySt === 'waiting'
             ? '담당자가 입금을 확인하면 반장님께 전달돼요 (보통 10분 이내)'
-            : '계좌이체로 결제하고 입금 확인을 요청해 주세요 · 확인 뒤에 배정됩니다') + '</span></div>' +
+            : '페이앱 카드·간편결제로 결제해 주세요 · 결제 확인 뒤에 배정됩니다') + '</span></div>' +
         '<button type="button" class="pn-btn" data-paygo="' + esc(o.id) + '">' +
           (paySt === 'waiting' ? '확인 중' : '💳 ' + won(set.net) + '원 결제') + '</button>' +
         '</div>';
@@ -24877,7 +25229,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var agree = !!($('#msbAgree') && $('#msbAgree').checked);
     if(!date){ toast('방문 날짜를 골라 주세요'); try{ $('#msbDate').focus(); }catch(e){} return; }
     if(area.length < 2){ toast('주소(동네)를 적어 주세요'); try{ $('#msbArea').focus(); }catch(e){} return; }
-    if(!phoneOk(phone)){ toast('연락처(전화번호)를 정확히 적어 주세요 · 예: 010-1234-5678'); try{ $('#msbPhone').focus(); }catch(e){} return; }
+    if(!phoneOk(phone)){ toast('연락처를 정확히 적어 주세요 · 예: 010-1234-5678'); try{ $('#msbPhone').focus(); }catch(e){} return; }
     if(!agree){ toast('개인정보 수집·이용 동의에 체크해 주세요'); try{ $('#msbAgree').focus(); }catch(e){} return; }
     if(btn){ btn.disabled = true; btn.textContent = '예약 접수 중…'; }
     function done(ok, res){
