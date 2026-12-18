@@ -10749,6 +10749,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 🧰 고객 공구함 · 🎁 선물함 상태 (2026-12-18) — 닫으면 비웁니다 */
   var BOX = { open: false, data: null, items: [], total: 0, all: false, at: 0 };
   var WALLET = { list: [], active: 0, used: 0, expired: 0, at: 0, loading: false };
+  /* 🎫 수수료 면제권(서버 지갑) — 추천 보상으로 받은 일반 3건·초간단 5건 면제권을 화면 0% 면제와 연결합니다.
+     서버 지갑을 못 읽는 공개 웹·오프라인에서는 기기 저장(wb.freepass·wb.microfree)으로 계속 동작합니다. */
+  var EXEMPT_SRV = { loaded: false, n_general: 0, n_micro: 0, items: 0, at: 0 };
   var pickCouponId = '';
   var REF_CODE = '';
   var GIFT = { list: [], summary: null, at: 0, loading: false, amount: 10000, last: null };
@@ -10953,6 +10956,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     SRV.masters = Array.isArray(d.masters) ? d.masters : [];
     /* 🧪 승인돼 활동 중인 반장 수 — 0명이면 '10~30분 안에 배정' 약속을 하지 않습니다. */
     if(typeof d.leaders_active === 'number') SRV_LEADERS_ACTIVE = Math.max(0, Number(d.leaders_active) || 0);
+    /* 🎫 내 수수료 면제권 잔여 건수 — 서버 지갑의 면제권을 화면 0% 면제 스위치와 연결합니다. */
+    if(d.exemption && typeof d.exemption === 'object' && typeof exemptSrvSet === 'function'){
+      exemptSrvSet(d.exemption.n_general, d.exemption.n_micro, d.exemption.items);
+    }
     SRV.ok = true;
     SRV.tried = true;
     return true;
@@ -11438,7 +11445,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var path = 'orders/' + encodeURIComponent(id) + '/status';
     function fail(res){ if(done) done(null, (res && res.error) || ''); }
     srvPost(path, body).then(function(res){
-      if(res && res.ok){ if(done) done(res.order, ''); return; }
+      if(res && res.ok){ if(done) done(res.order, '', res); return; }
       /* 서버에 아직 없는 접수면 한 번 올린 뒤 다시 시도합니다.
          권한(403)·이미 끝난 접수(409) 같은 거절은 다시 보내도 같으므로 그대로 알려 줍니다. */
       if(res && res.ok === false && res.error && res.error.indexOf('찾을 수 없') < 0){ fail(res); return; }
@@ -11447,22 +11454,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       srvPost('orders', orderPayload(id, o)).then(function(r2){
         if(!(r2 && r2.ok)){ fail(r2); return; }
         srvPost(path, body).then(function(r3){
-          if(r3 && r3.ok){ if(done) done(r3.order, ''); return; }
+          if(r3 && r3.ok){ if(done) done(r3.order, '', r3); return; }
           fail(r3);
         }, function(){ fail(null); });
       }, function(){ fail(null); });
     }, function(){ fail(null); });
   }
 
-  function pushOrderStatus(id, onFail, extra){
+  function pushOrderStatus(id, onFail, extra, onOk){
     var o = orderOf(id);
     var L = leaderOf();
     var row = srvRow(id);
     var who = (o && o.leader) || (row && row.leader) ||
               (L && L.status === 'approved' ? String(L.name || '') : '') ||
               String((profileOf() || {}).name || '') || '동네 반장';
-    srvOrderStatus(id, ST_TO_SRV[statusOf(id)] || '모집 중', who, function(res, err){
-      if(res){ SRV.ok = true; afterChange(res); return; }
+    srvOrderStatus(id, ST_TO_SRV[statusOf(id)] || '모집 중', who, function(res, err, full){
+      if(res){ SRV.ok = true; afterChange(res); if(onOk) onOk(full || {}); return; }
       if(onFail){ onFail(err || ''); return; }
       if(err) toast(err);
     }, extra);
@@ -17327,7 +17334,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var id = (m && m.id) || '';
     var row = srvRow(id) || {};
     var s = (m && m.settle) || row.settle || null;
-    if(s && typeof s === 'object' && s.gross != null) return s;
+    var serverEx = (s && typeof s === 'object') ? String(s.fee_exempt || '') : '';
+    /* 기기에서 방금 적용한 면제가 아직 서버 응답(이전 settle)에 없으면, 같은 식의 기기 계산으로 먼저 보여 줍니다. */
+    var localEx = (typeof passKindOf === 'function') ? passKindOf(m) : '';
+    if(s && typeof s === 'object' && s.gross != null && !(localEx && !serverEx)) return s;
     /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — 1기 오픈 10%, 원천징수 3.3%.
        🎫 면제가 적용된 미션은 수수료 0%(그 미션 종류에 맞는 면제 1종만 — 중복·합산 불가). */
     var price = Number((m && m.price) || 0) + Number((extOfOrder(m) || {}).price || 0) + Number(boostOf(m) || 0);
@@ -17417,6 +17427,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var st = statusOf(m.id);
     var set = settleOf(m);
     var fee = set.pay;
+    /* 💰 정산 표기 통일(G-2) — 카드 위 요약·정산 확정 문구도 정산 패널과 같은 '실수령'(3.3% 원천징수 후)을 보여 줍니다.
+       공제 전 금액(9,900 − 수수료 990 = 8,910원)은 작은 안내줄에만 남겨 혼동을 없앱니다. */
+    var settleInfo = settleInfoOf(m) || {};
+    var settleNet = Number(settleInfo.net);
+    if(!isFinite(settleNet) || settleNet < 0) settleNet = Number(fee) || 0;
+    var settleBase = Number(settleInfo.paybase != null ? settleInfo.paybase : (set.price || 0)) || 0;
+    var settleBeforeWh = Math.max(0, settleBase - Number(settleInfo.fee || 0));
+    var settleNetTxt = won(settleNet) + '원';
+    var settleWhNote = '<div class="settle-auto st-wh-note">공제 전 ' + won(settleBeforeWh) + '원 · 3.3% 원천징수 후 실수령 ' + settleNetTxt + '</div>';
     var boardOn = shareShow(m.id);
     var open = mOpen.hasOwnProperty(m.id) ? !!mOpen[m.id] : boardOn;
     /* ⏱ 배민식 동시간대 중복 차단 — 수락 전 카드에서 진행 중인 내 미션과 겹치는지 먼저 봅니다. */
@@ -17490,8 +17509,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       action = '<button type="button" class="act act-3" data-act="finish" data-mid="' + esc(m.id) + '">미션 완수' + (doneShots.length ? ' (사진 ' + doneShots.length + '장)' : '') + '</button>' +
         '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기 (테스트)</button>';
     } else if(st === 'done'){
-      /* 📮 고객 확인 대기 — 반장도 이용 시간·금액·실수령 예정액을 미리 봅니다. */
-      action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · ' + won(fee) + '원' : '📮 고객 확인 대기 · ' + won(fee) + '원') + '</div>' +
+      /* 📮 고객 확인 대기 — 반장도 이용 시간·금액·실수령액을 미리 봅니다. 카드 위 숫자와 아래 정산 패널이 같은 실수령을 보여 줍니다. */
+      action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · 실수령 ' : '📮 고객 확인 대기 · 실수령 ') + settleNetTxt + '</div>' + settleWhNote +
         (m.sample ? '' : '<div class="settle-auto">⏱ 고객이 확인하지 않아도 ' + autoConfirmLeftText(m) + '돼요</div>');
       if(!m.sample) settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
@@ -17512,7 +17531,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
     } else {
       /* ✅ 고객 확인 완료 — 이용 시간 · 총 금액 · 수수료(15%) · 실수령 · 정산 상태를 한눈에. */
-      action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · ' : '✅ 정산 확정 · ') + won(fee) + '원</div>';
+      action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · 실수령 ' : '✅ 정산 확정 · 실수령 ') + settleNetTxt + '</div>' + settleWhNote;
       settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
         proofHTML = '<div class="proof"><div class="proof-thumbs">' + doneShots.map(function(u){
@@ -17595,15 +17614,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var toggle = '<button type="button" class="m-toggle' + (boardOn ? ' on-board' : '') + '" data-mopen="' + esc(m.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
       (boardOn ? (open ? '접기' : '진행 보드') : '상세 보기') + '<span class="tg-ar" aria-hidden="true">▾</span></button>';
     /* 💰 요약의 '내 정산'도 서버가 계산한 실수령액(수수료·원천징수 반영)을 그대로 씁니다 —
-       카드 위 숫자와 아래 정산 패널 숫자가 어긋나지 않게. (면제권은 그대로 전액) */
-    var payNow = set.pass ? fee : Number((settleInfoOf(m) || {}).net || fee);
+       카드 위 숫자와 아래 정산 패널 숫자가 어긋나지 않게. 면제권(0%)도 원천징수 3.3% 후 실수령을 씁니다. */
+    var payNow = settleNet;
     /* 💬 고객님과의 연락은 전화번호 대신 이 대화로 — 카드 앞면 요약 바로 아래에 둡니다. */
     var chatRow = (st !== 'new' && st !== 'cancelled')
       ? '<div class="m-chat-row"><button type="button" class="m-chat-btn" data-chatopen="' + esc(m.id) + '" data-chatrole="leader">💬 고객님과 대화' + chatBadgeHTML(m.id, 'leader') + '</button></div>'
       : '';
     var summary = '<div class="m-sum">' +
       '<span class="m-price">' + won(set.net) + '원</span>' +
-      '<span class="m-fee' + (set.pass ? ' pass' : '') + '">' + (set.pass ? '🎫 면제 0% · 전액 ' : '내 정산 ') + won(payNow) + '원</span>' +
+      '<span class="m-fee' + (set.pass ? ' pass' : '') + '">' + (set.pass ? '🎫 면제 0% · 실수령 ' : '내 정산 ') + won(payNow) + '원</span>' +
       '</div>' +
       '<div class="m-sum m-sum-act"><span class="m-act-slot">' + action + '</span>' + toggle + '</div>' + chatRow + settleBlock;
 
@@ -17804,20 +17823,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     if(act === 'finish' && (cur === 'arrived' || cur === 'accepted')){
       /* 🎫 수수료 면제 2종 분리 — 미션 종류에 맞는 면제 1종만 적용됩니다(중복·합산 불가).
-         · 6,000원 초간단 미션 → 반장 5건 수수료 면제(wb.microfree)만
-         · 일반 미션(30분 9,900원~ 이상) → 동료 3건 클리어 시 3건 면제(wb.freepass)만 */
+         · 6,000원 초간단 미션 → 반장 5건 면제(wb.microfree) + 서버 지갑 면제권(초간단)
+         · 일반 미션(30분 9,900원~ 이상) → 동료 3건 클리어 면제(wb.freepass) + 서버 지갑 면제권(일반)
+         서버 지갑(api/feed·api/wallet 면제권)에 남은 건이 있으면 그 1건을 먼저 차감하고 서버에도 같은 면제를 보냅니다. */
       var passKind = '';
       var oFin = orderOf(id) || {};
+      var srvG = (!wbIsOffline() && EXEMPT_SRV.loaded) ? EXEMPT_SRV.n_general : 0;
+      var srvM = (!wbIsOffline() && EXEMPT_SRV.loaded) ? EXEMPT_SRV.n_micro : 0;
       if(isMicroOrder(oFin)){
         if(!microFreeUsed(id) && microFreeOf() > 0){
-          set('wb.microfree', microFreeOf() - 1);
+          if(srvM > 0){ EXEMPT_SRV.n_micro = Math.max(0, srvM - 1); }
+          else { set('wb.microfree', localMicroFreeOf() - 1); }
           set('wb.microfree.used.' + id, true);
           passKind = 'micro5';
         }
       } else if(!passUsed(id)){
         var fp = freePassOf();
         if(fp > 0){
-          set('wb.freepass', fp - 1);
+          if(srvG > 0){ EXEMPT_SRV.n_general = Math.max(0, srvG - 1); }
+          else { set('wb.freepass', localFreePassOf() - 1); }
           set('wb.freepass.used.' + id, true);
           passKind = 'referral3';
         }
@@ -17833,14 +17857,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var exExtra = {};
       if(doneNote) exExtra.done_note = doneNote;
       if(passKind) exExtra.fee_exempt = passKind;
-      pushOrderStatus(id, null, (doneNote || passKind) ? exExtra : null);
+      pushOrderStatus(id, null, (doneNote || passKind) ? exExtra : null, function(full){
+        /* 서버가 차감한 면제권 잔여 건수를 그대로 받아 화면 0% 면제 스위치·지갑 카드를 맞춥니다. */
+        if(full && full.exemption && typeof full.exemption === 'object'){
+          exemptSrvSet(full.exemption.n_general, full.exemption.n_micro, full.exemption.items);
+        }
+        if(!wbIsOffline() && passKind){ setTimeout(function(){ exemptionReload(); }, 200); }
+        paintReward();
+        try{ renderFeed(); }catch(e){}
+      });
       if(passKind){
         var mm = null;
         missionList().forEach(function(x){ if(x.id === id) mm = x; });
         stamp(id, '면제');
+        var netAfter = Number((settleInfoOf(mm || {}) || {}).net || 0);
         toast(passKind === 'micro5'
-          ? '🎫 반장 5건 수수료 면제(6,000원 초간단 전용) 적용 · ' + won(settleOf(mm || {}).pay) + '원 정산'
-          : '🎫 동료 3건 클리어 면제(일반 미션 전용) 적용 · ' + won(settleOf(mm || {}).pay) + '원 정산');
+          ? '🎫 반장 5건 수수료 면제(6,000원 초간단 전용) 적용 · 실수령 ' + won(netAfter) + '원 예정(3.3% 원천징수 후)'
+          : '🎫 동료 3건 클리어 면제(일반 미션 전용) 적용 · 실수령 ' + won(netAfter) + '원 예정(3.3% 원천징수 후)');
       } else {
         stamp(id, '완수');
         toast('미션 완수! 고객 확인 후 정산이 확정돼요');
@@ -18793,23 +18826,58 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 반장 5건 수수료 면제 = 6,000원 초간단 미션 전용 (wb.microfree · 기본 5건)
      · 동료 3건 클리어 시 3건 면제 = 일반 미션(30분 9,900원~ 이상) 전용 (wb.freepass) */
   var MICRO_PASS_MAX = 5;
-  function freePassOf(){
+  /* 🎫 서버 지갑 면제권(면제권 잔여 건수)을 화면 상태에 넣습니다 — 피드(api/feed)·선물함(api/wallet)에서 옵니다. */
+  function exemptSrvSet(g, m, items){
+    var gg = Number(g || 0), mm = Number(m || 0);
+    EXEMPT_SRV.n_general = isFinite(gg) ? Math.max(0, Math.floor(gg)) : 0;
+    EXEMPT_SRV.n_micro = isFinite(mm) ? Math.max(0, Math.floor(mm)) : 0;
+    EXEMPT_SRV.items = Number(items || 0) || 0;
+    EXEMPT_SRV.loaded = true;
+    EXEMPT_SRV.at = Date.now();
+  }
+  function exemptSrvFromWallet(){
+    if(wbIsOffline()) return;
+    var g = 0, m = 0, n = 0;
+    (WALLET.list || []).forEach(function(c){
+      if(c && c.kind === 'exemption' && c.status === 'active'){
+        g += Math.max(0, Number(c.n_general || 0));
+        m += Math.max(0, Number(c.n_micro || 0));
+        n += 1;
+      }
+    });
+    exemptSrvSet(g, m, n);
+  }
+  function localFreePassOf(){
     var n = Number(get('wb.freepass', 0));
     return isFinite(n) ? Math.max(0, Math.min(3, Math.floor(n))) : 0;
   }
-  function passUsed(id){ return get('wb.freepass.used.' + id, false) === true; }
-  function microFreeOf(){
+  function localMicroFreeOf(){
     var v = get('wb.microfree', null);
     if(v === null || v === undefined || v === '') return MICRO_PASS_MAX;
     var n = Number(v);
     return isFinite(n) ? Math.max(0, Math.min(MICRO_PASS_MAX, Math.floor(n))) : MICRO_PASS_MAX;
   }
+  /* 일반 면제 = 기기 저장(미리보기·오프라인 대체값) + 서버 지갑 면제권(일반) */
+  function freePassOf(){
+    return localFreePassOf() + (EXEMPT_SRV.loaded ? EXEMPT_SRV.n_general : 0);
+  }
+  function passUsed(id){ return get('wb.freepass.used.' + id, false) === true; }
+  /* 초간단 면제 = 기기 저장(기본 5건 · 반장 5건 면제) + 서버 지갑 면제권(초간단) */
+  function microFreeOf(){
+    return localMicroFreeOf() + (EXEMPT_SRV.loaded ? EXEMPT_SRV.n_micro : 0);
+  }
   function microFreeUsed(id){ return get('wb.microfree.used.' + id, false) === true; }
-  /* 이 미션에 실제로 적용된 면제 종류 — 미션 종류와 맞는 면제 1종만 돌려줍니다. */
+  /* 이 미션에 실제로 적용된 면제 종류 — 미션 종류와 맞는 면제 1종만 돌려줍니다.
+     서버가 붙인 면제(settle.fee_exempt)도 함께 봅니다(다른 기기에서 자동 적용된 경우). */
   function passKindOf(m){
     if(!m || !m.id) return '';
-    if(isMicroOrder(m)) return microFreeUsed(m.id) ? 'micro5' : '';
-    return passUsed(m.id) ? 'referral3' : '';
+    var micro = isMicroOrder(m);
+    if(micro && microFreeUsed(m.id)) return 'micro5';
+    if(!micro && passUsed(m.id)) return 'referral3';
+    var sx = (m.settle && typeof m.settle === 'object') ? String(m.settle.fee_exempt || '') : '';
+    if(!sx){ var sr = srvRow(m.id); sx = (sr && sr.settle) ? String(sr.settle.fee_exempt || '') : ''; }
+    if(micro) return sx === 'micro5' ? 'micro5' : '';
+    return sx === 'referral3' ? 'referral3' : '';
   }
   function settleOf(m){
     /* 시간 연장으로 더해진 금액·고객이 직접 올린 금액까지 포함한 결제 총액.
@@ -18905,6 +18973,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         if(!keep) pickCouponId = '';
       }
       paintCouponPick(); paintMbox(); paintBoxGift();
+      try{ exemptSrvFromWallet(); paintReward(); }catch(e){}
+      return true;
+    });
+  }
+  /* 🎫 서버 지갑 면제권만 다시 받아 반장 혜택 패널·지갑 카드에 바로 맞춥니다(미션 완료 뒤). */
+  function exemptionReload(){
+    if(wbIsOffline()) return Promise.resolve(false);
+    return boxReq('wallet').then(function(r){
+      if(!r.ok) return false;
+      var d = r.data || {};
+      WALLET.list = Array.isArray(d.coupons) ? d.coupons : [];
+      WALLET.active = Number(d.active || 0);
+      WALLET.used = Number(d.used || 0);
+      WALLET.expired = Number(d.expired || 0);
+      WALLET.at = Date.now();
+      exemptSrvFromWallet();
+      paintReward(); paintMbox(); paintBoxGift();
       return true;
     });
   }
@@ -19095,15 +19180,22 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function boxCouponCard(c){
     var used = c.status === 'used';
     var refOnly = isReferralCouponKind(c.kind);
-    var label = c.kind === 'exemption'
-      ? ('🎫 수수료 면제권 · 일반 ' + Number(c.n_general || 0) + '건 · 초간단 ' + Number(c.n_micro || 0) + '건')
+    var isEx = c.kind === 'exemption';
+    var exG = Math.max(0, Number(c.n_general || 0)), exM = Math.max(0, Number(c.n_micro || 0));
+    var label = isEx
+      ? ('🎫 수수료 면제권 · 남은 일반 ' + exG + '건 · 초간단 ' + exM + '건')
       : ('🎁 ' + boxWon(c.amount) + ' 쿠폰');
     var sub = esc(c.label || '쿠폰') +
+      (isEx ? ' · 미션 완료(고객 확인 대기) 때 자동 적용' : '') +
       (refOnly ? ' · ⚡ 6천원 행사 전용' : (c.kind === 'owner_gift' ? ' · 전 분야(일반 미션 포함)' : '')) +
       (c.status === 'active' && c.days_left !== null && c.days_left !== undefined ? ' · D-' + c.days_left : '') +
-      (used ? ' · 사용 완료' : '');
+      (used ? ' · 사용 완료' : (c.status === 'expired' ? ' · 기간 만료' : ''));
     var act = '';
-    if(c.status === 'active' && Number(c.amount || 0) > 0){
+    if(isEx){
+      act = (!used && c.status === 'active' && (exG + exM) > 0)
+        ? '<button type="button" class="bx-btn solid" data-bxexempt="1">면제권 쓰러 가기</button>'
+        : '<span class="bx-chip">' + (used ? '사용 완료' : (c.status === 'expired' ? '기간 만료' : '남은 건수 없음')) + '</span>';
+    } else if(c.status === 'active' && Number(c.amount || 0) > 0){
       act = '<button type="button" class="bx-btn solid" data-bxcoupon="' + esc(c.id) + '">결제에서 사용</button>';
     }
     return '<div class="bx-coupon' + (used ? ' used' : '') + '"><span><b>' + label + '</b><em>' + sub + '</em></span>' + act + '</div>';
@@ -19136,6 +19228,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       /* 열 때마다 새로 조회 — 캐시된 목록을 재사용하지 않습니다 */
       boxLoad().then(function(){ return walletLoad(); }).then(function(){ paintBox(); });
     }
+  }
+
+  /* 🎫 수수료 면제권 카드 → 반장 미션 피드로 이동 — 완료하는 미션부터 자동 적용됩니다. */
+  function boxExemptGo(){
+    closeSheets();
+    try{ setMode('leader', true); }catch(e){}
+    toast('🎫 면제권은 미션 완료(확인 대기) 때 자동 적용돼요 · 일반 ' + EXEMPT_SRV.n_general + '건 · 초간단 ' + EXEMPT_SRV.n_micro + '건 남음');
+    setTimeout(function(){
+      var el = document.getElementById('rwCard') || document.getElementById('feed');
+      if(el){ try{ el.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e2){} }
+      try{ paintReward(); }catch(e3){}
+    }, 180);
   }
 
   function boxCouponUse(id){
@@ -19342,11 +19446,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }catch(e){}
     var sheet = $('#boxSheet');
     if(sheet) sheet.addEventListener('click', function(e){
-      var t = e.target.closest ? e.target.closest('[data-boxagain],[data-boxgo],[data-boxmore],[data-bxcoupon]') : null;
+      var t = e.target.closest ? e.target.closest('[data-boxagain],[data-boxgo],[data-boxmore],[data-bxcoupon],[data-bxexempt]') : null;
       if(!t) return;
       if(t.hasAttribute('data-boxagain')) boxAgain(t.getAttribute('data-boxagain'), t.getAttribute('data-bxkind') || 'order');
       else if(t.hasAttribute('data-boxgo')){ closeSheets(); try{ setMode('my', true); }catch(e2){} }
       else if(t.hasAttribute('data-boxmore')) boxMore();
+      else if(t.hasAttribute('data-bxexempt')) boxExemptGo();
       else if(t.hasAttribute('data-bxcoupon')) boxCouponUse(t.getAttribute('data-bxcoupon'));
     });
     var gb = $('#giftClaimBtn');
@@ -20405,24 +20510,32 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   function paintReward(){
-    var inv = inviteOf(), fp = freePassOf(), mp = microFreeOf();
+    var inv = inviteOf();
+    /* 🎫 면제 잔여 = 기기 저장(오프라인 대체값) + 서버 지갑 면제권(추천 보상: 일반 3건·초간단 5건) */
+    var localG = localFreePassOf(), srvG = EXEMPT_SRV.loaded ? EXEMPT_SRV.n_general : 0;
+    var localM = localMicroFreeOf(), srvM = EXEMPT_SRV.loaded ? EXEMPT_SRV.n_micro : 0;
+    var fp = localG + srvG, mp = localM + srvM;
     var num = $('#fpNum');
     if(num) num.textContent = fp ? fp + '건' : '없음';
     var badge = $('#fpBadge');
     if(badge) badge.classList.toggle('zero', !fp);
     var dots = $('#fpDots');
     if(dots){
-      dots.innerHTML = [0, 1, 2].map(function(i){
-        return '<span' + (i < fp ? ' class="on"' : '') + '>' + (i < fp ? '면제' : '—') + '</span>';
-      }).join('');
+      var fSlots = Math.max(3, fp), fh = [];
+      for(var fi = 0; fi < fSlots; fi++){
+        fh.push('<span' + (fi < fp ? ' class="on"' : '') + '>' + (fi < fp ? '면제' : '—') + '</span>');
+      }
+      dots.innerHTML = fh.join('');
     }
-    /* 🎫 ① 반장 5건 수수료 면제 — 6,000원 초간단 미션 전용 */
+    /* 🎫 ① 반장 5건 수수료 면제 — 6,000원 초간단 미션 전용 (+ 서버 지갑 초간단 면제권) */
     var mpNum = $('#mpNum');
-    if(mpNum) mpNum.textContent = mp + ' / ' + MICRO_PASS_MAX + '건';
+    if(mpNum) mpNum.textContent = srvM > 0
+      ? (mp + '건 (기본 ' + localM + ' + 지갑 ' + srvM + ')')
+      : (mp + ' / ' + MICRO_PASS_MAX + '건');
     var mpDots = $('#mpDots');
     if(mpDots){
-      var arr = [];
-      for(var mi = 0; mi < MICRO_PASS_MAX; mi++){
+      var mSlots = Math.max(MICRO_PASS_MAX, mp), arr = [];
+      for(var mi = 0; mi < mSlots; mi++){
         arr.push('<span' + (mi < mp ? ' class="on"' : '') + '>' + (mi < mp ? '면제' : '—') + '</span>');
       }
       mpDots.innerHTML = arr.join('');
@@ -20430,7 +20543,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var mpMsg = $('#mpMsg');
     if(mpMsg){
       mpMsg.textContent = (mp > 0)
-        ? ('⚡ 6,000원 초간단 미션 전용 · 남은 ' + mp + '건 (일반 미션에는 적용되지 않아요)')
+        ? ('⚡ 6,000원 초간단 미션 전용 · 남은 ' + mp + '건' + (srvM > 0 ? ' (지갑 면제권 ' + srvM + '건 포함)' : '') + ' (일반 미션에는 적용되지 않아요)')
         : '반장 5건 수수료 면제를 모두 사용했어요 · 6,000원 초간단 전용';
     }
     var bar = $('#invBar');
@@ -20439,9 +20552,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(n) n.textContent = inv + ' / 3';
     var msg = $('#invMsg');
     if(msg){
-      msg.textContent = (inv >= 3)
-        ? '🎉 동료 반장 첫 3건 클리어 완료! 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권 · 6,000원 초간단에는 적용되지 않아요'
-        : ('동료 반장이 ' + (3 - inv) + '건 더 클리어하면 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권이 생겨요');
+      if(srvG > 0){
+        msg.textContent = '🎫 수수료 면제권(일반 미션 전용) ' + fp + '건 남음 · 미션 완료하면 자동 적용 · 6,000원 초간단에는 적용되지 않아요';
+      } else {
+        msg.textContent = (inv >= 3)
+          ? '🎉 동료 반장 첫 3건 클리어 완료! 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권 · 6,000원 초간단에는 적용되지 않아요'
+          : ('동료 반장이 ' + (3 - inv) + '건 더 클리어하면 일반 미션(30분 9,900원~ 이상) 3건 수수료 0% 면제권이 생겨요');
+      }
     }
     var btn = $('#invDemo');
     if(btn){
