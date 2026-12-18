@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰. 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
+<meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#D96E22">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
-<meta property="og:description" content="청소·정리부터 빨래·세탁, 택배·반품, 병원·공공 접수, 대형폐기물·배출, 벌레·해충까지 15개 생활 분야 + ⚡ 6천원 행사. 세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰(6,000원 초간단은 0원 결제). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
+<meta property="og:description" content="청소·정리부터 빨래·세탁, 택배·반품, 병원·공공 접수, 대형폐기물·배출, 벌레·해충까지 15개 생활 분야 + ⚡ 6천원 행사. 세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 첫 주문 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card3">
@@ -6426,6 +6426,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
 .cpick-row{display:flex;gap:6px;flex-wrap:wrap}
 .cpick-b{appearance:none;border:1px solid #D9C28A;background:#FFFBF0;border-radius:10px;padding:9px 10px;font:inherit;font-size:12px;font-weight:800;color:#5B4A1E;min-height:42px;cursor:pointer}
 .cpick-b.on{background:#1F5140;border-color:#1F5140;color:#fff}
+.cpick-b.off{border-style:dashed;opacity:.6}
 .cpick-x{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);min-height:42px;cursor:pointer}
 .gadm{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .gadm-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -6758,17 +6759,17 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <!-- 🎁 지인 소개 6,000원 쿠폰 — 추천 코드·링크 공유 · 피추천인 첫 미션 완료 확정 시 성사 -->
         <div class="refcard" id="refCard">
           <div class="ref-top">
-            <span class="ref-kicker">🎁 지인 소개 6,000원 쿠폰</span>
+            <span class="ref-kicker">🎁 지인 소개 6,000원 쿠폰 · ⚡ 6천원 행사 전용</span>
             <span class="ref-stamp" id="refStamp" hidden>적용 중</span>
           </div>
           <h3 class="ref-title">친구 소개하고 <em>6,000원</em> 쿠폰 받기</h3>
-          <p class="ref-sub">친구는 첫 주문 <b>6,000원 쿠폰</b>이 선물함에 자동으로 담겨요.<br>친구의 첫 미션이 완료 확정되면 나도 <b>6,000원 쿠폰</b>(반장은 면제권)이 한 번 들어와요 · <b>1인 1회 한정</b></p>
+          <p class="ref-sub">친구는 <b>⚡ 6천원 행사 첫 주문</b>에 쓸 <b>6,000원 쿠폰</b>이 선물함에 자동으로 담겨요(0원 무료 체험 · 일반 미션 미적용).<br>친구의 첫 미션이 완료 확정되면 나도 <b>6,000원 쿠폰</b>(반장은 면제권)이 한 번 들어와요 · <b>1인 1회 한정</b></p>
           <div class="ref-who" id="refWho" hidden></div>
           <div class="ref-acts">
             <button type="button" class="ref-btn solid" id="refOpen">추천 코드 입력</button>
             <button type="button" class="ref-btn ghost" id="copyCustomer">내 추천 코드·문구 복사</button>
           </div>
-          <p class="ref-fine">쿠폰은 회사가 100% 부담해요 · 반장님 정산은 할인 전 정가 기준 그대로 · 한 주문에 쿠폰 1장(원터치 적용) · 유효 60일 · 친구 첫 미션 <b>완료 확정</b> 시에만 성사 · <b>지인 소개 보상은 1인 1회 한정</b> (6,000원 쿠폰 1번 · 반장은 일반 3건·초간단 5건 면제권 1번)</p>
+          <p class="ref-fine">쿠폰은 회사가 100% 부담해요 · <b>지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사 전용(일반 미션 미적용)</b> · 반장님 정산은 할인 전 정가 기준 그대로 · 한 주문에 쿠폰 1장(원터치 적용) · 유효 60일 · 친구 첫 미션 <b>완료 확정</b> 시에만 성사 · <b>지인 소개 보상은 1인 1회 한정</b> (6,000원 쿠폰 1번 · 반장은 일반 3건·초간단 5건 면제권 1번) · 대표님이 직접 주선 선물 쿠폰은 일반 미션 포함 전 분야 사용 가능</p>
         </div>
 
             </div>
@@ -6962,7 +6963,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           <div class="call-sum" id="callSum">
             <span>결제 예정</span><b id="callAmt">—</b>
           </div>
-          <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
+          <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함) 일반 미션 2,970원 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30% · 공제금은 반장 출동 정산) · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
           <div class="guard-card" id="guardWarn" role="alert" hidden></div>
           <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
           <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
@@ -7661,14 +7662,16 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <!-- §03-B 🎁 지인 선물 쿠폰 (대표자 사비) — 대표자 전용 -->
       <section class="gadm" id="giftAdmin" aria-label="지인 선물 쿠폰 대표자 사비">
         <div class="gadm-h">
-          <h3>🎁 지인 선물 쿠폰 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 사비 · 1회용</em></h3>
+          <h3>🎁 지인 선물 쿠폰 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 사비 · 1회용 · 전 분야(일반 미션 포함)</em></h3>
           <button type="button" class="ibx-refresh" id="giftAdminRefresh">🔄 새로고침</button>
         </div>
         <p class="gadm-sum" id="giftSumTop">불러오는 중…</p>
         <div class="gadm-amt" id="giftAmtBtns" role="group" aria-label="선물 쿠폰 금액 선택">
-          <button type="button" data-gamt="3000">3,000원</button>
-          <button type="button" data-gamt="6000" class="on">6,000원</button>
-          <button type="button" data-gamt="9900">9,900원</button>
+          <button type="button" data-gamt="10000" class="on">1만</button>
+          <button type="button" data-gamt="20000">2만</button>
+          <button type="button" data-gamt="30000">3만</button>
+          <button type="button" data-gamt="40000">4만</button>
+          <button type="button" data-gamt="50000">5만</button>
         </div>
         <input id="giftAmtCustom" class="inp gadm-inp" type="number" inputmode="numeric" min="1000" max="50000" step="1000" placeholder="직접 입력 (1,000~50,000원) · 비워 두면 위 금액">
         <input id="giftMemo" class="inp gadm-inp" type="text" maxlength="120" autocomplete="off" placeholder="대상자 메모 (대표자만 보여요) · 예: 덕소 101동 김사장님 · 12/20 인사">
@@ -8091,9 +8094,13 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       </div>
       <div class="notice-item">
         <p class="notice-h">🤝 이웃에게 소개하면 6,000원 쿠폰!</p>
-        <p class="notice-t">지인에게 우리동네반장을 소개하면 친구는 첫 주문에 <b>6,000원 쿠폰</b>이 선물함에 자동으로 담겨요. 친구의 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 <b>1인 1회 한정</b>으로 받아요.</p>
+        <p class="notice-t">지인에게 우리동네반장을 소개하면 친구의 선물함에 <b>6,000원 쿠폰</b>이 담겨요. 이 쿠폰은 <b>⚡ 6천원 행사 첫 주문 전용</b>(0원 무료 체험 · 1인 1회 한정)이고 일반 미션에는 적용되지 않아요. 친구의 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 <b>1인 1회 한정</b>으로 받아요.</p>
       </div>
-      <p class="notice-fine">※ 6,000원 행사도 첫 주문 지인 소개 쿠폰 적용 시 0원으로 이용 가능 · 1인 1회 한정</p>
+      <div class="notice-item">
+        <p class="notice-h">💸 취소·환불 안내</p>
+        <p class="notice-t"><b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함)</b>는 일반 미션 <b>2,970원만 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30%) · <b>⚡ 6천원 행사는 도착 후 취소 불가(환불 0원)</b> · 작업 착수 후에는 30분 단위 실사용 금액만 공제하고 환불해요.</p>
+      </div>
+      <p class="notice-fine">※ ⚡ 6천원 행사 첫 주문에 지인 소개 쿠폰 적용 시 0원으로 이용 가능 · 1인 1회 한정 · 일반 미션(30분 9,900원~)은 미적용</p>
     </div>
     <p class="notice-copybox" id="noticeCustBox" hidden>
       <label for="noticeCustCopy">아래 문구를 길게 눌러 전체 선택 → 복사해 주세요</label>
@@ -8126,6 +8133,10 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <div class="notice-item">
         <p class="notice-h">🎉 와부읍 1기 오픈 특전 (2/28까지)</p>
         <p class="notice-t">가입비·광고비·월회비 0원, 오픈 수수료 10%에 <b>당일 정산</b>으로 부담 없이 시작하세요.</p>
+      </div>
+      <div class="notice-item">
+        <p class="notice-h">💸 현장 도착 후 취소·노쇼도 출동 정산!</p>
+        <p class="notice-t">고객이 <b>도착 전</b>에 취소하면 100% 환불(정산 없음)이지만, <b>현장 도착 후 취소(노쇼 포함)</b>는 일반 미션 30분 기본단위 9,900원의 30%(<b>2,970원</b>) 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을 <b>반장 출동 정산</b>으로 드려요. <b>⚡ 6천원 행사는 도착 후 취소 불가</b>로, 결제 금액 전액(6,000원)이 출동 정산이에요.</p>
       </div>
     </div>
     <p class="notice-copybox" id="noticeLeaderBox" hidden>
@@ -8166,7 +8177,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="referTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3 id="referTitle">친구 추천 코드를 넣어 주세요</h3>
-    <p class="sheet-sub">지인에게 받은 <b>8자리 추천 코드</b>를 넣으면 <b>6,000원 쿠폰</b>이 첫 주문에 자동으로 적용돼요(앱에서는 선물함에 담겨요). 본인 코드·이미 소개받은 번호는 쓸 수 없어요.</p>
+    <p class="sheet-sub">지인에게 받은 <b>8자리 추천 코드</b>를 넣으면 <b>6,000원 쿠폰</b>이 선물함에 담겨요. 이 쿠폰은 <b>⚡ 6천원 행사 첫 주문 전용</b>(0원 무료 체험 · 1인 1회 한정)이고 일반 미션에는 적용되지 않아요. 본인 코드·이미 소개받은 번호는 쓸 수 없어요.</p>
     <label for="referName">추천 코드</label>
     <input id="referName" class="sheet-inp" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="예: 7K3M9Q2X">
     <div class="sheet-acts">
@@ -8245,7 +8256,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <li>예약 확정 시 <b>화면에 표시된 미션 금액 전액을 선결제</b>합니다.</li>
         <li>결제 수단은 페이앱을 통한 신용카드·간편결제, 계좌이체, 내통장결제이며, 입금이 확인되면 예약이 확정됩니다. 결제수수료(신용카드·간편결제 4.0%·부가세 포함 4.4%, 계좌이체 2.3%, 내통장결제 2.0%)는 회사가 부담하고 고객·반장 정산금에서 별도로 공제하지 않습니다.</li>
         <li>미션 완료 시 실제 이용 시간을 기준으로 정산하며, 선결제 금액과 차액이 있으면 추가 결제 또는 환불합니다.</li>
-        <li>취소와 환불은 서비스 화면에 게시한 <b>취소·환불 규정</b>에 따릅니다. 반장 배정 전·출발 전은 물론 반장 출발 후·현장 도착 후(노쇼 포함)라도 <b>작업 시작 전이면 결제 금액 전액을 환불</b>하며, 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 환불합니다.</li>
+        <li>취소와 환불은 서비스 화면에 게시한 <b>취소·환불 규정</b>에 따릅니다. 반장 배정 전·출발 전·<b>도착 전</b>에는 결제 금액을 <b>100% 전액 환불</b>하며, <b>현장 도착 후 취소(노쇼 포함, 작업 착수 전)에는 일반 미션의 경우 30분 기본단위 9,900원의 30%인 2,970원만 공제하고 남은 금액을 전액 환불</b>합니다. <b>⚡ 6천원 행사는 현장 도착 후 취소할 수 없으며(환불 0원)</b>, 결제 금액 전액이 반장 출동 정산으로 지급됩니다. 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 환불합니다.</li>
         <li>회사는 반장에게 플랫폼 이용요금(소개비)을 받습니다. 2026.12.10~2027.02.28은 10%, 이후 15%를 기준으로 하며 한시 프로모션은 조기 종료될 수 있습니다. <span class="lm">이 요금은 고객이 내는 금액에 더해지지 않고, 반장 정산액에서 공제됩니다.</span></li>
       </ol>
 
@@ -8436,7 +8447,8 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <li><b>반장 배정 전 취소</b> — 결제 금액 <b>100% 전액 환불</b></li>
         <li><b>배정 후 반장 출발 전 취소</b> — 결제 금액 <b>100% 전액 환불</b></li>
         <li><b>반장 출발 후 취소(도착 전)</b> — 결제 금액 <b>100% 전액 환불</b></li>
-        <li><b>현장 도착 후 취소(노쇼 포함)</b> — 결제 금액 <b>100% 전액 환불</b></li>
+        <li><b>현장 도착 후 취소(노쇼 포함, 작업 착수 전) — 일반 미션</b> — 예약 시간·금액과 관계없이 <b>30분 기본단위 9,900원의 30%인 2,970원만 공제</b>하고 <b>남은 금액 전액을 환불</b>합니다 (예: 결제 9,900원이면 2,970원 공제 후 6,930원 환불, 36,900원이면 2,970원 공제 후 33,930원 환불 · 환불액이 없으면 공제하지 않음). 이 2,970원 공제금은 반장님의 <b>출동 정산 재원</b>으로 쓰이며, 수수료(1기 오픈 10%)·원천징수(3.3%)를 뺀 금액을 반장님께 지급합니다(예: 공제 2,970원 → 수수료 297원·원천징수 88원 공제 후 2,585원).</li>
+        <li><b>⚡ 6천원 행사 — 현장 도착 후 취소 불가</b> — ⚡ 6천원 행사(6,000원 초간단)는 반장님이 현장에 도착한 뒤에는 <b>취소할 수 없으며 환불 0원</b>입니다. 고객 노쇼 시 결제 금액 전액이 반장님의 <b>출동 정산</b>으로 지급됩니다.</li>
         <li><b>작업 착수 후 중도 취소</b> — 30분 단위 <b>실사용 금액을 공제</b>하고 남은 금액 환불 (1단위 30분 9,900원, 30분 미만은 30분으로 계산, 공제액은 결제 금액 한도)</li>
         <li><b>완료 후</b> — 원칙적으로 환불하지 않습니다. 다만 요청과 다른 수행, 미이행, 하자가 있으면 재작업 또는 해당 부분 환불로 처리합니다.</li>
       </ul>
@@ -8447,7 +8459,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <h4>3. 일정 변경</h4>
       <ul>
         <li>반장 출발 전에는 가능한 시간대 안에서 1회 무료로 변경할 수 있습니다.</li>
-        <li>반장이 출발한 뒤 일정을 변경하셔도 작업 시작 전이면 취소와 같이 결제 금액 전액을 환불합니다.</li>
+        <li>반장이 출발한 뒤 일정을 변경하시면 도착 전에는 취소와 같이 결제 금액을 <b>100% 전액 환불</b>하고, 현장 도착 후에는 일반 미션은 <b>2,970원 공제 후 잔액 환불</b> · ⚡ 6천원 행사는 <b>도착 후 취소 불가</b> 기준과 같이 처리합니다.</li>
       </ul>
 
       <h4>4. 회사·반장 사정에 의한 취소</h4>
@@ -8525,7 +8537,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <h4>4. 결제·취소·환불 기준</h4>
       <ul>
         <li>예약이 확정되면 <b>주문 금액 전액을 선결제</b>합니다.</li>
-        <li><b>작업 시작 전에는 출발·도착 후에도 100% 전액 환불</b>됩니다. 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 남은 금액을 환불합니다.</li>
+        <li><b>도착 전 취소(배정 전·출발 전·이동 중 포함)는 100% 전액 환불</b>되며, <b>현장 도착 후 취소(노쇼 포함, 작업 착수 전)는 일반 미션의 경우 30분 기본단위 9,900원의 30%(2,970원)만 공제하고 남은 금액을 전액 환불</b>합니다. <b>⚡ 6천원 행사는 현장 도착 후 취소할 수 없으며(환불 0원)</b>, 결제 금액 전액이 반장 출동 정산으로 지급됩니다. 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 남은 금액을 환불합니다.</li>
         <li>고위험 작업(외창·고소·전기배선)은 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</li>
       </ul>
 
@@ -8550,7 +8562,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
     <h3 id="cnlTitle">미션을 취소할까요?</h3>
     <p class="sheet-sub" id="cnlTask">—</p>
     <div class="cnl-band" data-rate="100">
-      <span class="cnl-band-k" id="cnlBandK">작업 시작 전 · 100% 전액 환불</span>
+      <span class="cnl-band-k" id="cnlBandK">도착 전 · 100% 전액 환불</span>
       <b class="cnl-band-v" id="cnlBandV">0원</b>
       <span class="cnl-band-s" id="cnlBandS">취소 수수료 0원 · 결제 금액을 그대로 돌려받아요</span>
     </div>
@@ -8583,7 +8595,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <button type="button" class="act" data-claimkind="damage">🔨 파손·배상 신고</button>
       <button type="button" class="act" data-claimkind="delay">⏰ 지연·노쇼 신고</button>
     </div>
-    <p class="safe-fine">취소·환불 기준 — <b>작업 시작 전 100% 전액 환불</b> · <b>착수 후 30분 단위 실사용 공제</b>. 남겨 주시면 운영 시간 안에 순서대로 연락드려요.</p>
+    <p class="safe-fine">취소·환불 기준 — <b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함) 일반 미션 2,970원 공제 후 전액 환불</b> · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · <b>착수 후 30분 단위 실사용 공제</b>. 남겨 주시면 운영 시간 안에 순서대로 연락드려요.</p>
     <div class="cs-btnline"><button type="button" data-csopen="">💬 CS 상담 · 파손·부상·분쟁 접수</button></div>
     <textarea class="safe-area" id="safeText" maxlength="300" placeholder="어떤 일이 있었는지 한두 줄로 적어 주세요 (예: 작업 중 식탁 유리에 금이 갔어요)" aria-label="신고 내용"></textarea>
     <div class="sheet-acts">
@@ -8619,9 +8631,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3 id="giftTitle">🎁 선물 쿠폰이 도착했어요</h3>
-    <p class="sheet-sub" id="giftSub">대표님이 보내 드린 1회용 선물 쿠폰이에요. [받기]를 누르면 선물함에 담겨요.</p>
+    <p class="sheet-sub" id="giftSub">대표님이 보내 드린 1회용 선물 쿠폰이에요. [받기]를 누르면 선물함에 담겨요. 일반 미션(30분 9,900원~)·⚡ 6천원 행사 등 전 분야에 쓸 수 있어요.</p>
     <input id="giftCodeIn" class="sheet-inp" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="선물 쿠폰 코드 (WBG-XXXX-XXXX)">
-    <p class="bx-note" id="giftNote">받은 쿠폰은 결제 화면에서 한 번 눌러 바로 사용할 수 있어요 · 1회용 · 사용 시 자동 만료</p>
+    <p class="bx-note" id="giftNote">받은 쿠폰은 결제 화면에서 한 번 눌러 바로 사용할 수 있어요 · 일반 미션 포함 전 분야 · 1회용 · 사용 시 자동 만료</p>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="giftSheet">닫기</button>
       <button type="button" class="sheet-btn solid" id="giftClaimBtn">받기</button>
@@ -8636,7 +8648,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
     <h3 id="csTitle">💬 CS 상담</h3>
     <!-- 2026-12-17 지시 — 자동 응답 6가지 버튼·'묻기' 삭제 · 고객이 남긴 문의를 담당자가 검토 후 문자로 답변 -->
     <div class="cs-simple" role="note">
-      <p><b>시간·날짜 변경 같은 일반 변경</b> → 작업 시작 전이면 <b>📋 미션 진행중</b>에서 직접 <b>취소(100% 환불)</b>한 뒤 다시 접수해 주세요.</p>
+      <p><b>시간·날짜 변경 같은 일반 변경</b> → <b>도착 전</b>이면 <b>📋 미션 진행중</b>에서 직접 <b>취소(100% 환불)</b>한 뒤 다시 접수해 주세요. 현장 도착 후 취소는 일반 미션 2,970원 공제 후 전액 환불, ⚡ 6천원 행사는 도착 후 취소할 수 없어요.</p>
       <p><b>CS 문의</b> → <b>중대 파손 · 부상/사고 · 분쟁</b> 등은 아래에 남겨 주시면 담당자가 <b>검토 후 문자로 답변드립니다.</b></p>
     </div>
     <div class="cs-form" id="csForm">
@@ -8735,7 +8747,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
     <p class="sheet-sub" id="rcTask">—</p>
     <div class="rc-no"><span>접수번호</span><b id="rcNo">—</b><button type="button" id="rcCopy">복사</button></div>
     <div class="rc-rows" id="rcRows"></div>
-    <p class="safe-fine">작업 시작 전 취소는 <b>100% 전액 환불</b>, 작업 착수 후에는 <b>30분 단위 실사용 금액</b>만 공제하고 환불합니다. 환불은 카드·간편결제 3~5영업일, 계좌이체 3영업일 안에 처리돼요.</p>
+    <p class="safe-fine">도착 전 취소는 <b>100% 전액 환불</b>, 현장 도착 후 취소(노쇼 포함)는 일반 미션 <b>2,970원 공제 후 전액 환불</b>(⚡ 6천원 행사는 도착 후 취소 불가), 작업 착수 후에는 <b>30분 단위 실사용 금액</b>만 공제하고 환불합니다. 환불은 카드·간편결제 3~5영업일, 계좌이체 3영업일 안에 처리돼요.</p>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn solid" data-close="receiptSheet">확인했습니다</button>
     </div>
@@ -8773,7 +8785,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <span class="ap-doc-ar" aria-hidden="true">▼</span>
     </button>
     <div class="ap-doc-body" id="apDocContractBody" hidden>
-      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>출발 전 100% 환불</span><span>작업 시작 전 100% 환불(노쇼 포함)</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>6단계 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
+      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>도착 전 100% 환불</span><span>현장 도착 후 취소 2,970원 공제 · 잔액 환불</span><span>⚡ 6천원 행사 도착 후 취소 불가</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>6단계 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
 
       <p class="ap-doc-p"><b>[계약서] 와부읍 1기 반장님 위촉 및 정산 약정서</b></p>
       <p class="ap-doc-p">우리동네반장(이하 “갑”)과 남양주시 와부읍 1기 반장으로 위촉되는 자(이하 “을”)는, 을이 갑의 플랫폼에서 가정·생활 밀착 미션을 수행하고 그 대가를 정산받는 데 필요한 사항을 아래와 같이 약정한다.</p>
@@ -8824,7 +8836,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <h4 class="ap-doc-h">제3조 (수수료 및 오픈 기념 프로모션)</h4>
       <ol class="ap-doc-ol num">
         <li><b>기본 수수료율</b>: 갑이 고객에게서 수납하는 결제금액의 <b>15%</b>로 한다. 제2조의2의 15개 생활 분야와 ⚡ 6천원 행사(6,000원 초간단) 미션에 동일하게 적용하며 예외를 두지 않는다.</li>
-        <li><b>오픈 기념 특별 할인(한시적 프로모션)</b>: 2026년 12월 10일부터 2027년 2월 28일까지 완료 처리된 미션에 한해 수수료율을 <b>10%</b>로 적용한다. 이는 정가 15%에서 5%p를 할인한 것이다. 이 할인은 한시적 프로모션으로 운영 사정에 따라 조기 종료될 수 있으며, 종료 시 30일 전에 앱 또는 문자로 안내한다. 추천 리워드(고객 3,000원 쿠폰·반장 수수료 0% 면제)도 같은 기간 한시 운영한다.</li>
+        <li><b>오픈 기념 특별 할인(한시적 프로모션)</b>: 2026년 12월 10일부터 2027년 2월 28일까지 완료 처리된 미션에 한해 수수료율을 <b>10%</b>로 적용한다. 이는 정가 15%에서 5%p를 할인한 것이다. 이 할인은 한시적 프로모션으로 운영 사정에 따라 조기 종료될 수 있으며, 종료 시 30일 전에 앱 또는 문자로 안내한다. 추천 리워드(고객 지인 소개 6,000원 쿠폰·반장 수수료 0% 면제)도 같은 기간 한시 운영한다.</li>
         <li>2027년 3월 1일 이후 완료 처리된 미션부터는 별도의 안내 없이 계약 기본 수수료율 15%로 자동 전환한다.</li>
         <li>1기 운영 기간(2027년 2월 28일까지)에는 가입비·광고비·월 이용료가 없다. 페이앱 결제수수료(신용카드·간편결제 4.0%(부가세 포함 4.4%) · 계좌이체 2.3% · 내통장결제 2.0%)는 갑(회사)이 부담하며, 을의 수수료율이나 정산금에서 공제하지 않는다. <b>출장비는 따로 받지 않는다.</b></li>
         <li><b>수수료 예시</b> (고객 결제가 → 수수료 → 을 정산금)</li>
@@ -8847,11 +8859,11 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         <li>정산계좌 변경은 을이 서면 또는 앱을 통해 갑에 통지한 때부터 적용한다.</li>
         <li>갑의 수수료율 변경이 있는 경우 30일 전에 앱 또는 문자로 안내한다.</li>
         <li><b>정산 산식</b>: 정산금 = 고객 결제금 − 플랫폼 수수료 − 사업소득 원천징수(3.3%). 플랫폼 수수료는 기본 15%이며, 오픈 한시 프로모션 기간(2026년 12월 10일 ~ 2027년 2월 28일, 조기 종료될 수 있음)에 완료 처리된 미션은 10%를 적용한다.</li>
-        <li><b>지인 소개 6,000원 쿠폰</b>: 추천 코드로 연결된 신규 고객의 선물함에 6,000원 쿠폰 1장(유효 60일)을 자동 지급한다. 친구의 첫 미션 <b>완료 확정(confirmed)</b> 시 소개가 성사되어 추천인에게 6,000원 쿠폰 1장(반장은 일반 3건·초간단 5건 수수료 면제권 1장)을 지급한다. <b>지인 소개 보상은 1인 1회 한정</b>으로 인정한다. 본인·동일 번호(해시)·중복 소개는 차단하고, 완료 전 취소 시 지급하지 않는다.</li>
-        <li><b>쿠폰 부담</b>: 지인 소개 쿠폰은 회사(갑)가 100% 부담하며, 대표자 사비 선물 쿠폰은 대표자가 100% 부담한다. 반장(을) 정산은 <b>할인 전 정가 기준</b>으로 계산하여 쿠폰 사용으로 을의 실수령이 줄어들지 않는다. 1주문에 쿠폰 1장만 적용하며, 쿠폰 금액이 주문금액보다 크면 주문금액까지만 할인한다.</li>
-        <li><b>쿠폰 적용 정산</b>: 정산금 = 할인 전 정가 × (1 − 수수료율) − 원천징수(3.3%). 예: 9,900원 주문에 6,000원 쿠폰을 적용하면 고객 결제 3,900원, 오픈 10% 수수료 990원, 원천징수 294원 → 반장 정산 8,616원(정상과 동일). 6,000원 초간단에 6,000원 쿠폰을 적용하면 고객 결제 0원, 반장 정산 5,222원(10% 기준).</li>
-        <li><b>반장 소개 리워드</b>: 을이 소개한 신규 반장이 첫 미션 3건을 완료(클리어)하면, 소개한 을의 다음 3건의 <b>일반 미션(30분 9,900원~ 이상)</b>은 플랫폼 수수료 0%로 정산한다. <b>6,000원 초간단 미션에는 적용하지 않는다.</b> 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%). 면제는 완료 처리 순서대로 자동 적용되며 현금으로 지급하지 않는다.</li>
-        <li><b>반장 5건 수수료 면제</b>: 반장 승인 후 <b>6,000원 초간단 미션 5건</b>에 한해 플랫폼 수수료를 0%로 정산한다(6,000원 초간단 미션 전용 · <b>일반 미션에는 적용하지 않는다</b>). 정산금 = 결제금 − 추천 쿠폰 부담분(해당 시 1,500원) − 원천징수(3.3%).</li>
+        <li><b>지인 소개 6,000원 쿠폰</b>: 추천 코드로 연결된 신규 고객의 선물함에 6,000원 쿠폰 1장(유효 60일)을 자동 지급한다. <b>이 쿠폰은 ⚡ 6천원 행사(6,000원 초간단) 미션 전용</b>이며, ⚡ 6천원 행사 첫 주문에 적용하면 <b>0원 무료 체험</b>이 된다(일반 미션에는 적용하지 않는다 · 1인 1회 한정). 친구의 첫 미션 <b>완료 확정(confirmed)</b> 시 소개가 성사되어 추천인에게 6,000원 쿠폰 1장(반장은 일반 3건·초간단 5건 수수료 면제권 1장)을 지급한다. <b>지인 소개 보상은 1인 1회 한정</b>으로 인정한다. 본인·동일 번호(해시)·중복 소개는 차단하고, 완료 전 취소 시 지급하지 않는다.</li>
+        <li><b>쿠폰 부담</b>: 지인 소개 쿠폰은 회사(갑)가 100% 부담하며, 대표자 사비 선물 쿠폰은 대표자가 100% 부담한다. 지인 소개 6,000원 쿠폰은 <b>⚡ 6천원 행사 전용</b>이고, 대표자 사비 선물 쿠폰(WBG-XXXX-XXXX · 액면 1,000원~50,000원)은 금액과 관계없이 <b>일반 미션·⚡ 6천원 행사 등 전 분야</b>에 사용할 수 있다. 반장(을) 정산은 <b>할인 전 정가 기준</b>으로 계산하여 쿠폰 사용으로 을의 실수령이 줄어들지 않는다. 1주문에 쿠폰 1장만 적용하며, 쿠폰 금액이 주문금액보다 크면 주문금액까지만 할인한다.</li>
+        <li><b>쿠폰 적용 정산</b>: 정산금 = 할인 전 정가 × (1 − 수수료율) − 원천징수(3.3%). 예: 9,900원 주문에 대표자 사비 선물 쿠폰 6,000원을 적용하면 고객 결제 3,900원, 오픈 10% 수수료 990원, 원천징수 294원 → 반장 정산 8,616원(정상과 동일). 6,000원 초간단에 지인 소개 6,000원 쿠폰을 적용하면 고객 결제 0원, 반장 정산 5,222원(10% 기준).</li>
+        <li><b>반장 소개 리워드</b>: 을이 소개한 신규 반장이 첫 미션 3건을 완료(클리어)하면, 소개한 을의 다음 3건의 <b>일반 미션(30분 9,900원~ 이상)</b>은 플랫폼 수수료 0%로 정산한다. <b>6,000원 초간단 미션에는 적용하지 않는다.</b> 정산금 = 할인 전 정가 기준(쿠폰은 회사/대표자 100% 부담) − 원천징수(3.3%). 면제는 완료 처리 순서대로 자동 적용되며 현금으로 지급하지 않는다.</li>
+        <li><b>반장 5건 수수료 면제</b>: 반장 승인 후 <b>6,000원 초간단 미션 5건</b>에 한해 플랫폼 수수료를 0%로 정산한다(6,000원 초간단 미션 전용 · <b>일반 미션에는 적용하지 않는다</b>). 정산금 = 할인 전 정가 기준(쿠폰은 회사/대표자 100% 부담) − 원천징수(3.3%).</li>
         <li><b>면제 중복·합산 불가</b>: 반장 5건 수수료 면제와 반장 소개 리워드(동료 3건 클리어 시 3건 면제)는 서로 다른 제도이며, 미션 1건에는 그 미션 종류에 맞는 면제 <b>1종만</b> 적용한다. 두 면제를 합산하거나 다른 종류의 미션에 전환해 적용하지 않는다.</li>
         <li><b>한시적 운영</b>: 오픈 수수료 10%와 추천 리워드·수수료 면제 2종(고객 지인 소개 6,000원 쿠폰·반장 5건 초간단 전용 면제·동료 3건 클리어 일반 미션 전용 면제)은 모두 한시적 프로모션으로, 2027년 2월 28일에 종료되거나 운영 사정에 따라 조기 종료될 수 있다. 종료 시 갑은 30일 전에 앱 또는 문자로 안내한다.</li>
       </ol>
@@ -8859,8 +8871,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
       <h4 class="ap-doc-h">제5조 (취소·노쇼 및 정산 기준)</h4>
       <ol class="ap-doc-ol num">
         <li>고객이 반장 배정 전 또는 <b>반장 출발 전</b>에 미션을 취소하면 결제 금액을 <b>100% 전액 환불</b>하며, 을의 정산금은 발생하지 않는다.</li>
-        <li>고객이 <b>반장 출발 후부터 작업 착수 전까지</b> 취소하는 경우(현장 도착 후 취소, 고객 노쇼, 연락 두절, 현장 출입 불가 포함)에도 결제 금액을 <b>100% 전액 환불</b>하며, 을의 정산금은 발생하지 않는다. 갑은 결제 화면에 “작업 시작 전에는 출발·도착 후에도 전액 환불되며, 작업 착수 후 취소는 30분 단위 실사용 금액이 공제됩니다”라는 안내를 표시하고 고객의 동의를 받은 뒤 결제를 진행한다.</li>
-        <li>제2항의 공제금을 정산 재원으로 하여, 공제금에서 수수료율(기본 15% / 1기 오픈 10%)과 원천징수(3.3%)를 뺀 금액을 을에게 정산한다. (예: 결제 22,000원 미션의 출발 후 취소 시 공제금 11,000원 → 수수료 1,650원 공제 후 정산)</li>
+        <li>고객이 <b>반장 출발 후부터 현장 도착 전까지</b> 취소하는 경우에도 결제 금액을 <b>100% 전액 환불</b>하며, 을의 정산금은 발생하지 않는다.</li>
+        <li>고객이 <b>현장 도착 후부터 작업 착수 전까지</b> 취소하는 경우(현장 도착 후 취소, 고객 노쇼, 연락 두절, 현장 출입 불가 포함)에는 일반 미션의 경우 예약 시간·금액과 관계없이 <b>30분 기본단위 9,900원의 30%인 2,970원만 공제</b>하고 <b>남은 금액 전액을 환불</b>한다(단, 실결제 금액이 2,970원보다 적으면 실결제 금액을 한도로 공제). <b>⚡ 6천원 행사(6,000원 초간단)</b>는 반장님이 현장에 도착한 뒤에는 <b>취소할 수 없으며(환불 0원)</b>, 고객 노쇼 시 결제 금액 전액이 을의 출동 정산으로 지급된다. 갑은 결제 화면에 “도착 전 취소는 100% 환불, 현장 도착 후 취소(노쇼 포함)는 일반 미션 2,970원 공제 후 전액 환불·⚡ 6천원 행사는 도착 후 취소 불가, 작업 착수 후 취소는 30분 단위 실사용 금액이 공제됩니다”라는 안내를 표시하고 고객의 동의를 받은 뒤 결제를 진행한다.</li>
+        <li>제3항의 공제금(일반 미션 2,970원 · ⚡ 6천원 행사 노쇼 시 결제 금액 전액)을 정산 재원으로 하여, 공제금에서 수수료율(기본 15% / 1기 오픈 10%)과 원천징수(3.3%)를 뺀 금액을 을에게 출동 정산으로 지급한다. (예: 일반 미션 현장 도착 후 취소 시 공제금 2,970원 → 수수료 297원·원천징수 88원 공제 후 2,585원 정산)</li>
         <li>고객이 작업 착수 후 중도 취소하면, 실제 수행한 시간을 30분 단위로 올림해 계산한 실수행 금액(결제 금액 × 실수행 30분 칸 ÷ 예약 시간)을 공제하고 잔액을 환불하며, 을에게는 실수행 금액에서 수수료율과 원천징수를 공제한 금액을 정산한다. 초과 수행 시 공제액은 결제 금액을 한도로 한다.</li>
         <li>을의 사정으로 취소·노쇼가 발생하면 해당 미션의 정산금은 발생하지 않으며, 반복될 경우 갑은 위촉을 해지할 수 있다.</li>
       </ol>
@@ -10738,7 +10751,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var WALLET = { list: [], active: 0, used: 0, expired: 0, at: 0, loading: false };
   var pickCouponId = '';
   var REF_CODE = '';
-  var GIFT = { list: [], summary: null, at: 0, loading: false, amount: 6000, last: null };
+  var GIFT = { list: [], summary: null, at: 0, loading: false, amount: 10000, last: null };
 
   /* 실기기에서 JS 오류가 한 번이라도 나면 마지막 한 줄만 기기에 남겨 둡니다(다음 점검 때 원인 확인용).
      개인정보·화면 내용은 담지 않고, 메시지·줄 번호·시각만 저장합니다. */
@@ -11004,19 +11017,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           set('wb.status.' + row.id, 'cancelled');
           changed = true;
         }
+        var cAt = row.cancelled_at ? Date.parse(String(row.cancelled_at)) : 0;
+        var cRate = Math.max(0, Number(row.refund_rate || 0) || 0);
+        var cAmt = Math.max(0, Number(row.refund_amount || 0) || 0);
+        var csRow = (row.cancel_settle && typeof row.cancel_settle === 'object') ? row.cancel_settle : null;
         /* 🚫 내가 맡았던 미션을 고객이 취소했으면 한 번은 소리로도 알려 줍니다(반장 F).
-           · statusOf 는 서버 상태를 먼저 따르므로(이미 '취소됨') 새로고침 횟수로 '방금 들어온 취소'를 가립니다. */
+           · statusOf 는 서버 상태를 먼저 따르므로(이미 '취소됨') 새로고침 횟수로 '방금 들어온 취소'를 가립니다.
+           · 현장 도착 후 취소(노쇼 포함)일반 미션은 2,970원 공제금에서 수수료·원천징수를 뺀 금액이, ⚡ 6천원 행사는 결제 금액 전액이 반장 출동 정산으로 나옵니다. */
         if(SRV_SYNCS > 1 && !CNL_TOLD[row.id] &&
            (Number(o.acceptedAt || 0) > 0 || row.accepted_at || row.assigned_me)){
           CNL_TOLD[row.id] = 1;
           setTimeout(function(){
-            toast('🚫 고객이 취소했어요 · 정산 0원 · 교통비는 지원되지 않아요');
+            toast((csRow && Number(csRow.net || 0) > 0)
+              ? ('🚫 현장 도착 후 취소 · 출동 정산 ' + boxWon(csRow.net) + ' (정산 대기)')
+              : '🚫 고객이 취소했어요 · 정산 0원 · 교통비는 지원되지 않아요');
             try{ renderFeed(); }catch(e){}
           }, 300);
         }
-        var cAt = row.cancelled_at ? Date.parse(String(row.cancelled_at)) : 0;
-        var cRate = Math.max(0, Number(row.refund_rate || 0) || 0);
-        var cAmt = Math.max(0, Number(row.refund_amount || 0) || 0);
+        if(csRow){ patch = patch || {}; patch.cancelSettle = csRow; }
         if(cAt && isFinite(cAt) && !(Number(o.cancelAt) > 0)){
           patch = patch || {};
           patch.cancelAt = cAt;
@@ -14330,7 +14348,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var c = CATS[curCat];
     if(curCat === 'micro'){
       catTxt.textContent = '⚡ 6,000원 초간단 · ' + microPickText();
-      var mcou = couponFor(MICRO_PRICE);
+      var mcou = couponFor(MICRO_PRICE, 'micro');
       priceTxt.textContent = won(Math.max(0, MICRO_PRICE - mcou)) + '원' + (mcou ? ' (쿠폰 적용)' : '');
       priceTxt.classList.add('on');
       if(link) link.textContent = '가벼움 · 사진 · 메모 더보기 →';
@@ -14340,7 +14358,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        지금 고른 이용 시간과 업무강도만으로 확정 금액이 정해집니다. */
     catTxt.textContent = c.ico + ' ' + c.name + ' · ' + durLabel(curDur) + ' · ' + loadText();
     var base = priceOf(curCat, curDur);
-    var cou = couponFor(base || 0);
+    var cou = couponFor(base || 0, curCat);
     priceTxt.textContent = won(Math.max(0, (base || 0) - cou)) + '원' + (cou ? ' (쿠폰 적용)' : '');
     priceTxt.classList.add('on');
     if(link) link.textContent = '세부 작업 · 사진 더보기 →';
@@ -14899,29 +14917,44 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       base = priceOf(curCat, curDur);
       label = '이용 ' + durLabel(curDur) + ' × ' + loadText();
     }
-    var cou = couponFor(base);
+    var cou = couponFor(base, curCat);
     var paid = Math.max(0, base - cou);
     var pwc = pickedWalletCoupon();
-    /* 🎁 공개 웹(?ref=) — 선물함 쿠폰을 고른 게 아니라 지인 소개 쿠폰이 자동 적용된 경우 */
+    /* 🎁 공개 웹(?ref=) — 선물함 쿠폰을 고른 게 아니라 지인 소개 쿠폰이 자동 적용된 경우(⚡ 6천원 행사 전용) */
     var autoRef = !!(cou && !pwc && wbIsOffline() && referOf());
+    /* 🎁 2026-12-19 1안 — 지인 소개 6,000원 쿠폰(또는 받은 추천 코드)은 ⚡ 6천원 행사 전용.
+       일반 미션에서 고르면 할인하지 않고, 왜 적용되지 않는지 한 줄로 알려 줍니다. */
+    var refHint = '';
+    if(!cou && curCat !== 'micro'){
+      if(pwc && isReferralCouponKind(pwc.kind)){
+        refHint = '🎁 지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사 전용이에요 · 일반 미션 미적용 (⚡ 6천원 행사 선택 시 0원)';
+      } else if(wbIsOffline() && !couponUsed() && referOf()){
+        refHint = '🎁 받은 추천 코드 ' + referOf() + ' · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험에 쓸 수 있어요 (일반 미션은 미적용)';
+      }
+    }
     el.textContent = won(paid) + '원';
     if(dl) dl.textContent = label;
     if(sub){
+      var couName = (autoRef || (pwc && isReferralCouponKind(pwc.kind))) ? '지인 소개 쿠폰' : '선물함 쿠폰';
       sub.textContent = (curCat === 'micro'
         ? '10가지 규격 중 1개 · 6,000원 정액 (무게·부피·시간 조건 확인)'
         : (durText(rollSelectedDur()) + ' 기준 · ' + won(priceOf(curCat, rollSelectedDur())) + '원 (30분 9,900원 · 1시간 18,900원)'))
-        + (cou ? ' · 🎁 ' + (autoRef ? '지인 소개 쿠폰' : '선물함 쿠폰') + ' −' + won(cou) + '원' : '');
+        + (cou ? ' · 🎁 ' + couName + ' −' + won(cou) + '원' : '');
     }
     if(callAmt) callAmt.textContent = won(paid) + '원';
     if(cp){
       if(pwc && cou){
         cp.hidden = false;
         cp.className = 'cta-coupon';
-        cp.textContent = '🎁 ' + won(pwc.amount) + ' 쿠폰 적용 → ' + won(paid) + '원';
+        cp.textContent = '🎁 ' + (isReferralCouponKind(pwc.kind) ? '지인 소개 ' : '') + won(pwc.amount) + ' 쿠폰 적용 → ' + won(paid) + '원';
       } else if(autoRef){
         cp.hidden = false;
         cp.className = 'cta-coupon';
         cp.textContent = '🎁 지인 소개 쿠폰 −' + won(cou) + '원 자동 적용 → ' + won(paid) + '원';
+      } else if(refHint){
+        cp.hidden = false;
+        cp.className = 'cta-coupon';
+        cp.textContent = refHint;
       } else {
         cp.hidden = true;
         cp.className = 'cta-coupon';
@@ -15513,7 +15546,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return '<div class="pay" data-id="' + esc(o.id) + '">' +
       '<div class="pay-head"><span class="pay-step">결제</span>' + state + '</div>' +
       '<div class="pay-full"><span>전액 선결제</span><b>' + won(amt) + '원</b><small>주문 금액 전체</small></div>' +
-      '<p class="pay-cancel">작업 시작 전 취소 <b>100% 전액 환불</b>(출발·도착 후 포함) · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
+      '<p class="pay-cancel">도착 전 취소 <b>100% 전액 환불</b> · 현장 도착 후 취소(노쇼 포함) 일반 미션 <b>2,970원 공제 후 전액 환불</b> · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
       '<p class="pay-cancel">현재는 <b>계좌이체 + 담당자 확인</b>만 받아요. 카드·간편결제는 PG 연동 준비 중입니다.</p>' +
       '<div class="pay-body">' + payBodyHTML(p, amt, o) + '</div>' +
       '</div>';
@@ -17465,8 +17498,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         proofHTML = '<div class="proof"><div class="m-meta" style="margin:0">완료 사진 ' + doneShots.length + '장 · ' + (m.doneAt ? hm(m.doneAt) : '') + '</div>' + thumbs(doneShots) + '</div>';
       }
     } else if(st === 'cancelled'){
-      /* 🚫 고객이 취소한 미션 — 정산도 교통비도 없다는 것을 카드에 그대로 적어 둡니다(반장 F). */
-      action = '<div class="settle-done cnl-stop cnl-lead">🚫 고객이 취소했어요 · 정산 0원 · 교통비는 지원되지 않아요</div>';
+      /* 🚫 고객이 취소한 미션 — 도착 전이면 정산 0원, 현장 도착 후 취소(노쇼 포함) — 일반 미션은 2,970원 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을, ⚡ 6천원 행사는 결제 금액 전액(공제금)에서 수수료·원천징수를 뺀 금액을 반장 출동 정산으로 받습니다. */
+      var crRow = srvRow(m.id) || {};
+      var csCnl = (crRow.cancel_settle && typeof crRow.cancel_settle === 'object') ? crRow.cancel_settle : null;
+      if(csCnl && Number(csCnl.net || 0) > 0){
+        var csPaid = String(m.settleStatus || crRow.settle_status || '') === '정산 완료';
+        action = '<div class="settle-done">🚫 현장 도착 후 취소 · 출동 정산 ' + won(Number(csCnl.net || 0)) + '원 · ' +
+          (csPaid ? '정산 완료' : '정산 대기') + '</div>' +
+          '<div class="settle-auto">공제금 ' + won(Number(csCnl.base || 0)) + '원 − 수수료 ' + won(Number(csCnl.fee || 0)) +
+          '원 − 원천징수 ' + won(Number(csCnl.withholding || 0)) + '원</div>';
+      } else {
+        action = '<div class="settle-done cnl-stop cnl-lead">🚫 고객이 취소했어요 · 정산 0원 · 교통비는 지원되지 않아요</div>';
+      }
     } else {
       /* ✅ 고객 확인 완료 — 이용 시간 · 총 금액 · 수수료(15%) · 실수령 · 정산 상태를 한눈에. */
       action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · ' : '✅ 정산 확정 · ') + won(fee) + '원</div>';
@@ -18298,7 +18341,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var mtask = isMicro ? (microTaskOf(curMicro) || MICRO_TASKS[0]) : null;
     /* 2026-12-16 1안 — 금액은 이용 시간·업무강도로만 정해집니다(가격 협의 없음). */
     var basePrice = isMicro ? MICRO_PRICE : priceOf(curCat, curDur);
-    var cou = couponFor(basePrice);
+    var cou = couponFor(basePrice, curCat);
+    var pwNow = pickedWalletCoupon();
+    var couTag = cou ? (pwNow ? (isReferralCouponKind(pwNow.kind) ? '지인 소개 쿠폰' : '선물함 쿠폰') : ('지인 소개 쿠폰' + (referOf() ? '(' + referOf() + ')' : ''))) : '';
     var qtitle = String(quickTitle || '').trim();
     var order = {
       area: area,
@@ -18325,7 +18370,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       total: basePrice - cou,
       walletCouponId: cou ? pickCouponId : '',
       refCode: referOf(),
-      referrer: cou ? (pickedWalletCoupon() ? '선물함 쿠폰' : ('지인 소개 쿠폰' + (referOf() ? '(' + referOf() + ')' : ''))) : '',
+      referrer: couTag,
       pref: prefLeader,
       prefLabel: prefLabel(prefLeader),
       /* 🔄 ''(1회성) 또는 'weekly' · 희망 요일 '화·목'. 자동결제는 없습니다. */
@@ -18671,7 +18716,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var KAKAO_CUSTOMER = [
     "우리 동네에 '만능 반장님' 생긴 거 알아요? 👀",
     "청소·정리·설치·짐운반·장보기·반려동물·세차·농촌·스마트폰·병원동행·빨래·택배·공공접수·폐기물·해충까지 30분 9,900원부터, 필요한 만큼만 불러요. 반려동물·텃밭·스마트폰·병원동행·빨래·택배·폐기물·해충까지 15개 생활 분야예요. 딱 맞는 항목이 없으면 '직접 미션주기'에 일을 적어서 맡기면 돼요.",
-    "제 추천 코드로 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨요 (6,000원 초간단은 0원 결제!).",
+    "제 추천 코드로 ⚡ 6천원 행사 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨 0원 결제! (⚡ 6천원 행사 전용 · 1인 1회 한정).",
     "👉 당근에서 '우리동네반장' 검색해 보세요"
   ].join('\n');
 
@@ -18711,14 +18756,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     return null;
   }
-  function couponFor(price){
+  /* 2026-12-19 1안(관호님 확정) — 지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사(micro) 전용.
+     · 지인 소개 6,000원 쿠폰(referral_friend · referral_reward · 일반폰 웹 ?ref=)은 ⚡ 6천원 행사에서만 0원 무료 체험(1인 1회 한정).
+       일반 미션(30분 9,900원~)에는 절대 적용하지 않습니다.
+     · 대표자 사비 선물 쿠폰(WBG-XXXX-XXXX · owner_gift)은 일반 미션 포함 전 분야에 적용됩니다. */
+  function isReferralCouponKind(k){ return k === 'referral_friend' || k === 'referral_reward'; }
+  function couponFor(price, cat){
+    var p = Math.max(0, Number(price || 0));
+    var micro = (cat === 'micro');
     var c = pickedWalletCoupon();
-    if(c) return Math.max(0, Math.min(Number(c.amount || 0), Number(price || 0)));
+    if(c){
+      /* 지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사 전용 — 일반 미션엔 0원. 대표자 선물 쿠폰은 그대로 적용. */
+      if(isReferralCouponKind(c.kind) && !micro) return 0;
+      return Math.max(0, Math.min(Number(c.amount || 0), p));
+    }
     /* 🔗 일반폰 웹(공개 웹)은 서버 선물함이 없으니, ?ref= 로 받은 추천 코드가 있으면
-       첫 주문에 지인 소개 6,000원 쿠폰 1장을 자동으로 적용합니다(1인 1회 한정).
-       이미 쿠폰을 쓴 주문이 wb.orders 에 있으면 더 이상 적용하지 않습니다. */
+       ⚡ 6천원 행사 첫 주문에 지인 소개 6,000원 쿠폰 1장을 자동으로 적용합니다(1인 1회 한정 · 6천원 행사 전용).
+       일반 미션에는 적용하지 않습니다. 이미 쿠폰을 쓴 주문이 wb.orders 에 있으면 더 이상 적용하지 않습니다. */
     if(wbIsOffline() && referOf() && !couponUsed()){
-      var p = Math.max(0, Number(price || 0));
+      if(!micro) return 0;
       if(p < COUPON_MIN) return 0;
       return Math.min(COUPON_AMT, p);
     }
@@ -18776,7 +18832,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(box){
       box.hidden = !code;
       if(code){
-        box.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>' +
+        box.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험 (일반 미션 미적용)</span>' +
           '<button type="button" data-ref="change">변경</button>';
       }
     }
@@ -18784,13 +18840,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var top = $('#refTopWho');
     if(top){
       top.hidden = !code;
-      if(code) top.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>';
+      if(code) top.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험 (일반 미션 미적용)</span>';
     }
     var lbox = $('#refWhoLeader');
     if(lbox){
       lbox.hidden = !code;
       if(code){
-        lbox.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>' +
+        lbox.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험 (일반 미션 미적용)</span>' +
           '<em>🤝 동료 반장 초대 혜택 — 내가 첫 3건을 클리어하면 소개한 반장님께 일반 미션 3건 수수료 0% 면제가 돌아가요</em>';
       }
     }
@@ -18906,11 +18962,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var box = $('#couponPick'), row = $('#couponPickRow');
     if(!box || !row) return;
     if(wbIsOffline()){
-      /* 🎁 공개 웹(?ref=) — 받은 추천 코드의 6,000원 쿠폰이 첫 주문에 자동 적용된다는 안내 */
+      /* 🎁 공개 웹(?ref=) — 받은 추천 코드의 6,000원 쿠폰은 ⚡ 6천원 행사 첫 주문 전용 (0원 무료 체험 · 일반 미션 미적용) */
       var rcode = referOf();
       if(rcode && !couponUsed()){
         box.hidden = false;
-        row.innerHTML = '<span class="cpick-b on" aria-label="지인 소개 쿠폰 자동 적용">🎁 지인 소개 쿠폰 ' + boxWon(COUPON_AMT) + ' 자동 적용 · 받은 코드 ' + esc(rcode) + '</span>';
+        if(curCat === 'micro'){
+          row.innerHTML = '<span class="cpick-b on" aria-label="지인 소개 쿠폰 자동 적용">🎁 지인 소개 쿠폰 −' + boxWon(COUPON_AMT) + ' 자동 적용 → 0원 · 받은 코드 ' + esc(rcode) + '</span>';
+        } else {
+          row.innerHTML = '<span class="cpick-b" aria-label="지인 소개 쿠폰 ⚡ 6천원 행사 전용">🎁 받은 추천 코드 ' + esc(rcode) + ' · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험에 쓸 수 있어요 (일반 미션은 미적용)</span>';
+        }
       } else {
         box.hidden = true;
         row.innerHTML = '';
@@ -18923,8 +18983,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     row.innerHTML = list.map(function(c){
       var on = (pickCouponId === c.id);
       var dl = (c.days_left !== null && c.days_left !== undefined) ? (' · D-' + c.days_left) : '';
-      return '<button type="button" class="cpick-b' + (on ? ' on' : '') + '" data-cpick="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '🎁 ' + boxWon(c.amount) + ' 쿠폰' + dl + (on ? ' ✓' : '') + '</button>';
+      /* 2026-12-19 1안 — 지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사 전용, 대표자 사비 선물 쿠폰은 전 분야 */
+      var refOnly = isReferralCouponKind(c.kind);
+      var off = refOnly && curCat && curCat !== 'micro';
+      var scopeTxt = refOnly ? ' · ⚡ 6천원 행사 전용' : ' · 전 분야';
+      return '<button type="button" class="cpick-b' + (on ? ' on' : '') + (off ? ' off' : '') + '" data-cpick="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (off ? ' title="⚡ 6천원 행사에서 쓸 수 있어요"' : '') + '>' +
+        '🎁 ' + boxWon(c.amount) + ' 쿠폰' + scopeTxt + dl + (on ? ' ✓' : '') + '</button>';
     }).join('') + (pickCouponId ? '<button type="button" class="cpick-x" data-cpick="">적용 취소</button>' : '');
   }
 
@@ -19030,10 +19094,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function boxCouponCard(c){
     var used = c.status === 'used';
+    var refOnly = isReferralCouponKind(c.kind);
     var label = c.kind === 'exemption'
       ? ('🎫 수수료 면제권 · 일반 ' + Number(c.n_general || 0) + '건 · 초간단 ' + Number(c.n_micro || 0) + '건')
       : ('🎁 ' + boxWon(c.amount) + ' 쿠폰');
     var sub = esc(c.label || '쿠폰') +
+      (refOnly ? ' · ⚡ 6천원 행사 전용' : (c.kind === 'owner_gift' ? ' · 전 분야(일반 미션 포함)' : '')) +
       (c.status === 'active' && c.days_left !== null && c.days_left !== undefined ? ' · D-' + c.days_left : '') +
       (used ? ' · 사용 완료' : '');
     var act = '';
@@ -19085,7 +19151,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var el = $('#couponPick') || $('#priceCard');
       if(el){ try{ scrollToEl(el); }catch(e){ try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e2){} } }
     }, 140);
-    toast('🎁 쿠폰을 골랐어요 · 결제 화면에서 금액을 확인한 뒤 반장 부르기를 눌러 주세요');
+    if(isReferralCouponKind(c.kind) && curCat !== 'micro'){
+      toast('🎁 지인 소개 6,000원 쿠폰을 골랐어요 · ⚡ 6천원 행사에서 0원으로 적용돼요 (일반 미션 미적용)');
+    } else {
+      toast('🎁 쿠폰을 골랐어요 · 결제 화면에서 금액을 확인한 뒤 반장 부르기를 눌러 주세요');
+    }
   }
 
   function boxAgain(id, kind){
@@ -19200,7 +19270,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function giftIssue(){
     var custom = Number((($('#giftAmtCustom') || {}).value || '') || 0);
-    var amount = custom > 0 ? Math.round(custom) : Number(GIFT.amount || 6000);
+    var amount = custom > 0 ? Math.round(custom) : Number(GIFT.amount || 10000);
     var memo = String((($('#giftMemo') || {}).value) || '').trim();
     if(!(amount >= 1000 && amount <= 50000)){ toast('금액은 1,000원 ~ 50,000원 사이로 정해 주세요'); return; }
     var btn = $('#giftIssue'); if(btn) btn.disabled = true;
@@ -19234,7 +19304,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(ab) ab.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-gamt]') : null;
       if(!b) return;
-      GIFT.amount = Number(b.getAttribute('data-gamt')) || 6000;
+      GIFT.amount = Number(b.getAttribute('data-gamt')) || 10000;
       $$('#giftAmtBtns button').forEach(function(x){ x.classList.toggle('on', x === b); });
       var ci = $('#giftAmtCustom'); if(ci) ci.value = '';
     });
@@ -19264,7 +19334,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           setRefer(code);
           toast(couponUsed()
             ? ('🎁 받은 추천 코드 ' + code + ' · 이미 첫 주문에 사용했어요')
-            : ('🎁 받은 추천 코드 ' + code + ' · 첫 주문에 자동 연결돼요'));
+            : ('🎁 받은 추천 코드 ' + code + ' · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험 (일반 미션 미적용)'));
         }
       }
       var gf = q.get('gift');
@@ -19289,7 +19359,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       pickCouponId = (v && pickCouponId !== v) ? v : '';
       paintCouponPick();
       try{ updateCta(); }catch(e2){}
-      toast(pickCouponId ? '🎁 쿠폰을 적용했어요 · 접수 전 결제 금액을 확인해 주세요' : '쿠폰 적용을 풀었어요');
+      var pc = pickedWalletCoupon();
+      if(pc && isReferralCouponKind(pc.kind) && curCat !== 'micro'){
+        toast('🎁 지인 소개 6,000원 쿠폰은 ⚡ 6천원 행사 전용이에요 · ⚡ 6천원 행사를 고르면 0원으로 적용돼요');
+      } else {
+        toast(pickCouponId ? '🎁 쿠폰을 적용했어요 · 접수 전 결제 금액을 확인해 주세요' : '쿠폰 적용을 풀었어요');
+      }
     });
     if(!wbIsOffline()){ boxLoad(); walletLoad(); } else { paintMbox(); }
     document.addEventListener('visibilitychange', function(){
@@ -19544,8 +19619,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     setRefer(v);
     closeSheets();
     toast(wbIsOffline()
-      ? ('🎁 받은 추천 코드 ' + v + ' · 첫 주문에 자동 연결돼요')
-      : '🎁 추천 코드 저장 · 첫 주문에 연결되고 6,000원 쿠폰이 선물함에 담겨요');
+      ? ('🎁 받은 추천 코드 ' + v + ' · ⚡ 6천원 행사 첫 주문 시 0원 무료 체험 (일반 미션 미적용)')
+      : '🎁 추천 코드 저장 · 6,000원 쿠폰이 선물함에 담겨요 (⚡ 6천원 행사 전용)');
   });
   $('#referClear').addEventListener('click', function(){
     setRefer('');
@@ -19563,7 +19638,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var txt = [
         "우리 동네에 '만능 반장님' 생긴 거 알아요? 👀",
         "청소·정리·설치·짐운반·장보기·반려동물·세차·농촌·스마트폰·병원동행·빨래·택배·공공접수·폐기물·해충까지 30분 9,900원부터, 필요한 만큼만 불러요.",
-        "제 추천 코드로 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨요 (6,000원 초간단은 0원 결제!).",
+        "제 추천 코드로 ⚡ 6천원 행사 첫 주문하면 6,000원 쿠폰이 선물함에 바로 담겨 0원 결제! (⚡ 6천원 행사 전용 · 1인 1회 한정).",
         "추천 코드: " + d.code,
         "👉 " + (d.link || ('https://wooribanjang.kr/?ref=' + d.code))
       ].join('\n');
@@ -19600,8 +19675,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 딱 6,000원 정액으로 부담 없이 불러 보세요.',
     '',
     '🤝 이웃에게 소개하면 6,000원 쿠폰!',
-    '지인에게 우리동네반장을 소개하면 친구는 첫 주문에 6,000원 쿠폰이 선물함에 자동으로 담겨요. 친구 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 1인 1회 한정으로 받아요.',
-    '(쿠폰은 1주문 1장 · 6,000원 초간단 0원 결제 가능 · 유효 60일)',
+    '지인에게 우리동네반장을 소개하면 친구의 선물함에 6,000원 쿠폰이 담겨요. 이 쿠폰은 ⚡ 6천원 행사 첫 주문 전용(0원 무료 체험 · 1인 1회 한정)이고 일반 미션에는 적용되지 않아요. 친구 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 1인 1회 한정으로 받아요.',
+    '(쿠폰은 1주문 1장 · ⚡ 6천원 행사 전용 · 0원 무료 체험 · 유효 60일)',
+    '',
+    '💸 취소·환불 안내',
+    '도착 전 100% 환불 · 현장 도착 후 취소(노쇼 포함)는 일반 미션 2,970원만 공제 후 전액 환불(30분 기본단위 9,900원의 30%) · ⚡ 6천원 행사는 도착 후 취소 불가(환불 0원) · 작업 착수 후에는 30분 단위 실사용 금액만 공제하고 환불해요.',
     '',
     '👉 ' + NOTICE_SHARE_BASE
   ].join('\n');
@@ -19616,6 +19694,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '',
     '🎉 와부읍 1기 오픈 특전 (2/28까지)',
     '가입비·광고비·월회비 0원, 오픈 수수료 10%에 당일 정산으로 부담 없이 시작하세요.',
+    '',
+    '💸 현장 도착 후 취소(노쇼 포함) 시 일반 미션은 30분 기본단위 9,900원의 30%(2,970원) 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을, ⚡ 6천원 행사는 도착 후 취소 불가로 결제 금액 전액을 반장 출동 정산으로 지급해요.',
     '',
     '👉 ' + NOTICE_SHARE_BASE + '/?go=leader'
   ].join('\n');
@@ -20309,7 +20389,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ['결제 방법', '계좌이체 · 담당자 확인'],
       ['취소·환불', st === 'cancelled'
         ? (won(o.cancelAmount || 0) + '원 환불 예정 (' + (o.cancelRate || 0) + '%)')
-        : '작업 시작 전 100% 환불 · 착수 후 30분 단위 공제'],
+        : '도착 전 100% 환불 · 도착 후 일반 2,970원 공제 · 6천원 행사 도착 후 취소 불가 · 착수 후 30분 단위 공제'],
       ['정산 기준', '반장 정산은 확인 완료 즉시 처리 · 고객 부담 없음'],
       ['결제 금액 합계', won(paid) + '원']
     ];
@@ -20604,7 +20684,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function shareLoad(id, force){
     if(!id) return;
-    /* 서버가 없는 화면(공유 링크·정적 미리보기)에서는 요청을 보내지 않습니다. */
+    /* 서버가 없는 화면(공유 링크·정적 미리보기·일반폰 웹)에서는 요청을 보내지 않습니다. */
+    if(wbIsOffline()) return;
     if(SRV.tried && !SRV.ok) return;
     var t = THREAD[id];
     if(!force && t && t.at && Date.now() - t.at < 4000) return;
@@ -21175,12 +21256,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ---------------- 내 요청: 취소하기 · 단계별 환불 안내 --------------
-     확정 기준(취소·환불 규정·약정서 제5조·단가표·서버 API와 같은 문장)
-       · 작업 시작 전(모집 중·배정 완료·이동 중·현장 도착) → 100% 전액 환불 (공제 없음)
+     확정 기준(취소·환불 규정·약정서 제5조·단가표·서버 API와 같은 문장) — 2026-12-19 관호님 최종 확정
+       · 도착 전(모집 중·배정 완료·이동 중) → 100% 전액 환불 (공제 없음)
+       · 현장 도착 후 취소(노쇼 포함, 작업 착수 전) — 일반 미션: 예약 시간·금액과 무관하게 30분 기본단위 9,900원의 30%(2,970원)만 공제 후 잔액 전액 환불
+       · 현장 도착 후 취소(노쇼 포함, 작업 착수 전) — ⚡ 6천원 행사: 도착 후 취소 불가(환불 0원 · 고객 노쇼 시 결제 금액 전액 반장 출동 정산)
        · 작업 착수 후(▶️ 작업 시작) → 30분 단위(30분 미만은 30분) 실사용 금액 공제 후 잔액 환불
        · 확인 대기 / 확인 완료 → 취소 버튼 없음(사후 안심 센터에서 환불·조정) */
   var CNL_REASONS = ['일정이 바뀌었어요', '직접 해결했어요', '반장과 시간이 안 맞아요', '기타'];
   var CNL_UNIT_MIN = 30, CNL_UNIT_WON = 9900;   /* 1단위 = 30분 9,900원 (서버 CANCEL_UNIT_PRICE와 같음) */
+  /* 현장 도착 후 취소(일반 미션) — 30분 기본단위 9,900원의 30% = 2,970원만 공제 (서버 CANCEL_ARRIVED_DEDUCT와 같음) */
+  var CNL_ARRIVED_DEDUCT = Math.round(CNL_UNIT_WON * 30 / 100);
+  var CNL_MICRO_ARRIVED_BLOCK = '⚡ 6천원 행사는 반장님 도착 후 취소할 수 없어요';
   var cnlId = null, cnlPick = '', cnlBusy = false;
 
   function cancelRule(id){
@@ -21188,12 +21274,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!o) return null;
     var st = statusOf(id);
     if(st === 'cancelled' || st === 'done' || st === 'confirmed') return null;
-    /* 작업 시작 전이면 모집 중·배정 완료·이동 중·현장 도착 모두 100% 전액 환불 (공제 폐지) */
+    /* 도착 전(모집 중·배정 완료·이동 중)이면 100% 전액 환불 (공제 없음) */
     if(st === 'new' || st === 'accepted' || st === 'moving') return { rate: 100, before: true };
-    /* ‘작업 중’은 시작 시각이 있으면 착수 후(30분 단위 공제), 없으면 현장 도착(전액 환불) */
+    /* ‘작업 중’은 시작 시각이 있으면 착수 후(30분 단위 공제), 없으면 현장 도착.
+       ⚡ 6천원 행사는 현장 도착 후 취소 불가 — 일반 미션은 2,970원만 공제 후 잔액 전액 환불. */
     if(st === 'arrived'){
       if(workAtOf(o)) return { rate: null, mid: true };
-      return { rate: 100, before: true };
+      if(isMicroOrder(o)) return { blocked: true, message: CNL_MICRO_ARRIVED_BLOCK };
+      return { rate: null, arrived: true };
     }
     return null;
   }
@@ -21214,9 +21302,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     };
   }
   function chargeOf(o, rule, nowMs){
-    return rule && rule.mid ? midChargeOf(o, nowMs)
-      : { mins: 0, units: 0, used: 0, refund: refundOf(o, rule ? rule.rate : 100), paid: paidOf(o),
-          billed: 0, rate: rule ? rule.rate : 100 };
+    if(rule && rule.mid) return midChargeOf(o, nowMs);
+    var paid = paidOf(o);
+    if(rule && rule.arrived){
+      /* 현장 도착 후 취소(일반 미션) — 예약 시간·금액과 관계없이 30분 기본단위 9,900원의 30%(2,970원)만 공제, 나머지 전액 환불 */
+      var ded = Math.min(paid, CNL_ARRIVED_DEDUCT);
+      var rf = Math.max(0, paid - ded);
+      return { mins: 0, units: 0, used: ded, refund: rf, paid: paid, billed: 0,
+               rate: paid ? Math.round(rf * 100 / paid) : 100 };
+    }
+    var rate = rule ? rule.rate : 100;
+    var refund = refundOf(o, rate);
+    return { mins: 0, units: 0, used: Math.max(0, paid - refund), refund: refund, paid: paid,
+             billed: 0, rate: rate };
   }
 
   /* 환불 기준 금액 = 실결제 금액(기본 + 연장 − 쿠폰 할인). 서버와 같은 계산식입니다. */
@@ -21256,6 +21354,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var o = orderOf(id);
     var rule = cancelRule(id);
     if(!o || !rule){ toast('지금은 취소할 수 없는 미션이에요'); return; }
+    if(rule.blocked){ toast(rule.message || CNL_MICRO_ARRIVED_BLOCK); return; }
     cnlId = id; cnlPick = ''; cnlBusy = false;
     var chg = chargeOf(o, rule);
     var t = $('#cnlTask');
@@ -21263,14 +21362,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var k = $('#cnlBandK'), v = $('#cnlBandV'), s = $('#cnlBandS');
     if(k) k.textContent = rule.mid
       ? '작업 착수 후 · 30분 단위 실사용 공제'
-      : '작업 시작 전 · 100% 전액 환불';
+      : (rule.arrived ? '현장 도착 후 취소 · 2,970원 공제 후 잔액 환불' : '도착 전 · 100% 전액 환불');
     if(v) v.textContent = won(chg.refund) + '원';
     if(s) s.textContent = rule.mid
       ? ('실사용 ' + chg.billed + '분 기준 ' + won(chg.used) + '원 공제 · 결제 ' +
          won(chg.paid) + '원 중 ' + won(chg.refund) + '원 환불 · 30분 미만은 30분으로 계산해요')
-      : ('취소 수수료 0원 · 결제 ' + won(chg.paid) + '원을 그대로 돌려받아요');
+      : (rule.arrived
+         ? ('현장 도착 후 취소(노쇼 포함) · 30분 기본단위 9,900원의 30%(' + won(chg.used) + '원)만 공제 후 ' +
+            won(chg.refund) + '원 환불 · 예약 시간·금액과 관계없이 공제는 2,970원까지')
+         : ('취소 수수료 0원 · 결제 ' + won(chg.paid) + '원을 그대로 돌려받아요'));
     var band = $('#cancelSheet .cnl-band');
-    if(band) band.setAttribute('data-rate', String(rule.mid ? chg.rate : 100));
+    if(band) band.setAttribute('data-rate', String(chg.rate));
     $$('#cancelSheet [data-cnreason]').forEach(function(b){
       b.classList.remove('on');
       b.setAttribute('aria-pressed', 'false');
@@ -21288,6 +21390,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var o = orderOf(id);
     var rule = cancelRule(id);
     if(!o || !rule){ cnlId = null; closeSheets(); return; }
+    if(rule.blocked){ cnlId = null; closeSheets(); toast(rule.message || CNL_MICRO_ARRIVED_BLOCK); return; }
     var chg = chargeOf(o, rule);
     var memoEl = $('#cnlMemo');
     var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 80) : '';
@@ -21419,7 +21522,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<h4>⏰ ' + Math.floor(h) + '시간째 반장님이 안 잡혔어요</h4>' +
       '<p>' + (late
         ? '이틀이 지났어요. <b>전액 환불 취소</b>하거나 <b>🏆 마스터 반장(전문 업체)</b>으로 바꿔 드릴 수 있어요. 계속 기다리시려면 금액을 올려 다시 불러 보세요.'
-        : '금액을 조금 올리면 훨씬 빨리 잡혀요. 원치 않으시면 <b>작업 시작 전 100% 전액 환불</b>로 취소하실 수 있습니다.') + '</p>' +
+        : '금액을 조금 올리면 훨씬 빨리 잡혀요. 원치 않으시면 <b>도착 전 100% 전액 환불</b>로 취소하실 수 있습니다.') + '</p>' +
       '<div class="stuck-btns">' +
         '<button type="button" class="solid" data-bsttoggle="' + esc(o.id) + '">⏩ 금액 올리기</button>' +
         '<button type="button" data-cnlopen="' + esc(o.id) + '">↩️ 전액 환불 취소</button>' +
@@ -21438,7 +21541,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(xm || xp) lines.push('현장에서 추가 시간 ' + minText(xm) + ' · 추가 금액 ' + won(xp) + '원이 발생했어요.');
     if(bp) lines.push('금액 올리기 +' + won(bp) + '원이 적용됐어요.');
     lines.push('지금 결제 예정 금액은 ' + won(total) + '원입니다.');
-    lines.push('작업 시작 전이면 100% 전액 환불로 취소할 수 있어요. 궁금한 점은 앱의 미션 1:1 대화나 CS 상담으로 알려 주세요.');
+    lines.push('도착 전이면 100% 전액 환불, 현장 도착 후 취소(노쇼 포함)는 일반 미션 2,970원 공제 후 전액 환불(⚡ 6천원 행사는 도착 후 취소 불가)이에요. 궁금한 점은 앱의 미션 1:1 대화나 CS 상담으로 알려 주세요.');
     return lines.join('\n');
   }
   function boostPickOf(id){
@@ -21991,15 +22094,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var boost = (st === 'new') ? boostBlockHTML(o) : '';
     /* ⏰ 24시간~ 장기 미배정 — 금액 올리기 / 전액 환불 / 마스터 연결 안내 */
     var stuck = (st === 'new') ? stuckBlockHTML(o) : '';
-    /* 취소하기 — 작업 시작 전(모집 중·배정 완료·이동 중·현장 도착)은 전액 환불,
-       착수 후(작업 중)는 30분 단위 실사용 공제 후 잔액 환불. 끝난 미션은 버튼 없음. */
+    /* 취소하기 — 도착 전(모집 중·배정 완료·이동 중)은 100% 환불, 현장 도착 후(작업 착수 전)는 일반 미션 2,970원 공제 후 잔액 환불,
+       ⚡ 6천원 행사는 도착 후 취소 불가(버튼 없이 안내만), 착수 후(작업 중)는 30분 단위 실사용 공제 후 잔액 환불. 끝난 미션은 버튼 없음. */
     var rule = cancelRule(o.id);
     var cnl = '';
-    if(rule){
+    if(rule && rule.blocked){
+      cnl = '<div class="cnl-bar">' +
+        '<span class="cnl-hint">' + esc(rule.message || CNL_MICRO_ARRIVED_BLOCK) + ' · 노쇼 시 결제 금액 전액 반장 출동 정산</span>' +
+        '</div>';
+    } else if(rule){
       cnl = '<div class="cnl-bar">' +
         '<span class="cnl-hint">' + (rule.mid
           ? '작업 착수 후 · <b>30분 단위 실사용 공제</b> 후 잔액 환불'
-          : '작업 시작 전이라 <b>전액 환불</b>돼요') + '</span>' +
+          : (rule.arrived
+            ? '현장 도착 후 취소 · <b>2,970원 공제 후 잔액 환불</b>'
+            : '도착 전이라 <b>100% 전액 환불</b>돼요')) + '</span>' +
         '<button type="button" class="cnl-btn" data-cnlopen="' + esc(o.id) + '" aria-haspopup="dialog">' + (rule.mid ? '중도 취소' : '취소하기') + '</button>' +
         '</div>';
     }
@@ -23380,14 +23489,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   });
 
   /* ============ 💰 정산 관리 (운영 탭 · 대표자) ============
-     고객 확인이 끝난(confirmed) 미션을 모아, 이용 시간·총 금액·수수료·실수령을 보여 주고
-     [정산 완료] 버튼으로 반장 화면의 정산 상태를 바꿉니다. */
+     고객 확인이 끝난(confirmed) 미션과, 현장 도착 후 취소(노쇼 포함) 반장 출동 정산(cancel_settle)을 모아
+     반장 출동 정산(cancel_settle)을 모아 [정산 완료] 버튼으로 반장 화면의 정산 상태를 바꿉니다. */
   function renderSettle(){
     var box = $('#settleList'), cnt = $('#settleN');
     if(!box) return;
     if(!SRV.admin){ box.innerHTML = ''; if(cnt) cnt.textContent = '0건'; return; }
     var rows = (SRV.adminOrders || []).filter(function(o){
-      return o && String(o.status || '') === 'confirmed';
+      if(!o) return false;
+      var st = String(o.status || '');
+      if(st === 'confirmed') return true;
+      /* 2026-12-19 — 현장 도착 후 취소(노쇼 포함): 일반 2,970원 · ⚡ 6천원 행사 전액 공제금에서 나온 반장 출동 정산 */
+      return st === '취소됨' && o.cancel_settle && Number(o.cancel_settle.net || 0) > 0;
     }).sort(function(a, b){
       var pa = String(a.settle_status || '') === '정산 완료' ? 1 : 0;
       var pb = String(b.settle_status || '') === '정산 완료' ? 1 : 0;
@@ -23401,32 +23514,39 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     box.innerHTML = rows.map(function(o){
+      var isCnl = String(o.status || '') === '취소됨';
+      var cs = (o.cancel_settle && typeof o.cancel_settle === 'object') ? o.cancel_settle : null;
       var s = (o.settle && typeof o.settle === 'object') ? o.settle : settleInfoOf({ id: o.id, price: o.price, coupon: o.coupon, extraMin: o.extra_minutes, extraPrice: o.extra_price, boost: o.boost_won });
       var paid = String(o.settle_status || '') === '정산 완료';
       var chk = (o.leader_check || []).map(function(x){ return x && x.label ? x.label : ''; }).filter(Boolean);
+      var netNow = (isCnl && cs) ? Number(cs.net || 0) : Number((s && s.net) || 0);
+      var bodyRows = (isCnl && cs)
+        ? '<div class="st-row"><span>💸 취소 공제금 (반장 정산 재원 · 일반 2,970원 / 6천원 행사 전액)</span><b>' + won(Number(cs.base || 0)) + '원</b></div>' +
+          '<div class="st-row fee"><span>🏷 수수료 ' + Number(cs.fee_rate || 10) + '%</span><b>−' + won(Number(cs.fee || 0)) + '원</b></div>' +
+          '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number(cs.withholding || 0)) + '원</b></div>' +
+          '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(netNow) + '원</b></div>'
+        : '<div class="st-row"><span>⏱ 이용 시간</span><b>' + esc(hmLabel(Number(o.used_minutes || (s && s.used_minutes) || 0))) + '</b></div>' +
+          '<div class="st-row"><span>💳 고객 결제 총액</span><b>' + won(Number((s && s.gross) || o.price || 0)) + '원</b></div>' +
+          '<div class="st-row fee"><span>🏷 수수료 ' + Number((s && s.fee_rate_base) || 15) + '%' +
+            (Number((s && s.fee_rate) || 10) !== Number((s && s.fee_rate_base) || 15) ? ' <em>(1기 오픈 ' + Number(s.fee_rate) + '% 적용)</em>' : '') +
+            '</span><b>−' + won(Number((s && s.fee) || 0)) + '원</b></div>' +
+          '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number((s && s.withholding) || 0)) + '원</b></div>' +
+          '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(netNow) + '원</b></div>' +
+          '<div class="st-row fee"><span>💳 페이앱 카드 ' + Number((s && s.pg_rate_card) || 4.4) + '% (회사 부담)</span><b>−' + won(Number((s && s.pg_fee_card) || 0)) + '원</b></div>' +
+          '<div class="st-row net"><span><b>회사 순이익(카드 기준)</b></span><b>' + won(Number((s && s.company_net_card) || 0)) + '원</b></div>';
       return '<div class="ibx-card' + (paid ? ' closed' : ' fresh') + '">' +
         '<div class="ibx-top">' +
-          '<span class="ibx-badge' + (paid ? ' ok' : '') + '">' + (paid ? '✅ 정산 완료' : '⏳ 정산 대기') + '</span>' +
-          '<span class="ibx-time">' + esc(srvStamp(o.confirmed_at || o.updated_at)) + '</span>' +
+          '<span class="ibx-badge' + (paid ? ' ok' : '') + '">' + (paid ? '✅ 정산 완료' : (isCnl ? '🚫 현장 도착 후 취소 · 출동 정산 대기' : '⏳ 정산 대기')) + '</span>' +
+          '<span class="ibx-time">' + esc(srvStamp(isCnl ? (o.cancelled_at || o.updated_at) : (o.confirmed_at || o.updated_at))) + '</span>' +
         '</div>' +
-        '<span class="ibx-t">' + esc(o.title || o.category || '미션') + (o.leader ? ' · ' + esc(o.leader) : '') + '</span>' +
+        '<span class="ibx-t">' + esc(o.title || o.category || '미션') + (o.leader ? ' · ' + esc(o.leader) : '') + (isCnl ? ' · 현장 도착 후 취소(노쇼 포함)' : '') + '</span>' +
         '<div class="st" style="margin-top:8px">' +
-          '<div class="st-body">' +
-            '<div class="st-row"><span>⏱ 이용 시간</span><b>' + esc(hmLabel(Number(o.used_minutes || (s && s.used_minutes) || 0))) + '</b></div>' +
-            '<div class="st-row"><span>💳 고객 결제 총액</span><b>' + won(Number((s && s.gross) || o.price || 0)) + '원</b></div>' +
-            '<div class="st-row fee"><span>🏷 수수료 ' + Number((s && s.fee_rate_base) || 15) + '%' +
-              (Number((s && s.fee_rate) || 10) !== Number((s && s.fee_rate_base) || 15) ? ' <em>(1기 오픈 ' + Number(s.fee_rate) + '% 적용)</em>' : '') +
-              '</span><b>−' + won(Number((s && s.fee) || 0)) + '원</b></div>' +
-            '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number((s && s.withholding) || 0)) + '원</b></div>' +
-            '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(Number((s && s.net) || 0)) + '원</b></div>' +
-            '<div class="st-row fee"><span>💳 페이앱 카드 ' + Number((s && s.pg_rate_card) || 4.4) + '% (회사 부담)</span><b>−' + won(Number((s && s.pg_fee_card) || 0)) + '원</b></div>' +
-            '<div class="st-row net"><span><b>회사 순이익(카드 기준)</b></span><b>' + won(Number((s && s.company_net_card) || 0)) + '원</b></div>' +
-          '</div>' +
+          '<div class="st-body">' + bodyRows + '</div>' +
         '</div>' +
         (chk.length ? '<p class="ibx-li" style="margin-top:7px">🙌 반장 체크 · ' + esc(chk.join(' · ')) + '</p>' : '') +
         (paid
           ? '<p class="ibx-doc-ok">✅ 정산 완료' + (o.settle_at ? ' · ' + esc(srvStamp(o.settle_at)) : '') + '</p>'
-          : '<button type="button" class="ibx-doc-ok-btn" data-settledo="' + esc(o.id) + '">💰 정산 완료 처리 (' + won(Number((s && s.net) || 0)) + '원)</button>') +
+          : '<button type="button" class="ibx-doc-ok-btn" data-settledo="' + esc(o.id) + '">💰 정산 완료 처리 (' + won(netNow) + '원)</button>') +
         '</div>';
     }).join('');
   }
@@ -25345,7 +25465,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function aiMyCard(){
     var body = '<p class="ai-d">내 미션에서 진행 상황과 남은 시간을 확인하고, 취소·환불·시간 연장을 할 수 있어요.</p>' +
       '<ul class="ai-ul">' +
-        '<li>작업 시작 전이면 출발·도착 후에도 <b>100% 전액 환불</b></li>' +
+        '<li>도착 전이면 <b>100% 전액 환불</b>, 현장 도착 후 취소(노쇼 포함)는 일반 미션 <b>2,970원 공제 후 전액 환불</b> · ⚡ 6천원 행사는 <b>도착 후 취소 불가</b>(환불 0원)</li>' +
         '<li>작업 착수 후에는 <b>30분 단위 실사용 금액</b>만 공제하고 환불</li>' +
         '<li>시간 연장은 미션 카드에서 <b>+10분 · +30분 · +1시간</b></li>' +
       '</ul>' +
@@ -25401,7 +25521,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<button type="button" class="ai-alt" data-aics="">💬 CS 상담</button>' +
         aiAltBtn('my', '', '📋 내 미션 보기') +
       '</div>',
-      '취소·환불 기준 — 작업 시작 전 100% 전액 환불 · 착수 후 30분 단위 실사용 공제', false);
+      '취소·환불 기준 — 도착 전 100% 환불 · 현장 도착 후 취소(일반) 2,970원 공제 후 전액 환불 · ⚡ 6천원 행사는 도착 후 취소 불가 · 착수 후 30분 단위 실사용 공제', false);
   }
 
   function aiRender(q){
@@ -26901,8 +27021,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (o.task) L.push('[요청] ' + o.task);
     if (o.detail) L.push('[자세한 내용] ' + o.detail);
     if (o.slot) L.push('[희망 일시] ' + o.slot + (o.dur ? ' · ' + o.dur : ''));
-    if (price) L.push('[금액] ' + won(price) + '원' + (coupon ? ' (추천 쿠폰 -' + won(coupon) + '원 → ' + won(total) + '원)' : ''));
-    /* 🔗 ?ref= 지인 소개 링크로 받은 추천 코드 — 접수 글에도 그대로 남깁니다(첫 주문 6,000원 쿠폰 자동 적용). */
+    if (price) L.push('[금액] ' + won(price) + '원' + (coupon ? ' (지인 소개 쿠폰 -' + won(coupon) + '원 → ' + won(total) + '원)' : ''));
+    /* 🔗 ?ref= 지인 소개 링크로 받은 추천 코드 — 접수 글에도 그대로 남깁니다(⚡ 6천원 행사 첫 주문 0원 무료 체험 · 6천원 행사 전용). */
     if (o.refCode) L.push('[추천 코드] ' + String(o.refCode).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8));
     var zone = zoneOption(o);
     L.push('[동네] ' + zone);
@@ -26967,8 +27087,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     rows.push(['동네', escapeHTML(zoneOption(o))]);
     var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
     var cpn = Number(o.coupon || 0) || 0;
-    if (amt > 0) rows.push(['금액', won(amt) + '원' + (cpn ? ' (추천 쿠폰 ' + won(cpn) + '원 할인)' : '') + ' (현장 확인 후 결제)']);
-    else if (cpn) rows.push(['금액', '0원 (추천 쿠폰 ' + won(cpn) + '원 할인)']);
+    if (amt > 0) rows.push(['금액', won(amt) + '원' + (cpn ? ' (지인 소개 쿠폰 ' + won(cpn) + '원 할인)' : '') + ' (현장 확인 후 결제)']);
+    else if (cpn) rows.push(['금액', '0원 (지인 소개 쿠폰 ' + won(cpn) + '원 할인)']);
     if (o.refCode) rows.push(['추천 코드', escapeHTML(String(o.refCode))]);
     rows.push(['접수번호', escapeHTML(id)]);
     return rows;
@@ -27067,7 +27187,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (o.task) L.push('요청: ' + o.task);
     if (o.slot) L.push('일시: ' + o.slot);
     if (amt > 0) L.push('금액: ' + won(amt) + '원');
-    L.push('사유: 작업 시작 전 100% 환불 요청');
+    L.push('사유: 도착 전 100% 환불 요청 (현장 도착 후 취소는 일반 미션 2,970원 공제 후 전액 환불 · ⚡ 6천원 행사는 도착 후 취소 불가)');
     return L.join('\n');
   }
 
@@ -27094,11 +27214,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     modal({
       icon: '🛡️', warn: true,
       title: '취소 요청은 CS 상담으로 접수해 주세요',
-      text: '이 화면은 결제 전 안내 화면이라 취소를 바로 처리할 수 없어요.<br><b>취소 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 <b>접수번호</b>와 함께 보내 주시면 <b>작업 시작 전 100% 전액 환불</b>로 바로 도와드려요.',
+      text: '이 화면은 결제 전 안내 화면이라 취소를 바로 처리할 수 없어요.<br><b>취소 요청 문구 복사</b>를 누른 뒤 <b>💬 CS 상담</b>으로 <b>접수번호</b>와 함께 보내 주시면 바로 도와드려요.<br><b>도착 전 100% 환불</b> · 현장 도착 후 취소(노쇼 포함) 일반 미션 <b>2,970원 공제 후 전액 환불</b> · ⚡ 6천원 행사는 도착 후 취소 불가 · 작업 착수 후에는 30분 단위 실사용 공제예요.',
       rows: [
         ['접수번호', escapeHTML(id)],
         ['금액', (amt > 0 ? won(amt) + '원' : '—')],
-        ['환불 기준', '작업 시작 전 100% · 착수 후 30분 단위 공제']
+        ['환불 기준', '도착 전 100% · 현장 도착 후 취소 2,970원 공제 후 전액 환불 · ⚡ 6천원 행사 도착 후 취소 불가 · 착수 후 30분 단위 공제']
       ],
       note: '운영 시간 ' + CONTACT.hours + ' · 복사한 문구는 화면 위 <b>💬 CS 상담</b>으로 보내 주세요.',
       actions: [
@@ -27386,7 +27506,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return '<div class="pay">' +
       '<div class="pay-head"><span class="pay-step">결제</span><span class="pay-state">예약 확정 후 안내</span></div>' +
       '<div class="pay-full"><span>전액 선결제</span><b>' + won(Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0))) + '원</b><small>주문 금액 전체</small></div>' +
-      '<p class="pay-cancel">작업 시작 전 취소 <b>100% 전액 환불</b>(출발·도착 후 포함) · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
+      '<p class="pay-cancel">도착 전 취소 <b>100% 전액 환불</b> · 현장 도착 후 취소(노쇼 포함) 일반 미션 <b>2,970원 공제 후 전액 환불</b> · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 <b>30분 단위 실사용 공제</b></p>' +
       '<p class="pay-note">담당자가 내용을 확인하고 <b>적어 주신 연락처</b>로 연락드린 뒤, 일정과 금액을 확정하고 결제 방법을 문자로 안내드립니다. <b>결제 확인 전에는 반장님께 전달되지 않아요.</b></p>' +
       '</div>';
   }
