@@ -13970,10 +13970,51 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return ex.length ? ('예: ' + ex.join(', ')) : '예: 어떤 일을 도와드릴까요?';
   }
 
+  /* ==================================================================
+     📋 신청 단계 번호 — 화면에 실제로 보이는 단계에만 1,2,3… 을 붙입니다.
+       · 일반 분야 : 1 누가 → 2 언제 → 3 얼마 → 4 어디서 → 5 무엇을 → 6 약정 → 7 부르기
+       · ⚡ 초간단 : 1 맡길 일 → 2 언제 → 3 어디서 → 4 무엇을 → 5 약정 → 6 부르기
+     2026-12-18 관호님 지시 — 6,000원 초간단은 10가지 항목마다·접기 머리에도 이미 6,000원이
+     적혀 있어서 '얼마인가요?'(#stepPrice)를 한 번 더 보여 주면 이중 안내가 됩니다. 그래서
+     초간단일 때 3단계 '얼마인가요?' 카드를 숨기고, 남은 단계 번호를 건너뛰지 않게 다시 매깁니다.
+     ================================================================== */
+  var STEP_SEQ = [
+    { id:'stepMicro', microOnly:true },
+    { id:'stepWho',   hideMicro:true },
+    { id:'stepWhen'  },
+    { id:'stepPrice', hideMicro:true },
+    { id:'stepWhere' },
+    { id:'stepWhat'  },
+    { id:'stepAgree' },
+    { id:'stepCall'  }
+  ];
+  function paintSteps(){
+    var micro = (curCat === 'micro');
+    var n = 0;
+    STEP_SEQ.forEach(function(s){
+      var el = document.getElementById(s.id);
+      if(!el) return;
+      var show = micro ? !s.hideMicro : !s.microOnly;
+      el.hidden = !show;
+      if(!show) return;
+      n++;
+      var no = el.querySelector('.st-n');
+      if(no) no.textContent = n + '단계';
+    });
+  }
+  /* 화면에 지금 적힌 단계 번호를 읽어 옵니다 — 안내 문구가 단계 번호와 어긋나지 않게. */
+  function stepNoOf(id){
+    var el = document.getElementById(id);
+    var no = el ? el.querySelector('.st-n') : null;
+    var m = no ? String(no.textContent || '').match(/(\d+)/) : null;
+    return m ? (m[1] + '단계') : '';
+  }
+
   function renderSurvey(){
     var slot = $('#surveySlot');
     var ms = $('#microSlot');
     var sm = $('#stepMicro'), sw = $('#stepWho'), fold = $('#reqFold');
+    paintSteps();
     if(curCat === 'micro'){
       if(slot){ slot.hidden = true; slot.innerHTML = ''; }
       if(fold) fold.classList.add('micro-on');
@@ -14049,7 +14090,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
   });
 
-  /* ⚡ 초간단 4항목 선택 — 접히지 않은 #microSlot 안에서 바로 고릅니다. */
+  /* ⚡ 초간단 10가지 선택 — 접히지 않은 #microSlot 안에서 바로 고릅니다.
+     2026-12-18 관호님 지시 — 한 항목을 누르면 ① 접기 머리(#reqHead)에 그 항목이 바로 뜨고
+     ② 다음 단계 '언제 할까요?'(#stepWhen)가 화면 위로 올라옵니다. 항목을 바꾸고 싶으면
+     위로 올려 목록이나 머리에서 다시 고르면 됩니다(목록은 접지 않고 그대로 둡니다). */
   (function bindMicroSlot(){
     var ms = $('#microSlot');
     if(!ms) return;
@@ -14062,8 +14106,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       microPicked = true;
       renderSurvey();
       updateCta();
+      microGoWhen();
     });
   })();
+
+  /* 고른 항목이 상단 요약에 뜬 뒤 다음 단계 '언제 할까요?'로 부드럽게 내려갑니다.
+     (넓은 화면은 신청서가 옆에 나란히 보여 스크롤하지 않습니다.) */
+  function microGoWhen(){
+    var when = document.getElementById('stepWhen');
+    if(!when || when.hidden) return;
+    if(!isWide()){
+      setTimeout(function(){
+        if(typeof scrollToEl === 'function') scrollToEl(when);
+        else { try{ when.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+      }, 90);
+    }
+    toast('⚡ ' + microPickText() + ' · ' + won(MICRO_PRICE) + '원 · 아래에서 날짜와 시간을 골라 주세요');
+  }
 
   $('#surveySlot').addEventListener('input', function(e){
     var t = e.target;
@@ -17660,7 +17719,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
        서버로는 예전과 똑같이 neighbor_ok / insurance_ok 플래그가 함께 나갑니다. */
     var agAll = $('#agreeAll');
     if(!agAll || !agAll.checked){
-      toast('6단계 약정 안내를 확인하고 동의해 주세요');
+      toast((stepNoOf('stepAgree') || '6단계') + ' 약정 안내를 확인하고 동의해 주세요');
       try{ $('#agreeRow').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       if(agAll && agAll.focus) agAll.focus();
       return;
