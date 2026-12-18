@@ -4366,36 +4366,6 @@ body{ font-size:16px; line-height:1.62; }
 .ai-role:active{ transform:scale(.99); }
 .ai-role:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
 
-/* 신청 화면 머리 아래 — 🙋 일반 이웃 반장(비전문가) vs 🏆 마스터 반장(전문가) */
-.wbr{
-  margin:10px 0 0; padding:12px 12px 11px; border-radius:16px;
-  border:1.5px solid var(--line); background:var(--paper); box-shadow:var(--shadow);
-}
-.wbr[hidden]{ display:none; }
-.wbr-h{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
-.wbr-h b{ font-family:var(--font-display); font-size:14.5px; color:var(--ink); letter-spacing:-.02em; }
-.wbr-h span{ font-size:11px; font-weight:700; color:var(--muted); letter-spacing:-.02em; }
-.wbr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.wbr-c{
-  position:relative; display:flex; flex-direction:column; min-width:0;
-  padding:11px 10px 10px; cursor:pointer; text-align:left;
-  border:1.5px solid var(--line); border-radius:14px; background:var(--paper);
-  color:var(--ink); transition:border-color .15s, background .15s, transform .12s;
-}
-.wbr-c:active{ transform:scale(.99); }
-.wbr-c:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
-.wbr-c.nb[aria-pressed="true"]{ border-color:var(--green); background:var(--green-soft); }
-.wbr-c.pro{ background:linear-gradient(180deg,rgba(198,161,91,.14),var(--paper)); border-color:rgba(198,161,91,.5); }
-.wbr-top{ display:flex; align-items:flex-start; gap:6px; min-width:0; }
-.wbr-i{ flex:0 0 auto; font-size:17px; line-height:1.1; }
-.wbr-n{ display:block; min-width:0; font-family:var(--font-display); font-size:13.5px; line-height:1.2; letter-spacing:-.03em; word-break:keep-all; }
-.wbr-n em{ display:block; margin-top:1px; font-style:normal; font-family:var(--font-body); font-size:10px; font-weight:800; color:var(--muted); letter-spacing:-.02em; }
-.wbr-p{ display:block; margin-top:7px; font-size:12px; font-weight:900; color:var(--green); letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.35; word-break:keep-all; }
-.wbr-c.pro .wbr-p{ color:#7A5C1E; }
-.wbr-s{ display:block; margin-top:1px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.42; word-break:keep-all; }
-.wbr-go{ display:block; margin-top:8px; font-size:11px; font-weight:900; color:var(--ink-2); letter-spacing:-.02em; word-break:keep-all; }
-.wbr-c.nb[aria-pressed="true"] .wbr-go{ color:var(--green); }
-.wbr-c.pro .wbr-go{ color:#7A5C1E; }
 .sv-etctip{ margin:0 0 10px; }
 .sv-etctip .sv-tutor-go{ margin-top:7px; }
 /* ‘일반 이웃 반장’을 고르면 아래 비전문가 확인 체크가 한 번 반짝합니다. */
@@ -4405,14 +4375,9 @@ body{ font-size:16px; line-height:1.62; }
   100%{ box-shadow:0 0 0 0 rgba(44,107,84,0); }
 }
 .nb-flash{ animation:nbFlash 1.6s ease 2; border-radius:12px; }
-@media (prefers-color-scheme:dark){
-  .wbr-c.pro .wbr-p,.wbr-c.pro .wbr-go{ color:var(--gold); }
-}
 @media (max-width:359px){
-  .wbr-n{ font-size:12.5px; }
-  .wbr-p{ font-size:11.5px; }
-  .wbr-s{ font-size:10px; }
   .ai-role .ar-t{ font-size:11.5px; }
+  .role-txt{ font-size:calc(14px * var(--pv-s)); }
 }
 
 /* ==================================================================
@@ -4801,23 +4766,27 @@ body{ font-size:16px; line-height:1.62; }
 .opt-fold .elev-yn{margin-top:8px}
 .opt-fold .load{margin-top:8px}
 .opt-fold .load-note{margin-top:6px}
-/* 누가 도와드릴까요? — 한 줄 접기 + 버튼 2개 (2026-12-18) */
-.role-fold{margin-top:2px}
-.role-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;white-space:nowrap;padding:10px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:11px;font-weight:900;color:var(--ink);letter-spacing:-.045em;line-height:1.45;overflow:hidden}
-.role-fold>summary::-webkit-details-marker{display:none}
-.role-fold>summary::after{content:'▾';margin-left:auto;color:var(--muted);font-size:12px}
-.role-fold[open]>summary::after{content:'▴'}
-.role-fold>summary b{color:var(--green);font-weight:900}
-.role-fold[open]>summary{border-color:var(--green-2);background:var(--green-soft)}
-.role-fold .wbr{margin:8px 0 0;padding:2px;border-radius:12px;border:0;background:transparent;box-shadow:none}
-.role-fold .wbr[hidden]{display:none}
-.role-fold .wbr-grid{grid-template-columns:1fr;gap:10px}
-.role-fold .wbr-c{flex-direction:row;align-items:center;gap:6px;padding:11px 12px;min-height:44px;flex-wrap:wrap;border-radius:12px;background:#FFFDF9;border:1.5px solid #D6C0A6}
-.role-fold .wbr-c.pro{background:#FFFDF9;border-color:#D6C0A6}
-.role-fold .wbr-c[aria-pressed="true"],.role-fold .wbr-c.on{border:2px solid var(--green);background:var(--green-soft)}
-.role-fold .wbr-c[aria-pressed="true"].pro,.role-fold .wbr-c.on.pro{border-color:var(--green);background:var(--green-soft)}
-.role-fold .wbr-n{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:12.5px}
-.role-fold .wbr-n em{display:inline;margin:0;font-size:11px}
+/* 누가 도와드릴까요? — 한 줄 2버튼 [🙋 일반 반장] | [🏆 마스터 반장] (2026-12-19) */
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.role-row[hidden]{display:none}
+.role-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:48px;
+  padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  color:var(--ink);font-family:var(--font-display);font-weight:400;line-height:1.15;
+  letter-spacing:-.03em;white-space:nowrap;cursor:pointer;
+  transition:border-color .15s, background .15s, transform .12s;
+}
+.role-btn:active{transform:scale(.99)}
+.role-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.role-ico{flex:0 0 auto;font-size:16px;line-height:1;font-family:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
+.role-txt{font-size:calc(15px * var(--pv-s));white-space:nowrap}
+@media (prefers-color-scheme:dark){
+  .role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+}
+@media (max-width:359px){
+  .role-txt{font-size:calc(14px * var(--pv-s))}
+}
 /* 언제 할까요? — 날짜 → 시작 시각 → 이용 시간 단일 전환 패널 (2026-12-18) */
 .when-tabs{display:flex;align-items:stretch;gap:4px}
 .wt-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.02em;line-height:1.25;cursor:pointer}
@@ -6802,20 +6771,12 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           </details>
         </section>
 
-        <!-- ===================== 2단계 · 누가 (한 줄 접기) =====================
-             2026-12-18 관호님 지시 — 기본은 한 줄 토글, 펼치면 버튼 2개만 간단·명확하게. -->
+        <!-- ===================== 2단계 · 누가 (한 줄 2버튼) =====================
+             2026-12-19 관호님 지시 — 접기 요약·세로 카드·안내 박스를 걷어내고
+             [🙋 일반 반장] | [🏆 마스터 반장] 한 줄로만 고릅니다. -->
         <section class="st" id="stepWho" aria-labelledby="stepWhoT">
           <h4 class="st-h" id="stepWhoT"><span class="st-n">2단계</span>누가 도와드릴까요?<em class="st-q">누가</em></h4>
-          <details class="role-fold" id="roleFold">
-            <summary id="roleSum">🙋 일반 반장 선택됨 · <b>🏆 마스터로 바꾸기</b></summary>
-            <div class="wbr" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 반장 또는 마스터 반장" hidden></div>
-          </details>
-          <!-- 🛡️ 전문 기술·시공 안내 — 🔧 고치고·설치에서 일반 반장을 고르면 한 줄로 보입니다 -->
-          <div class="msn" id="msNudge" hidden>
-            <span class="msn-i" aria-hidden="true">🛡️</span>
-            <p class="msn-t">전문 기술·시공이 필요한 건은 정식 업체·전문가인 <b>마스터 반장</b>에게 맡기시는 게 안전해요</p>
-            <button type="button" class="msn-go" data-mastergo="all">🏆 마스터 반장(전문 업체) 찾기 →</button>
-          </div>
+          <div class="role-row" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 반장 또는 마스터 반장" hidden></div>
         </section>
 
         <!-- ===================== 3단계 · 언제 (날짜 → 시작 시각 → 이용 시간 단일 패널 자동 전환) =====================
@@ -14342,7 +14303,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     f.setAttribute('inert', '');
     f.setAttribute('aria-hidden', 'true');
     paintPick(true);   /* 접었을 때는 아이콘 강조도 함께 풀어 깔끔하게 */
-    paintMsNudge();    /* 전문 시공 안내도 함께 접습니다. */
   }
 
   var reqCloseBtn = $('#reqClose');
@@ -14367,16 +14327,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ---------------- 🛡️ 전문 기술·시공 안내 → 🏆 마스터 반장 연결 ----------------
-     🔧 조립·간단 수리 신청을 펼쳤을 때만 한 줄로 보입니다(다른 분야에서는 숨김).
      버튼은 🏆 마스터 반장 탭을 업종 전체로 바로 열어 드립니다. */
-  function paintMsNudge(){
-    var n = $('#msNudge');
-    if(!n) return;
-    /* 🔧 조립·간단 수리에서 ‘일반 이웃 반장’을 고르면 전문가 안내를 한 번 더 띄웁니다.
-       (기본 화면은 위 역할 카드가 대신하므로 두 번 보이지 않습니다.) */
-    n.hidden = !(reqOpen && curCat === 'repair' && wbNbPicked);
-  }
-
   document.addEventListener('click', function(e){
     var b = e.target && e.target.closest ? e.target.closest('[data-mastergo]') : null;
     if(!b) return;
@@ -14394,7 +14345,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ② 단계의 '고른 분야 · 기본 시작가' 요약 */
   function paintBase(){
-    paintMsNudge();
     var catTxt = $('#baseCatTxt'), priceTxt = $('#basePriceTxt'), link = $('#openOptsBtn');
     if(!catTxt || !priceTxt) return;
     if(!curCat){
@@ -14761,33 +14711,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   };
   function wbProRecommended(cat){ return cat === 'repair'; }
 
-  /* 2026-12-18 관호님 지시 — 누가 도와드릴까요? 는 기본 한 줄 접기.
-     펼치면 버튼 2개만 간단·명확하게 한 줄로 보여 줍니다. (긴 설명 박스 2개는 삭제) */
+  /* 2026-12-19 관호님 지시 — 누가 도와드릴까요? 는 [🙋 일반 반장] | [🏆 마스터 반장]
+     한 줄 2버튼만. 접기 요약·세로 카드·안내 박스는 없앴습니다. */
   function wbRoleHTML(cat){
     var pro = wbProRecommended(cat);
-    var nbPrice = won(priceOf(cat, '30')) + '원~';
-    return '<div class="wbr-grid">' +
-        '<button type="button" class="wbr-c nb" data-wbrole="nb" aria-pressed="' + (pro ? 'false' : 'true') + '">' +
-          '<span class="wbr-i" aria-hidden="true">🙋</span>' +
-          '<span class="wbr-n">일반 반장 <em>(생활 손일 · ' + nbPrice + ')</em></span>' +
-        '</button>' +
-        '<button type="button" class="wbr-c pro" data-wbrole="pro" aria-pressed="' + (pro ? 'true' : 'false') + '">' +
-          '<span class="wbr-i" aria-hidden="true">🏆</span>' +
-          '<span class="wbr-n">마스터 반장 <em>(전문 업체 · 직접 상담)</em></span>' +
-        '</button>' +
-      '</div>';
-  }
-
-  function roleSumHTML(){
-    /* 고치고·설치처럼 마스터 추천 분야라도, 손님이 '일반 반장'을 고르면 요약도 일반으로 바뀝니다. */
-    var pro = wbProRecommended(curCat) && !wbNbPicked;
-    return pro
-      ? '🏆 마스터 반장 추천 · <b>🙋 일반 반장으로 바꾸기</b>'
-      : '🙋 일반 반장 선택됨 · <b>🏆 마스터로 바꾸기</b>';
-  }
-  function paintRoleSum(){
-    var sm = $('#roleSum');
-    if(sm) sm.innerHTML = roleSumHTML();
+    return '<button type="button" class="role-btn nb" data-wbrole="nb" aria-pressed="' + (pro ? 'false' : 'true') + '">' +
+        '<span class="role-ico" aria-hidden="true">🙋</span><span class="role-txt" data-pv-skip>일반 반장</span>' +
+      '</button>' +
+      '<button type="button" class="role-btn pro" data-wbrole="pro" aria-pressed="' + (pro ? 'true' : 'false') + '">' +
+        '<span class="role-ico" aria-hidden="true">🏆</span><span class="role-txt" data-pv-skip>마스터 반장</span>' +
+      '</button>';
   }
 
   function paintWbRole(off){
@@ -14795,7 +14728,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!box) return;
     /* ⚡ 6,000원 초간단은 1단계 '맡길 일 고르기' 아래 자동 일반 이웃 반장 안내로 대신하고,
        ✏️ 직접 미션주기는 1단계에서 바로 적고 나머지 필수 항목만 이어지게 합니다. */
-    paintRoleSum();
     if(off || !curCat || !reqOpen || curCat === 'micro' || curCat === 'etc'){ box.hidden = true; return; }
     box.innerHTML = wbRoleHTML(curCat);
     box.hidden = false;
@@ -14807,7 +14739,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function wbPickNb(){
     var y0 = window.scrollY || window.pageYOffset || 0;
     wbNbPicked = true;
-    paintMsNudge();
     var box = $('#wbRole');
     if(box){
       var nb = box.querySelector('[data-wbrole="nb"]');
@@ -14817,9 +14748,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var pro = box.querySelector('[data-wbrole="pro"]');
       if(pro) pro.setAttribute('aria-pressed', 'false');
     }
-    paintRoleSum();
-    var rf = $('#roleFold');
-    if(rf) rf.open = false;
     /* 약정 한 칸은 나중에 내려갈 때 한 번 반짝여 '여기서 확인'을 알려 줍니다 — 화면은 움직이지 않습니다. */
     var row = $('#agreeRow');
     if(row){
@@ -14865,7 +14793,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     durCustomOpen = false;
     workLoad = 'light';
     elevYN = '';
-    (function(){ var rf = $('#roleFold'); if(rf) rf.open = false; })();
     if(!microTaskOf(curMicro)) curMicro = MICRO_TASKS[0].k;
     clearQuickTitle();
     paintPick();
@@ -14911,8 +14838,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     workLoad = 'light';
     if(!needElev(k)) elevYN = '';
     paintElevYN();
-    (function(){ var rf = $('#roleFold'); if(rf) rf.open = false; })();
-    paintRoleSum();
     paintPick();
     renderSurvey();
     paintLoad();
