@@ -32,7 +32,7 @@ body{
 /* ---------- 상단 헤더: 크림 바탕 · 둥근 로고 글씨 · 말랑한 2단 버튼 ---------- */
 .topbar{
   padding: calc(10px + env(safe-area-inset-top, 0px)) 0 8px;
-  background: transparent;
+  background: var(--bg, #FFF6E8);
   border-bottom: 0;
   box-shadow: none;
 }

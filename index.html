@@ -24038,6 +24038,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ' <a class="msd-firstcall" href="tel:' + esc(MS_LINK_TEL) + '">📞 ' + esc(MS_LINK_TXT) + ' 연결</a></p>';
     }
 
+    /* 🎬 15초 소개 영상 — 가이드 연결(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
+    var vurl = String(m.video_url || '');
+    var vsrc = msVideoSrc(m);
+    if(vsrc){
+      var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata" ' +
+          'aria-label="' + esc((m.biz_name || '업체') + ' 15초 소개 영상') + '">' +
+          '<source src="' + esc(vsrc) + '" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없어요</video>' +
+        '<p class="msd-video-n">🎬 15초 소개 영상 — 재생 버튼을 누르면 바로 재생됩니다</p>';
+      out += msdBlock('🎬 15초 소개 영상', vin);
+    }
+
     /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진.
        1호 한빛은 매장 실사 대신 공감 일러스트 3컷이라 이름표도 그에 맞춥니다(2026-12-17). */
     var empAlt = MS_EMPATHY[String(m.id || '')] ? MS_EMPATHY_ALT : null;
@@ -24057,17 +24068,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         (ex ? ' — 실제 업체는 간판·내부·작업 사진을 올려 드립니다' : '') + '</div>';
     }
     out += msdBlock(empAlt ? '🖼 자주 부르는 집수리' : '📷 매장 사진', gal);
-
-    /* 🎬 15초 소개 영상 — 가이드 연결(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
-    var vurl = String(m.video_url || '');
-    var vsrc = msVideoSrc(m);
-    if(vsrc){
-      var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata" ' +
-          'aria-label="' + esc((m.biz_name || '업체') + ' 15초 소개 영상') + '">' +
-          '<source src="' + esc(vsrc) + '" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없어요</video>' +
-        '<p class="msd-video-n">🎬 15초 소개 영상 — 재생 버튼을 누르면 바로 재생됩니다</p>';
-      out += msdBlock('🎬 15초 소개 영상', vin);
-    }
 
     /* 💴 28품목 정찰가 — 2026-12-18 지시로 기본 접힘. 펼치면 항목(예약 버튼)·명함 28품목 전체가 보입니다. */
     var fx = m.fixed_booking;
