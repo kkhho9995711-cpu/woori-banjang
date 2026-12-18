@@ -294,6 +294,8 @@ button:focus-visible, a:focus-visible{ outline-color:var(--ws-orange-deep); }
 /* ---------- 하단 탭바 높이 실측값(--pv-nav-live) 반영 ---------- */
 :root{ --pv-nav-live:70px; }
 @media (max-width:999px){
+  /* 📣 토스트가 하단 고정 탭바에 가리지 않게 탭바 위에 띄웁니다(예: ?ref= 추천 코드 도착 안내). */
+  .toast{ bottom:calc(var(--pv-nav-live, 70px) + 14px + env(safe-area-inset-bottom,0px)); z-index:80; }
   html.wb-socar .wb-sheet{ bottom:var(--pv-nav-live,70px); }
   html.wb-socar #panel-my.panel-my-socar{
     height:calc(var(--socar-stage-h, calc(100dvh - 155px)) - var(--pv-nav-live,70px)) !important;

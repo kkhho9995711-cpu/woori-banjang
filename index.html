@@ -2020,6 +2020,10 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
   font-size:10.5px;font-weight:800;color:var(--green);cursor:pointer;
   text-decoration:underline;text-underline-offset:2px;
 }
+/* 🔗 ?ref= 추천 링크로 들어온 손님 — 첫 화면·반장 탭 맨 위에 받은 추천 코드 배너 */
+.ref-who.ref-topref{margin:2px 0 10px;flex-wrap:wrap}
+.ref-who.lead-ref{margin:0 0 12px;flex-wrap:wrap}
+.ref-who.ref-topref em,.ref-who.lead-ref em{flex:1 1 100%;font-style:normal;font-size:10.5px;font-weight:600;line-height:1.45;opacity:.9}
 .ref-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
 .ref-btn{
   border-radius:11px;padding:11px 6px;
@@ -6538,6 +6542,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           <div class="ai-slot" id="aiResult" aria-live="polite"></div>
         </div>
 
+      <!-- 🔗 ?ref= 추천 링크로 들어왔을 때만 보이는 받은 추천 코드 배너 (paintRefer 가 채웁니다) -->
+      <div class="ref-who ref-topref" id="refTopWho" role="status" hidden></div>
+
       <div class="cats" id="cats" role="group" aria-label="도움 분야 16가지">
         <!-- ⚡ 6천원 행사는 2026-12-18 관호님 지시로 맨 첫 칸(1행 1열)에 두고 따뜻한 주황으로 강조합니다. -->
         <button type="button" class="cat cat-hot" data-cat="micro" data-hot="1" aria-pressed="false" aria-label="⚡ 6천원 행사 — 6,000원 초간단 10가지 맡기기">
@@ -7223,6 +7230,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           <p class="bc-guide-p">1기 잠정 기준 · 31번째 반장부터 6단계 승급을 정식 적용하고, 1기 실적이 쌓이면 다시 맞춰요.</p>
         </div>
       </details>
+
+      <!-- 🔗 ?go=leader&ref= 추천 링크 — 반장 탭 맨 위에 받은 추천 코드·동료 반장 추천 혜택 배너 -->
+      <div class="ref-who lead-ref" id="refWhoLeader" role="status" hidden></div>
 
       <div id="leaderGate"></div>
 
@@ -8156,7 +8166,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="referTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3 id="referTitle">친구 추천 코드를 넣어 주세요</h3>
-    <p class="sheet-sub">지인에게 받은 <b>8자리 추천 코드</b>를 넣으면 선물함에 <b>6,000원 쿠폰</b>이 자동으로 담겨요. 본인 코드·이미 소개받은 번호는 쓸 수 없어요.</p>
+    <p class="sheet-sub">지인에게 받은 <b>8자리 추천 코드</b>를 넣으면 <b>6,000원 쿠폰</b>이 첫 주문에 자동으로 적용돼요(앱에서는 선물함에 담겨요). 본인 코드·이미 소개받은 번호는 쓸 수 없어요.</p>
     <label for="referName">추천 코드</label>
     <input id="referName" class="sheet-inp" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="예: 7K3M9Q2X">
     <div class="sheet-acts">
@@ -14320,7 +14330,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var c = CATS[curCat];
     if(curCat === 'micro'){
       catTxt.textContent = '⚡ 6,000원 초간단 · ' + microPickText();
-      priceTxt.textContent = won(MICRO_PRICE) + '원';
+      var mcou = couponFor(MICRO_PRICE);
+      priceTxt.textContent = won(Math.max(0, MICRO_PRICE - mcou)) + '원' + (mcou ? ' (쿠폰 적용)' : '');
       priceTxt.classList.add('on');
       if(link) link.textContent = '가벼움 · 사진 · 메모 더보기 →';
       return;
@@ -14890,21 +14901,27 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var cou = couponFor(base);
     var paid = Math.max(0, base - cou);
+    var pwc = pickedWalletCoupon();
+    /* 🎁 공개 웹(?ref=) — 선물함 쿠폰을 고른 게 아니라 지인 소개 쿠폰이 자동 적용된 경우 */
+    var autoRef = !!(cou && !pwc && wbIsOffline() && referOf());
     el.textContent = won(paid) + '원';
     if(dl) dl.textContent = label;
     if(sub){
       sub.textContent = (curCat === 'micro'
         ? '10가지 규격 중 1개 · 6,000원 정액 (무게·부피·시간 조건 확인)'
         : (durText(rollSelectedDur()) + ' 기준 · ' + won(priceOf(curCat, rollSelectedDur())) + '원 (30분 9,900원 · 1시간 18,900원)'))
-        + (cou ? ' · 🎁 선물함 쿠폰 −' + won(cou) + '원' : '');
+        + (cou ? ' · 🎁 ' + (autoRef ? '지인 소개 쿠폰' : '선물함 쿠폰') + ' −' + won(cou) + '원' : '');
     }
     if(callAmt) callAmt.textContent = won(paid) + '원';
     if(cp){
-      var pwc = pickedWalletCoupon();
       if(pwc && cou){
         cp.hidden = false;
         cp.className = 'cta-coupon';
         cp.textContent = '🎁 ' + won(pwc.amount) + ' 쿠폰 적용 → ' + won(paid) + '원';
+      } else if(autoRef){
+        cp.hidden = false;
+        cp.className = 'cta-coupon';
+        cp.textContent = '🎁 지인 소개 쿠폰 −' + won(cou) + '원 자동 적용 → ' + won(paid) + '원';
       } else {
         cp.hidden = true;
         cp.className = 'cta-coupon';
@@ -18118,7 +18135,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         (o.phone ? '<br><span>☎ ' + esc(fmtPhone(o.phone)) + '</span>' : '') +
         '</div>' +
       (Number(o.coupon || 0) > 0
-        ? '<div class="r-coupon">🎁 선물함 쿠폰 −' + won(o.coupon) + '원' + (o.referrer ? ' · ' + esc(o.referrer) : '') + '</div>'
+        ? '<div class="r-coupon">🎁 ' + esc(o.referrer || '선물함 쿠폰') + ' −' + won(o.coupon) + '원</div>'
         : '') +
       payHTML(o) +
       '<p class="pick-hint">결제(입금) 확인 전에는 반장님께 주문이 전달되지 않아요. 영수증·정산 내역은 📋 미션 진행중 카드의 <b>🧾 영수증</b>에서 언제든 볼 수 있어요.</p>' +
@@ -18308,7 +18325,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       total: basePrice - cou,
       walletCouponId: cou ? pickCouponId : '',
       refCode: referOf(),
-      referrer: cou ? '선물함 쿠폰' : '',
+      referrer: cou ? (pickedWalletCoupon() ? '선물함 쿠폰' : ('지인 소개 쿠폰' + (referOf() ? '(' + referOf() + ')' : ''))) : '',
       pref: prefLeader,
       prefLabel: prefLabel(prefLeader),
       /* 🔄 ''(1회성) 또는 'weekly' · 희망 요일 '화·목'. 자동결제는 없습니다. */
@@ -18696,8 +18713,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function couponFor(price){
     var c = pickedWalletCoupon();
-    if(!c) return 0;
-    return Math.max(0, Math.min(Number(c.amount || 0), Number(price || 0)));
+    if(c) return Math.max(0, Math.min(Number(c.amount || 0), Number(price || 0)));
+    /* 🔗 일반폰 웹(공개 웹)은 서버 선물함이 없으니, ?ref= 로 받은 추천 코드가 있으면
+       첫 주문에 지인 소개 6,000원 쿠폰 1장을 자동으로 적용합니다(1인 1회 한정).
+       이미 쿠폰을 쓴 주문이 wb.orders 에 있으면 더 이상 적용하지 않습니다. */
+    if(wbIsOffline() && referOf() && !couponUsed()){
+      var p = Math.max(0, Number(price || 0));
+      if(p < COUPON_MIN) return 0;
+      return Math.min(COUPON_AMT, p);
+    }
+    return 0;
   }
   function netOf(o){
     var price = Number(o && o.price || 0) + boostOf(o);
@@ -18753,6 +18778,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(code){
         box.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>' +
           '<button type="button" data-ref="change">변경</button>';
+      }
+    }
+    /* 🔗 ?ref= 링크로 들어온 손님 — 첫 화면(분야 카드 위)과 반장 탭 맨 위에 같은 안내를 보여 줍니다. */
+    var top = $('#refTopWho');
+    if(top){
+      top.hidden = !code;
+      if(code) top.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>';
+    }
+    var lbox = $('#refWhoLeader');
+    if(lbox){
+      lbox.hidden = !code;
+      if(code){
+        lbox.innerHTML = '<span>🎁 받은 추천 코드 <b>' + esc(code) + '</b> · 첫 주문에 자동 연결돼요</span>' +
+          '<em>🤝 동료 반장 초대 혜택 — 내가 첫 3건을 클리어하면 소개한 반장님께 일반 미션 3건 수수료 0% 면제가 돌아가요</em>';
       }
     }
     var stamp = $('#refStamp');
@@ -18866,7 +18905,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function paintCouponPick(){
     var box = $('#couponPick'), row = $('#couponPickRow');
     if(!box || !row) return;
-    if(wbIsOffline()){ box.hidden = true; row.innerHTML = ''; return; }
+    if(wbIsOffline()){
+      /* 🎁 공개 웹(?ref=) — 받은 추천 코드의 6,000원 쿠폰이 첫 주문에 자동 적용된다는 안내 */
+      var rcode = referOf();
+      if(rcode && !couponUsed()){
+        box.hidden = false;
+        row.innerHTML = '<span class="cpick-b on" aria-label="지인 소개 쿠폰 자동 적용">🎁 지인 소개 쿠폰 ' + boxWon(COUPON_AMT) + ' 자동 적용 · 받은 코드 ' + esc(rcode) + '</span>';
+      } else {
+        box.hidden = true;
+        row.innerHTML = '';
+      }
+      return;
+    }
     var list = (WALLET.list || []).filter(function(c){ return c && c.status === 'active' && Number(c.amount || 0) > 0; });
     if(!list.length){ box.hidden = true; row.innerHTML = ''; return; }
     box.hidden = false;
@@ -19208,9 +19258,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     try{
       var q = new URLSearchParams(String(location.search || '').replace(/^\?/, ''));
       var rf = q.get('ref');
-      if(rf && !wbIsOffline()){
+      if(rf){
         var code = String(rf).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8);
-        if(code.length === 8){ setRefer(code); toast('🎁 추천 코드를 받았어요 · 첫 주문에 자동으로 연결돼요'); }
+        if(code.length === 8){
+          setRefer(code);
+          toast(couponUsed()
+            ? ('🎁 받은 추천 코드 ' + code + ' · 이미 첫 주문에 사용했어요')
+            : ('🎁 받은 추천 코드 ' + code + ' · 첫 주문에 자동 연결돼요'));
+        }
       }
       var gf = q.get('gift');
       if(gf){ setTimeout(function(){ openGift(gf); }, 420); }
@@ -19486,10 +19541,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var el = $('#referName');
     var v = el ? String(el.value || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase() : '';
     if(v.length !== 8){ toast('추천 코드는 8자리예요 (예: 7K3M9Q2X)'); if(el && el.focus) el.focus(); return; }
-    if(wbIsOffline()){ closeSheets(); toast('추천 코드는 피클 앱에서 등록할 수 있어요 · 일반폰 웹은 구글 설문으로 접수돼요'); return; }
     setRefer(v);
     closeSheets();
-    toast('🎁 추천 코드 저장 · 첫 주문에 연결되고 6,000원 쿠폰이 선물함에 담겨요');
+    toast(wbIsOffline()
+      ? ('🎁 받은 추천 코드 ' + v + ' · 첫 주문에 자동 연결돼요')
+      : '🎁 추천 코드 저장 · 첫 주문에 연결되고 6,000원 쿠폰이 선물함에 담겨요');
   });
   $('#referClear').addEventListener('click', function(){
     setRefer('');
@@ -19579,6 +19635,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     try{ if(sessionStorage.getItem(c.skipKey) === '1') return true; }catch(e){}
     return false;
   }
+  /* 🔗 ?ref= 추천 링크로 들어온 손님 — 공지 팝업보다 '받은 추천 코드' 배너·토스트를 먼저 보여 줍니다. */
+  function noticeRefRoute(){
+    try{
+      var q = new URLSearchParams(String(location.search || '').replace(/^\?/, ''));
+      return String(q.get('ref') || '').replace(/[^A-Za-z0-9]/g, '').length >= 8;
+    }catch(e){ return false; }
+  }
   /* ?go=leader · ?go=master · #leader · #master — 다른 화면으로 바로 들어온 손님에게 고객 공지를 덮지 않습니다. */
   function noticeDirectRoute(){
     var get = function(s){ try{ return new URLSearchParams(String(s || '').replace(/^[?#]/, '')); }catch(e){ return null; } };
@@ -19587,6 +19650,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(q && q.get('go')) go = String(q.get('go')).toLowerCase();
     if(!go && h && h.get('go')) go = String(h.get('go')).toLowerCase();
     var hash = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    if(noticeRefRoute()) return true;
     return go === 'leader' || go === 'master' || hash === 'leader' || hash === 'master';
   }
   function noticeOpen(which){
@@ -19645,8 +19709,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     noticeCopy(which);
   }
-  /* 반장용 — '미션 도전하기' 탭을 처음 열 때 한 번 */
+  /* 반장용 — '미션 도전하기' 탭을 처음 열 때 한 번 (?ref= 추천 링크 진입은 배너·토스트로 대신) */
   function noticeMaybeLeader(){
+    if(noticeRefRoute()) return;
     if(noticeDone.leader || noticeOff('leader')) return;
     noticeOpen('leader');
   }
@@ -26837,6 +26902,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (o.detail) L.push('[자세한 내용] ' + o.detail);
     if (o.slot) L.push('[희망 일시] ' + o.slot + (o.dur ? ' · ' + o.dur : ''));
     if (price) L.push('[금액] ' + won(price) + '원' + (coupon ? ' (추천 쿠폰 -' + won(coupon) + '원 → ' + won(total) + '원)' : ''));
+    /* 🔗 ?ref= 지인 소개 링크로 받은 추천 코드 — 접수 글에도 그대로 남깁니다(첫 주문 6,000원 쿠폰 자동 적용). */
+    if (o.refCode) L.push('[추천 코드] ' + String(o.refCode).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8));
     var zone = zoneOption(o);
     L.push('[동네] ' + zone);
     if (o.addr) L.push('[주소] ' + o.addr);
@@ -26899,7 +26966,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if (o.photos) rows.push(['사진', o.photos + '장 첨부']);
     rows.push(['동네', escapeHTML(zoneOption(o))]);
     var amt = Number(o.total || 0) || (Number(o.price || 0) - Number(o.coupon || 0));
-    if (amt > 0) rows.push(['금액', won(amt) + '원 (현장 확인 후 결제)']);
+    var cpn = Number(o.coupon || 0) || 0;
+    if (amt > 0) rows.push(['금액', won(amt) + '원' + (cpn ? ' (추천 쿠폰 ' + won(cpn) + '원 할인)' : '') + ' (현장 확인 후 결제)']);
+    else if (cpn) rows.push(['금액', '0원 (추천 쿠폰 ' + won(cpn) + '원 할인)']);
+    if (o.refCode) rows.push(['추천 코드', escapeHTML(String(o.refCode))]);
     rows.push(['접수번호', escapeHTML(id)]);
     return rows;
   }
@@ -27211,6 +27281,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return LEADER_FORM.areaOpt.etc;
   }
 
+  function referCodeNow(){
+    try{
+      var v = JSON.parse(localStorage.getItem('wb.refer') || '""');
+      return String(v || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8);
+    }catch(e){ return ''; }
+  }
+
   function leaderUrl(v){
     var pairs = [];
     pairs.push(['usp', 'pp_url']);
@@ -27230,7 +27307,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var note = (v.cats.length ? '주특기: ' + v.cats.join(' / ') : '') +
                (v.bankHolder ? ' · 예금주: ' + v.bankHolder : '') +
-               (v.bankAccount ? ' · 계좌: ' + v.bankAccount : '');
+               (v.bankAccount ? ' · 계좌: ' + v.bankAccount : '') +
+               (referCodeNow() ? ' · 추천 코드: ' + referCodeNow() : '');
     if (note) pairs.push([LEADER_FORM.entry.gear, note]);
     return LEADER_FORM.view + '?' + encodeParams(pairs);
   }
@@ -27261,6 +27339,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
                 ['연락처', escapeHTML(fmtPhone(v.phone))], ['활동 지역', escapeHTML(leaderAreaOption(v.area))]];
     if (v.cats.length) rows.push(['주특기 (직접 입력)', escapeHTML(v.cats.join(' · '))]);
     if (v.bankHolder || v.bankAccount) rows.push(['예금주 · 계좌', escapeHTML((v.bankHolder || '-') + ' · ' + (v.bankAccount || '-'))]);
+    if (referCodeNow()) rows.push(['받은 추천 코드', escapeHTML(referCodeNow())]);
 
     modal({
       icon: '🛠️',
