@@ -15060,7 +15060,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(step === 'time'){
         var tc = document.getElementById('timeChips');
         var on = tc ? tc.querySelector('.time-c.on') : null;
-        if(tc && on) tc.scrollTop = Math.max(0, on.offsetTop - tc.clientHeight / 2 + on.offsetHeight / 2);
+        if(tc && on){
+          var tr = tc.getBoundingClientRect(), cr = on.getBoundingClientRect();
+          if(cr.top < tr.top || cr.bottom > tr.bottom){
+            tc.scrollTop = Math.max(0, tc.scrollTop + (cr.top - tr.top) - (tc.clientHeight - cr.height) / 2);
+          }
+        }
       }
       var r = el.getBoundingClientRect();
       if(r.top < 150 || r.bottom > innerHeight - 80){
