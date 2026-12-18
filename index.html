@@ -14791,17 +14791,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   });
 
-  /* ⚡ 6,000원 초간단 10가지 빠른 진입 */
-  (function bindMicro(){
-    var me = document.querySelector('#cats .cat[data-cat="micro"]');
-    if(!me) return;
-    me.addEventListener('click', function(){
-      if(curCat === 'micro' && reqOpen){ closeReq(); return; }
-      selectMicro(MICRO_SUB, me);
-      toast('⚡ 6,000원 초간단 · 10가지 규격 중 1개만 신청할 수 있어요');
-    });
-  })();
-
   $('#prefLeader').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-pref]') : null;
     if(!b) return;
