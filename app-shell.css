@@ -2,7 +2,9 @@
    우리동네반장 · 어플형 앱 껍데기 (피클 미니앱 + 공개 웹 공용)
    2026-12-18 관호님 승인 시안(scratch/app_pwa_preview) 반영
    - 하단 고정 탭바 (.switch 를 화면 아래로 고정)
-   - 한 줄 상단 헤더 + 2단 아이콘 버튼(🔍 큰글씨 · 🧰 내공구함 · 💬 CS상담 · ⚙️ 운영)
+   - 한 줄 상단 헤더 + 2단 아이콘 버튼(🔍 큰글씨 · 🧰 내공구함 · ⚙️ 운영)
+     ※ 2026-12-18 지시로 상단 💬 CS상담 아이콘과 본문 공구함 1줄 바(.mbox)를 삭제했습니다.
+        (고객 CS 상담은 화면 맨 아래 '고객센터 💬 CS 상담' 진입 하나로 — 공개 웹 2개 / 피클 3개 아이콘)
    - 노안 배려 큰 글씨: 기본 모드 + html.big-font 특대 모드(--pv-s: 1.2)
    ※ PWA 설치 배너·안내 시트·서비스워커는 공개 웹 전용(pwa-install.css / pwa-install.js).
      피클 미니앱에는 설치 배너·sw·manifest 가 들어오지 않습니다.
@@ -36,8 +38,6 @@ html.big-font{ --pv-s: 1.2; }
   display: block; font-size: 10.5px; font-weight: 900; line-height: 1.05;
   letter-spacing: -.055em; white-space: nowrap; color: inherit;
 }
-/* 좁은 화면에서도 CS 라벨을 절대 숨기지 않음(기존 미디어쿼리 덮어쓰기) */
-.brand-tools .adm-btn .adm-lbl.cs-t{ display: block; }
 /* ⚙️ 운영(대표자 전용) 눌림 상태 — 페이지의 .adm-btn.on 을 그대로 이어받게 */
 .brand-tools .adm-btn.on{ background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 2px 10px -5px rgba(31,81,64,.75); }
 /* 큰글씨 토글 켜짐 표시 */
@@ -59,7 +59,7 @@ html.big-font{ --pv-s: 1.2; }
   .brand-tools .adm-btn .adm-lbl{ font-size: 10px; letter-spacing: -.06em; }
 }
 
-/* 피클 미니앱은 ⚙️ 운영 단추까지 4개 — 제목·단추를 조금 조여 한 줄에 들어오게 */
+/* 도구 단추가 4개 이상이면 제목·단추를 조금 조여 한 줄에 들어오게 (지금은 공개 웹 2개 · 피클 3개) */
 .topbar[data-tools="4"] .brand{ gap: 6px; }
 .topbar[data-tools="4"] .mark{ width: 30px; height: 30px; border-radius: 10px; }
 .topbar[data-tools="4"] .brand h1{ font-size: 17px; letter-spacing: -.03em; }
@@ -124,14 +124,6 @@ html.big-font .app{ padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px
   .switch{ display: none !important; }
   .app{ padding-bottom: 40px; }
 }
-
-/* ---------- 🧰 내 공구함 1줄 바: 어절이 쪼개지지 않게 ---------- */
-.mbox{ flex-wrap: nowrap; align-items: center; column-gap: 8px; }
-.mbox > span:first-child{ display: block; min-width: 0; flex: 1 1 auto; }
-.mbox b{ white-space: nowrap; margin-right: 4px; }
-.mbox .mbox-mid{ word-break: keep-all; }
-.mbox .mbox-seg{ white-space: nowrap; }
-.mbox .mbox-go{ flex: 0 0 auto; align-self: center; }
 
 /* ---------- 글씨 크기 안내 토스트 ---------- */
 .pv-toast{

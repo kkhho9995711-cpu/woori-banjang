@@ -66,7 +66,8 @@
     if (h > 0) html.style.setProperty('--pv-nav-live', h + 'px');
   }
 
-  /* 헤더 도구 단추가 화면에 몇 개 보이는지 — 피클 앱은 ⚙️ 운영까지 4개, 공개 웹은 3개 */
+  /* 헤더 도구 단추가 화면에 몇 개 보이는지 — 피클 앱은 ⚙️ 운영까지 3개, 공개 웹은 2개(큰글씨·내공구함).
+     4개 이상 보이면(data-tools="4") 제목·단추를 조여 한 줄에 들어오게 합니다. */
   function measureTools() {
     var top = $('.topbar');
     if (!top) return;

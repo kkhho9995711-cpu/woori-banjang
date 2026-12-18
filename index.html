@@ -3649,17 +3649,13 @@ body{ font-size:16px; line-height:1.62; }
 /* ---------- 💬 CS 상담·수정 요청 (헤더 버튼 + 24시간 규칙형 안내 시트) ---------- */
 .brand-tools{flex:0 0 auto;margin-left:auto;display:flex;align-items:center;gap:6px}
 .brand-tools .adm-btn{margin-left:0}
-/* 📱 360px 폰에서도 브랜드가 두 줄로 접히지 않게 — 글씨를 1~2px 줄이고 CS 글자를 숨깁니다(2026-12-15) */
+/* 📱 360px 폰에서도 브랜드가 두 줄로 접히지 않게 — 글씨를 1~2px 줄입니다(2026-12-15) */
 @media (max-width:380px){
   .brand{gap:8px}
   .brand h1{font-size:19px;white-space:nowrap}
   .brand-tools{gap:4px}
-  .cs-btn .cs-t{display:none}
   .adm-btn{font-size:11.5px;padding:7px 9px}
 }
-.cs-btn{border-color:rgba(176,64,48,.42);color:#8E2F21;background:rgba(176,64,48,.07)}
-@media (prefers-color-scheme:dark){ .cs-btn{color:#F0B9A8;border-color:rgba(240,185,168,.4);background:rgba(176,64,48,.16)} }
-@media (max-width:359px){ .cs-btn .cs-t{display:none} }
 /* 💬 CS 간략화(2026-12-16 1인 운영) — 두 줄 안내 · 2026-12-17 자동응답 6버튼 삭제 */
 .cs-simple{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(31,81,64,.06);border:1px solid rgba(31,81,64,.16)}
 .cs-simple p{margin:0;font-size:11.5px;font-weight:700;line-height:1.55;color:var(--ink-2);word-break:keep-all}
@@ -6330,22 +6326,17 @@ body.wbm-lock{overflow:hidden}
 .wl-adm-w{flex-basis:100%;color:var(--muted);font-size:10.5px}
 
 /* ---------- 🧰 고객 공구함 · 🎁 선물함 · 대표자 선물 쿠폰 ---------- */
-/* 상단 바: 🧰 + 💬 + ⚙️ 아이콘 3개여도 390px에서 제목이 두 줄로 접히지 않게 — CS 글자 숨김 */
+/* 상단 바: 🧰 + ⚙️ 아이콘 2개여도 390px에서 제목이 두 줄로 접히지 않게 */
 @media (max-width:440px){
   .brand{gap:8px}
   .brand h1{font-size:20px;white-space:nowrap}
   .brand-tools{gap:4px}
   .brand-tools .adm-btn{padding:8px 9px}
-  .cs-btn .cs-t{display:none}
 }
 #boxSheet .sheet{max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .box-btn{position:relative}
 .box-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#C2412D;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
 .box-badge[hidden]{display:none}
-.mbox{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;box-sizing:border-box}
-.mbox b{font-size:14px}
-.mbox .mbox-mid{font-size:12px;color:var(--muted);font-weight:700}
-.mbox .mbox-go{color:var(--green);font-weight:800;font-size:12px;white-space:nowrap}
 .bx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .bx-head h3{margin:0;font-size:18px}
 .bx-sub{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
@@ -6403,7 +6394,7 @@ body.wbm-lock{overflow:hidden}
 .gadm-row .gadm-st.used{color:#1F5140}
 .gadm-row .gadm-st.void,.gadm-row .gadm-st.expired{color:#999}
 @media (prefers-color-scheme: dark){
-  .mbox,.bx-sec,.bx-card,.gadm,.cpick{background:#18242F;border-color:rgba(255,255,255,.14)}
+  .bx-sec,.bx-card,.gadm,.cpick{background:#18242F;border-color:rgba(255,255,255,.14)}
   .bx-lines li,.bx-sum3 div,.bx-chip{background:rgba(90,160,130,.2);color:#CFE8DC}
   .bx-lines li.minus{background:rgba(200,90,70,.22);color:#F2B49A}
   .bx-coupon,.cpick-b,.gadm-res{background:rgba(120,100,50,.22);border-color:rgba(217,194,138,.45);color:#F0DCB0}
@@ -6425,12 +6416,12 @@ body.wbm-lock{overflow:hidden}
         <h1>우리동네반장</h1>
         <p>와부읍 1기 · 생활 심부름</p>
       </div>
-      <!-- 📱 2단 컴팩트 앱 아이콘 버튼 (2026-12-18 승인 시안) — 위 아이콘 · 아래 라벨
-           🔍 큰글씨(토글) · 🧰 내공구함 · 💬 CS상담 · ⚙️ 운영(대표자 전용·공개 웹 숨김) -->
+      <!-- 📱 2단 컴팩트 앱 아이콘 버튼 (2026-12-18 승인 시안 · 같은 날 상단 💬 CS상담 삭제) — 위 아이콘 · 아래 라벨
+           🔍 큰글씨(토글) · 🧰 내공구함 · ⚙️ 운영(대표자 전용·공개 웹 숨김)
+           ※ 고객 CS 상담은 화면 맨 아래 '고객센터 💬 CS 상담'(data-csopen) 하나로 들어갑니다. -->
       <div class="brand-tools">
         <button type="button" class="adm-btn bigfont-btn" id="bigFontBtn" aria-pressed="false" aria-label="큰글씨 크게 보기 켜기" title="글씨 크게 보기 켜기"><span class="adm-ico" aria-hidden="true">🔍</span><span class="adm-lbl">큰글씨</span></button>
         <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장"><span class="adm-ico" aria-hidden="true">🧰</span><span class="adm-lbl">내공구함</span><span class="box-badge" id="boxBadge" hidden>0</span></button>
-        <button type="button" class="adm-btn cs-btn" id="csBtn" aria-haspopup="dialog" aria-controls="csSheet" aria-label="CS 상담 · 파손·부상·분쟁 접수"><span class="adm-ico" aria-hidden="true">💬</span><span class="adm-lbl cs-t">CS상담</span></button>
         <button type="button" class="adm-btn adm-only" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기"><span class="adm-ico" aria-hidden="true">⚙️</span><span class="adm-lbl">운영</span></button>
       </div>
     </div>
@@ -6474,12 +6465,6 @@ body.wbm-lock{overflow:hidden}
         <span class="wn-ico" aria-hidden="true">📢</span>
         <span class="wn-t" id="noticeText"></span>
       </div>
-
-      <!-- 🧰 내 공구함 1줄 요약 바 — 신뢰점수 · 쿠폰 · 지난 이용 건수. 누르면 서랍(#boxSheet)이 열립니다. -->
-      <button type="button" class="mbox" id="mbox" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기">
-        <span><b>🧰 내 공구함</b> <span class="mbox-mid" id="mboxMid">🛡️ 70점 · 🎁 0장</span></span>
-        <span class="mbox-go" id="mboxGo">보기 ›</span>
-      </button>
 
       <!-- ① 슬림 4단계 안심 스트립 — 돈이 언제 나가고 어떻게 돌려받는지만 한 줄로 -->
       <div class="flow-strip" role="list" aria-label="이용 흐름 4단계 · 미션 등록 → 반장 배정 → 안심 선결제(시작 전 100% 환불) → 완료·당일 정산">
@@ -18704,17 +18689,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ---------- 그리기 ---------- */
   function paintMbox(){
-    var mid = $('#mboxMid'), badge = $('#boxBadge'), btn = $('#boxBtn');
+    /* 본문 1줄 요약 바(#mbox)는 2026-12-18 삭제 — 상단 🧰 내공구함 아이콘의 쿠폰 배지·안내문만 갱신합니다. */
+    var badge = $('#boxBadge'), btn = $('#boxBtn');
     var d = BOX.data;
     if(wbIsOffline()){
-      if(mid) mid.innerHTML = '<span class="mbox-seg">🛡️ 신뢰점수</span> <span class="mbox-seg">🎁 선물함은 앱에서</span>';
       if(badge) badge.hidden = true;
       if(btn) btn.setAttribute('aria-label', '내 공구함 열기');
       return;
     }
-    var sc = (d && d.score) ? d.score.score : 70;
     var act = WALLET.active || (d && d.wallet ? d.wallet.active : 0) || 0;
-    if(mid) mid.textContent = '🛡️ ' + boxScoreTxt(sc) + '점 · 🎁 ' + act + '장';
     if(badge){ badge.hidden = !act; badge.textContent = String(act); }
     if(btn) btn.setAttribute('aria-label', '내 공구함 열기 · 보유 쿠폰 ' + act + '장');
   }
@@ -19061,7 +19044,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   (function boxBoot(){
     var btn = $('#boxBtn'); if(btn) btn.addEventListener('click', boxOpen);
-    var mbox = $('#mbox'); if(mbox) mbox.addEventListener('click', boxOpen);
     try{
       var q = new URLSearchParams(String(location.search || '').replace(/^\?/, ''));
       var rf = q.get('ref');
@@ -20007,9 +19989,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   (function bindCsSheet(){
-    var head = $('#csBtn');
-    if(head) head.addEventListener('click', function(){ openCsSheet(''); });
-    /* 사후 안심 센터·카드 등 어디서든 이 버튼으로 CS 창구를 열 수 있게 합니다. */
+    /* 상단 💬 CS상담 아이콘은 2026-12-18 삭제 — 화면 맨 아래 고객센터·사후 안심 센터·카드의 data-csopen 으로 엽니다. */
     $$('[data-csopen]').forEach(function(b){
       b.addEventListener('click', function(){ openCsSheet(b.getAttribute('data-csopen') || ''); });
     });
