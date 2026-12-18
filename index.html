@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 심부름·집안일·동행을 동네 반장이 도와드립니다. 30분 9,900원부터, 사진으로 접수하고 전화로 확인합니다.">
+<meta name="description" content="와부읍 생활 심부름. 6,000원 초간단 10가지 · 지인 소개하면 3,000원 할인 쿠폰. 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#1F5140">
-<meta property="og:title" content="우리동네반장 · 와부읍">
-<meta property="og:description" content="동네 반장이 30분 만에 도와드리는 생활 심부름. 30분 9,900원부터 · 6,000원 초간단 10가지 규격.">
+<meta property="og:title" content="우리동네반장 · 와부읍 — 6,000원 초간단 · 지인 소개 3,000원 할인">
+<meta property="og:description" content="세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 3,000원 할인 쿠폰. 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card3">
@@ -2105,6 +2105,72 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .rw-dots.five span{ height:24px; }
 .rw-split{ margin:10px 0 0; padding:9px 11px; border-radius:11px; background:var(--paper-2); border:1px dashed var(--line); font-size:11px; font-weight:800; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
 .rw-split b{ color:var(--seal); }
+
+/* ---------- 📢 오픈 공지 팝업 2종 (고객용 · 반장용) ---------- */
+.notice-wrap{
+  position:fixed; inset:0; z-index:950;
+  display:flex; align-items:center; justify-content:center;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.notice-wrap[hidden]{ display:none; }
+.notice-bd{ position:absolute; inset:0; background:rgba(10,18,16,.58); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
+.notice-card{
+  position:relative; z-index:1; display:flex; flex-direction:column;
+  width:100%; max-width:430px; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
+  padding:20px 17px 16px; border-radius:20px; overflow:hidden;
+  background:var(--paper); color:var(--ink);
+  box-shadow:0 26px 60px -26px rgba(8,14,20,.75);
+  animation:noticeUp .24s cubic-bezier(.3,1,.5,1);
+}
+@keyframes noticeUp{ from{ transform:translateY(12px); opacity:.5; } to{ transform:none; opacity:1; } }
+.notice-card:focus{ outline:none; }
+.notice-kicker{
+  display:inline-flex; align-items:center; gap:4px; width:max-content;
+  margin:0 0 9px; padding:4px 10px; border-radius:999px;
+  background:var(--green-soft); color:var(--green);
+  font-size:12px; font-weight:900; letter-spacing:-.01em; line-height:1.2;
+}
+.notice-card h2{
+  margin:0; font-family:var(--font-display); font-size:20.5px; line-height:1.34;
+  letter-spacing:-.02em; color:var(--ink); word-break:keep-all;
+}
+.notice-list{
+  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch; margin:14px 0 0;
+}
+.notice-item{ margin:0 0 13px; }
+.notice-item:last-child{ margin-bottom:0; }
+.notice-h{ margin:0 0 4px; font-size:14.5px; font-weight:900; line-height:1.4; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; }
+.notice-t{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
+.notice-t b{ color:var(--ink); font-weight:900; }
+.notice-fine{
+  margin:12px 0 0; padding:9px 11px; border-radius:11px;
+  background:var(--paper-2); border:1px solid var(--line);
+  font-size:12px; line-height:1.5; color:var(--muted); word-break:keep-all;
+}
+.notice-copybox{ flex:0 0 auto; margin:12px 0 0; }
+.notice-copybox[hidden]{ display:none; }
+.notice-copybox label{ display:block; margin:0 0 5px; font-size:12px; font-weight:900; color:var(--ink-2); }
+.notice-copy{
+  width:100%; min-height:118px; padding:10px 11px; border-radius:11px;
+  border:1.5px solid var(--line); background:var(--paper-2); color:var(--ink);
+  font-family:var(--font-body); font-size:13.5px; line-height:1.5; resize:none;
+}
+.notice-acts{ flex:0 0 auto; display:grid; gap:8px; margin:15px 0 0; }
+.notice-main{
+  width:100%; min-height:52px; padding:0 12px; border:0; border-radius:14px;
+  background:var(--btn-bg); color:var(--btn-fg);
+  font-family:var(--font-body); font-size:16px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+}
+.notice-main:active{ transform:scale(.99); }
+.notice-sub{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.notice-sub button{
+  min-height:46px; padding:0 8px; border-radius:13px;
+  border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2);
+  font-family:var(--font-body); font-size:14px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+}
+.notice-sub button:active{ transform:scale(.99); }
+.notice-wrap button:focus-visible{ outline:2.5px solid var(--green); outline-offset:2px; }
 
 /* ---------- bottom sheets ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -7822,6 +7888,73 @@ body.wbm-lock{overflow:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ══════════ 📢 오픈 공지 팝업 2종 (2026-12-18 관호님 승인 · 초안 그대로) ══════════
+     ① 고객용 — '미션 주기' 첫 화면(처음 접속 시 1회) · ② 반장용 — '미션 도전하기' 탭을 처음 열 때
+     · '안 보기'를 누르면 그 기기에서 다시 뜨지 않습니다(고객용·반장용 저장 키가 따로).
+     · '닫기'는 이번 방문에서만 감춥니다. -->
+<div class="notice-wrap" id="noticeCust" hidden>
+  <div class="notice-bd" data-notice-bd="cust"></div>
+  <div class="notice-card" role="dialog" aria-modal="true" aria-labelledby="noticeCustT" tabindex="-1">
+    <span class="notice-kicker" aria-hidden="true">📢 와부읍 1기 오픈 소식</span>
+    <h2 id="noticeCustT">우리 동네 첫 심부름, 가볍게 시작해 보세요!</h2>
+    <div class="notice-list">
+      <div class="notice-item">
+        <p class="notice-h">⚡ 바쁠 땐 6,000원 초간단!</p>
+        <p class="notice-t">세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 <b>딱 6,000원 정액</b>으로 부담 없이 불러 보세요.</p>
+      </div>
+      <div class="notice-item">
+        <p class="notice-h">🤝 이웃에게 소개하면 3,000원 할인!</p>
+        <p class="notice-t">지인에게 우리동네반장을 소개하고 일반 미션(30분 9,900원~)을 이용하시면 <b>3,000원 할인 쿠폰</b>이 바로 챙겨져요.</p>
+      </div>
+      <p class="notice-fine">※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요</p>
+    </div>
+    <p class="notice-copybox" id="noticeCustBox" hidden>
+      <label for="noticeCustCopy">아래 문구를 길게 눌러 전체 선택 → 복사해 주세요</label>
+      <textarea class="notice-copy" id="noticeCustCopy" readonly rows="4" aria-label="지인에게 보낼 공유 문구"></textarea>
+    </p>
+    <div class="notice-acts">
+      <button type="button" class="notice-main" id="noticeCustShare">🔗 지인에게 공유</button>
+      <div class="notice-sub">
+        <button type="button" id="noticeCustHide">안 보기</button>
+        <button type="button" id="noticeCustClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notice-wrap" id="noticeLeader" hidden>
+  <div class="notice-bd" data-notice-bd="leader"></div>
+  <div class="notice-card" role="dialog" aria-modal="true" aria-labelledby="noticeLeaderT" tabindex="-1">
+    <span class="notice-kicker" aria-hidden="true">🛠️ 1기 반장님께</span>
+    <h2 id="noticeLeaderT">덕소에서 내 페이스대로, 첫 수익부터 수수료 부담 없이!</h2>
+    <div class="notice-list">
+      <div class="notice-item">
+        <p class="notice-h">⚡ 6,000원 초간단, 첫 5건 수수료 0원!</p>
+        <p class="notice-t">가벼운 동네 심부름으로 손풀기 하실 수 있게 <b>초간단 미션 5건은 수수료 없이</b> 그대로 드려요.</p>
+      </div>
+      <div class="notice-item">
+        <p class="notice-h">🤝 동료·이웃 소개하면 일반 미션 3건 면제!</p>
+        <p class="notice-t">주변에 함께할 반장님·이웃을 소개해 주시면 <b>일반 미션 3건 수수료 면제</b> 혜택을 따로 얹어 드려요.</p>
+      </div>
+      <div class="notice-item">
+        <p class="notice-h">🎉 와부읍 1기 오픈 특전 (2/28까지)</p>
+        <p class="notice-t">가입비·광고비·월회비 0원, 오픈 수수료 10%에 <b>당일 정산</b>으로 부담 없이 시작하세요.</p>
+      </div>
+    </div>
+    <p class="notice-copybox" id="noticeLeaderBox" hidden>
+      <label for="noticeLeaderCopy">아래 문구를 길게 눌러 전체 선택 → 복사해 주세요</label>
+      <textarea class="notice-copy" id="noticeLeaderCopy" readonly rows="5" aria-label="반장 모집 공유 문구"></textarea>
+    </p>
+    <div class="notice-acts">
+      <button type="button" class="notice-main" id="noticeLeaderShare">🔗 반장 모집 공유</button>
+      <div class="notice-sub">
+        <button type="button" id="noticeLeaderHide">안 보기</button>
+        <button type="button" id="noticeLeaderClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ---------- 종료 10분·5분 전 인앱 알림 배너 (미니앱 화면을 열어 둔 동안만 동작) ---------- -->
 <div class="wkb" id="wkBanner" role="alertdialog" aria-modal="false" aria-labelledby="wkbTitle" aria-describedby="wkbSub" hidden>
   <div class="wkb-in">
@@ -13532,6 +13665,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(m === 'admin' || wide) loadAdmin(true);
     if(m === 'leader' || m === 'admin') loadPush(true);
     if(m === 'masters'){ msDirty = true; renderMasters(); refreshServer(true); }
+    /* 📢 반장용 공지 — '미션 도전하기' 탭을 처음 열 때 한 번(2026-12-18 관호님 승인) */
+    if(m === 'leader') noticeMaybeLeader();
     if(!noScroll && !wide) window.scrollTo({ top:0, behavior:'smooth' });
   }
 
@@ -18508,6 +18643,158 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   $$('[data-legal]').forEach(function(el){
     el.addEventListener('click', function(){ openSheet(el.getAttribute('data-legal')); });
   });
+
+  /* ==================================================================
+     📢 오픈 공지 팝업 2종 — 고객용(미션 주기 첫 화면) · 반장용(미션 도전하기 탭)
+     2026-12-18 관호님 승인(초안 그대로).
+     · 고객용: 처음 접속할 때 1회. ?go=leader / ?go=master 로 바로 들어온 경우는 띄우지 않습니다.
+     · 반장용: '미션 도전하기' 탭을 처음 열 때(또는 ?go=leader 진입 시) 1회. 고객용과 저장 키가 따로입니다.
+     · '안 보기' = 이 기기에서 다시 안 뜸(localStorage) · '닫기' = 이번 방문에서만 안 뜸(sessionStorage)
+     · 공유 = navigator.share → 안 되면 클립보드 → 그것도 안 되면 글자를 직접 골라 복사
+     ================================================================== */
+  var NOTICE_SHARE_BASE = 'https://wooribanjang.kr';
+  var NOTICE_CUST_TEXT = [
+    '우리 동네 첫 심부름, 가볍게 시작해 보세요!',
+    '',
+    '⚡ 바쁠 땐 6,000원 초간단!',
+    '세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 심부름은 딱 6,000원 정액으로 부담 없이 불러 보세요.',
+    '',
+    '🤝 이웃에게 소개하면 3,000원 할인!',
+    '지인에게 우리동네반장을 소개하고 일반 미션(30분 9,900원~)을 이용하시면 3,000원 할인 쿠폰이 바로 챙겨져요.',
+    '(※ 6,000원 초간단 미션에는 추천 쿠폰이 중복 적용되지 않아요)',
+    '',
+    '👉 ' + NOTICE_SHARE_BASE
+  ].join('\n');
+  var NOTICE_LEADER_TEXT = [
+    '덕소에서 내 페이스대로, 첫 수익부터 수수료 부담 없이!',
+    '',
+    '⚡ 6,000원 초간단, 첫 5건 수수료 0원!',
+    '가벼운 동네 심부름으로 손풀기 하실 수 있게 초간단 미션 5건은 수수료 없이 그대로 드려요.',
+    '',
+    '🤝 동료·이웃 소개하면 일반 미션 3건 면제!',
+    '주변에 함께할 반장님·이웃을 소개해 주시면 일반 미션 3건 수수료 면제 혜택을 따로 얹어 드려요.',
+    '',
+    '🎉 와부읍 1기 오픈 특전 (2/28까지)',
+    '가입비·광고비·월회비 0원, 오픈 수수료 10%에 당일 정산으로 부담 없이 시작하세요.',
+    '',
+    '👉 ' + NOTICE_SHARE_BASE + '/?go=leader'
+  ].join('\n');
+  var NOTICE_CFG = {
+    cust:   { id:'noticeCust',   hideKey:'wb_notice_cust_v1_hide',   skipKey:'wb_notice_cust_v1_skip',
+              title:'우리동네반장 · 와부읍', text:NOTICE_CUST_TEXT },
+    leader: { id:'noticeLeader', hideKey:'wb_notice_leader_v1_hide', skipKey:'wb_notice_leader_v1_skip',
+              title:'우리동네반장 1기 · 반장 모집', text:NOTICE_LEADER_TEXT }
+  };
+  var noticeDone = {};
+
+  function noticeEl(which){ var c = NOTICE_CFG[which]; return c ? document.getElementById(c.id) : null; }
+  function noticeOff(which){
+    var c = NOTICE_CFG[which];
+    if(!c) return true;
+    try{ if(localStorage.getItem(c.hideKey) === '1') return true; }catch(e){}
+    try{ if(sessionStorage.getItem(c.skipKey) === '1') return true; }catch(e){}
+    return false;
+  }
+  /* ?go=leader · ?go=master · #leader · #master — 다른 화면으로 바로 들어온 손님에게 고객 공지를 덮지 않습니다. */
+  function noticeDirectRoute(){
+    var get = function(s){ try{ return new URLSearchParams(String(s || '').replace(/^[?#]/, '')); }catch(e){ return null; } };
+    var go = '';
+    var q = get(location.search), h = get(location.hash);
+    if(q && q.get('go')) go = String(q.get('go')).toLowerCase();
+    if(!go && h && h.get('go')) go = String(h.get('go')).toLowerCase();
+    var hash = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    return go === 'leader' || go === 'master' || hash === 'leader' || hash === 'master';
+  }
+  function noticeOpen(which){
+    var c = NOTICE_CFG[which], el = noticeEl(which);
+    if(!c || !el || !el.hidden) return false;
+    if(noticeDone[which] || noticeOff(which)) return false;
+    noticeDone[which] = true;
+    el.hidden = false;
+    /* 복사가 막힌 화면(앱 안 웹뷰·인앱 브라우저)에서 바로 골라 복사할 수 있게 문구를 미리 담아 둡니다. */
+    var ta = el.querySelector('.notice-copy'), box = el.querySelector('.notice-copybox');
+    if(ta) ta.value = c.text;
+    if(box) box.hidden = true;
+    var card = el.querySelector('.notice-card');
+    if(card && card.focus){ setTimeout(function(){ try{ card.focus({ preventScroll:true }); }catch(e){} }, 80); }
+    return true;
+  }
+  function noticeClose(which, forever){
+    var c = NOTICE_CFG[which], el = noticeEl(which);
+    if(!c || !el) return;
+    el.hidden = true;
+    try{
+      if(forever) localStorage.setItem(c.hideKey, '1');
+      else sessionStorage.setItem(c.skipKey, '1');
+    }catch(e){}
+    if(forever) toast(which === 'leader' ? '반장 공지는 다시 뜨지 않아요' : '이 공지는 다시 뜨지 않아요');
+  }
+  function noticeCopy(which){
+    var c = NOTICE_CFG[which], el = noticeEl(which);
+    if(!c || !el) return;
+    if(writeClipboard(c.text)){ toast('복사했어요 · 카톡에 붙여넣기 하세요'); return; }
+    var box = el.querySelector('.notice-copybox'), ta = el.querySelector('.notice-copy');
+    if(box && ta){
+      box.hidden = false;
+      ta.value = c.text;
+      try{ ta.focus(); ta.select(); if(ta.setSelectionRange) ta.setSelectionRange(0, c.text.length); ta.scrollTop = 0; }catch(e){}
+      toast('문구를 길게 눌러 전체 선택 → 복사해 주세요');
+      return;
+    }
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+  function noticeShare(which){
+    var c = NOTICE_CFG[which];
+    if(!c) return;
+    if(navigator.share){
+      try{
+        var p = navigator.share({ title:c.title, text:c.text });
+        if(p && p.then){
+          p.then(function(){ toast('공유 창을 열었어요'); }).catch(function(err){
+            if(err && err.name === 'AbortError') return;
+            noticeCopy(which);
+          });
+          return;
+        }
+        return;
+      }catch(e){}
+    }
+    noticeCopy(which);
+  }
+  /* 반장용 — '미션 도전하기' 탭을 처음 열 때 한 번 */
+  function noticeMaybeLeader(){
+    if(noticeDone.leader || noticeOff('leader')) return;
+    noticeOpen('leader');
+  }
+  /* 고객용 — 처음 접속(미션 주기 첫 화면)에서 한 번, 다른 화면 직행이면 건너뜀 */
+  function noticeBoot(){
+    setTimeout(function(){
+      try{ if(curMode !== 'customer') return; }catch(e){}
+      if(noticeDirectRoute()) return;
+      noticeOpen('cust');
+    }, 700);
+  }
+  (function noticeWire(){
+    ['cust', 'leader'].forEach(function(which){
+      var c = NOTICE_CFG[which], el = noticeEl(which);
+      if(!c || !el) return;
+      var bd = el.querySelector('[data-notice-bd]');
+      if(bd) bd.addEventListener('click', function(){ noticeClose(which, false); });
+      var hide = document.getElementById(c.id + 'Hide');
+      if(hide) hide.addEventListener('click', function(){ noticeClose(which, true); });
+      var close = document.getElementById(c.id + 'Close');
+      if(close) close.addEventListener('click', function(){ noticeClose(which, false); });
+      var share = document.getElementById(c.id + 'Share');
+      if(share) share.addEventListener('click', function(){ noticeShare(which); });
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Escape') return;
+      ['cust', 'leader'].forEach(function(which){
+        var el = noticeEl(which);
+        if(el && !el.hidden) noticeClose(which, false);
+      });
+    });
+  })();
 
   /* ================= 💬 미션 1:1 대화 (당근마켓 형태 · 2026-12-16 1안) =================
      · 고객·배정 반장은 서로의 실제 전화번호를 모른 채 이 대화로만 이야기합니다.
@@ -24836,6 +25123,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   bootStep('entry', function(){ if(!wbwEntryRoute() && !wbwQueryRoute() && !wbwMasterRoute()) wbwLeaderRoute(); });   /* ?cat= 직통 · ?q= 검색 · ?go=master · ?go=leader */
   bootStep('cta', function(){ updateCta(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
+  bootStep('notice', function(){ noticeBoot(); });    /* 📢 고객용 오픈 공지 팝업(처음 접속 1회) */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
   [0, 350, 1200, 2600].forEach(function(ms){ setTimeout(function(){
     mapHeal('boot');
