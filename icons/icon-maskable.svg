@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="우리동네반장 앱 아이콘 (마스커블)">
+  <!-- 마스커블: 꽉 찬 초록 바탕 + 가운데 80% 안전영역 안에 그림 -->
+  <rect x="0" y="0" width="512" height="512" fill="#1F5140"/>
+  <g transform="translate(64 64) scale(0.75)">
+    <circle cx="256" cy="256" r="230" fill="#FFFDF7"/>
+    <path d="M118 270 L256 148 L394 270" fill="none" stroke="#1F5140" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="330" y="166" width="30" height="60" rx="4" fill="#1F5140"/>
+    <rect x="140" y="266" width="28" height="142" rx="4" fill="#1F5140"/>
+    <rect x="344" y="266" width="28" height="142" rx="4" fill="#1F5140"/>
+    <rect x="140" y="380" width="232" height="28" rx="4" fill="#1F5140"/>
+    <path d="M176 380 C176 342 206 324 256 324 C306 324 336 342 336 380 Z" fill="#E3A93B"/>
+    <path d="M214 326 L256 356 L298 326 C318 336 326 354 328 380 L184 380 C186 354 194 336 214 326 Z" fill="#2C6B54"/>
+    <circle cx="212" cy="284" r="8" fill="#F2C79E"/>
+    <circle cx="300" cy="284" r="8" fill="#F2C79E"/>
+    <ellipse cx="256" cy="280" rx="44" ry="46" fill="#F2C79E"/>
+    <path d="M212 274 C212 234 234 214 258 214 C284 214 302 236 300 274 C288 262 276 254 256 254 C236 254 222 260 212 274 Z" fill="#3A322C"/>
+    <path d="M228 272 Q240 266 252 271" fill="none" stroke="#3A2A1E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M260 271 Q272 266 284 272" fill="none" stroke="#3A2A1E" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="240" cy="284" r="4.5" fill="#3A2A1E"/>
+    <circle cx="272" cy="284" r="4.5" fill="#3A2A1E"/>
+    <path d="M240 300 Q256 312 272 300" fill="none" stroke="#9C5A3C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

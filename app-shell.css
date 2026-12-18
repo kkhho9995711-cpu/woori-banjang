@@ -1,0 +1,193 @@
+/* ==================================================================
+   우리동네반장 · 어플형 앱 껍데기 (피클 미니앱 + 공개 웹 공용)
+   2026-12-18 관호님 승인 시안(scratch/app_pwa_preview) 반영
+   - 하단 고정 탭바 (.switch 를 화면 아래로 고정)
+   - 한 줄 상단 헤더 + 2단 아이콘 버튼(🔍 큰글씨 · 🧰 내공구함 · 💬 CS상담 · ⚙️ 운영)
+   - 노안 배려 큰 글씨: 기본 모드 + html.big-font 특대 모드(--pv-s: 1.2)
+   ※ PWA 설치 배너·안내 시트·서비스워커는 공개 웹 전용(pwa-install.css / pwa-install.js).
+     피클 미니앱에는 설치 배너·sw·manifest 가 들어오지 않습니다.
+   ================================================================== */
+:root{ --pv-s: 1; --pv-nav-h: 70px; --toast-top: 78px; }
+html.big-font{ --pv-s: 1.2; }
+
+/* ---------- 상단 헤더: 한 줄 ---------- */
+.topbar{
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 0 8px;
+}
+.topbar .brand{ margin-bottom: 0; gap: 8px; flex-wrap: nowrap; }
+.topbar .mark{ width: 34px; height: 34px; border-radius: 11px; padding: 2px; }
+.topbar .brand h1{ font-size: 20px; white-space: nowrap; line-height: 1.15; }
+.topbar .brand p{ display: none; }
+.topbar .brand-txt{ min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.topbar .brand-tools{ gap: 4px; flex: 0 0 auto; }
+
+/* 2단 컴팩트 앱 아이콘 버튼: 위 아이콘 · 아래 10~11px 굵은 라벨 */
+.brand-tools .adm-btn{
+  position: relative;
+  width: 50px; min-width: 50px; height: 52px;
+  padding: 4px 2px 3px;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; border-radius: 13px;
+  font-size: 10.5px; line-height: 1.05; letter-spacing: -.05em;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink-2);
+}
+.brand-tools .adm-btn .adm-ico{ font-size: 19px; line-height: 1; font-style: normal; }
+.brand-tools .adm-btn .adm-lbl{
+  display: block; font-size: 10.5px; font-weight: 900; line-height: 1.05;
+  letter-spacing: -.055em; white-space: nowrap; color: inherit;
+}
+/* 좁은 화면에서도 CS 라벨을 절대 숨기지 않음(기존 미디어쿼리 덮어쓰기) */
+.brand-tools .adm-btn .adm-lbl.cs-t{ display: block; }
+/* ⚙️ 운영(대표자 전용) 눌림 상태 — 페이지의 .adm-btn.on 을 그대로 이어받게 */
+.brand-tools .adm-btn.on{ background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 2px 10px -5px rgba(31,81,64,.75); }
+/* 큰글씨 토글 켜짐 표시 */
+#bigFontBtn.on{ background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 2px 10px -5px rgba(31,81,64,.75); }
+#bigFontBtn.on .adm-ico{ transform: scale(1.08); }
+#bigFontBtn{ position: relative; }
+#bigFontBtn.on::after{
+  content: ''; position: absolute; top: 5px; right: 6px; width: 7px; height: 7px;
+  border-radius: 50%; background: #FFD56B; box-shadow: 0 0 0 2px var(--btn-bg);
+}
+
+@media (max-width: 380px){
+  .topbar .brand{ gap: 6px; }
+  .topbar .mark{ width: 30px; height: 30px; border-radius: 10px; }
+  .topbar .brand h1{ font-size: 19px; }
+  .topbar .brand-tools{ gap: 3px; }
+  .brand-tools .adm-btn{ width: 47px; min-width: 47px; height: 50px; padding: 4px 1px 3px; }
+  .brand-tools .adm-btn .adm-ico{ font-size: 18px; }
+  .brand-tools .adm-btn .adm-lbl{ font-size: 10px; letter-spacing: -.06em; }
+}
+
+/* 피클 미니앱은 ⚙️ 운영 단추까지 4개 — 제목·단추를 조금 조여 한 줄에 들어오게 */
+.topbar[data-tools="4"] .brand{ gap: 6px; }
+.topbar[data-tools="4"] .mark{ width: 30px; height: 30px; border-radius: 10px; }
+.topbar[data-tools="4"] .brand h1{ font-size: 17px; letter-spacing: -.03em; }
+.topbar[data-tools="4"] .brand-tools{ gap: 3px; }
+.topbar[data-tools="4"] .brand-tools .adm-btn{
+  width: auto; min-width: 0; flex: 0 0 auto; height: 50px; padding: 4px 5px 3px;
+}
+.topbar[data-tools="4"] .brand-tools .adm-btn .adm-ico{ font-size: 18px; }
+.topbar[data-tools="4"] .brand-tools .adm-btn .adm-lbl{ font-size: 10px; letter-spacing: -.065em; }
+@media (max-width: 380px){
+  .topbar[data-tools="4"] .brand{ gap: 5px; }
+  .topbar[data-tools="4"] .mark{ width: 27px; height: 27px; border-radius: 9px; }
+  .topbar[data-tools="4"] .brand h1{ font-size: 15px; letter-spacing: -.035em; }
+  .topbar[data-tools="4"] .brand-tools{ gap: 2px; }
+  .topbar[data-tools="4"] .brand-tools .adm-btn{ height: 48px; padding: 3px 4px 3px; }
+  .topbar[data-tools="4"] .brand-tools .adm-btn .adm-ico{ font-size: 17px; }
+  .topbar[data-tools="4"] .brand-tools .adm-btn .adm-lbl{ font-size: 9px; letter-spacing: -.06em; }
+}
+
+/* ---------- 하단 고정 탭바 (기존 .switch 를 아래로 이동) ---------- */
+.switch{
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+  margin: 0 auto; max-width: 640px; width: 100%; z-index: 70;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 26px -18px rgba(22,36,56,.6);
+  box-sizing: border-box;
+}
+.switch button{
+  flex: none; min-width: 0; min-height: 58px;
+  padding: 5px 2px 4px; border-radius: 14px;
+  gap: 2px; font-size: 13.5px; letter-spacing: -.04em;
+}
+.switch .sw-ico{ font-size: 24px; }
+.switch .sw-txt{ font-size: 13.5px; font-weight: 900; letter-spacing: -.04em; }
+.switch button[data-mode="my"]{ flex: none; }
+.switch button.on{
+  background: var(--green); color: var(--btn-fg);
+  box-shadow: 0 3px 12px -6px rgba(31,81,64,.8);
+}
+.switch .sw-badge{ min-width: 18px; height: 18px; font-size: 11px; top: -6px; }
+
+/* 큰글씨 모드에서는 탭 라벨도 한 단계 크게 */
+html.big-font .switch button,
+html.big-font .switch .sw-txt{ font-size: 15px; }
+html.big-font .switch .sw-ico{ font-size: 26px; }
+html.big-font .switch button{ min-height: 64px; }
+
+/* 하단 탭바에 본문이 가리지 않게 */
+.app{ padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 380px){
+  html.big-font .switch button,
+  html.big-font .switch .sw-txt{ font-size: 14px; letter-spacing: -.05em; }
+}
+html.big-font .app{ padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+
+/* 넓은 화면(1000px+)은 원래처럼 두 칸 나란히 — 하단 탭바를 감춥니다 */
+@media (min-width: 1000px){
+  .switch{ display: none !important; }
+  .app{ padding-bottom: 40px; }
+}
+
+/* ---------- 🧰 내 공구함 1줄 바: 어절이 쪼개지지 않게 ---------- */
+.mbox{ flex-wrap: nowrap; align-items: center; column-gap: 8px; }
+.mbox > span:first-child{ display: block; min-width: 0; flex: 1 1 auto; }
+.mbox b{ white-space: nowrap; margin-right: 4px; }
+.mbox .mbox-mid{ word-break: keep-all; }
+.mbox .mbox-seg{ white-space: nowrap; }
+.mbox .mbox-go{ flex: 0 0 auto; align-self: center; }
+
+/* ---------- 글씨 크기 안내 토스트 ---------- */
+.pv-toast{
+  position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 500; max-width: min(92vw, 520px);
+  padding: 11px 16px; border-radius: 14px;
+  background: #1B2C46; color: #fff;
+  font-size: 15px; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all;
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.55);
+}
+.pv-toast.on{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==================================================================
+   큰 글씨에 맞춘 레이아웃 보정 (카테고리 4열 · 흐름 스트립 등)
+   ================================================================== */
+/* 카테고리: 5열 → 4열(마지막 두 칸은 2칸 폭으로 채움) — 글자가 커져도 시원하게 */
+.cats{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; margin: 0 -2px 2px; }
+.cat{ min-height: 104px; padding: 10px 2px 12px; gap: 6px; }
+.cat .ico{ width: 54px; height: 54px; border-radius: 18px; font-size: 26px; }
+.cat-name{ letter-spacing: -.04em; line-height: 1.3; }
+.cat:nth-child(9), .cat:nth-child(10){ grid-column: span 2; }
+.cat:nth-child(9) .cat-name, .cat:nth-child(10) .cat-name{ min-height: 0; }
+
+/* 4단계 흐름 스트립: 기본은 4칸, 큰글씨(특대)에서는 2×2 로 펼쳐 넘침 방지 */
+.flow-strip{ column-gap: 1px; }
+.fs-i{ padding: 9px 2px 8px; }
+.fs-a{ width: 8px; }
+.fs-i b, .fs-i em{ overflow-wrap: anywhere; }
+html.big-font .flow-strip{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+html.big-font .fs-a{ display: none; }
+html.big-font .fs-i{ padding: 10px 4px; }
+
+/* 검색창 안내문(placeholder)은 입력 글씨보다 한 단계 작게 — 한 줄에 끝까지 보이게(390/360 실측) */
+.ai-box input::placeholder, .ai1 .ai-box input::placeholder{
+  font-size: calc(14px * var(--pv-s));
+}
+
+/* 추천 쿠폰 카드 버튼 — 큰 글씨에서도 글자가 잘리지 않고 줄바꿈되게 */
+.ref-acts .ref-btn{ white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+.ref-kicker{ white-space: normal; word-break: keep-all; line-height: 1.35; }
+
+/* 작은 화면에서 카테고리 아이콘 살짝 줄여 넘침 방지 */
+@media (max-width: 380px){
+  .cat{ min-height: 96px; padding: 8px 1px 10px; }
+  .cat .ico{ width: 48px; height: 48px; border-radius: 16px; font-size: 23px; }
+}
+
+/* ---------- 하단 탭바 높이 실측값(--pv-nav-live) 반영 ---------- */
+:root{ --pv-nav-live: 70px; }
+@media (max-width: 999px){
+  /* 🗺️ 지도(쏘카형) 탭: 지도·시트가 하단 탭바 위에서 끝나게 */
+  html.wb-socar .wb-sheet{ bottom: var(--pv-nav-live, 70px); }
+  html.wb-socar #panel-my.panel-my-socar{
+    height: calc(var(--socar-stage-h, calc(100dvh - 155px)) - var(--pv-nav-live, 70px)) !important;
+  }
+  html.wb-socar .app{ padding-bottom: 0; }
+}

@@ -23,7 +23,12 @@
 /* ?hub=1 로 들어오면 1페이지 진입 허브로 넘깁니다(내용이 무거운 지도 페이지를 그리지 않음). */
 (function(){try{ if(new URLSearchParams(location.search).get("hub")==="1" && !/hub\.html?$/i.test(location.pathname)) location.replace("hub.html"); }catch(e){}})();</script>
 <link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리동네반장">
 <title>우리동네반장 · 와부읍</title>
 <style>
 :root{
@@ -6407,30 +6412,35 @@ body.wbm-lock{overflow:hidden}
 }
 
 </style>
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="pwa-install.css">
 </head>
 <body>
 <div class="app">
 
-  <header class="topbar">
+  <header class="topbar" data-pv-skip>
     <div class="brand">
       <div class="mark"><img src="logo.png" alt="우리동네반장 로고" width="40" height="40"></div>
       <div class="brand-txt">
         <h1>우리동네반장</h1>
         <p>와부읍 1기 · 생활 심부름</p>
       </div>
+      <!-- 📱 2단 컴팩트 앱 아이콘 버튼 (2026-12-18 승인 시안) — 위 아이콘 · 아래 라벨
+           🔍 큰글씨(토글) · 🧰 내공구함 · 💬 CS상담 · ⚙️ 운영(대표자 전용·공개 웹 숨김) -->
       <div class="brand-tools">
-        <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장">🧰<span class="box-badge" id="boxBadge" hidden>0</span></button>
-        <button type="button" class="adm-btn cs-btn" id="csBtn" aria-haspopup="dialog" aria-controls="csSheet" aria-label="CS 상담 · 파손·부상·분쟁 접수">💬<span class="cs-t"> CS 상담</span></button>
-        <button type="button" class="adm-btn" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기">⚙️ 운영</button>
+        <button type="button" class="adm-btn bigfont-btn" id="bigFontBtn" aria-pressed="false" aria-label="큰글씨 크게 보기 켜기" title="글씨 크게 보기 켜기"><span class="adm-ico" aria-hidden="true">🔍</span><span class="adm-lbl">큰글씨</span></button>
+        <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장"><span class="adm-ico" aria-hidden="true">🧰</span><span class="adm-lbl">내공구함</span><span class="box-badge" id="boxBadge" hidden>0</span></button>
+        <button type="button" class="adm-btn cs-btn" id="csBtn" aria-haspopup="dialog" aria-controls="csSheet" aria-label="CS 상담 · 파손·부상·분쟁 접수"><span class="adm-ico" aria-hidden="true">💬</span><span class="adm-lbl cs-t">CS상담</span></button>
+        <button type="button" class="adm-btn adm-only" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기"><span class="adm-ico" aria-hidden="true">⚙️</span><span class="adm-lbl">운영</span></button>
       </div>
     </div>
     <!-- 🧭 탭 순서 (2026-12-18 관호님 확정) — 1.🏠 미션 주기(첫 화면) → 2.📋 미션 진행중(지도) →
          3.🛠️ 미션 도전하기 → 4.🏆 마스터 반장 -->
-    <div class="switch" role="tablist" aria-label="화면 전환">
-      <button type="button" role="tab" data-mode="customer" aria-selected="true" class="on" aria-label="미션 주기"><span class="sw-ico" aria-hidden="true">🏠</span><span class="sw-txt">미션 주기</span></button>
-      <button type="button" role="tab" data-mode="my" aria-selected="false" aria-label="미션 진행중"><span class="sw-ico" aria-hidden="true">📋<i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">미션 진행중</span></button>
-      <button type="button" role="tab" data-mode="leader" aria-selected="false" aria-label="미션 도전하기"><span class="sw-ico" aria-hidden="true">🛠️</span><span class="sw-txt">미션 도전하기</span></button>
-      <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true">🏆</span><span class="sw-txt">마스터 반장</span></button>
+    <div class="switch" role="tablist" aria-label="화면 전환" data-pv-skip>
+      <button type="button" role="tab" data-mode="customer" aria-selected="true" class="on" aria-label="미션 주기 · 첫 화면"><span class="sw-ico" aria-hidden="true">🏠</span><span class="sw-txt">미션주기</span></button>
+      <button type="button" role="tab" data-mode="my" aria-selected="false" aria-label="미션 진행중 · 지도"><span class="sw-ico" aria-hidden="true">🗺️<i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">지도</span></button>
+      <button type="button" role="tab" data-mode="leader" aria-selected="false" aria-label="미션 도전하기 · 반장"><span class="sw-ico" aria-hidden="true">🦺</span><span class="sw-txt">반장</span></button>
+      <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true">🏆</span><span class="sw-txt">마스터</span></button>
     </div>
   </header>
 
@@ -6445,6 +6455,19 @@ body.wbm-lock{overflow:hidden}
 
     <!-- ============ 미션 주기 ============ -->
     <section class="panel" id="panel-customer" role="tabpanel" aria-label="미션 주기">
+
+      <!-- 📲 앱 설치 스마트 배너 (2026-12-18 승인 시안 · 공개 웹 전용) — 안드로이드 크롬: 1탭 설치 / 아이폰: 홈 화면 추가 안내 / 카톡: 다른 브라우저로 열기 -->
+      <div class="pv-install" id="pvInstall" data-pv-skip role="region" aria-label="앱 설치 안내">
+        <div class="pvi-top">
+          <div class="pvi-ico"><img src="icons/icon.svg" alt="" width="40" height="40"></div>
+          <div class="pvi-txt">
+            <b id="pviTitle">우리동네반장 앱으로 쓰기</b>
+            <span id="pviSub">홈 화면에 설치하면 링크 없이 1탭에 열려요</span>
+          </div>
+          <button type="button" class="pvi-x" id="pvInstallX" aria-label="설치 안내 닫기">✕</button>
+        </div>
+        <button type="button" class="pvi-go" id="pvInstallGo">📲 바탕화면에 앱 설치</button>
+      </div>
 
       <!-- 📢 상단 한 줄 공지 — 대표자가 운영 탭에서 적으면 모든 기기 고객 화면 맨 위에 보입니다 -->
       <div class="wb-notice" id="noticeBanner" role="status" hidden>
@@ -18684,7 +18707,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var mid = $('#mboxMid'), badge = $('#boxBadge'), btn = $('#boxBtn');
     var d = BOX.data;
     if(wbIsOffline()){
-      if(mid) mid.textContent = '🛡️ 신뢰점수 · 🎁 선물함은 앱에서';
+      if(mid) mid.innerHTML = '<span class="mbox-seg">🛡️ 신뢰점수</span> <span class="mbox-seg">🎁 선물함은 앱에서</span>';
       if(badge) badge.hidden = true;
       if(btn) btn.setAttribute('aria-label', '내 공구함 열기');
       return;
@@ -25860,6 +25883,44 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 })();
 </script>
 
+<script src="app-shell.js"></script>
+
+<!-- 📲 홈 화면에 추가 안내 시트 (2026-12-18 승인 시안 · 공개 웹 전용) -->
+<div class="pv-ov" id="pvGuide" data-pv-skip hidden role="dialog" aria-modal="true" aria-labelledby="pvGuideTitle">
+  <div class="pv-sheet" role="document">
+    <div class="pv-sheet-head">
+      <img class="pv-sheet-ico" src="icons/icon.svg" alt="">
+      <div>
+        <h2 id="pvGuideTitle">홈 화면에 추가 방법</h2>
+        <p>한 번만 해 두면 다음부터 1탭에 열려요</p>
+      </div>
+      <button type="button" class="pv-sheet-x" id="pvGuideClose" aria-label="안내 닫기">✕</button>
+    </div>
+    <div class="pv-step" id="pvIos">
+      <span class="pv-step-no">1</span>
+      <div><b>사파리 아래 가운데 <i class="pv-share" aria-hidden="true">⬆️</i> 공유 버튼을 누르세요</b><p>네모에서 화살표가 나오는 버튼이에요</p></div>
+    </div>
+    <div class="pv-step">
+      <span class="pv-step-no">2</span>
+      <div><b>목록에서 '홈 화면에 추가'를 누르세요</b><p>아래로 조금 내리면 보여요</p></div>
+    </div>
+    <div class="pv-step">
+      <span class="pv-step-no">3</span>
+      <div><b>오른쪽 위 '추가'를 누르면 끝!</b><p>홈 화면에 우리동네반장 아이콘이 생겨요</p></div>
+    </div>
+    <div class="pv-or">안드로이드 크롬이면</div>
+    <div class="pv-step" id="pvAndroid">
+      <span class="pv-step-no">⋮</span>
+      <div><b>오른쪽 위 ⋮ → '앱 설치'를 누르세요</b><p>'홈 화면에 추가'를 눌러도 똑같아요</p></div>
+    </div>
+    <div class="pv-kakao" id="pvKakao">
+      <b>🗨️ 카톡 안에서 열었나요?</b>
+      <p>카톡 안에서는 설치가 안 돼요.<br>오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b> → 크롬·사파리에서 다시 열어 주세요.</p>
+    </div>
+    <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
+  </div>
+</div>
+<script src="pwa-install.js"></script>
 <style>
 /* ============================================================
    공개 웹(일반 스마트폰 브라우저) 전용 보정
