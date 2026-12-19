@@ -1209,6 +1209,10 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
   border:1px solid var(--line);display:block;background:var(--paper-2);
 }
 .proof-thumbs.tiny img{width:44px;height:44px;border-radius:8px}
+.proof-thumbs button.proof-th{padding:0;border:0;background:none;border-radius:10px;line-height:0;cursor:pointer}
+.proof-thumbs button.proof-th:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.cf-proof,.rc-proof{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.rc-proof-l{font-size:12px;font-weight:900;color:var(--ink)}
 .act-skip{
   width:100%;margin-top:6px;border:0;background:transparent;
   font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer;
@@ -4810,6 +4814,7 @@ body{ font-size:16px; line-height:1.62; }
 .role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .role-ico{flex:0 0 auto;font-size:16px;line-height:1;font-family:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
 .role-txt{font-size:calc(15px * var(--pv-s));white-space:nowrap}
+.role-rec{flex:0 0 auto;margin-left:1px;padding:1px 5px;border-radius:999px;background:var(--seal,#C0492B);color:#fff;font-family:var(--font-ui,sans-serif);font-size:10px;font-weight:900;line-height:1.5;letter-spacing:0;white-space:nowrap}
 @media (prefers-color-scheme:dark){
   .role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 }
@@ -5846,6 +5851,13 @@ body.wbm-lock{overflow:hidden}
 .sh-sub{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;word-break:keep-all;font-variant-numeric:tabular-nums}
 .sh-fold{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);border-radius:50%;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer;margin-top:1px}
 .sh-fold:active{transform:scale(.94)}
+.sh-legal{flex:0 0 auto;min-height:44px;max-width:96px;padding:0 9px;border:1px solid var(--line);background:var(--paper-2);color:var(--green);border-radius:12px;font-family:var(--font-ui,sans-serif);font-size:11px;font-weight:900;line-height:1.15;white-space:normal;word-break:keep-all;cursor:pointer}
+.sh-legal:active{transform:scale(.96)}
+.rel-reasons{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
+.rel-chip{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--font-ui,sans-serif);font-size:12.5px;font-weight:800;cursor:pointer}
+.rel-chip[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.maplegal-p{font-size:12.5px;font-weight:800;color:var(--ink);margin:8px 0 6px}
+.maplegal-p b{font-weight:900}
 .wb-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:11px 15px calc(26px + env(safe-area-inset-bottom));scrollbar-width:thin}
 .wb-sheet-body>*:first-child{margin-top:0}
 .wb-sheet .cust-hook{margin:0 0 10px}
@@ -6754,7 +6766,7 @@ html.big-font .step-next-hint{font-size:14px}
              중복으로 들어 있던 사진 칸·메모 칸(#photoField·#memo)은 각각 하나만 남깁니다.
              사진을 먼저 올리고, 그 아래에서 메모와 장비 여부를 사진과 함께 확인해요. -->
         <div class="field memo-opt" id="memoOpt">
-          <label for="memo" class="memo-lbl">요청 메모 <span class="hint">(선택)</span></label>
+          <label for="memo" class="memo-lbl">요청 메모</label>
           <textarea id="memo" class="inp" rows="3" placeholder="예: 창틀 곰팡이도 같이 봐주세요. 주차는 지하 2층 가능합니다."></textarea>
 
           <!-- 🧰 장비·도구 여부 — 사진과 함께 보면 반장님이 '그대로 진행'인지 '챙겨 갈 것'인지 바로 구분해요 -->
@@ -6776,8 +6788,8 @@ html.big-font .step-next-hint{font-size:14px}
             <summary class="fold-sum">
               <span class="fold-mark" aria-hidden="true">▸</span>
               <span class="fold-txt">
-                <span class="fold-t">추가 옵션 (진행 방식 · 희망 반장 · 쿠폰)</span>
-                <span class="fold-s">매주 정기 · 희망 반장 · 추천 쿠폰</span>
+                <span class="fold-t">진행 방식 · 희망 반장 · 쿠폰</span>
+                <span class="fold-s">필요할 때만 펼쳐 골라요</span>
               </span>
             </summary>
             <div class="fold-body">
@@ -6998,9 +7010,9 @@ html.big-font .step-next-hint{font-size:14px}
         <section class="st" id="stepCall" aria-labelledby="stepCallT">
           <h4 class="st-h" id="stepCallT"><span class="st-n">8단계</span>반장 부르기</h4>
         <div class="field" id="phoneField">
-          <label for="phone" class="sub-label">연락처 <span class="hint">(선택 · 반장님이 방문 전에 연락드려요)</span></label>
+          <label for="phone" class="sub-label">연락처 <span class="hint">(선택)</span></label>
           <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
-          <p class="pick-hint" id="phoneHint">📞 비워 두어도 접수돼요 (수락 후 앱 대화로 연락해요)</p>
+          <p class="pick-hint" id="phoneHint">📞 비워 두어도 접수돼요 · 수락 후 앱 대화로 연락해요</p>
           <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
           <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
         </div>
@@ -7215,6 +7227,7 @@ html.big-font .step-next-hint{font-size:14px}
               <span class="sh-sub" id="wbSheetSub">가까운 순 · 상세 주소는 수락 후</span>
             </div>
             <button type="button" class="sh-fold" id="shFold" aria-label="목록 접기" aria-expanded="true">▾</button>
+            <button type="button" class="sh-legal" id="shLegalBtn" data-legal="mapLegalSheet" aria-haspopup="dialog" aria-controls="mapLegalSheet" aria-label="사업자 정보 · 약관 · 고객센터 열기">ⓘ 사업자·약관·CS</button>
           </div>
           <!-- 💸 2026-12-16 고객 B — 모집 중 내 요청이 있으면 스크롤 없이 바로 '금액 올리기'로 갈 수 있게
                시트 머리(늘 보이는 자리)에 바로가기를 둡니다. 내 요청이 없으면 숨김. -->
@@ -7340,7 +7353,6 @@ html.big-font .step-next-hint{font-size:14px}
         <p class="rw-note">면제권은 완료 처리하는 미션부터 자동 적용돼 수수료가 면제됩니다(현금 지급 아님 · 3.3% 원천징수 별도).</p>
         <p class="rw-note">오픈 한시 프로모션 · 2026.12.10 ~ 2027.02.28 (조기 종료될 수 있어요)</p>
         <div class="rw-acts">
-          <button type="button" class="ref-btn ghost" id="invDemo">테스트: 1건 클리어</button>
           <button type="button" class="ref-btn solid" id="copyLeader">카톡 반장 초대 문구 복사</button>
         </div>
       </div>
@@ -7406,7 +7418,7 @@ html.big-font .step-next-hint{font-size:14px}
       </div>
 
       <div class="sec-head"><span class="sec-no">03</span><h3>미션 피드</h3></div>
-      <p class="sec-sub">수락 → 도착 전 사진 첨부 → 완료 사진 첨부 순서로 진행하세요.</p>
+      <p class="sec-sub">수락 → 도착 전 사진(선택) → 현장 도착 → 완료 사진(선택) → 미션 완수 순서로 진행돼요. 사진은 고객 확인 화면에 그대로 보여요.</p>
 
       <!-- 📍 내 동네 기준 — 가까운 순 정렬. 깃발 지도는 첫 화면(📋 미션 진행중) 맨 위에 있어요. -->
       <div class="mfeed-base" id="feedBaseWrap">
@@ -7422,7 +7434,6 @@ html.big-font .step-next-hint{font-size:14px}
 
       <div class="footnote">
         <span>사진은 실제로 찍어 첨부해 인증합니다.</span>
-        <button type="button" class="reset" id="reset">샘플 초기화</button>
       </div>
 
       </div><!-- /leaderActive -->
@@ -8119,6 +8130,57 @@ html.big-font .step-next-hint{font-size:14px}
     </div>
   </div>
 
+  <!-- ⓘ 지도 탭에서도 사업자 정보 · 약관 · CS 상담에 1탭으로 (2026-12-19 지도 탭 푸터 가림 해소) -->
+  <div class="sheet-wrap" id="mapLegalSheet" hidden>
+    <div class="sheet-bd" data-close="mapLegalSheet"></div>
+    <div class="sheet legal-sheet" role="dialog" aria-modal="true" aria-labelledby="mapLegalTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="legal-head">
+        <h3 id="mapLegalTitle">사업자 정보 · 약관 · 고객센터</h3>
+        <button type="button" class="legal-x" data-close="mapLegalSheet" aria-label="닫기">✕</button>
+      </div>
+      <div class="legal-body">
+        <div class="bf-links">
+          <button type="button" data-legal="termsSheet">이용약관</button>
+          <span class="bf-sep" aria-hidden="true">|</span>
+          <button type="button" data-legal="privacySheet" class="strong">개인정보처리방침</button>
+          <span class="bf-sep" aria-hidden="true">|</span>
+          <button type="button" data-legal="refundSheet">취소·환불 규정</button>
+        </div>
+        <p class="maplegal-p">💬 <b>고객센터</b> · 아래 CS 상담 버튼으로 문의를 접수해 주세요</p>
+        <button type="button" class="sheet-btn solid" data-csopen="" aria-haspopup="dialog" aria-controls="csSheet">💬 CS 상담 열기</button>
+        <div class="bf-info">
+          <p><b>상호</b>창업공간<i>|</i><b>대표</b>권관호<i>|</i><b>사업자등록번호</b>111-07-92662</p>
+          <p><b>주소</b>경기도 남양주시 와부읍 덕소로2번길 135, 102동 402호</p>
+          <p><b>이메일</b>kkhho9995711@gmail.com</p>
+          <p><b>통신판매업</b>신고 2026-12-17 처리 완료 · 접수번호 20260521-97867957</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ↩️ 반장 사정 내려놓기 — 확인 시트 (실수 방지: 사유를 고르고 한 번 더 확인) -->
+  <div class="sheet-wrap" id="relSheet" hidden>
+    <div class="sheet-bd" data-close="relSheet"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="relTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <h3 id="relTitle">사정이 생겨 미션을 내려놓을까요?</h3>
+      <p class="sheet-sub" id="relTask">—</p>
+      <p class="safe-fine">내려놓으면 이 미션은 다시 <b>모집 중</b>으로 돌아가 다른 반장님이 맡을 수 있어요. 고객님께는 사정으로 내려놓았다는 안내가 전달돼요. 사유는 기록되며 자동 불이익은 없어요.</p>
+      <div class="rel-reasons" id="relReasons" role="group" aria-label="내려놓는 사유">
+        <button type="button" class="rel-chip" data-relreason="몸이 아파서" aria-pressed="false">🤒 몸이 아파서</button>
+        <button type="button" class="rel-chip" data-relreason="차량·이동 문제" aria-pressed="false">🚗 차량·이동 문제</button>
+        <button type="button" class="rel-chip" data-relreason="일정이 겹쳐서" aria-pressed="false">📅 일정이 겹쳐서</button>
+        <button type="button" class="rel-chip" data-relreason="현장 상황이 맞지 않아서" aria-pressed="false">🏠 현장 상황이 맞지 않아서</button>
+      </div>
+      <input id="relNote" class="inp" type="text" maxlength="60" autocomplete="off" placeholder="한 줄 사유 (선택) · 예: 갑자기 열이 나요" aria-label="내려놓는 사유 한 줄">
+      <div class="sheet-acts">
+        <button type="button" class="sheet-btn" data-close="relSheet">돌아가기</button>
+        <button type="button" class="sheet-btn solid" id="relGo">내려놓기 확인</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="bizfoot" aria-label="사업자 정보와 약관">
     <div class="bf-links">
       <button type="button" data-legal="termsSheet">이용약관</button>
@@ -8132,7 +8194,7 @@ html.big-font .step-next-hint{font-size:14px}
       <p><b>주소</b>경기도 남양주시 와부읍 덕소로2번길 135, 102동 402호</p>
       <p><b>고객센터</b><button type="button" class="bf-cs-link" id="bfCsBtn" data-csopen="" aria-haspopup="dialog" aria-controls="csSheet" aria-label="고객센터 CS 상담 열기">💬 CS 상담</button><i>|</i>010-7932-5711</p>
       <p><b>이메일</b>kkhho9995711@gmail.com</p>
-      <p><b>통신판매업</b>2027-01-02 신고 예정</p>
+      <p><b>통신판매업</b>신고 2026-12-17 처리 완료 · 접수번호 20260521-97867957</p>
     </div>
     <p class="bf-note">우리동네반장은 고객과 동네 반장을 연결하는 통신판매중개 서비스입니다. 미션 수행 계약의 당사자는 고객과 반장이며, 회사는 신원 확인·정산·분쟁 조정을 맡습니다.</p>
     <p class="pagefoot">우리동네반장 · 와부읍 1기</p>
@@ -8279,7 +8341,7 @@ html.big-font .step-next-hint{font-size:14px}
       <h3 id="termsTitle">이용약관</h3>
       <button type="button" class="legal-x" data-close="termsSheet" aria-label="닫기">✕</button>
     </div>
-    <p class="legal-meta">시행일 2026. 12. 10. · <b>v1.8</b> (개정 2026. 12. 18.) · 1기 파일럿 운영 기준 <span class="lm">(시범 기간 단체 배상보험 미적용 · 반장 직접 배상 명시)</span></p>
+    <p class="legal-meta">시행일 2026. 12. 19. · <b>v1.8</b> (개정 2026. 12. 18.) · 1기 파일럿 운영 기준 <span class="lm">(시범 기간 단체 배상보험 미적용 · 반장 직접 배상 명시)</span></p>
     <div class="legal-body">
       <h4>제1조 (목적)</h4>
       <p>이 약관은 창업공간(이하 “회사”)이 운영하는 우리동네반장(이하 “서비스”)에서 회사와 이용자(고객·반장) 사이의 서비스 이용 조건과 절차, 권리와 의무를 정하는 것을 목적으로 합니다.</p>
@@ -8373,7 +8435,7 @@ html.big-font .step-next-hint{font-size:14px}
       </ol>
 
       <h4>부칙</h4>
-      <p>이 약관은 2026년 12월 10일부터 시행합니다. 1기 파일럿 운영 기준으로 작성되었으며, 정식 오픈 전 관계 법령 검토를 거쳐 개정될 수 있습니다.</p>
+      <p>이 약관은 2026년 12월 19일부터 시행합니다(2026년 12월 18일 개정). 1기 파일럿 운영 기준으로 작성되었으며, 정식 오픈 전 관계 법령 검토를 거쳐 개정될 수 있습니다.</p>
 
       <p class="legal-note">본 화면의 약관은 1기 파일럿 운영을 위한 요약본입니다. 정식 서비스 오픈 전 법률 검토를 거쳐 확정되며, 확정 전까지는 이 요약본이 적용됩니다.</p>
     </div>
@@ -8815,6 +8877,7 @@ html.big-font .step-next-hint{font-size:14px}
     <p class="sheet-sub" id="rcTask">—</p>
     <div class="rc-no"><span>접수번호</span><b id="rcNo">—</b><button type="button" id="rcCopy">복사</button></div>
     <div class="rc-rows" id="rcRows"></div>
+    <div class="rc-proof" id="rcProof" hidden></div>
     <p class="safe-fine">도착 전 취소는 <b>100% 전액 환불</b>, 현장 도착 후 취소(노쇼 포함)는 일반 미션 <b>2,970원 공제 후 전액 환불</b>(⚡ 6천원 행사는 도착 후 취소 불가), 작업 착수 후에는 <b>30분 단위 실사용 금액</b>만 공제하고 환불합니다. 환불은 카드·간편결제 3~5영업일, 계좌이체 3영업일 안에 처리돼요.</p>
     <div class="sheet-acts">
       <button type="button" class="sheet-btn solid" data-close="receiptSheet">확인했습니다</button>
@@ -12942,7 +13005,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function isMicroOrder(o){
     if(!o) return false;
     if(o.micro) return true;
-    if(String(o.cat || '').indexOf('초간단') >= 0) return true;
+    var mc = String(o.cat || '');
+    if(mc.indexOf('초간단') >= 0 || mc.indexOf('6천원 행사') >= 0 || mc.indexOf('6,000원 행사') >= 0) return true;
+    var md = String(o.dur || o.duration || '');
+    if(md.indexOf('10분 이내') >= 0 || md.replace(/\s/g, '') === '10' || md.replace(/\s/g, '') === '10분') return true;
     return !!microTaskByText(o.task);
   }
 
@@ -14484,6 +14550,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!f || !reqOpen) return;
     reqOpen = false;
     wbNbPicked = false;
+    wbRolePick = '';
     /* ✕ 접기 · 다른 화면으로 나가기 — 쓰던 드래프트는 지웁니다(다음에 열면 첫 화면). */
     try{ if(!wbDraftRestoring) wbDraftClear(); }catch(e){}
     f.classList.remove('open');
@@ -15047,16 +15114,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     micro:'사업자·자격증 확인 업체 (무거운 운반·전문 시공)'
   };
   function wbProRecommended(cat){ return cat === 'repair'; }
+  /* 고객이 실제로 고른 역할 — 기본은 아무것도 선택되지 않은 상태(추천은 선택과 다른 배지로만 표시) */
+  var wbRolePick = '';
 
   /* 2026-12-19 관호님 지시 — 누가 도와드릴까요? 는 [🙋 일반 반장] | [🏆 마스터 반장]
      한 줄 2버튼만. 접기 요약·세로 카드·안내 박스는 없앴습니다. */
   function wbRoleHTML(cat){
-    var pro = wbProRecommended(cat);
-    return '<button type="button" class="role-btn nb" data-wbrole="nb" aria-pressed="' + (pro ? 'false' : 'true') + '">' +
+    var rec = wbProRecommended(cat);
+    var pick = wbRolePick || '';
+    return '<button type="button" class="role-btn nb" data-wbrole="nb" aria-pressed="' + (pick === 'nb' ? 'true' : 'false') + '">' +
         '<span class="role-ico" aria-hidden="true">🙋</span><span class="role-txt" data-pv-skip>일반 반장</span>' +
       '</button>' +
-      '<button type="button" class="role-btn pro" data-wbrole="pro" aria-pressed="' + (pro ? 'true' : 'false') + '">' +
+      '<button type="button" class="role-btn pro" data-wbrole="pro" aria-pressed="' + (pick === 'pro' ? 'true' : 'false') + '">' +
         '<span class="role-ico" aria-hidden="true">🏆</span><span class="role-txt" data-pv-skip>마스터 반장</span>' +
+        (rec ? '<span class="role-rec" data-pv-skip>추천</span>' : '') +
       '</button>';
   }
 
@@ -15076,6 +15147,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function wbPickNb(){
     var y0 = window.scrollY || window.pageYOffset || 0;
     wbNbPicked = true;
+    wbRolePick = 'nb';
     var box = $('#wbRole');
     if(box){
       var nb = box.querySelector('[data-wbrole="nb"]');
@@ -15105,6 +15177,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!b) return;
     if(b.getAttribute('data-wbrole') === 'pro'){
       var cat = curCat || '';
+      wbRolePick = 'pro'; wbNbPicked = false;
+      paintWbRole();
       var mcat = WB_MS_CAT[cat] || '전체';
       aiOpenMaster(mcat);
       /* 🔧 조립·간단 수리에서 '마스터 반장'을 고르면 — 1호 한빛철물마트 상세(전용 정찰가 항목)까지 바로 열어 드립니다. */
@@ -15125,6 +15199,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!keepPick && curCat !== 'micro') microPicked = false;
     curCat = 'micro';
     wbNbPicked = false;
+    wbRolePick = '';
     curAns = {};
     curDur = '10';
     durCustomOpen = false;
@@ -15146,6 +15221,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function selectCat(k, sub, srcEl){
     if(!CATS[k]) return;
     wbNbPicked = false;
+    wbRolePick = '';
     if(k === 'micro'){ selectMicro(sub, srcEl); return; }
     /* 같은 분야를 다시 고르면 적어 둔 내용은 지우지 않고 그대로 펼치기만 합니다. */
     if(k === curCat){
@@ -18115,13 +18191,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
 
     var action = '', proofHTML = '', etaHTML = '', settleBlock = '';
-    var thumbs = function(list, tiny){
-      return '<div class="proof-thumbs' + (tiny ? ' tiny' : '') + '">' + list.map(function(u){
-        return '<img src="' + u + '" alt="인증 사진">';
-      }).join('') + '</div>';
+    var thumbs = function(list, tiny, stage){
+      return proofThumbsHTML(list, 'proof:' + m.id + ':' + (stage || 'x'), tiny);
     };
-    var arriveShots = proofOf(m.id, 'arrive');
-    var doneShots = proofOf(m.id, 'done');
+    /* 서버에 저장된 반장 인증 사진(도착 전·완료) — 다른 기기 고객 화면에도 그대로 보입니다. */
+    var arriveShots = proofUrlsOf(m.id, 'arrive');
+    var doneShots = proofUrlsOf(m.id, 'done');
+    var relAct = '<button type="button" class="act-skip" data-relopen="' + esc(m.id) + '">↩️ 사정이 생겨 내려놓기</button>';
 
     if(st === 'new'){
       /* 🔐 대표자 승인을 마친 반장만 수락할 수 있습니다(서버도 같은 기준으로 403).
@@ -18146,7 +18222,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<div class="eta-chips">' + [10, 20, 30, 45].map(function(n){
           return '<button type="button" class="eta-chip' + (Number(m.eta || 20) === n ? ' on' : '') + '" data-eta="' + n + '" data-mid="' + esc(m.id) + '">약 ' + n + '분</button>';
         }).join('') + '</div></div>';
-      action = '<button type="button" class="act act-2" data-act="start" data-mid="' + esc(m.id) + '">출발하기 (이동 중 알림)</button>';
+      action = '<button type="button" class="act act-2" data-act="start" data-mid="' + esc(m.id) + '">출발하기 (이동 중 알림)</button>' + relAct;
     } else if(st === 'moving'){
       etaHTML = '<div class="moveline">🛵 ' + (m.startedAt ? hm(m.startedAt) : '방금') + ' 출발 · 약 ' + (m.eta || 20) + '분 (도착 예정 ' + etaClock(m) + ')</div>';
       proofHTML = '<div class="proof">' +
@@ -18155,11 +18231,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<span class="pu-ico" aria-hidden="true">📸</span>' +
           '<span>' + (arriveShots.length ? '도착 전 사진 다시 올리기' : '도착 전 사진 올리기 (선택)') + '</span>' +
           '<span class="pu-hint">' + (arriveShots.length ? arriveShots.length + '장 첨부됨' : '카메라 · 앨범') + '</span>' +
-        '</label>' + (arriveShots.length ? thumbs(arriveShots) : '') + '</div>';
-      action = '<button type="button" class="act act-3" data-act="arrive" data-mid="' + esc(m.id) + '">현장 도착 (도착 시각 기록)</button>';
+        '</label>' + (arriveShots.length ? thumbs(arriveShots, false, 'arrive') : '') + '</div>';
+      action = '<button type="button" class="act act-3" data-act="arrive" data-mid="' + esc(m.id) + '">현장 도착 (도착 시각 기록)</button>' + relAct;
     } else if(st === 'arrived'){
       if(arriveShots.length){
-        proofHTML += '<div class="proof"><div class="m-meta" style="margin:0">도착 인증 사진 ' + arriveShots.length + '장 · ' + (m.arrivedAt ? hm(m.arrivedAt) : '') + '</div>' + thumbs(arriveShots, true) + '</div>';
+        proofHTML += '<div class="proof"><div class="m-meta" style="margin:0">도착 인증 사진 ' + arriveShots.length + '장 · ' + (m.arrivedAt ? hm(m.arrivedAt) : '') + '</div>' + thumbs(arriveShots, true, 'arrive') + '</div>';
       }
       proofHTML += '<div class="proof">' +
         '<label class="proof-up' + (doneShots.length ? ' filled' : '') + '">' +
@@ -18167,19 +18243,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<span class="pu-ico" aria-hidden="true">✅</span>' +
           '<span>' + (doneShots.length ? '완료 사진 다시 올리기' : '완료 사진 올리기 (전/후)') + '</span>' +
           '<span class="pu-hint">' + (doneShots.length ? doneShots.length + '장 첨부됨' : '카메라 · 앨범') + '</span>' +
-        '</label>' + (doneShots.length ? thumbs(doneShots) : '') + '</div>';
+        '</label>' + (doneShots.length ? thumbs(doneShots, false, 'done') : '') + '</div>';
       /* 📝 완료 내용 — 고객이 확인 화면에서 그대로 봅니다(선택 · 짧게). */
       proofHTML += '<input class="inp m-done-note" id="doneNote_' + esc(m.id) + '" type="text" maxlength="200" ' +
         'autocomplete="off" placeholder="완료 내용 한 줄 (선택) · 예: 창틀까지 닦았어요" value="' + esc(m.doneNote || '') + '" aria-label="완료 내용">';
       action = '<button type="button" class="act act-3" data-act="finish" data-mid="' + esc(m.id) + '">미션 완수' + (doneShots.length ? ' (사진 ' + doneShots.length + '장)' : '') + '</button>' +
-        '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기 (테스트)</button>';
+        '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기</button>' + relAct;
     } else if(st === 'done'){
       /* 📮 고객 확인 대기 — 반장도 이용 시간·금액·실수령액을 미리 봅니다. 카드 위 숫자와 아래 정산 패널이 같은 실수령을 보여 줍니다. */
       action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · 실수령 ' : '📮 고객 확인 대기 · 실수령 ') + settleNetTxt + '</div>' + settleWhNote +
         (m.sample ? '' : '<div class="settle-auto">⏱ 고객이 확인하지 않아도 ' + autoConfirmLeftText(m) + '돼요</div>');
       if(!m.sample) settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
-        proofHTML = '<div class="proof"><div class="m-meta" style="margin:0">완료 사진 ' + doneShots.length + '장 · ' + (m.doneAt ? hm(m.doneAt) : '') + '</div>' + thumbs(doneShots) + '</div>';
+        proofHTML = '<div class="proof"><div class="m-meta" style="margin:0">완료 사진 ' + doneShots.length + '장 · ' + (m.doneAt ? hm(m.doneAt) : '') + '</div>' + thumbs(doneShots, false, 'done') + '</div>';
       }
     } else if(st === 'cancelled'){
       /* 🚫 고객이 취소한 미션 — 도착 전이면 정산 0원, 현장 도착 후 취소(노쇼 포함) — 일반 미션은 2,970원 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을, ⚡ 6천원 행사는 결제 금액 전액(공제금)에서 수수료·원천징수를 뺀 금액을 반장 출동 정산으로 받습니다. */
@@ -18199,9 +18275,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       action = '<div class="settle-done">' + (autoConfirmedOf(m) ? '✅ 자동 정산 확정 · 실수령 ' : '✅ 정산 확정 · 실수령 ') + settleNetTxt + '</div>' + settleWhNote;
       settleBlock = settlePanelHTML(m, st);
       if(doneShots.length){
-        proofHTML = '<div class="proof"><div class="proof-thumbs">' + doneShots.map(function(u){
-          return '<img src="' + u + '" alt="완료 인증 사진">';
-        }).join('') + '</div></div>';
+        proofHTML = '<div class="proof">' + thumbs(doneShots, false, 'done') + '</div>';
       }
     }
 
@@ -18488,24 +18562,28 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     if(act === 'finish' && (cur === 'arrived' || cur === 'accepted')){
       /* 🎫 수수료 면제 2종 분리 — 미션 종류에 맞는 면제 1종만 적용됩니다(중복·합산 불가).
-         · 6,000원 초간단 미션 → 반장 5건 면제(wb.microfree) + 서버 지갑 면제권(초간단)
-         · 일반 미션(30분 9,900원~ 이상) → 동료 3건 클리어 면제(wb.freepass) + 서버 지갑 면제권(일반)
-         서버 지갑(api/feed·api/wallet 면제권)에 남은 건이 있으면 그 1건을 먼저 차감하고 서버에도 같은 면제를 보냅니다. */
+         · 6,000원 초간단 미션 → 반장 5건 면제(승인 시 서버 지갑에 5건 발급 · 서버가 미션 종류로 자동 판별)
+         · 일반 미션(30분 9,900원~ 이상) → 동료 3건 클리어 면제(서버 지갑 면제권)
+         서버 지갑(api/feed·api/wallet 면제권)이 있으면 그 값이 기준입니다(기기 저장은 오프라인 대체값). */
       var passKind = '';
-      var oFin = orderOf(id) || {};
-      var srvG = (!wbIsOffline() && EXEMPT_SRV.loaded) ? EXEMPT_SRV.n_general : 0;
-      var srvM = (!wbIsOffline() && EXEMPT_SRV.loaded) ? EXEMPT_SRV.n_micro : 0;
+      var oFin = null;
+      missionList().forEach(function(x){ if(x && x.id === id) oFin = x; });
+      oFin = oFin || orderOf(id) || {};
+      var srvOn = (!wbIsOffline() && EXEMPT_SRV.loaded);
+      var srvG = srvOn ? EXEMPT_SRV.n_general : 0;
+      var srvM = srvOn ? EXEMPT_SRV.n_micro : 0;
       if(isMicroOrder(oFin)){
-        if(!microFreeUsed(id) && microFreeOf() > 0){
-          if(srvM > 0){ EXEMPT_SRV.n_micro = Math.max(0, srvM - 1); }
+        var mL = srvOn ? srvM : localMicroFreeOf();
+        if(!microFreeUsed(id) && mL > 0){
+          if(srvOn){ EXEMPT_SRV.n_micro = Math.max(0, srvM - 1); }
           else { set('wb.microfree', localMicroFreeOf() - 1); }
           set('wb.microfree.used.' + id, true);
           passKind = 'micro5';
         }
       } else if(!passUsed(id)){
-        var fp = freePassOf();
+        var fp = srvOn ? srvG : localFreePassOf();
         if(fp > 0){
-          if(srvG > 0){ EXEMPT_SRV.n_general = Math.max(0, srvG - 1); }
+          if(srvOn){ EXEMPT_SRV.n_general = Math.max(0, srvG - 1); }
           else { set('wb.freepass', localFreePassOf() - 1); }
           set('wb.freepass.used.' + id, true);
           passKind = 'referral3';
@@ -18555,6 +18633,49 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function setProof(id, stage, arr){
     set('wb.proof.' + id + '.' + stage, arr.slice(0, 4));
+  }
+  /* 📷 반장 인증 사진(도착 전 arrive · 완료 done) — 서버(주문 사진)에 저장된 것이 먼저 · 없으면 기기 저장(오프라인 대체값) */
+  function proofUrlsOf(id, stage){
+    var row = srvRow(id) || {};
+    var n = Number(stage === 'done' ? row.proof_done_n : row.proof_before_n) || 0;
+    var out = [];
+    if(!wbIsOffline() && n > 0){
+      var k = stage === 'done' ? 'done' : 'before';
+      for(var i = 0; i < n; i++) out.push('api/orders/' + encodeURIComponent(id) + '/proof/' + k + '/' + i);
+    }
+    return out.length ? out : proofOf(id, stage);
+  }
+  /* 썸네일 — 누르면 기존 사진 크게 보기(#shotZoom · data-shot)가 열립니다. */
+  function proofThumbsHTML(list, key, tiny){
+    if(!list || !list.length) return '';
+    if(key) SHOT_OF[key] = list;
+    return '<div class="proof-thumbs' + (tiny ? ' tiny' : '') + '">' + list.map(function(u, i){
+      return '<button type="button" class="proof-th" data-shot="' + esc(key || '') + '" data-i="' + i + '" aria-label="인증 사진 ' + (i + 1) + '번 크게 보기">' +
+        '<img src="' + esc(u) + '" alt="인증 사진 ' + (i + 1) + '"></button>';
+    }).join('') + '</div>';
+  }
+  /* 방금 고른 인증 사진을 서버 주문에 1장씩 보관 — 다른 기기 고객 화면에도 보입니다. */
+  function pushProof(mid, stage, urls){
+    if(wbIsOffline() || !urls || !urls.length) return;
+    var col = stage === 'done' ? 'proof_done_n' : 'proof_before_n';
+    var kind = stage === 'done' ? 'done' : 'arrive';
+    var i = 0, failMsg = '';
+    (function next(){
+      if(i >= urls.length){
+        if(failMsg) toast(failMsg);
+        try{ renderFeed(); }catch(e){}
+        return;
+      }
+      var u = urls[i++];
+      srvPost('orders/' + encodeURIComponent(mid) + '/proof', { kind: kind, photo: u }).then(function(res){
+        if(res && res.ok){
+          SRV.ok = true;
+          var row = srvRow(mid);
+          if(row){ row[col] = Number(res.count || 0); SRV_IDX = null; }
+        } else { failMsg = (res && res.error) || '서버에 사진을 저장하지 못했어요'; }
+        next();
+      }, function(){ failMsg = '서버에 사진을 저장하지 못했어요 · 연결되면 다시 올려 주세요'; next(); });
+    })();
   }
   function shrink(file, cb){
     var done = false, timer = null;
@@ -18612,6 +18733,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           if(!got.length){ toast('사진을 불러오지 못했어요 · 다시 시도해 주세요'); return; }
           setProof(mid, stage, have.concat(got));
           renderFeed();
+          pushProof(mid, stage, got);
           if(proofOf(mid, stage).length < have.length + got.length){
             toast('사진 저장 공간이 부족해 일부만 보관했어요');
           } else {
@@ -18621,6 +18743,58 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       });
     });
   }
+
+  /* ↩️ 반장 사정 내려놓기 — 확인 시트(사유 선택) → 서버가 주문을 다시 '모집 중'으로 돌린다 */
+  var relId = '', relReason = '';
+  function relOpen(id){
+    relId = id || ''; relReason = '';
+    if(!relId) return;
+    var m = null; missionList().forEach(function(x){ if(x && x.id === relId) m = x; });
+    var t = $('#relTask'); if(t) t.textContent = m ? (String(m.task || '') + (m.slot ? ' · ' + m.slot : '')) : '';
+    var note = $('#relNote'); if(note) note.value = '';
+    $$('#relReasons .rel-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+    openSheet('relSheet');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-relopen]') : null;
+    if(!b) return;
+    e.preventDefault();
+    relOpen(b.getAttribute('data-relopen'));
+  });
+  (function bindRelSheet(){
+    var box = $('#relReasons');
+    if(box) box.addEventListener('click', function(e){
+      var c = e.target && e.target.closest ? e.target.closest('[data-relreason]') : null;
+      if(!c) return;
+      var v = c.getAttribute('data-relreason') || '';
+      relReason = (relReason === v) ? '' : v;
+      $$('#relReasons .rel-chip').forEach(function(x){
+        x.setAttribute('aria-pressed', x.getAttribute('data-relreason') === relReason ? 'true' : 'false');
+      });
+    });
+    var go = $('#relGo');
+    if(go) go.addEventListener('click', function(){
+      if(!relId) return;
+      var note = $('#relNote');
+      var nt = note ? String(note.value || '').trim() : '';
+      var reason = [relReason, nt].filter(function(x){ return !!x; }).join(' · ').slice(0, 100) || '반장 사정';
+      var oid = relId;
+      go.disabled = true; go.textContent = '처리 중…';
+      srvPost('orders/' + encodeURIComponent(oid) + '/leader-cancel', { reason: reason }).then(function(res){
+        go.disabled = false; go.textContent = '내려놓기 확인';
+        if(!(res && res.ok)){ toast((res && res.error) || '지금은 내려놓을 수 없어요 · 잠시 후 다시 시도해 주세요'); return; }
+        del('wb.status.' + oid);
+        if(res.order) afterChange(res.order);
+        closeSheets();
+        relId = '';
+        renderFeed(); renderMyMissions();
+        toast('↩️ 미션을 내려놓았어요 · 다시 모집 중으로 돌아가 다른 반장님을 찾아요');
+      }, function(){
+        go.disabled = false; go.textContent = '내려놓기 확인';
+        toast('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요');
+      });
+    });
+  })();
 
   $('#feed').addEventListener('click', function(e){
     var t = e.target;
@@ -18696,7 +18870,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   });
 
   /* ---------------- reset ---------------- */
-  $('#reset').addEventListener('click', function(){
+  var resetBtn = $('#reset');
+  if(resetBtn) resetBtn.addEventListener('click', function(){
     allKeys().forEach(function(k){
       if(k.indexOf('wb.status.') === 0 || k.indexOf('wb.order.') === 0 ||
          k.indexOf('wb.pay.') === 0 || k.indexOf('wb.proof.') === 0 ||
@@ -19554,8 +19729,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!micro && passUsed(m.id)) return 'referral3';
     var sx = (m.settle && typeof m.settle === 'object') ? String(m.settle.fee_exempt || '') : '';
     if(!sx){ var sr = srvRow(m.id); sx = (sr && sr.settle) ? String(sr.settle.fee_exempt || '') : ''; }
-    if(micro) return sx === 'micro5' ? 'micro5' : '';
-    return sx === 'referral3' ? 'referral3' : '';
+    if(micro && sx === 'micro5') return 'micro5';
+    if(!micro && sx === 'referral3') return 'referral3';
+    /* 아직 완료 전 — 남은 면제권으로 자동 적용될 예정(서버 지갑이 기준 · 오프라인은 기기 저장) */
+    var stNow = statusOf(m.id);
+    if(stNow !== 'done' && stNow !== 'confirmed' && stNow !== 'cancelled'){
+      var srvOn = (!wbIsOffline() && EXEMPT_SRV.loaded);
+      if(micro && (srvOn ? EXEMPT_SRV.n_micro : localMicroFreeOf()) > 0) return 'micro5';
+      if(!micro && (srvOn ? EXEMPT_SRV.n_general : localFreePassOf()) > 0) return 'referral3';
+    }
+    return '';
   }
   function settleOf(m){
     /* 시간 연장으로 더해진 금액·고객이 직접 올린 금액까지 포함한 결제 총액.
@@ -20234,7 +20417,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
-    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet'];
+    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet',
+    'mapLegalSheet', 'relSheet'];
 
   function openSheet(id){
     if(id !== 'boxSheet' && id !== 'giftSheet'){ try{ boxForget(); }catch(e){} }
@@ -21263,6 +21447,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(box) box.innerHTML = rows.map(function(r){
       return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
     }).join('');
+    var rp = $('#rcProof');
+    if(rp){
+      var rpb = proofUrlsOf(id, 'arrive'), rpd = proofUrlsOf(id, 'done');
+      if(rpb.length || rpd.length){
+        rp.hidden = false;
+        rp.innerHTML = '<div class="rc-proof-l">📷 반장 인증 사진</div>' +
+          (rpb.length ? '<div class="m-meta" style="margin:0">도착 전 사진</div>' + proofThumbsHTML(rpb, 'proof:' + id + ':arrive', true) : '') +
+          (rpd.length ? '<div class="m-meta" style="margin:0">완료 사진</div>' + proofThumbsHTML(rpd, 'proof:' + id + ':done', true) : '');
+      } else { rp.hidden = true; rp.innerHTML = ''; }
+    }
     openSheet('receiptSheet');
   }
   (function bindReceiptSheet(){
@@ -21272,10 +21466,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function paintReward(){
     var inv = inviteOf();
-    /* 🎫 면제 잔여 = 기기 저장(오프라인 대체값) + 서버 지갑 면제권(추천 보상: 일반 3건·초간단 5건) */
+    /* 🎫 면제 잔여 — 서버 지갑(승인 반장 5건 · 추천 보상)이 기준 · 공개 웹/오프라인은 기기 저장 대체값 */
+    var srvOnR = (!wbIsOffline() && EXEMPT_SRV.loaded);
     var localG = localFreePassOf(), srvG = EXEMPT_SRV.loaded ? EXEMPT_SRV.n_general : 0;
     var localM = localMicroFreeOf(), srvM = EXEMPT_SRV.loaded ? EXEMPT_SRV.n_micro : 0;
-    var fp = localG + srvG, mp = localM + srvM;
+    var fp = srvOnR ? srvG : localG, mp = srvOnR ? srvM : localM;
     var num = $('#fpNum');
     if(num) num.textContent = fp ? fp + '건' : '없음';
     var badge = $('#fpBadge');
@@ -21290,8 +21485,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     /* 🎫 ① 반장 5건 수수료 면제 — 6,000원 초간단 미션 전용 (+ 서버 지갑 초간단 면제권) */
     var mpNum = $('#mpNum');
-    if(mpNum) mpNum.textContent = srvM > 0
-      ? (mp + '건 (기본 ' + localM + ' + 지갑 ' + srvM + ')')
+    if(mpNum) mpNum.textContent = (srvM > 0 && mp > MICRO_PASS_MAX)
+      ? (mp + '건 (반장 5건 + 추가 ' + (mp - MICRO_PASS_MAX) + '건)')
       : (mp + ' / ' + MICRO_PASS_MAX + '건');
     var mpDots = $('#mpDots');
     if(mpDots){
@@ -21304,7 +21499,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var mpMsg = $('#mpMsg');
     if(mpMsg){
       mpMsg.textContent = (mp > 0)
-        ? ('⚡ 6,000원 초간단 미션 전용 · 남은 ' + mp + '건' + (srvM > 0 ? ' (지갑 면제권 ' + srvM + '건 포함)' : '') + ' (일반 미션에는 적용되지 않아요)')
+        ? ('⚡ 6,000원 초간단 미션 전용 · 남은 ' + mp + '건 (일반 미션에는 적용되지 않아요)')
         : '반장 5건 수수료 면제를 모두 사용했어요 · 6,000원 초간단 전용';
     }
     var bar = $('#invBar');
@@ -21322,10 +21517,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
     }
     var btn = $('#invDemo');
-    if(btn){
-      btn.disabled = (inv >= 3);
-      btn.textContent = (inv >= 3) ? '면제권 지급 완료' : '테스트: 1건 클리어';
-    }
     var list = missionList().filter(function(m){ return m.mine && Number(m.coupon || 0) > 0; });
     var cc = $('#cpCount');
     if(cc) cc.textContent = list.length + '건';
@@ -21333,7 +21524,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(cb) cb.textContent = '회사 100% 부담';
   }
 
-  $('#invDemo').addEventListener('click', function(){
+  var invDemoBtn = $('#invDemo');
+  if(invDemoBtn) invDemoBtn.addEventListener('click', function(){
     var inv = inviteOf();
     if(inv >= 3) return;
     inv += 1;
@@ -21887,7 +22079,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var used = usedMinOf(o);
     var plan = baseMinOf(o);
     var doneNote = String((o && o.doneNote) || (srvRow(o.id) || {}).done_note || '');
-    var shots = proofOf(o.id, 'done').length;
+    /* 📷 반장 인증 사진 — 서버에 저장된 것(다른 기기에서도 보임) 우선 */
+    var cfBefore = proofUrlsOf(o.id, 'arrive');
+    var cfDone = proofUrlsOf(o.id, 'done');
+    var shots = cfDone.length;
     var pick = Number(starDraft[o.id] || 0);
     var stars = '';
     for(var i = 1; i <= 5; i++){
@@ -21911,6 +22106,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '</div>' +
         '<div class="cf-note"><b>완료 내용</b>' +
           (doneNote ? esc(doneNote) : (shots ? '완료 사진 ' + shots + '장이 첨부되어 있어요' : '반장님이 미션을 완수했어요')) + '</div>' +
+        ((cfBefore.length || cfDone.length)
+          ? '<div class="cf-proof">' +
+              (cfBefore.length ? '<div class="m-meta" style="margin:0">도착 전 사진 ' + cfBefore.length + '장 · 누르면 크게 보입니다</div>' + proofThumbsHTML(cfBefore, 'proof:' + o.id + ':arrive', true) : '') +
+              (cfDone.length ? '<div class="m-meta" style="margin:0">완료 사진 ' + cfDone.length + '장 · 누르면 크게 보입니다</div>' + proofThumbsHTML(cfDone, 'proof:' + o.id + ':done', true) : '') +
+            '</div>' : '') +
         '<div class="cf-feel" role="group" aria-label="만족도 체크">' +
           FEEL_OPTS.map(function(f){
             return '<button type="button" class="cf-feel-b' + (feel === f.k ? ' on' : '') + '" data-feel="' + f.k +
@@ -22936,7 +23136,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       leaderTagsHTML(o.leader) +
       /* 🧰 필요 장비·준비물 — 접수할 때 골라 둔 내용을 그대로 보여 줍니다. */
       eqBadgeHTML(o.equipment, o.equipmentNote, 'mym-eq') +
-      (photoSkipOf(o) ? '<p class="m-meta">📷 사진 없이 접수 · 반장 확인 후 진행</p>' : '');
+      (photoSkipOf(o) ? '<p class="m-meta">📷 사진 없이 접수 · 반장 확인 후 진행</p>' : '') +
+      (function(){
+        if(st !== 'moving' && st !== 'arrived' && st !== 'done' && st !== 'confirmed') return '';
+        var pb = proofUrlsOf(o.id, 'arrive'), pd = proofUrlsOf(o.id, 'done');
+        if(!pb.length && !pd.length) return '';
+        return '<div class="cf-proof">' +
+          (pb.length ? '<div class="m-meta" style="margin:0">도착 전 사진 ' + pb.length + '장 · 누르면 크게 보입니다</div>' + proofThumbsHTML(pb, 'proof:' + o.id + ':arrive', true) : '') +
+          (pd.length ? '<div class="m-meta" style="margin:0">완료 사진 ' + pd.length + '장 · 누르면 크게 보입니다</div>' + proofThumbsHTML(pd, 'proof:' + o.id + ':done', true) : '') +
+          '</div>';
+      })();
 
     if(st === 'cancelled'){
       return '<div class="mymcard cnl-card' + (open ? ' open' : '') + '" data-mid="' + esc(o.id) + '">' + head +
