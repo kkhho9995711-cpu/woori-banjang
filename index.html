@@ -4062,7 +4062,7 @@ body{ font-size:16px; line-height:1.62; }
   border:1px dashed var(--line); background:var(--paper-2); color:var(--muted); cursor:pointer;
   font-family:inherit;
 }
-/* 상세 페이지 — 15초 소개 영상 바로 재생 */
+/* 상세 페이지 — 공감 영상(10초)/소개 영상 바로 재생 */
 .msd-video-el{
   display:block; width:100%; max-height:none; aspect-ratio:16/9; height:auto; margin:0 auto; border-radius:13px;
   background:#0B1C14; border:1px solid var(--line); object-fit:cover;
@@ -6360,7 +6360,6 @@ html.big-font .step-next-hint{font-size:14px}
 /* 🔗 첫 연결은 우리동네반장 — 카드·상세 연결 안내 (2026-12-17 관호님 확정) */
 .ms-first{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--green-soft);border:1px solid rgba(44,107,84,.3);font-size:11px;font-weight:800;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .msd-firstline{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--green-soft);border:1px solid rgba(44,107,84,.35);font-size:12px;font-weight:800;line-height:1.55;color:var(--ink-2);word-break:keep-all}
-.msd-firstcall{display:inline-block;margin-top:6px;min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--green);background:var(--paper);color:var(--green);font-size:12.5px;font-weight:900;text-decoration:none}
 .msd-firstq{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--muted);word-break:keep-all}
 /* 🧹 1호 한빛 카드 겉면 다이어트 — 공감 일러스트 3컷 · 소개 · 정찰가 · 버튼 2개 (2026-12-17 관호님 1안 확정) */
 .ms-card-simple{padding-bottom:12px}
@@ -8290,6 +8289,10 @@ html.big-font .step-next-hint{font-size:14px}
       <div class="notice-item">
         <p class="notice-h">💸 현장 도착 후 취소·노쇼도 출동 정산!</p>
         <p class="notice-t">고객이 <b>도착 전</b>에 취소하면 100% 환불(정산 없음)이지만, <b>현장 도착 후 취소(노쇼 포함)</b>는 일반 미션 30분 기본단위 9,900원의 30%(<b>2,970원</b>) 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을 <b>반장 출동 정산</b>으로 드려요. <b>⚡ 6천원 행사는 도착 후 취소 불가</b>로, 결제 금액 전액(6,000원)이 출동 정산이에요.</p>
+      </div>
+      <div class="notice-item">
+        <p class="notice-h">🧰 맡으신 분야의 기본 장비·공구를 미리 챙겨 주세요!</p>
+        <p class="notice-t">청소·간단 수리·원예·세차 등 <b>활동하시는 카테고리의 기본 장비·공구를 평소 소지</b>하시면 현장에서 바로 대응할 수 있어 고객 만족과 재요청이 높아져요.</p>
       </div>
     </div>
     <p class="notice-copybox" id="noticeLeaderBox" hidden>
@@ -10906,8 +10909,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   global.WBMap = WBMap;
 })(window);
 </script>
-<!-- 🏆 1호 마스터 한빛철물마트 15초 소개 영상 (미니앱: 내장 data, 일반폰 웹 빌드: videos/master_01_hanbit.mp4) -->
-<script>window.WB_MASTER_VIDEO = {"master_01_hanbit":"videos/master_01_hanbit.mp4"};</script>
 <script>window.WB_HERO_MINI = "hanbit_hero_mini.mp4";</script>
 <script>
 (function(){
@@ -25168,13 +25169,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   /* 우리동네반장을 거치지 않고 매장으로 바로 빠지는 직통 번호는 고객 화면에 그리지 않습니다(1호 한빛).
      판단과 번호 지우기는 서버(_master_public)가 맡습니다 — 페이지 소스에도 번호를 남기지 않습니다. */
-  /* 🔗 첫 연결은 우리동네반장 한 창구로 — 2026-12-17 관호님 확정("첫연결은 우리가하구 이후는 알아서 하는걸루하죠").
-     · 고객 화면에서 대표 번호가 보이는 유일한 자리입니다(배포 게이트도 이 구간만 허용).
-     · 1호 한빛철물마트의 개인 휴대폰·매장 직통·팩스·메일은 서버(_master_public)에서도 내보내지 않습니다.
-     · 연결 뒤의 견적·시공·결제·A/S는 사장님과 직접 진행하시면 됩니다. */
-  var MS_LINK_TEL = '01079325711';
-  var MS_LINK_TXT = '010-7932-5711';
-  var MS_LINK_LINE = '첫 연결은 우리동네반장(' + MS_LINK_TXT + ')을 통해 안내해 드리며, 연결 후에는 사장님과 직접 편하게 진행하시면 됩니다.';
+  /* 🔗 첫 연결 안내 — 2026-12-19 (#26600) 대표님 지적: 고객 화면에 개인 전화번호·전화 버튼을 남기지 않습니다.
+     · 첫 연결은 아래 [예약·연결 신청]으로 접수 → 우리동네반장이 문자로 내용을 전달 → 마스터가 예비견적 회신 → 고객께 안내.
+     · 연결(고객 동의) 뒤의 견적·시공·결제·A/S는 사장님과 직접 진행하시면 됩니다.
+     · 1호 한빛철물마트의 개인 휴대폰·매장 직통·팩스·메일은 서버(_master_public)에서도 내보내지 않습니다. */
+  var MS_LINK_LINE = '첫 연결은 아래 [예약·연결 신청]으로 접수하시면 우리동네반장이 문자로 내용을 전달해 예비견적을 안내해 드리며, 연결 후에는 사장님과 직접 편하게 진행하시면 됩니다.';
   /* 한 줄 소개 — 카드 겉면에는 긴 소개 대신 이 한 줄만(2026-12-17 관호님 확정). */
   var MS_SHORT_INTRO = { 'ms-hanbit01': '전기·수도·도어·기타 28품목 정찰가 출장·수리' };
   function msShortIntro(m){ return (m && MS_SHORT_INTRO[String(m.id || '')]) || ''; }
@@ -25210,17 +25209,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function msIsLockedCall(){
     try{ return (typeof prelaunchBlocked === 'function') && prelaunchBlocked(); }catch(e){ return false; }
   }
-  /* 📞 전화 문의 — 오픈 전 잠금 중에는 전화가 걸리지 않고 안내만 뜹니다(대표자는 그대로). */
+  /* 📞 전화 문의 — 첫 연결 업체(msFirstOnly)는 전화 버튼 없이 앱 예약·문자 요약 전달로만 연결합니다(2026-12-19 #26600).
+     일반 업체는 오픈 전 잠금 중에는 전화가 걸리지 않고 안내만 뜹니다(대표자는 그대로). */
   function msCallFoot(m, cls){
     var c = cls || 'ms-call';
-    var first = msFirstOnly(m);
-    var tel = first ? MS_LINK_TEL : msDigits(m.phone);
+    if(msFirstOnly(m)){
+      if(m && m.fixed_booking)
+        return '<button type="button" class="' + c + '" data-msbookopen="' + esc(m.id || '') + '" aria-label="' + esc((m.fixed_booking.label || '예약·연결') + ' 신청') + '">🛠️ 예약·연결 신청</button>';
+      return '<span class="' + c + ' off">예약·연결 신청으로 접수</span>';
+    }
+    var tel = msDigits(m.phone);
     if(!tel) return '<span class="' + c + ' off">연락처 준비 중</span>';
     if(msIsLockedCall())
-      return '<button type="button" class="' + c + ' lock" data-mslock="1" aria-label="정식 오픈 후 문의 가능">🔒 ' + (first ? '우리동네반장 연결' : '전화 문의') + ' (오픈 후)</button>';
-    /* 🔗 첫 연결은 우리동네반장 번호로 — 누르면 사장님 개인 번호가 아니라 우리 창구로 걸립니다. */
-    if(first)
-      return '<a class="' + c + '" href="tel:' + esc(MS_LINK_TEL) + '" aria-label="우리동네반장 연결 문의 ' + esc(MS_LINK_TXT) + '">📞 우리동네반장 연결' + (cls === 'msd-call' ? ' ' + esc(MS_LINK_TXT) : '') + '</a>';
+      return '<button type="button" class="' + c + ' lock" data-mslock="1" aria-label="정식 오픈 후 문의 가능">🔒 전화 문의 (오픈 후)</button>';
     return '<a class="' + c + '" href="tel:' + esc(tel) + '" aria-label="' + esc(m.biz_name || '마스터 반장') + ' 전화 문의">📞 전화 문의' + (cls === 'msd-call' ? ' ' + esc(fmtPhone(tel)) : '') + '</a>';
   }
   /* 💬 2026-12-16 마스터 I — 전화가 안 될 때(부재중·잠금 포함) 업체명과 희망 시간을 CS 상담으로 남깁니다.
@@ -25233,14 +25234,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!m || m.fixed_booking || m.is_sample) return '';
     return '<button type="button" class="ms-cs" data-mscs="' + esc(m.id || m.biz_name || '') + '">💬 전화가 안 되면 CS 상담에 업체명·희망시간 남기기</button>';
   }
-  /* 🎬 15초 소개 영상 — 미니앱은 내장 data(파일), 일반폰 웹은 videos/…mp4 로 열립니다. */
+  /* 🎬 소개 영상 — 2026-12-19 (#26600) 1호 한빛의 15초 영상 끝 장면에 사장님 개인 번호가 보여
+     고객 화면에는 번호가 없는 10초 공감 영상(hanbit_hero_mini: 미니앱 내장 data · 일반폰 웹 파일)으로 교체했습니다.
+     다른 마스터의 15초 영상은 미니앱 내장 data(파일), 일반폰 웹은 videos/…mp4 로 열립니다. */
+  var MS_VIDEO_EMPATHY = { 'ms-hanbit01': 1 };
+  function msVideoTitle(m){
+    return MS_VIDEO_EMPATHY[String((m && m.id) || '')] ? '10초 공감 영상' : '15초 소개 영상';
+  }
   function msVideoSrc(m){
+    var id = String((m && m.id) || '');
+    if(MS_VIDEO_EMPATHY[id]) return (typeof window !== 'undefined' && window.WB_HERO_MINI) || 'hanbit_hero_mini.mp4';
     var map = (typeof window !== 'undefined' && window.WB_MASTER_VIDEO) || {};
     var v = String((m && m.video_url) || '');
     if(!v || /^https?:\/\//i.test(v)) return '';
     var name = v.split('/').pop().replace(/\.mp4$/i, '');
     if(map[name]) return map[name];
-    var id = String((m && m.id) || '');
     if(map[id]) return map[id];
     if(/^videos\/[A-Za-z0-9_.-]+\.mp4$/i.test(v)) return v;
     return '';
@@ -25302,9 +25310,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var price = m.price_summary
       ? '<div class="ms-price"><span>대표 정찰가</span>' + esc(m.price_summary) + '</div>' : '';
     var vsrc = msVideoSrc(m);
+    var vtitle = msVideoTitle(m);
     /* 영상은 가이드 연결(premium)만. */
     var vplay = (vsrc && !simple && pref)
-      ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' 15초 소개 영상 재생">▶ 15초 소개 영상 바로 보기</button>'
+      ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' ' + esc(vtitle) + ' 재생">▶ ' + esc(vtitle) + ' 바로 보기</button>'
       : '';
     var foot = ex ? '<span class="ms-call off">예시 카드</span>' : msContactFoot(m, 'ms-call');
     /* 💴 전용 정찰가 바로 예약 — 가이드 연결(premium)만. */
@@ -25638,22 +25647,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 📖 1호 스토리·28품목 — 카드와 같은 자리(상세 맨 위)에서 우리동네반장 홍보관으로 */
     out += msStoryLink(m, 'ms-story msd-story');
 
-    /* 🔗 첫 연결 안내 — 사장님 개인 번호 대신 우리동네반장 창구로 (2026-12-17 관호님 확정) */
+    /* 🔗 첫 연결 안내 — 2026-12-19 (#26600) 전화번호·전화 버튼 없이 [예약·연결 신청] 접수 → 문자 전달 → 예비견적 */
     var firstOnly = msFirstOnly(m);
     if(firstOnly){
-      out += '<p class="msd-firstline">🔗 ' + MS_LINK_LINE +
-        ' <a class="msd-firstcall" href="tel:' + esc(MS_LINK_TEL) + '">📞 ' + esc(MS_LINK_TXT) + ' 연결</a></p>';
+      out += '<p class="msd-firstline">🔗 ' + MS_LINK_LINE + '</p>';
     }
 
-    /* 🎬 15초 소개 영상 — 가이드 연결(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생 */
+    /* 🎬 소개 영상 — 가이드 연결(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생
+       2026-12-19 (#26600) 한빛은 사장님 개인 번호가 없는 10초 공감 영상(hanbit_hero_mini)으로 교체 */
     var vurl = String(m.video_url || '');
     var vsrc = msVideoSrc(m);
+    var vtitle = msVideoTitle(m);
     if(vsrc && pref){
       var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata" ' +
-          'aria-label="' + esc((m.biz_name || '업체') + ' 15초 소개 영상') + '">' +
+          'aria-label="' + esc((m.biz_name || '업체') + ' ' + vtitle) + '">' +
           '<source src="' + esc(vsrc) + '" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없어요</video>' +
-        '<p class="msd-video-n">🎬 15초 소개 영상 — 재생 버튼을 누르면 바로 재생됩니다</p>';
-      out += msdBlock('🎬 15초 소개 영상', vin);
+        '<p class="msd-video-n">🎬 ' + esc(vtitle) + ' — 재생 버튼을 누르면 바로 재생됩니다</p>';
+      out += msdBlock('🎬 ' + vtitle, vin);
     }
 
     /* ① 사진 갤러리 — 좌우로 넘겨 보는 큰 사진.
@@ -25779,8 +25789,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<div><dt>사업자등록번호</dt><dd>' + esc(m.biz_no || (ex ? '000-00-00000 (입점 시 실제 사업자번호)' : '미등록')) + '</dd></div>' +
         '<div><dt>사업장 주소</dt><dd>' + esc(addr || '미등록') + '</dd></div>' +
         (firstOnly
-          ? '<div><dt>연결 문의</dt><dd><a href="tel:' + esc(MS_LINK_TEL) + '">우리동네반장 ' + esc(MS_LINK_TXT) + '</a>' +
-            '<span class="msd-firstq">첫 연결만 · 연결 뒤에는 사장님과 직접</span></dd></div>'
+          ? '<div><dt>연결 문의</dt><dd>아래 [예약·연결 신청]으로 접수' +
+            '<span class="msd-firstq">첫 연결만 · 우리동네반장이 문자로 내용 전달 · 연결 뒤에는 사장님과 직접</span></dd></div>'
           : '<div><dt>휴대폰(H.P)</dt><dd>' +
             (telTxt ? '<a href="tel:' + esc(tel) + '">' + esc(telTxt) + '</a>'
                     : (ex ? '예시 카드 · 전화 없음' : '미등록')) + '</dd></div>') +
