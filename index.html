@@ -16442,7 +16442,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         });
         var th0 = $('#thumbs'); if(th0) th0.innerHTML = imgs.join('');
       }
-      if(list.length){ pendingPhotoAt = 0; }
+      if(list.length){ pendingPhotoAt = 0; wbCamReturn = false; }
       paintSpec();          /* wbPhotoUpTxt → '사진 N장 첨부됨 · 다시 선택' */
       wbSpecWarnRefresh();
       wbDraftFlush();
@@ -27792,6 +27792,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var WB_PHOTO_RETURN_MS = 3 * 60 * 1000;  /* 3분 */
   var wbDraftTimer = null, wbDraftRestoring = false, wbDraftReady = false;
   var pendingPhotoAt = 0;
+  /* #26486 대면님 확정(1안) — 사진 찍기/앨범 고르기(input type=file 클릭)로 나가는 순간에만 true.
+     페이지를 다시 열었을 때 camReturn === true 인 드래프트만 자동 복원하고, 일반 재실행은 깨끗한 첫 화면. */
+  var wbCamReturn = false;
   var WB_PHOTO_RETURN_MSG = "📷 카메라에서 돌아왔어요 · 사진이 안 붙었으면 '앨범에서 고르기'로 바로 올릴 수 있어요";
 
   function wbDraftBackupOn(){ try{ return !!wbIsOffline(); }catch(e){ return false; } }
@@ -27800,9 +27803,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function wbDraftClear(){
     pendingPhotoAt = 0;
+    wbCamReturn = false;
     clearTimeout(wbDraftTimer); wbDraftTimer = null;
     try{ sessionStorage.removeItem(WB_DRAFT_KEY); }catch(e){}
-    try{ if(wbDraftBackupOn()) localStorage.removeItem(WB_DRAFT_KEY); }catch(e){}
+    /* #26486 — 공개 웹 localStorage 에 남은 묵은 드래프트도 함께 지우고, 예전 버전이 남긴 백업도 정리합니다. */
+    try{ localStorage.removeItem(WB_DRAFT_KEY); }catch(e){}
   }
 
   function wbDraftCollect(){
@@ -27844,7 +27849,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       eqPick: (eqPick || []).slice(0, 1),
       eqMemo: wbDraftStr(eqMemo, 40),
       y: y,
-      pendingPhotoAt: pendingPhotoAt || 0
+      pendingPhotoAt: pendingPhotoAt || 0,
+      camReturn: !!wbCamReturn
     };
   }
 
@@ -27932,6 +27938,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var d = wbDraftRead();
     if(!d){ wbDraftReady = true; return false; }
     if(!CATS[d.cat] || d.open === false){ wbDraftClear(); wbDraftReady = true; return false; }
+    /* 🧹 #26486 대면님 확정(1안) — 사진 찍기/앨범 고르기로 나갔다 돌아온 경우(camReturn === true)에만 자동 복원.
+       앱을 껐다 다시 켠 일반 재실행에서는 이전 임시저장을 펼치지 않고 깨끗한 첫 화면으로 열며, 묵은 드래프트도 지웁니다. */
+    if(d.camReturn !== true){ wbDraftClear(); wbDraftReady = true; return false; }
+    wbCamReturn = false;   /* 복원한 뒤 플래그를 끕니다 — 다음 재실행부터는 깨끗한 첫 화면 */
     wbDraftRestoring = true;
     var pendingRecent = false, restoreY = 0;
     try{
@@ -28039,6 +28049,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     } else {
       wbDraftRestoreScroll(restoreY);
     }
+    /* 복원한 드래프트에 camReturn: false 를 다시 적어 둡니다(다음 일반 재실행은 첫 화면). */
+    try{ wbDraftFlush(); }catch(e){}
     return true;
   }
 
@@ -28066,16 +28078,20 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 다른 앱(카메라)으로 나가는 순간 · 돌아오는 순간 */
     document.addEventListener('visibilitychange', function(){
       if(document.hidden){ wbDraftFlush(); return; }
+      /* #26486 — 같은 페이지로 돌아왔으니 '카메라 복귀' 표시를 끄고 다시 저장합니다(다음 재실행은 깨끗한 첫 화면). */
+      wbCamReturn = false;
       wbPhotoReturnCheck();
+      try{ wbDraftFlush(); }catch(e){}
     });
     window.addEventListener('pagehide', function(){ wbDraftFlush(); });
     window.addEventListener('beforeunload', function(){ wbDraftFlush(); });
-    /* 📷 사진 칸을 누르는 순간 — '카메라에서 돌아왔는지' 표시 + 즉시 저장 */
+    /* 📷 사진 칸을 누르는 순간 — '카메라에서 돌아왔는지' 표시 + #26486 camReturn + 즉시 저장 */
     ['#photo', '#photoAlbum'].forEach(function(sel){
       var el = $(sel);
       if(!el) return;
       el.addEventListener('click', function(){
         pendingPhotoAt = Date.now();
+        wbCamReturn = true;   /* 사진 찍기/앨범 고르기로 나갈 때만 — 다시 열면 자동 복원 */
         wbDraftFlush();
       });
     });
