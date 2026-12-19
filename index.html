@@ -3842,7 +3842,8 @@ body{ font-size:16px; line-height:1.62; }
 }
 .ms-search-hint b{ color:var(--green); font-weight:900; }
 .ms-assist{
-  margin:9px 0 0; padding:12px 13px; border-radius:16px;
+  margin:9px 0 0; padding:12px 13px; border-radius:16px; min-width:0; max-width:100%;
+  overflow-wrap:anywhere; word-break:break-word;
   background:linear-gradient(150deg,var(--green-soft),var(--paper));
   border:1.5px solid rgba(44,107,84,.35);
 }
@@ -3851,9 +3852,9 @@ body{ font-size:16px; line-height:1.62; }
   display:inline-flex; align-items:center; gap:5px;
   font-size:11.5px; font-weight:900; color:var(--green); letter-spacing:.01em;
 }
-.ms-assist-t{ margin:6px 0 0; font-size:14.5px; font-weight:900; color:var(--ink); line-height:1.45; word-break:keep-all; }
+.ms-assist-t{ margin:6px 0 0; font-size:14.5px; font-weight:900; color:var(--ink); line-height:1.45; min-width:0; overflow-wrap:anywhere; word-break:break-word; }
 .ms-assist-t em{ font-style:normal; color:var(--green); }
-.ms-assist-s{ margin:5px 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-2); word-break:keep-all; }
+.ms-assist-s{ margin:5px 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-2); min-width:0; overflow-wrap:anywhere; word-break:break-word; }
 .ms-assist-chips{ display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 0; }
 .ms-assist-chip{
   padding:3px 9px; border-radius:999px; background:var(--paper);
@@ -3870,7 +3871,7 @@ body{ font-size:16px; line-height:1.62; }
 
 /* ---------- 업종 필터 ---------- */
 .ms-filter{
-  display:flex; gap:6px; margin:14px -2px 0; padding:2px 2px 4px;
+  display:flex; gap:6px; margin:14px 0 0; padding:2px 2px 4px;
   overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
 .ms-filter::-webkit-scrollbar{ display:none; }
@@ -3960,11 +3961,12 @@ body{ font-size:16px; line-height:1.62; }
   border:1px dashed var(--line); cursor:default;
 }
 .ms-empty{
-  display:grid; gap:4px; padding:18px 15px; border-radius:16px;
+  display:grid; gap:4px; padding:18px 15px; border-radius:16px; min-width:0;
+  overflow-wrap:anywhere; word-break:break-word;
   border:1px dashed var(--line); background:var(--paper); text-align:center;
 }
-.ms-empty b{ font-size:14.5px; color:var(--ink); }
-.ms-empty span{ font-size:12.5px; color:var(--muted); word-break:keep-all; }
+.ms-empty b{ font-size:14.5px; color:var(--ink); overflow-wrap:anywhere; word-break:break-word; }
+.ms-empty span{ font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; word-break:break-word; }
 .ms-fine{ margin:11px 2px 0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
 
 /* ==================================================================
@@ -4234,7 +4236,8 @@ body{ font-size:16px; line-height:1.62; }
 .ai-chip:active{ transform:scale(.97); }
 .ai-slot{ min-width:0; }
 .ai-card{
-  margin:10px 0 0; padding:13px 14px 12px; border-radius:18px; min-width:0;
+  margin:10px 0 0; padding:13px 14px 12px; border-radius:18px; min-width:0; max-width:100%;
+  overflow-wrap:anywhere; word-break:break-word;
   background:linear-gradient(155deg,var(--green-soft),var(--paper));
   border:1.5px solid rgba(44,107,84,.38); box-shadow:var(--shadow);
 }
@@ -4246,9 +4249,9 @@ body{ font-size:16px; line-height:1.62; }
 .ai-card.warn .ai-k{ color:#8A6A24; }
 .ai-t{
   margin:6px 0 0; font-family:var(--font-display); font-size:18.5px; line-height:1.32;
-  color:var(--ink); letter-spacing:-.02em; word-break:keep-all;
+  color:var(--ink); letter-spacing:-.02em; overflow-wrap:anywhere; word-break:break-word;
 }
-.ai-d{ margin:5px 0 0; font-size:13.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
+.ai-d{ margin:5px 0 0; font-size:13.5px; line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere; word-break:break-word; }
 .ai-pills{ display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0; }
 .ai-pill{
   display:inline-flex; align-items:center; gap:3px; padding:4px 9px; border-radius:999px;
@@ -4257,7 +4260,7 @@ body{ font-size:16px; line-height:1.62; }
   font-variant-numeric:tabular-nums; word-break:keep-all;
 }
 .ai-pill b{ color:var(--green); font-weight:900; }
-.ai-ul{ margin:8px 0 0; padding-left:17px; font-size:12.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all; }
+.ai-ul{ margin:8px 0 0; padding-left:17px; font-size:12.5px; line-height:1.62; color:var(--ink-2); overflow-wrap:anywhere; word-break:break-word; }
 .ai-ul li{ margin:2px 0; }
 .ai-ul b{ color:var(--ink); font-weight:900; }
 .ai-go{
@@ -4276,7 +4279,7 @@ body{ font-size:16px; line-height:1.62; }
   text-decoration:none;
 }
 .ai-alt:active{ transform:scale(.985); }
-.ai-fine{ margin:9px 1px 0; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.ai-fine{ margin:9px 1px 0; font-size:11.5px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; word-break:break-word; }
 .ai-fine b{ color:var(--ink-2); font-weight:900; }
 @media (prefers-color-scheme:dark){
   .ai-card.warn .ai-k{ color:#E0C489; }
@@ -4440,12 +4443,12 @@ body{ font-size:16px; line-height:1.62; }
 #reqFold.micro-on .req-cat{ font-size:15px; line-height:1.3; }
 #reqFold.micro-on .req-price{ margin-top:4px; }
 .sv-micro{ margin-top:2px; }
-.sv-micro .svm-list{ display:grid; grid-template-columns:1fr; gap:6px; margin-top:7px; }
+.sv-micro .svm-list{ display:grid; grid-template-columns:1fr; gap:4px; margin-top:6px; }
 .sv-micro .svm-item{
-  display:flex; align-items:center; gap:9px; width:100%; min-height:48px; padding:9px 11px;
+  display:flex; align-items:center; gap:8px; width:100%; min-height:46px; padding:6px 10px;
   border:1.5px solid var(--line); border-radius:13px; background:var(--paper);
   font-family:inherit; font-size:13.5px; font-weight:800; color:var(--ink-2);
-  text-align:left; cursor:pointer; line-height:1.35; word-break:keep-all;
+  text-align:left; cursor:pointer; line-height:1.3; word-break:keep-all;
   transition:background .14s, border-color .14s, color .14s;
 }
 .sv-micro .svm-item i{ font-style:normal; flex:0 0 auto; font-size:19px; }
@@ -4813,13 +4816,13 @@ body{ font-size:16px; line-height:1.62; }
 .role-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .role-ico{flex:0 0 auto;font-size:16px;line-height:1;font-family:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
-.role-txt{font-size:calc(15px * var(--pv-s));white-space:nowrap}
-.role-rec{flex:0 0 auto;margin-left:1px;padding:1px 5px;border-radius:999px;background:var(--seal,#C0492B);color:#fff;font-family:var(--font-ui,sans-serif);font-size:10px;font-weight:900;line-height:1.5;letter-spacing:0;white-space:nowrap}
+.role-txt{font-size:calc(16.5px * var(--pv-s));white-space:nowrap}
+.role-rec{flex:0 0 auto;margin-left:1px;padding:1px 6px;border-radius:999px;background:var(--seal,#C0492B);color:#fff;font-family:var(--font-ui,sans-serif);font-size:11.5px;font-weight:900;line-height:1.5;letter-spacing:0;white-space:nowrap}
 @media (prefers-color-scheme:dark){
   .role-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 }
 @media (max-width:359px){
-  .role-txt{font-size:calc(14px * var(--pv-s))}
+  .role-txt{font-size:calc(15.5px * var(--pv-s))}
 }
 /* 언제 할까요? — 날짜 → 시작 시각 → 이용 시간 단일 전환 패널 (2026-12-18) */
 .when-tabs{display:flex;align-items:stretch;gap:4px}
@@ -4858,7 +4861,9 @@ body{ font-size:16px; line-height:1.62; }
 /* 무게·작업 강도 — 한 줄 접힌 단계 (필요 분야만) */
 .st-slim{padding-top:10px}
 .st-slim .opt-fold{border-top:0;margin-top:0;padding-top:0}
-.st-slim .opt-fold>summary{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap;font-size:11px;color:var(--ink-2);letter-spacing:-.03em}
+.st-slim .opt-fold>summary{display:flex;align-items:center;gap:5px;flex-wrap:wrap;white-space:normal;font-size:11px;color:var(--ink-2);letter-spacing:-.03em}
+.st-slim .opt-fold>summary>span{min-width:0}
+#loadSumTxt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .st-slim .opt-fold>summary em{font-size:9.5px;letter-spacing:-.03em}
 .st-slim .st-n{font-size:10.5px;height:21px;padding:0 7px}
 .photo-top{margin-top:8px}
@@ -13585,6 +13590,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var selZone = '';
   /* 고객이 고른 위치 — text: 손님이 적은 주소, lat/lng: 핀 좌표, road/place: 지도에서 읽은 지명 */
   var ADDR = { text: '', lat: null, lng: null, road: '', place: '' };
+  /* true = 제안 탭·현재 위치·지도 핀·정확히 같은 지명으로 주소와 권역이 한 번에 정해진 상태.
+     이 상태에서 주소 칸을 다른 글로 고쳐 쓰면 이전 권역 깃발·좌표를 바로 놓아 줍니다(2026-12-19 변칙 점검 ③). */
+  var addrPicked = false;
   var MEET_LABEL = {
     entrance: '1층 공동현관·빌라 입구', door: '집 현관문 앞',
     gate: '단지 정문·주차장 앞',        pin: '지도 핀 위치 그대로'
@@ -13703,6 +13711,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     ADDR = { text: String(a.text || ''), lat: (typeof a.lat === 'number' ? a.lat : null),
              lng: (typeof a.lng === 'number' ? a.lng : null),
              road: String(a.road || ''), place: String(a.place || '') };
+    addrPicked = !!(selZone || typeof ADDR.lat === 'number');
     var inp = $('#addrInput');
     if(inp) inp.value = ADDR.text || a.road || a.place || '';
     var det = $('#detail');
@@ -13749,6 +13758,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ADDR.road = nb.road || ''; ADDR.place = nb.place || '';
       ADDR.text = nb.road ? (nb.road + ' 인근') : (nb.place ? (nb.place + ' 인근') : ((ZONE_BY[zid] || near || {}).short || '와부읍') + ' 인근');
       if(zid) selZone = zid;
+      addrPicked = true;
       var inp = $('#addrInput'); if(inp) inp.value = ADDR.text;
       hideSug(); paintZone(); fin();
       toast('📍 현재 위치를 주소로 담았어요 · ' + ((ZONE_BY[selZone] || near || {}).short || '와부읍') + ' 인근');
@@ -13762,6 +13772,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function clearAddr(keepZone){
     ADDR = { text: '', lat: null, lng: null, road: '', place: '' };
+    addrPicked = false;
     var el = $('#addrInput');
     if(el) el.value = '';
     if(!keepZone) selZone = '';
@@ -13881,6 +13892,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     else ADDR.place = ADDR.text;
     var zid = row.zone || zoneNear(row.lat, row.lng);
     if(zid) selZone = zid;
+    addrPicked = true;
     var inp = $('#addrInput');
     if(inp) inp.value = ADDR.text;
     hideSug();
@@ -13891,8 +13903,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var inp = $('#addrInput');
     if(inp){
       inp.addEventListener('input', function(){
-        ADDR.text = String(inp.value || '').slice(0, 60);
-        if(!ADDR.text){ ADDR.lat = null; ADDR.lng = null; ADDR.road = ''; ADDR.place = ''; }
+        var prevTxt = String(ADDR.text || '');
+        var nextTxt = String(inp.value || '').slice(0, 60);
+        ADDR.text = nextTxt;
+        /* ③ 고른 주소를 다른 지역 글로 고쳐 쓰면(부분 수정 포함) 이전 권역 깃발·핀 좌표를 즉시 놓아 줍니다.
+           ('덕소역'을 고른 뒤 '서울 강남구 역삼동'으로 바꿔도 🚩 덕소역·덕소 좌표가 남던 문제) */
+        if(!nextTxt || nextTxt !== prevTxt){
+          ADDR.lat = null; ADDR.lng = null; ADDR.road = ''; ADDR.place = '';
+          if(addrPicked && nextTxt !== prevTxt) selZone = '';
+          addrPicked = false;
+        }
         var rows = addrSearch(ADDR.text);
         /* 글자 그대로 지명과 똑같아지면 자동 반영 */
         var exact = null;
@@ -13900,7 +13920,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         if(exact){ ADDR.lat = exact.lat; ADDR.lng = exact.lng;
           ADDR.road = exact.kind === KIND_LABEL.r ? exact.name : '';
           ADDR.place = exact.kind === KIND_LABEL.r ? '' : exact.name;
-          if(exact.zone) selZone = exact.zone; }
+          if(exact.zone) selZone = exact.zone;
+          addrPicked = true; }
         showSug(rows);
         paintZone();
       });
@@ -13947,6 +13968,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var id = b.getAttribute('data-zone') || '';
       if(!ZONE_BY[id]) return;
       selZone = id;
+      addrPicked = false;   /* 동네 칩은 손님이 직접 고른 권역 — 주소를 고쳐 써도 유지 */
       paintZone();
     });
     var det = $('#zoneDetail');
@@ -14022,6 +14044,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ADDR.road = near.road || ''; ADDR.place = near.place || '';
       var zid = zoneNear(PP.lat, PP.lng);
       if(zid) selZone = zid;
+      addrPicked = true;
       var inp = $('#addrInput');
       if(inp && !String(inp.value || '').trim()){
         ADDR.text = (near.road ? near.road + ' 인근' : (near.place ? near.place + ' 인근' : ''));
@@ -14569,8 +14592,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     reqOpen = false;
     wbNbPicked = false;
     wbRolePick = '';
-    /* ✕ 접기 · 다른 화면으로 나가기 — 쓰던 드래프트는 지웁니다(다음에 열면 첫 화면). */
-    try{ if(!wbDraftRestoring) wbDraftClear(); }catch(e){}
+    /* ⑧ ✕ 접기 · 다른 화면으로 나가기 — 드래프트만이 아니라 화면 안 입력 상태까지 모두 비워
+       다음에 열면 정말 깨끗한 첫 화면이 되게 합니다(예전에 지운 입력이 그대로 남던 문제). */
+    try{ if(!wbDraftRestoring) wbReqResetForm(); }catch(e){}
     f.classList.remove('open');
     f.setAttribute('inert', '');
     f.setAttribute('aria-hidden', 'true');
@@ -15214,7 +15238,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ⚡ 6,000원 초간단 전용 모드 — 10가지 규격 중 1개만 고를 수 있어요(미션 종류에 맞는 면제 1종만 적용). */
   function selectMicro(sub, srcEl, keepPick){
-    if(!keepPick && curCat !== 'micro') microPicked = false;
+    if(!keepPick && curCat !== 'micro'){
+      microPicked = false;
+      /* ④⑤ 이전 분야의 필수값(수량·사진 없이·올린 사진)·AI 금지어 잠금이 ⚡ 6천원 행사로 넘어오지 않게 */
+      try{ specSwitchReset(); }catch(e){}
+      try{ clearGuardWarn(); submitLock(false); }catch(e){}
+    }
     curCat = 'micro';
     wbNbPicked = false;
     wbRolePick = '';
@@ -15240,10 +15269,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!CATS[k]) return;
     wbNbPicked = false;
     wbRolePick = '';
-    if(k === 'micro'){ selectMicro(sub, srcEl); return; }
+    if(k === 'micro'){
+      if(curCat !== 'micro'){
+        try{ specSwitchReset(); }catch(e){}
+        try{ clearGuardWarn(); submitLock(false); }catch(e){}
+      }
+      selectMicro(sub, srcEl); return;
+    }
     /* 같은 분야를 다시 고르면 적어 둔 내용은 지우지 않고 그대로 펼치기만 합니다. */
     if(k === curCat){
       if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSubCustom = sub;
+      try{ clearGuardWarn(); submitLock(false); }catch(e){}
       paintPick();
       renderSurvey();
       paintLoad();
@@ -15255,6 +15291,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var prevCat = curCat;
+    if(k !== prevCat){
+      /* ④⑤ 분야 중간 변경 — 이전 분야 필수값(수량·사진 없이·사진·엘리베이터)과
+         AI 검색 금지어 잠금·경고 카드를 새 분야로 넘기지 않습니다. */
+      try{ specSwitchReset(); }catch(e){}
+      try{ clearGuardWarn(); submitLock(false); }catch(e){}
+    }
     curCat = k;
     curAns = {};
     if(k !== prevCat){ curSubCustom = ''; qsOpen = false; clearQuickTitle(); clearPopPressed(); }
@@ -15602,6 +15644,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ✏️ 직접 입력 칸 — #whenPanelDur 안에서 조그맣게 열고 닫습니다(⚡ 6천원 행사는 10분 고정이라 없음). */
   var durCustomOpen = false;
+  var durCustomAt = 0;
   function paintDurCustom(){
     var box = $('#durCustom'), mb = $('#durManualBtn');
     var show = !!(durCustomOpen && curCat && curCat !== 'micro' && box);
@@ -15776,13 +15819,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function durCustomOpenUI(){
     if(!curCat || curCat === 'micro') return;
-    durCustomOpen = !durCustomOpen;
-    if(durCustomOpen){
+    var now = Date.now();
+    if(!durCustomOpen){
+      durCustomOpen = true;
+      durCustomAt = now;
       var sel = rollSelectedDur();
       var hi = $('#durCH'), mi = $('#durCM');
       if(hi) hi.value = String(Math.floor(sel / 60));
       if(mi) mi.value = String(sel % 60);
       durCustomMsg('');
+    } else {
+      /* ⑨ ✏️ 직접 입력 2연타로 열리자마자 닫히지 않게 — 방금 연 450ms 안의 두 번째 누름은 유지 */
+      if(now - durCustomAt < 450) return;
+      durCustomOpen = false;
     }
     paintDurCustom();
     if(durCustomOpen){ var hf = $('#durCH'); if(hf && hf.focus){ try{ hf.focus({ preventScroll:true }); }catch(e){} } }
@@ -16682,6 +16731,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   }
 
+  /* ④ 🔀 분야를 바꿀 때 이전 분야의 필수값(수량·무게·사진 없이·엘리베이터·올린 사진)을 모두 비웁니다.
+     (수량 '보통'·'사진 없이 접수'가 새 분야로 넘어가 필수값을 자동 충족하던 문제) */
+  function specSwitchReset(){
+    try{ specClear(); }catch(e){}
+    try{ clearPreviews(); }catch(e){}
+    photos = [];
+    photoList = [];
+    try{ var ph = $('#photo'); if(ph) ph.value = ''; }catch(e){}
+    try{ var pa = $('#photoAlbum'); if(pa) pa.value = ''; }catch(e){}
+    try{ var ub = $('#uploadBox'); if(ub) ub.classList.remove('filled'); }catch(e){}
+    try{ wbPhotoBusy = false; }catch(e){}
+  }
+
   /* 반장님 카드 · 내 미션 카드 맨 위 — 고객 사진 + [부피 · 엘리베이터 · 수량] 뱃지 */
   function specOfJob(m){
     var s = (m && m.spec) || {};
@@ -16784,7 +16846,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var b = e.target && e.target.closest ? e.target.closest('[data-sv]') : null;
       if(!b) return;
       var k = b.getAttribute('data-sv'), v = b.getAttribute('data-svv');
-      specSet(k, specVal(k) === v ? '' : v);
+      /* ⑨ 필수 칩은 한 번 고른 뒤 연타해도 해제되지 않게 — 이미 고른 값을 다시 누르면 유지 */
+      if(specVal(k) !== v) specSet(k, v);
       paintSpec();
       var w = $('#specWarn');
       if(w && !w.hidden){
@@ -19146,11 +19209,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       try{ $('#stepWhen').scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
       return;
     }
+    /* ② 주소를 직접 타이핑만 하고 제안을 안 눌러도 접수 직전에 같은 검색으로 권역·좌표를 잡습니다.
+       (var addrText 가 아래에서 선언되면 var 호이스팅 때문에 undefined 가 되어 이 구조가 늘 건너뛰어졌습니다) */
+    var addrIn = ($('#addrInput') ? String($('#addrInput').value || '') : '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var addrText = addrIn || ADDR.text || '';
     if(!selZone && addrText){
       var hitRows = addrSearch(addrText);
       if(hitRows.length){
-        ADDR.lat = hitRows[0].lat; ADDR.lng = hitRows[0].lng;
-        selZone = hitRows[0].zone || zoneNear(hitRows[0].lat, hitRows[0].lng);
+        var hitRow = hitRows[0];
+        ADDR.lat = hitRow.lat; ADDR.lng = hitRow.lng;
+        ADDR.road = (hitRow.kind === KIND_LABEL.r) ? String(hitRow.name || '') : '';
+        ADDR.place = (hitRow.kind === KIND_LABEL.r) ? '' : String(hitRow.name || '');
+        addrPicked = true;
+        selZone = hitRow.zone || zoneNear(hitRow.lat, hitRow.lng);
         paintZone();
       }
     }
@@ -19205,8 +19276,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var detail = ($('#detail').value || '').trim();
-    var addrIn = ($('#addrInput') ? String($('#addrInput').value || '') : '').replace(/\s+/g, ' ').trim().slice(0, 60);
-    var addrText = addrIn || ADDR.text || '';
     var phone = ($('#phone').value || '').replace(/[\s-]/g, '');
     var memo = ($('#memo').value || '').trim();
     /* ✂️ 2026-12-18 관호님 지시 — '대신 신청' 입력칸 삭제. 사진 없이 접수 메모만 남깁니다. */
@@ -26733,6 +26802,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(i) i.value = '';
     }
     aiPaintChips('');
+    /* ⑤ AI 검색이 걸었던 금지어 잠금·경고 카드는 검색을 닫으면 함께 풉니다. */
+    try{ clearGuardWarn(); submitLock(false); }catch(e){}
   }
 
   /* 🏆 마스터 반장 탭으로 이동 — 그 업종 필터를 걸고 목록을 다시 그립니다.
@@ -28826,7 +28897,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       [ORDER_FORM.entry.cat, catOption(o)],
       [ORDER_FORM.entry.zone, zoneOption(o)],
       [ORDER_FORM.entry.body, composeBody(id, o)],
-      [ORDER_FORM.entry.phone, fmtPhone(o.phone)]
+      /* 📞 연락처는 선택 — 비워 두면 '연락처 없음(미입력)'으로 남겨 구글 폼(이 문항 필수)에도 정상 접수되게 합니다. */
+      [ORDER_FORM.entry.phone, fmtPhone(o.phone) || '연락처 없음(미입력)']
     ];
     if (consentChecked()) rows.push([ORDER_FORM.entry.consent, ORDER_FORM.consentOpt]);
     return encodeParams(rows);
@@ -28868,7 +28940,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     modal({
       icon: '✅',
       title: '접수가 완료되었습니다!',
-      text: '담당자가 확인 후 <b>적어 주신 연락처</b>로 곧 연락드리겠습니다.<br>담당자 확인 전에는 반장님께 전달되지 않아요.',
+      text: (fmtPhone(o.phone)
+        ? '담당자가 확인 후 <b>적어 주신 연락처</b>로 곧 연락드리겠습니다.<br>담당자 확인 전에는 반장님께 전달되지 않아요.'
+        : '담당자가 접수 내용을 확인한 뒤 순서대로 진행할게요.<br>담당자 확인 전에는 반장님께 전달되지 않아요.'),
       rows: summaryRows(id, o),
       note: '운영 시간 ' + CONTACT.hours + ' · 밤 9시 30분 이후 접수는 다음 날 오전 10시부터 순서대로 연락드립니다.<br>문의는 화면 위 💬 CS 상담으로 남겨 주세요.',
       actions: [
@@ -28920,12 +28994,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return;
     }
     var phone = fmtPhone(o.phone);
-    if (digits(phone).length < 9){
-      /* 전화번호가 없으면 전송하지 않습니다(유령 주문 금지). */
+    var pdigits = digits(phone);
+    /* 📞 연락처는 선택(2026-12-18 관호님 지시) — 비워 두면 그대로 정상 접수합니다.
+       값은 적었는데 0으로 시작하는 9~11자리가 아니면(미니앱 phoneOk 와 같은 기준) 안내 후 차단합니다. */
+    if (pdigits && !(pdigits.length >= 9 && pdigits.length <= 11 && pdigits.charAt(0) === '0')){
       modal({
         icon: '📞', warn: true,
         title: '전화번호를 확인해 주세요',
-        text: '담당자가 연락드릴 휴대폰 번호가 필요합니다.<br>신청서의 <b>연락처</b>를 다시 적어 주세요.',
+        text: '적어 주신 연락처가 올바른 번호인지 확인해 주세요.<br>비워 두어도 접수돼요 · 적으실 때는 <b>010-1234-5678</b> 처럼 적어 주세요.',
         actions: [{ label: '확인', kind: 'primary', fn: closeModal }]
       });
       done(false);

@@ -63,8 +63,8 @@ body{
 }
 .brand-tools .adm-btn .adm-ico{ font-size:18px; line-height:1; font-style:normal; }
 .brand-tools .adm-btn .adm-lbl{
-  display:block; font-size:10.5px; font-weight:900; line-height:1.05;
-  letter-spacing:-.055em; white-space:nowrap; color:inherit;
+  display:block; font-size:12px; font-weight:900; line-height:1.05;
+  letter-spacing:-.07em; white-space:nowrap; color:inherit;
 }
 .brand-tools .adm-btn.on,
 #bigFontBtn.on{
@@ -84,7 +84,7 @@ body{
   .topbar .brand-tools{ gap:3px; }
   .brand-tools .adm-btn{ width:47px; min-width:47px; height:49px; padding:4px 1px 3px; border-radius:15px; }
   .brand-tools .adm-btn .adm-ico{ font-size:17px; }
-  .brand-tools .adm-btn .adm-lbl{ font-size:10px; letter-spacing:-.06em; }
+  .brand-tools .adm-btn .adm-lbl{ font-size:11.5px; letter-spacing:-.08em; }
 }
 /* 도구 단추가 4개 이상이면 제목·단추를 조금 조여 한 줄에 들어오게 */
 .topbar[data-tools="4"] .brand{ gap:6px; }
@@ -123,7 +123,7 @@ body{
 /* ---------- 분야 16칸 (4×4) · 포근한 블롭 아이콘 + Jua 이름 ---------- */
 .cats{
   display:grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap:5px 4px; margin:10px -3px 4px;
+  gap:5px 4px; margin:10px 0 4px;
 }
 .cat{
   position:relative; min-width:0; min-height:88px;
@@ -153,14 +153,14 @@ body{
   color:#4A3424; word-break:keep-all; overflow-wrap:anywhere;
 }
 .cat-price{
-  font-size:calc(10px * var(--pv-s)); font-weight:800; letter-spacing:-.03em;
-  line-height:1.15; color:var(--ws-muted); font-variant-numeric:tabular-nums;
+  font-size:calc(13.5px * var(--pv-s)); font-weight:800; letter-spacing:-.04em;
+  line-height:1.18; color:var(--ws-muted); font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
 .cat .cat-new{
   position:absolute; top:1px; right:5px; left:auto; bottom:auto; z-index:2;
-  font-size:9px; font-weight:800; line-height:1; letter-spacing:0;
-  padding:3px 4px; border-radius:6px; background:var(--ws-orange); color:#fff;
+  font-size:12px; font-weight:800; line-height:1; letter-spacing:-.02em;
+  padding:3px 5px; border-radius:6px; background:var(--ws-orange); color:#fff;
   box-shadow:0 1px 2px rgba(150,90,25,.25);
 }
 /* ⚡ 6천원 행사 — 맨 첫 칸, 따뜻한 주황 강조 + '행사' 배지 */
@@ -175,7 +175,7 @@ body{
 .cat.cat-hot .cat-name{ color:#3F250E; }
 .cat.cat-hot .cat-price{ color:#6E4417; }
 .cat.cat-hot .cat-new-hot{
-  background:#FFF8E3; color:#A3480E; font-size:9.5px; padding:3px 6px;
+  background:#FFF8E3; color:#A3480E; font-size:12.5px; padding:3px 6px;
   box-shadow:0 1px 0 rgba(190,120,40,.25);
 }
 .cat.on{ background:var(--green-soft,#FFF1D2); box-shadow:inset 0 0 0 1.5px rgba(184,84,18,.38); }
@@ -196,12 +196,14 @@ body{
 .cat-hot.on .cat-name{ color:#3F250E; }
 .cat-hot.on .cat-price{ color:#6E4417; }
 @media (max-width:380px){
-  .cat{ min-height:84px; padding:5px 1px 7px; gap:3px; }
+  .cat{ min-height:88px; padding:5px 1px 7px; gap:3px; }
   .cat .ico{ width:43px; height:43px; border-radius:15px; font-size:21px; }
-  .cat-name{ font-size:calc(12.2px * var(--pv-s)); }
-  .cat-price{ font-size:calc(9.5px * var(--pv-s)); }
+  .cat-name{ font-size:calc(12.6px * var(--pv-s)); }
+  .cat-price{ font-size:calc(13px * var(--pv-s)); }
+  .cat .cat-new{ font-size:11.5px; right:3px; }
+  .cat.cat-hot .cat-new-hot{ font-size:12px; }
 }
-html.big-font .cat{ min-height:96px; }
+html.big-font .cat{ min-height:104px; }
 html.big-font .cat-name{ line-height:1.14; }
 
 /* 예전 별도 6천원 배너 자리는 쓰지 않습니다(2026-12-18 삭제) */
@@ -234,20 +236,20 @@ html.big-font .cat-name{ line-height:1.14; }
   border:1.5px solid #F0A04B; border-radius:14px;
   background:linear-gradient(135deg,#FFF3DA 0%,#FFE1B0 100%);
   color:#7A2A10; line-height:1.3; word-break:keep-all;
-  font-size:calc(15px * var(--pv-s)); font-weight:800; letter-spacing:-.03em;
+  font-size:calc(16px * var(--pv-s)); font-weight:800; letter-spacing:-.03em;
   box-shadow:0 8px 14px -14px rgba(184,84,18,.55);
 }
 .sec-promo .sp-pill{
   display:inline-flex; align-items:center; gap:2px;
-  padding:2px 8px; border-radius:999px;
+  padding:2px 9px; border-radius:999px;
   background:linear-gradient(180deg,#CC4A10 0%,#B23C08 100%); color:#fff;
   font-family:var(--ws-round); font-weight:400; letter-spacing:-.01em;
-  font-size:calc(14px * var(--pv-s)); line-height:1.25; white-space:nowrap;
+  font-size:calc(15px * var(--pv-s)); line-height:1.25; white-space:nowrap;
 }
 .sec-promo .sp-pill i{ font-style:normal; }
 .sec-promo .sp-key{
   color:#9A3206; font-weight:900; letter-spacing:-.03em;
-  font-size:calc(20px * var(--pv-s)); line-height:1.2; white-space:nowrap;
+  font-size:calc(21px * var(--pv-s)); line-height:1.2; white-space:nowrap;
 }
 .sec-promo .sp-tail{ color:#7A2A10; }
 
@@ -266,20 +268,21 @@ html.big-font .cat-name{ line-height:1.14; }
   flex:none; min-width:0; min-height:58px;
   padding:5px 2px 4px; border-radius:16px; border:0;
   gap:2px; background:transparent; color:#A38B73;
-  font-family:var(--ws-round); font-size:13.5px; font-weight:400; letter-spacing:0;
+  font-family:var(--ws-round); font-size:15px; font-weight:400; letter-spacing:0;
 }
-.switch .sw-ico{ font-size:22px; }
-.switch .sw-txt{ font-size:13.5px; font-weight:400; letter-spacing:0; }
+.switch .sw-ico{ font-size:24px; }
+.switch .sw-txt{ font-size:15px; font-weight:400; letter-spacing:-.02em; }
 .switch button[data-mode="my"]{ flex:none; }
 .switch button.on{ background:#FFE8BF; color:#9A430B; box-shadow:0 3px 10px -6px rgba(184,84,18,.45); }
 .switch .sw-badge{ min-width:18px; height:18px; font-size:11px; top:-6px; background:#B4432F; }
 html.big-font .switch button,
-html.big-font .switch .sw-txt{ font-size:15px; }
-html.big-font .switch .sw-ico{ font-size:25px; }
-html.big-font .switch button{ min-height:64px; }
+html.big-font .switch .sw-txt{ font-size:16.5px; }
+html.big-font .switch .sw-ico{ font-size:27px; }
+html.big-font .switch button{ min-height:66px; }
 @media (max-width:380px){
+  .switch button, .switch .sw-txt{ font-size:14.5px; }
   html.big-font .switch button,
-  html.big-font .switch .sw-txt{ font-size:14.5px; }
+  html.big-font .switch .sw-txt{ font-size:16px; }
 }
 
 /* 본문이 하단 탭바에 가리지 않게 */
@@ -316,6 +319,10 @@ html.big-font .fs-i{ padding:3px 2px; }
 .req-fold .req-in, .qtitle, .picker, .base-pick{ border-color:var(--ws-line); }
 .ai-card{ border-color:#FFE1B0; }
 button:focus-visible, a:focus-visible{ outline-color:var(--ws-orange-deep); }
+
+/* ---------- 📱 키보드가 열려 레이아웃 뷰포트가 줄어든 동안 — 하단 탭바를 잠시 숨겨 포커스된 입력칸이 가리지 않게 ---------- */
+body.kb-open .switch{ display:none !important; }
+body.kb-open .toast{ bottom:14px; }
 
 /* ---------- 하단 탭바 높이 실측값(--pv-nav-live) 반영 ---------- */
 :root{ --pv-nav-live:70px; }

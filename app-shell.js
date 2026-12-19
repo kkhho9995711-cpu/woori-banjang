@@ -81,16 +81,18 @@
   }
 
   function mapSize(b) {
-    if (b < 10.5) return 14;
-    if (b < 12) return 15;
-    if (b < 13.5) return 16;
-    if (b < 15.5) return 17;
-    if (b < 18) return 18;
-    if (b < 20.5) return 20;
+    /* 2026-12-19 대표님 추가 요청(#26096 "글자 크게 해주세요 안보여요") — 기본(큰글씨 OFF)부터 한 단계 더 크게.
+       작은 안내문(10~14px)도 최소 16~18px, 본문·입력·버튼·제목도 19~21px로 올립니다. */
+    if (b < 11) return 16;
+    if (b < 13) return 17;
+    if (b < 14.5) return 18;
+    if (b < 16.5) return 19;
+    if (b < 18.5) return 20;
+    if (b < 21) return 21;
     return b;
   }
 
-  var LETTER = /[A-Za-z\u00C0-\u024F\uAC00-\uD7A3\u3131-\u318E\u4E00-\u9FFF]/;
+  var LETTER = /[A-Za-z\u00C0-\u024F\uAC00-\uD7A3\u3131-\u318E\u4E00-\u9FFF0-9]/;
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, LINK: 1, META: 1, BR: 1, IMG: 1, VIDEO: 1, SOURCE: 1, CANVAS: 1, SVG: 1, PATH: 1, TEMPLATE: 1 };
 
   function hasLetter(s) { return LETTER.test(s || ''); }
@@ -175,6 +177,62 @@
   }
 
   /* ==================================================================
+     5. 📱 모바일 키보드 — 레이아웃 뷰포트가 줄어드는 브라우저(삼성 인터넷·일부 WebView)에서
+        고정 하단 탭바(.switch)가 포커스된 입력칸을 덮지 않게 잠시 숨기고(body.kb-open),
+        blur·키보드 닫힘 시 즉시 되살립니다. visualViewport 높이와 window 높이를 함께 봅니다.
+     ================================================================== */
+  var kbBaseH = (window.innerHeight || 0);
+  var kbField = null;
+  function kbIsField(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName;
+    if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (tag !== 'INPUT') return false;
+    var ty = String(el.getAttribute('type') || 'text').toLowerCase();
+    return ['text', 'search', 'tel', 'email', 'url', 'number', 'password', 'date', 'time'].indexOf(ty) >= 0;
+  }
+  function kbShrunk() {
+    var h = window.innerHeight || 0;
+    var vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : h;
+    var cur = Math.min(h, vh);
+    return kbBaseH > 0 && (kbBaseH - cur) > 120;
+  }
+  function kbPaint() {
+    var active = document.activeElement;
+    if (window.innerWidth >= 1000) { document.body.classList.remove('kb-open'); return; }
+    var on = !!(kbField && (active === kbField || (kbField.contains && kbField.contains(active))) && kbShrunk());
+    document.body.classList.toggle('kb-open', on);
+    if (on) {
+      setTimeout(function () {
+        try { if (kbField && kbField.scrollIntoView) kbField.scrollIntoView({ block: 'center' }); } catch (e) {}
+      }, 60);
+    }
+  }
+  document.addEventListener('focusin', function (e) {
+    if (!kbIsField(e.target)) return;
+    kbField = e.target;
+    kbPaint();
+  });
+  document.addEventListener('focusout', function (e) {
+    if (e.target !== kbField) return;
+    setTimeout(function () {
+      if (!kbIsField(document.activeElement)) kbField = null;
+      kbPaint();
+      try { measureNav(); } catch (e2) {}
+    }, 60);
+  });
+  window.addEventListener('resize', function () { kbPaint(); }, { passive: true });
+  if (window.visualViewport) {
+    try {
+      window.visualViewport.addEventListener('resize', kbPaint, { passive: true });
+      window.visualViewport.addEventListener('scroll', kbPaint, { passive: true });
+    } catch (e) {}
+  }
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { kbBaseH = (window.innerHeight || 0); kbPaint(); }, 350);
+  });
+
+  /* ==================================================================
      시작
      ================================================================== */
   function boot() {
@@ -206,6 +264,8 @@
       toast: toast,
       measureNav: measureNav,
       measureTools: measureTools,
+      kbShrunk: kbShrunk,
+      kbPaint: kbPaint,
       scaleNow: function () { scaleRoot(document.body); }
     };
   }
