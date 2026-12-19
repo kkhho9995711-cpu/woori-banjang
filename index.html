@@ -3869,6 +3869,18 @@ body{ font-size:16px; line-height:1.62; }
 }
 .ms-assist-go:active{ transform:scale(.985); }
 
+/* ---------- 🏆 2단계에서 넘어왔을 때만 보이는 [← 일반 반장 주문서로 돌아가기] (#26291) ---------- */
+.ms-backrole{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+  margin:12px 0 0; min-height:48px; padding:0 14px; cursor:pointer;
+  border:1.5px solid var(--green); border-radius:12px;
+  background:var(--paper); color:var(--green);
+  font-family:inherit; font-size:calc(15.5px * var(--pv-s,1)); font-weight:900; letter-spacing:-.02em; text-align:center;
+}
+.ms-backrole[hidden]{ display:none !important; }
+.ms-backrole:active{ transform:scale(.985); }
+.ms-backrole:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+
 /* ---------- 업종 필터 ---------- */
 .ms-filter{
   display:flex; gap:6px; margin:14px 0 0; padding:2px 2px 4px;
@@ -7018,7 +7030,7 @@ html.big-font .step-next-hint{font-size:14px}
           <h4 class="st-h" id="stepCallT"><span class="st-n">8단계</span>반장 부르기</h4>
         <div class="field" id="phoneField">
           <label for="phone" class="sub-label">연락처 <span class="hint">(선택)</span></label>
-          <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
+          <input id="phone" class="inp" type="tel" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
           <p class="pick-hint" id="phoneHint">📞 비워 두어도 접수돼요 · 수락 후 앱 대화로 연락해요</p>
           <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
           <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
@@ -7031,7 +7043,7 @@ html.big-font .step-next-hint{font-size:14px}
           <div class="call-sum" id="callSum">
             <span>결제 예정</span><b id="callAmt">—</b>
           </div>
-          <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함) 일반 미션 2,970원 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30% · 공제금은 반장 출동 정산) · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 30분 단위 실사용 공제 · 고소/전기배선/가스 제외</p>
+          <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함) 일반 미션 2,970원 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30% · 공제금은 반장 출동 정산) · <b>⚡ 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 30분 단위 실사용 공제 · 높은 곳 작업/전기배선/가스 제외</p>
           <div class="guard-card" id="guardWarn" role="alert" hidden></div>
           <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
           <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
@@ -7448,6 +7460,10 @@ html.big-font .step-next-hint{font-size:14px}
     </section>
     <!-- ============ 🏆 마스터 반장 (남양주 확인 업체 전용관) ============ -->
     <section class="panel" id="panel-masters" role="tabpanel" aria-label="마스터 반장" hidden>
+
+      <!-- ← 2026-12-19 #26291 — 2단계 '누가 도와드릴까요?'에서 🏆 마스터 반장을 눌러 넘어왔을 때만 보입니다.
+           누르면 작성 중인 주문서를 그대로 둔 채 미션주기 2단계(일반 반장 선택)로 돌아갑니다. -->
+      <button type="button" class="ms-backrole" id="msBackRole" hidden>← 일반 반장 주문서로 돌아가기</button>
 
       <p class="ms-strip">🏆 대표자가 <b>사업자·자격증을 확인한</b> 남양주 업체만 · 업종을 눌러 찾아보세요</p>
 
@@ -8374,7 +8390,7 @@ html.big-font .step-next-hint{font-size:14px}
       <ol>
         <li>고객은 별도 회원가입 없이 이름·연락처 등 최소한의 정보를 적어 미션을 접수합니다.</li>
         <li>회사가 접수 내용을 확인하고 반장 배정과 예약을 안내하며, <b>예약 확정(선결제 완료) 시점에 이용계약이 성립</b>합니다.</li>
-        <li>허위 정보, 서비스 범위를 벗어난 요청, 고소·전기배선·가스 설비처럼 전문 자격이 필요한 작업은 접수를 거절하거나 취소할 수 있습니다.</li>
+        <li>허위 정보, 서비스 범위를 벗어난 요청, 높은 곳 작업·전기배선·가스 설비처럼 전문 자격이 필요한 작업은 접수를 거절하거나 취소할 수 있습니다.</li>
       </ol>
 
       <h4>제5조 (서비스의 내용과 회사의 지위)</h4>
@@ -8622,7 +8638,7 @@ html.big-font .step-next-hint{font-size:14px}
       <p>소비자분쟁해결기준(공정거래위원회 고시)과 「전자상거래 등에서의 소비자보호에 관한 법률」을 따릅니다. 협의가 어려우면 한국소비자원(1372) 상담이나 분쟁조정 신청을 이용하실 수 있습니다.</p>
 
       <h4>9. 서비스 대상에서 제외되는 작업</h4>
-      <p>고소 작업, 전기배선·가스 설비, 구조 변경, 외창(창문 바깥) 작업, 고가 미술품·골동품 운반, 차량 이사는 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</p>
+      <p>높은 곳 작업(사다리·지붕·창밖), 전기배선·가스 설비, 구조 변경, 외창(창문 바깥) 작업, 고가 미술품·골동품 운반, 차량 이사는 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</p>
 
       <p class="legal-note">본 규정은 1기 파일럿 운영 기준 요약본입니다. 기간 중 기준이 조정되면 화면에 미리 공지하며, 정식 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
     </div>
@@ -8648,7 +8664,7 @@ html.big-font .step-next-hint{font-size:14px}
       <h4>1. 이웃(비전문가) 반장이 돕는 생활 서비스입니다</h4>
       <ul>
         <li>우리동네반장은 <b>면허가 필요한 전문 시공업체가 아니라</b>, 신분증·통장으로 신원을 확인한 <b>성실한 동네 이웃 반장</b>이 생활 일손을 돕는 서비스입니다.</li>
-        <li>장보기·취미 동행·정리·간단 조립 같은 <b>생활 일손</b>을 돕고, <b>고소 작업·전기배선·가스 설비·구조 변경·외창(창문 바깥) 작업·차량 이사·고가 미술품 운반</b>은 맡지 않습니다.</li>
+        <li>장보기·취미 동행·정리·간단 조립 같은 <b>생활 일손</b>을 돕고, <b>높은 곳 작업(사다리·지붕·창밖)·전기배선·가스 설비·구조 변경·외창(창문 바깥) 작업·차량 이사·고가 미술품 운반</b>은 맡지 않습니다.</li>
         <li>전문 기술과 시공이 필요한 일은 사업자등록·자격증을 확인한 <b>🏆 마스터 반장(정식 업체)</b>에게 연결해 드립니다. 시공·결제·A/S는 업체와 직접 진행합니다.</li>
         <li>전문 시공과 하자보수는 서비스 대상에서 제외됩니다.</li>
       </ul>
@@ -8675,7 +8691,7 @@ html.big-font .step-next-hint{font-size:14px}
       <ul>
         <li>예약이 확정되면 <b>주문 금액 전액을 선결제</b>합니다.</li>
         <li><b>도착 전 취소(배정 전·출발 전·이동 중 포함)는 100% 전액 환불</b>되며, <b>현장 도착 후 취소(노쇼 포함, 작업 착수 전)는 일반 미션의 경우 30분 기본단위 9,900원의 30%(2,970원)만 공제하고 남은 금액을 전액 환불</b>합니다. <b>⚡ 6천원 행사는 현장 도착 후 취소할 수 없으며(환불 0원)</b>, 결제 금액 전액이 반장 출동 정산으로 지급됩니다. 작업 착수 후에는 30분 단위 실사용 금액을 공제하고 남은 금액을 환불합니다.</li>
-        <li>고위험 작업(외창·고소·전기배선)은 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</li>
+        <li>고위험 작업(외창·높은 곳 작업·전기배선)은 진행하지 않으며, 이 경우 결제 금액을 전액 환불합니다.</li>
       </ul>
 
       <div class="ag-btns" style="margin-top:12px">
@@ -8970,11 +8986,11 @@ html.big-font .step-next-hint{font-size:14px}
       <ol class="ap-doc-ol num">
         <li><b>🧹 청소·정리</b> — 거실 유리창·창틀, 베란다·방충망, 부엌·욕실·수납 정리. 입주·대청소는 건당 견적으로 한다.</li>
         <li><b>🔧 고치고·설치</b> — 전구·수전·선반·문고리 등 간단한 교체·설치와 가구 조립. 자재·부품 실비는 별도로 하며, 전기·가스·배관·도배·타일 등 전문 시공은 제7조에 따라 마스터 반장으로 연결한다.</li>
-        <li><b>📦 짐·운반</b> — 가벼운 짐·가구 옮기기, 차량에 싣고 내리기. 20kg 초과 중량물 단독 운반·고가 귀중품·고소 작업은 하지 않으며 큰 이사·용달은 마스터 반장으로 연결한다.</li>
+        <li><b>📦 짐·운반</b> — 가벼운 짐·가구 옮기기, 차량에 싣고 내리기. 20kg 초과 중량물 단독 운반·고가 귀중품·높은 곳 작업은 하지 않으며 큰 이사·용달은 마스터 반장으로 연결한다.</li>
         <li><b>🛒 장보기·심부름</b> — 마트·편의점 장보기, 음식 포장 픽업, 분리수거·음식물 배출, 우편함·세탁소 심부름. 의약품·처방전 구매 대행, 주류·담배, 송금·현금 인출은 하지 않는다.</li>
         <li><b>🐶 반려동물</b> — 반려견 산책, 반려동물 돌봄 보조, 화분 물주기, 집 보기. 반려견 산책은 보호자가 제공한 리드줄·배변봉투와 안전장구를 착용한 경우에만 수행하며, 동물의 질병 진단·투약 등 수의 행위는 하지 않는다.</li>
         <li><b>🚗 세차·차량</b> — 실내 세차·진공 청소, 차량 안 정리, 트렁크 정리·짐 싣기. 고객 차량의 운전·이동·주차 대행은 하지 않는다.</li>
-        <li><b>🌱 농촌·텃밭</b> — 텃밭·밭 잡초 제거, 농산물 수확·선별·포장, 비닐하우스·창고 정리, 퇴비·물주기. 농약 살포, 농기계 운전, 고소 작업, 20kg 초과 중량물 단독 운반은 하지 않는다.</li>
+        <li><b>🌱 농촌·텃밭</b> — 텃밭·밭 잡초 제거, 농산물 수확·선별·포장, 비닐하우스·창고 정리, 퇴비·물주기. 농약 살포, 농기계 운전, 높은 곳 작업, 20kg 초과 중량물 단독 운반은 하지 않는다.</li>
         <li><b>💻 스마트폰·컴퓨터</b> — 앱 설치·설정 안내, 와이파이·프린터·TV 연결, 정부24·인터넷 민원·서류 출력, 컴퓨터 정리·사진 백업. 비밀번호·인증번호는 받지 않고 송금·현금 인출을 대신하지 않는다.</li>
         <li><b>🤝 어르신·병원동행</b> — 병원·관공서 동행, 접수 보조·번호표 안내, 대기 자리 잡기, 보행 보조·말벗. 의료행위·차량 이송·금융거래 대행은 하지 않으며, 신분증·인감 등 본인 확인이 필요한 업무는 고객이 직접 한다.</li>
         <li><b>👕 빨래·세탁</b> — 세탁소 수거·맡기기·찾기, 코인세탁·건조 동행, 세탁물 정리. 고가·명품·모피·가죽은 맡기지 않으며 맡기기 전 사진으로 상태를 확인한다.</li>
@@ -9046,9 +9062,9 @@ html.big-font .step-next-hint{font-size:14px}
         <li>다음 작업은 미션 대상에서 제외하며, 을은 이를 수락하지 않는다. 갑도 이러한 작업을 배정하지 않는다.</li>
       </ol>
       <ul class="ap-doc-dash">
-        <li>고소 작업(사다리·발판 없이 2m 이상, 외벽·지붕 등)</li>
+        <li>높은 곳 작업(사다리·지붕·창밖: 발판 없이 2m 이상, 외벽·지붕 등)</li>
         <li>자격·면허가 필요한 전기·가스·배관 시공</li>
-        <li>농기계 운전, 농약 살포·방제, 고소 작업</li>
+        <li>농기계 운전, 농약 살포·방제, 높은 곳 작업</li>
         <li><b>개인과외교습자 신고를 하지 않은 을의 유료 과외·교습</b>(수학·영어 등 정규 교습) — 제2조의2 제6호에 따라 교육청 신고를 마친 마스터 반장(교육·과외)으로 연결</li>
         <li>고객의 송금·현금 인출 등 금융거래 대행, 비밀번호·인증번호 취급</li>
         <li>고가 귀중품의 운반·취급</li>
@@ -14086,7 +14102,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     },
     move: {
       title: '📦 짐·운반 맞춤 확인',
-      note: '※ 가벼운 짐·가구 옮기기를 도와드려요. <b>20kg 초과 중량물 단독 운반, 고가 귀중품, 사다리·고소 작업</b>은 하지 않고, 큰 이사·용달은 <b>마스터 반장</b>에게 연결해요.',
+      note: '※ 가벼운 짐·가구 옮기기를 도와드려요. <b>20kg 초과 중량물 단독 운반, 고가 귀중품, 사다리·높은 곳 작업</b>은 하지 않고, 큰 이사·용달은 <b>마스터 반장</b>에게 연결해요.',
       subs: ['가구·박스 옮기기', '차량에 짐 싣기·내리기', '층간·문 앞 이동', '정리한 짐 버리기 준비', OTHER_SUB],
       qs: [
         { k:'짐 크기', opts:['가방·소형 박스', '중형 박스·의자', '가구·큰 박스'] },
@@ -14122,7 +14138,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     },
     farm: {
       title: '🌱 농촌·텃밭 맞춤 확인',
-      note: '※ 농기계 운전·농약 살포·방제·고소 작업은 하지 않아요. 무거운 자재·비료는 2인 작업으로 안내드립니다.',
+      note: '※ 농기계 운전·농약 살포·방제·높은 곳 작업은 하지 않아요. 무거운 자재·비료는 2인 작업으로 안내드립니다.',
       subs: ['텃밭·밭 잡초 제거', '농산물 수확·선별·포장', '비닐하우스·창고 정리', '퇴비·물주기·주변 정돈', OTHER_SUB],
       qs: [
         { k:'작업 장소', opts:['텃밭·주말농장', '밭·과수원', '비닐하우스·창고'] },
@@ -14270,6 +14286,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function setMode(m, noScroll){
     curMode = m;
+    /* #26291 — 마스터 탭을 떠나면 '2단계에서 넘어옴' 표시 해제(돌아가기 배너 숨김). 마스터 탭 진입 경로는 aiOpenMaster 가 표시를 먼저 정합니다. */
+    if(m !== 'masters') wbFromRolePro = false;
     $$('.switch button').forEach(function(b){
       var on = b.getAttribute('data-mode') === m;
       b.classList.toggle('on', on);
@@ -14302,6 +14320,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 📢 반장용 공지 — '미션 도전하기' 탭을 처음 열 때 한 번(2026-12-18 관호님 승인) */
     if(m === 'leader') noticeMaybeLeader();
     if(!noScroll && !wide) window.scrollTo({ top:0, behavior:'smooth' });
+    try{ wbPaintRoleBack(); }catch(e){}   /* #26291 — 2단계에서 넘어왔을 때만 보이는 돌아가기 배너 */
     try{ if(typeof wbBackSync === 'function') wbBackSync(); }catch(e){}   /* 📱 다른 탭에서 뒤로가기 → 미션 주기 탭 */
   }
 
@@ -15156,8 +15175,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     micro:'사업자·자격증 확인 업체 (무거운 운반·전문 시공)'
   };
   function wbProRecommended(cat){ return cat === 'repair'; }
-  /* 고객이 실제로 고른 역할 — 기본은 아무것도 선택되지 않은 상태(추천은 선택과 다른 배지로만 표시) */
+  /* 고객이 실제로 고른 역할 — #26337 대표님 확정(1안): 일반 분야는 🙋 일반 반장이 기본 선택, 🏆 마스터는 추천 배지로만(미선택) */
   var wbRolePick = '';
+  /* #26291 — 2단계 '누가 도와드릴까요?'에서 🏆 마스터 반장을 눌러 마스터 탭으로 넘어왔다는 표시. */
+  var wbFromRolePro = false;
 
   /* 2026-12-19 관호님 지시 — 누가 도와드릴까요? 는 [🙋 일반 반장] | [🏆 마스터 반장]
      한 줄 2버튼만. 접기 요약·세로 카드·안내 박스는 없앴습니다. */
@@ -15214,12 +15235,41 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     toast('🙋 일반 이웃 반장으로 선택됐어요 · 아래 날짜와 시간을 골라 주세요');
   }
 
+  /* 🏆 #26291 — 2단계 '누가 도와드릴까요?'에서 마스터 반장을 눌러 넘어왔을 때만 마스터 탭 맨 위에 [← 일반 반장 주문서로 돌아가기] 를 보여 줍니다. */
+  function wbPaintRoleBack(){
+    var b = document.getElementById('msBackRole');
+    if(b) b.hidden = !(wbFromRolePro && curMode === 'masters');
+  }
+  /* #26291 · #26337 — 작성 중인 신청서·입력값은 그대로 둔 채 미션주기 2단계로 복귀.
+     돌아오면 🙋 일반 반장이 기본 선택된 상태(wbRolePick='nb' · wbNbPicked=true)로 보입니다. */
+  function wbBackToRole(){
+    wbFromRolePro = false;
+    wbRolePick = 'nb';
+    wbNbPicked = true;
+    setMode('customer', true);
+    wbPaintRoleBack();
+    try{ paintWbRole(); }catch(e){}
+    var r = document.getElementById('wbRole');
+    if(r){
+      try{
+        if(typeof scrollToEl === 'function') scrollToEl(r);
+        else r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }catch(e){}
+    }
+  }
+  var msBackRoleBtn = document.getElementById('msBackRole');
+  if(msBackRoleBtn) msBackRoleBtn.addEventListener('click', function(){
+    wbBackToRole();
+    try{ toast('← 일반 반장 주문서로 돌아왔어요 · 적은 내용은 그대로예요'); }catch(e){}
+  });
+
   document.addEventListener('click', function(e){
     var b = e.target && e.target.closest ? e.target.closest('[data-wbrole]') : null;
     if(!b) return;
     if(b.getAttribute('data-wbrole') === 'pro'){
       var cat = curCat || '';
       wbRolePick = 'pro'; wbNbPicked = false;
+      wbFromRolePro = true;   /* #26291 — 2단계에서 마스터 탭으로 넘어옴(뒤로가기·배너로 주문서 복귀) */
       paintWbRole();
       var mcat = WB_MS_CAT[cat] || '전체';
       aiOpenMaster(mcat);
@@ -15276,6 +15326,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       selectMicro(sub, srcEl); return;
     }
+    /* 🙋 #26337 대표님 확정(1안) — 일반 분야(2단계 '누가 도와드릴까요?'가 보이는 분야)는
+       처음부터 🙋 일반 반장이 기본 선택된 상태(wbRolePick='nb' · wbNbPicked=true)로 열립니다. */
+    wbRolePick = 'nb';
+    wbNbPicked = true;
     /* 같은 분야를 다시 고르면 적어 둔 내용은 지우지 않고 그대로 펼치기만 합니다. */
     if(k === curCat){
       if(sub && SURVEYS[k] && SURVEYS[k].subs.indexOf(sub) >= 0) curSubCustom = sub;
@@ -18986,8 +19040,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       t: '차로 태워 드리거나 대리운전하는 일은 할 수 없어요',
       d: '반장님은 운전·차량 이송을 하지 않아요. 택시·병원 이송 서비스나 가족에게 부탁해 주세요.',
       keys: ['태워', '차로모', '차량이송', '대리운전', '운전해', '택시불러', '카풀', '승용차로'] },
-    { k: '고소·외벽 작업',
-      t: '사다리·외벽·지붕 같은 고소 작업은 맡을 수 없어요',
+    { k: '높은 곳·외벽 작업',
+      t: '사다리·외벽·지붕 같은 높은 곳 작업은 맡을 수 없어요',
       d: '추락 위험이 큰 작업이에요. 외벽·지붕·바깥창은 전문 업체에 맡겨 주세요.',
       keys: ['사다리', '외벽', '고소작업', '지붕', '옥상', '외창', '창밖', '베란다밖', '2층창'] },
     { k: '전기·가스 설비',
@@ -19141,6 +19195,28 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
   }
 
+  /* 📞 연락처 칸에서 키보드 '완료'(Enter) → 키보드를 닫고 [반장 부르기] 버튼이 보이게 부드럽게 내려 줍니다(2026-12-19 #26184). */
+  (function(){
+    var phEl = $('#phone');
+    if(!phEl) return;
+    phEl.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.keyCode !== 13) return;
+      e.preventDefault();
+      try{ phEl.blur(); }catch(e1){}
+      var bring = function(){
+        var sb = $('#submit');
+        if(!sb || typeof sb.scrollIntoView !== 'function') return;
+        try{
+          var r = sb.getBoundingClientRect();
+          var vh = window.innerHeight || 0;
+          if(r.top < 0 || r.bottom > vh - 8) sb.scrollIntoView({ behavior:'smooth', block:'center' });
+        }catch(e2){}
+      };
+      setTimeout(bring, 120);
+      setTimeout(bring, 420);
+    });
+  })();
+
   $('#submit').addEventListener('click', function(){
     /* 🚧 오픈 전 잠금 — 대표자를 뺀 일반 신청은 오픈 전까지 받지 않습니다(구경은 그대로). */
     if(prelaunchBlocked()){ prelaunchSay('order'); return; }
@@ -19262,7 +19338,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     phoneErr(false);
     /* 🚫 금지·위험 작업 — 접수 직전 마지막 잠금(P-01)
        2026-12-16 — 장비 메모(#eqMemo)는 '무엇을 가져올까'를 적는 칸이라 잠금 대상에서 빼냅니다.
-       (예: 전구 교체에 '사다리 2m'를 챙겨 오세요 — 사다리는 '고소 작업'을 맡기는 말이 아닙니다.
+       (예: 전구 교체에 '사다리 2m'를 챙겨 오세요 — 사다리는 '높은 곳 작업'을 맡기는 말이 아닙니다.
         실제 작업 내용은 세부 작업·메모·상세 칸에서 그대로 잠깁니다.) */
     var gNow = guardCheck([
       etcTask, curSubCustom, quickTitle,
@@ -26819,6 +26895,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     setMode('masters');
     renderMasters();
     setTimeout(function(){
+      /* #26291 — 2단계에서 넘어왔으면 마스터 탭 맨 위 [← 일반 반장 주문서로 돌아가기] 배너가 보이도록 그 자리로. */
+      var back = document.getElementById('msBackRole');
+      if(wbFromRolePro && back && !back.hidden && typeof scrollToEl === 'function'){
+        try{ scrollToEl(back); return; }catch(e){}
+      }
       var t = $('#msFilter') || $('#panel-masters');
       try{ if(t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
     }, 80);
@@ -27474,8 +27555,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(eqPick && eqPick.length) why.push('eqPick');
       if((photos && photos.length) || (photoList && photoList.length)) why.push('photo');
       if(noPhotoOk) why.push('noPhoto');
-      if(wbRolePick) why.push('role');
-      if(wbNbPicked) why.push('nb');
+      /* 🙋 #26337 — 일반 반장은 기본 선택이라 그것만으로는 '적은 내용'이 아닙니다. 🏆 마스터를 고른 경우만 내용 있음. */
+      if(wbRolePick && wbRolePick !== 'nb') why.push('role');
+      if(wbNbPicked && wbRolePick && wbRolePick !== 'nb') why.push('nb');
       if(recurrence === 'weekly' || (recurDays && recurDays.length)) why.push('recur');
       if(prefLeader && prefLeader !== 'any') why.push('pref');
       if(whenStep && whenStep !== 'date') why.push('when');   /* 날짜·시각·이용 시간을 고른 적 있음 */
@@ -27600,6 +27682,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       else { try{ wov.parentNode.removeChild(wov); document.body.style.overflow = ''; }catch(e){} }
       return true;
     }
+    /* 📱 #26291 — 다른 탭(마스터·지도·반장·내 미션)에 있으면 먼저 '미션 주기' 탭으로 돌아옵니다.
+       · 2단계 '누가 도와드릴까요?'에서 🏆 마스터 반장을 눌러 넘어온 경우(curMode==='masters' && wbFromRolePro):
+         작성 중인 신청서·입력값을 그대로 둔 채 일반 반장(기본 선택) 화면으로 복귀 — reqOpen 초기화·확인 시트 금지.
+       · 그 밖의 탭은 예전처럼 첫 화면으로. */
+    if(typeof curMode !== 'undefined' && curMode && curMode !== 'customer'){
+      if(curMode === 'masters' && wbFromRolePro){ wbBackToRole(); return true; }
+      setMode('customer', true);
+      try{ window.scrollTo(0, 0); }catch(e){}
+      return true;
+    }
     if(typeof reqOpen !== 'undefined' && reqOpen){
       /* 📱 2026-12-19 #25863 — 뒤로가기로 적은 내용을 절대 바로 지우지 않습니다. */
       try{ if(typeof wbDraftFlush === 'function') wbDraftFlush(); }catch(e){}
@@ -27616,11 +27708,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!isWide()){
         try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} }
       }
-      return true;
-    }
-    if(typeof curMode !== 'undefined' && curMode && curMode !== 'customer'){
-      setMode('customer', true);
-      try{ window.scrollTo(0, 0); }catch(e){}
       return true;
     }
     return false;
@@ -27849,6 +27936,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var pendingRecent = false, restoreY = 0;
     try{
       curCat = d.cat;
+      /* 🙋 #26337 — 작성 중이던 드래프트를 복구해도 일반 분야는 🙋 일반 반장이 기본 선택 */
+      if(d.cat !== 'micro' && d.cat !== 'etc'){ wbRolePick = 'nb'; wbNbPicked = true; }
       curSubCustom = wbDraftStr(d.sub, 60);
       etcTask = wbDraftStr(d.etc, 200);
       etcDur = wbDraftStr(d.etcDur, 10);

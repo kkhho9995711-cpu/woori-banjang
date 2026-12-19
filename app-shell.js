@@ -183,6 +183,8 @@
      ================================================================== */
   var kbBaseH = (window.innerHeight || 0);
   var kbField = null;
+  var kbWasOn = false;     /* 직전 kbPaint 에서 키보드가 열려 있었나 */
+  var kbLastField = null;  /* 이미 가운데로 맞춰 준 입력칸 — 같은 칸이면 다시 끌어당기지 않음 */
   function kbIsField(el) {
     if (!el || !el.tagName) return false;
     var tag = el.tagName;
@@ -202,9 +204,17 @@
     if (window.innerWidth >= 1000) { document.body.classList.remove('kb-open'); return; }
     var on = !!(kbField && (active === kbField || (kbField.contains && kbField.contains(active))) && kbShrunk());
     document.body.classList.toggle('kb-open', on);
-    if (on) {
+    if (!on) { kbWasOn = false; return; }
+    /* 🔒 가운데 정렬(scrollIntoView)은 새로 키보드가 열렸거나(!kbWasOn) 다른 입력칸으로 옮겨졌을 때(kbLastField !== kbField)
+       딱 1회만. 키보드가 열린 채 손가락으로 화면을 내려 스크롤할 때 다시 끌어당기면 화면이 고정된 것처럼 멈춥니다. */
+    if (!kbWasOn || kbLastField !== kbField) {
+      var target = kbField;
+      kbWasOn = true;
+      kbLastField = target;
       setTimeout(function () {
-        try { if (kbField && kbField.scrollIntoView) kbField.scrollIntoView({ block: 'center' }); } catch (e) {}
+        try {
+          if (target && target.scrollIntoView && document.activeElement === target) target.scrollIntoView({ block: 'center' });
+        } catch (e) {}
       }, 60);
     }
   }
@@ -215,6 +225,8 @@
   });
   document.addEventListener('focusout', function (e) {
     if (e.target !== kbField) return;
+    kbWasOn = false;
+    kbLastField = null;
     setTimeout(function () {
       if (!kbIsField(document.activeElement)) kbField = null;
       kbPaint();
@@ -225,7 +237,8 @@
   if (window.visualViewport) {
     try {
       window.visualViewport.addEventListener('resize', kbPaint, { passive: true });
-      window.visualViewport.addEventListener('scroll', kbPaint, { passive: true });
+      /* ※ visualViewport 'scroll' 리스너는 두지 않습니다 — 손가락 스크롤마다 kbPaint 가 돌아
+         입력칸으로 화면을 되돌리면(2026-12-19 #26184) 키보드가 열린 동안 화면이 고정된 것처럼 움직이지 않습니다. */
     } catch (e) {}
   }
   window.addEventListener('orientationchange', function () {
