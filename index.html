@@ -621,6 +621,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 .upload input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .upload .up-ico{font-size:16px}
 .upload.filled{border-color:var(--green);color:var(--green);background:var(--green-soft);border-style:solid}
+/* 🖼️ 앨범에서 고르기 — 카메라에서 돌아왔을 때 사진이 안 붙어도 바로 올릴 수 있는 두 번째 길 (2026-12-19) */
+.upload.upload-alt{margin-top:7px;border-style:solid;justify-content:center;min-height:44px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.upload.upload-alt:active{background:var(--paper-2)}
+/* 📷 사진 칸 제목은 #upTxt 한 곳에만 — 바깥 #photoLabel 은 숨김 (2026-12-19 #25119) */
+.field > #photoLabel[hidden],#photoLabel[hidden]{display:none}
 .thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .thumbs img{
   width:62px;height:62px;object-fit:cover;border-radius:11px;
@@ -1948,6 +1953,8 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
   transition:opacity .22s,transform .22s;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* 긴 안내(카메라 복귀 안내 등) — 둥근 알약 모양이 커지지 않게 둥근 사각형으로 */
+.toast.long{border-radius:16px;width:max-content;max-width:calc(100vw - 28px);text-align:center;line-height:1.45;padding:13px 16px}
 @media (min-width:1000px){ .toast{top:calc(86px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px)} }
 
 /* ---------- wide ---------- */
@@ -4732,6 +4739,28 @@ body{ font-size:16px; line-height:1.62; }
   flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
   border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:12px;font-weight:900;cursor:pointer;
 }
+/* 📍 현재 위치 · 🏠 최근 주소 (2026-12-19 #25204 — 배민·카카오T 표준) */
+.addr-quick{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.addr-gps{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;
+  border:1px solid var(--green-2);border-radius:12px;background:var(--paper);color:var(--green);
+  font-size:13.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
+}
+.addr-gps:active{transform:scale(.99)}
+.addr-gps.busy{opacity:.7}
+.addr-gps:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.addr-recent{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.addr-recent[hidden]{display:none}
+.recent-chip{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink);
+  text-align:left;font:inherit;cursor:pointer;
+}
+.recent-chip:active{background:var(--bg-2)}
+.recent-chip .rc-ico{flex:0 0 auto;font-size:16px}
+.recent-chip .rc-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.recent-chip .rc-tx b{font-size:14px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-chip .rc-tx em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .addr-ho{margin-top:10px}
 .addr-ho .sub-label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
 .addr-ho .inp{font-size:15px;font-weight:700}
@@ -6649,12 +6678,6 @@ html.big-font .step-next-hint{font-size:14px}
           <div class="etc-first" id="etcFirst" hidden></div>
           <!-- 📷 현장 사진 올리기 — '무슨 일' 입력칸 바로 아래 (2026-12-18) -->
           <div id="photoTopSlot" class="photo-top"></div>
-          <!-- ⬇️ 1단계 다음 단계로 — 2026-12-19: 입력 후 Enter(완료)나 이 버튼으로 다음 단계로 이동.
-               필수 사진·수량이 비어 있으면 그 자리를 짚어 주고, 다 채우면 다음 단계로 내려갑니다. -->
-          <div class="step-next-wrap" id="stepDoNextWrap">
-            <button type="button" class="step-next" id="stepDoNext">다음 단계로 ↓</button>
-            <p class="step-next-hint" id="stepDoNextHint" aria-live="polite"></p>
-          </div>
           <!-- 세부 조건 — 기본값으로 진행, 필요할 때만 펼쳐 변경 -->
           <details class="opt-fold qs-fold" id="qsFold" hidden>
             <summary>세부 조건 <em>(기본값으로 진행 · 필요 시 변경)</em></summary>
@@ -6696,19 +6719,34 @@ html.big-font .step-next-hint{font-size:14px}
             <p class="spec-warn" id="specWarn" hidden aria-live="polite"></p>
             <p class="spec-note">📷 <b>사진·기본 정보와 실제 현장이 크게 다를 경우 반장님이 현장 거절 또는 합의 취소할 수 있습니다.</b></p>
           </div>
+          <!-- ⬇️ 1단계 다음 단계로 — 2026-12-19: 입력 후 Enter(완료)나 이 버튼으로 다음 단계로 이동.
+               필수 사진·수량이 비어 있으면 그 자리를 짚어 주고, 다 채우면 다음 단계로 내려갑니다.
+               2026-12-19 #25142 — 세부 조건(#qsFold)·사진·기본 정보(#specBlock) 아래, 1단계 맨 끝자리로 내렸습니다.
+               (세부 조건을 펼쳐 '바퀴벌레·집 안'을 골라도 바로 아래에 '다음 단계로 ↓'가 보이도록) -->
+          <div class="step-next-wrap" id="stepDoNextWrap">
+            <button type="button" class="step-next" id="stepDoNext">다음 단계로 ↓</button>
+            <p class="step-next-hint" id="stepDoNextHint" aria-live="polite"></p>
+          </div>
           <!-- 📷 사진·요청 메모·추가 옵션 — 선택. 필요할 때만 펼쳐 씁니다. -->
           <details class="opt-fold more-fold" id="moreFold">
-            <summary id="moreSum">사진 · 요청 메모 · 추가 옵션 <em>(선택)</em></summary>
+            <summary id="moreSum">요청 메모 · 추가 옵션 <em>(선택)</em></summary>
             <div class="more-body">
         <div id="photoHome"></div>
         <div class="field" id="photoField">
-          <div class="label" id="photoLabel">📷 현장 사진 올리기 <span class="hint">(선택)</span></div>
+          <!-- 2026-12-19 #25119 — 바깥 제목(#photoLabel)과 업로드 칸 글자가 두 번 겹쳐 보이던 것 통일: 제목은 #upTxt 한 곳에만 -->
+          <div class="label" id="photoLabel" hidden aria-hidden="true">📷 현장 사진 올리기</div>
           <label class="upload" id="uploadBox">
             <input type="file" id="photo" accept="image/*" multiple>
             <span class="up-ico" aria-hidden="true">📷</span>
-            <span class="up-txt" id="upTxt">사진 올리기</span>
+            <span class="up-txt" id="upTxt">현장 사진 올리기 (선택)</span>
           </label>
           <div class="thumbs" id="thumbs"></div>
+          <!-- 🖼️ 앨범에서 고르기 — 카메라에서 돌아왔을 때 사진이 안 붙어도 앨범에서 바로 올릴 수 있게 (2026-12-19 #25085) -->
+          <label class="upload upload-alt" id="uploadAlbum">
+            <input type="file" id="photoAlbum" accept="image/*" multiple>
+            <span class="up-ico" aria-hidden="true">🖼️</span>
+            <span class="up-txt" id="upAlbumTxt">앨범에서 고르기</span>
+          </label>
         </div>
 
         <!-- ===== 2026-12-16 통합 블록 — 요청 메모 · 장비 여부 · 추가 옵션 =====
@@ -6887,6 +6925,12 @@ html.big-font .step-next-hint{font-size:14px}
             <button type="button" class="addr-map" id="addrMap"><span aria-hidden="true">🗺️</span> 지도에서</button>
           </div>
           <div class="addr-sug" id="addrSug" hidden></div>
+          <!-- 📍 현재 위치 · 🏠 최근 주소 — 배민·카카오T 표준 (2026-12-19 #25204)
+               예전 동네 칩 접기와 중복 안내 줄은 걷어냈습니다(권역 매핑은 내부에서 자동). -->
+          <div class="addr-quick" id="addrQuick">
+            <button type="button" class="addr-gps" id="addrGps"><span aria-hidden="true">📍</span> 현재 위치</button>
+          </div>
+          <div class="addr-recent" id="recentAddrs" role="group" aria-label="최근 주소" hidden></div>
           <div class="addr-found" id="addrFound" hidden>
             <span class="af-z">🚩 <b id="afZone">덕소역</b></span>
             <span class="af-at" id="afAt">덕소로 인근</span>
@@ -6908,22 +6952,6 @@ html.big-font .step-next-hint{font-size:14px}
               </div>
             </div>
           </details>
-          <!-- 예전 6개 동네 칩 — 주소를 모를 때만 펼쳐 쓰는 보조 수단으로 접어 두었습니다. -->
-          <details class="zone-fold" id="zoneFold">
-            <summary>동네로 직접 고르기</summary>
-            <div class="zchips" id="zoneChips" role="radiogroup" aria-label="동네 직접 고르기">
-              <button type="button" class="zchip" data-zone="deokso" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소역</span></button>
-              <button type="button" class="zchip" data-zone="river" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>덕소강변</span></button>
-              <button type="button" class="zchip" data-zone="dogok" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>도심역</span></button>
-              <button type="button" class="zchip" data-zone="wolmun" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>월문·율석</span></button>
-              <button type="button" class="zchip" data-zone="paldang" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>팔당역</span></button>
-              <button type="button" class="zchip" data-zone="etc" role="radio" aria-checked="false"><i aria-hidden="true">✓</i><span>와부 인근</span></button>
-            </div>
-            <div class="zmore" id="zoneMore" hidden>
-              <input id="zoneDetail" class="inp" type="text" maxlength="30" autocomplete="off" placeholder="단지·동 이름 (선택 · 예: 아이파크 101동)" aria-label="단지·동 이름 (선택)">
-            </div>
-          </details>
-          <p class="pick-hint zc-hint" id="zoneHint" aria-live="polite">주소·지도로 위치를 고르면 <b>미션 진행중</b> 지도에 올라가요</p>
         </div>
         </section>
 
@@ -13540,6 +13568,114 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         : '주소·지도로 위치를 고르면 <b>미션 진행중</b> 지도에 올라가요';
     }
   }
+  /* ==================================================================
+     📍 현재 위치 · 🏠 최근 주소 — 배민·카카오T 표준 (2026-12-19 #25204 · 관호님 1안)
+     · 📍 현재 위치: navigator.geolocation 좌표 → 가장 가까운 와부읍 거점/동네 자동 매핑.
+       거부·실패 시에는 친절한 토스트로 주소 직접 입력·🗺️ 지도에서를 안내합니다.
+     · 🏠 최근 주소: 접수에 쓴 주소·동·호수·권역을 localStorage(wb_recent_addrs_v1)에 최대 3개
+       저장해 두고, 다음 주소 단계에서 1탭으로 채웁니다.
+     ================================================================== */
+  var RECENT_ADDR_KEY = 'wb_recent_addrs_v1';
+  var RECENT_ADDR_MAX = 3;
+  var addrGpsBusy = false;
+
+  function recentAddrsRead(){
+    try{
+      var v = JSON.parse(localStorage.getItem(RECENT_ADDR_KEY) || '[]');
+      if(!Array.isArray(v)) return [];
+      return v.filter(function(x){ return x && typeof x === 'object' && (x.text || x.road || x.place || x.zone || x.lat); })
+              .slice(0, RECENT_ADDR_MAX);
+    }catch(e){ return []; }
+  }
+  function recentAddrsSave(item){
+    if(!item) return;
+    var key = function(x){ return [x.text || '', x.detail || '', x.zone || ''].join('|'); };
+    var list = recentAddrsRead().filter(function(x){ return key(x) !== key(item); });
+    list.unshift(item);
+    list = list.slice(0, RECENT_ADDR_MAX);
+    try{ localStorage.setItem(RECENT_ADDR_KEY, JSON.stringify(list)); }catch(e){}
+    try{ paintRecentAddrs(); }catch(e){}
+  }
+  function paintRecentAddrs(){
+    var box = $('#recentAddrs');
+    if(!box) return;
+    var list = recentAddrsRead();
+    if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = list.map(function(a, i){
+      var z = (typeof ZONE_BY !== 'undefined' && ZONE_BY && ZONE_BY[a.zone]) ? ZONE_BY[a.zone].short : '';
+      var main = String(a.text || a.road || a.place || (z ? z + ' 인근' : '') || '최근 주소').slice(0, 60);
+      var sub = [String(a.detail || ''), (z ? z + ' 인근' : '')].filter(Boolean).join(' · ');
+      return '<button type="button" class="recent-chip" data-recent="' + i + '" aria-label="최근 주소로 채우기: ' +
+          esc(main + (sub ? ' ' + sub : '')) + '">' +
+        '<span class="rc-ico" aria-hidden="true">🏠</span>' +
+        '<span class="rc-tx"><b>' + esc(main) + '</b>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</span></button>';
+    }).join('');
+  }
+  function applyRecentAddr(i){
+    var a = recentAddrsRead()[Number(i) || 0];
+    if(!a) return;
+    if(a.zone === 'etc' || ZONE_BY[a.zone]) selZone = a.zone;
+    ADDR = { text: String(a.text || ''), lat: (typeof a.lat === 'number' ? a.lat : null),
+             lng: (typeof a.lng === 'number' ? a.lng : null),
+             road: String(a.road || ''), place: String(a.place || '') };
+    var inp = $('#addrInput');
+    if(inp) inp.value = ADDR.text || a.road || a.place || '';
+    var det = $('#detail');
+    if(det && a.detail) det.value = String(a.detail).slice(0, 40);
+    hideSug();
+    paintZone();
+    toast('🏠 최근 주소로 채웠어요' + (ZONE_BY[selZone] ? ' · ' + ZONE_BY[selZone].short + ' 인근' : ''));
+    wbDraftSoon(0);
+  }
+  function addrGpsFailText(err){
+    var denied = !!(err && (err.code === 1 || /denied|permission|거부/i.test(String(err.message || ''))));
+    return denied
+      ? '📍 위치 권한이 꺼져 있어요 · 폰 설정에서 위치를 허용하거나 주소를 직접 적어 주세요'
+      : '위치를 받지 못했어요 · 주소를 적거나 🗺️ 지도에서 위치를 찍어 주세요';
+  }
+  function addrUseGps(){
+    if(!navigator.geolocation){
+      toast('이 화면에선 현재 위치를 쓸 수 없어요 · 주소를 적거나 🗺️ 지도에서 위치를 찍어 주세요');
+      return;
+    }
+    if(addrGpsBusy) return;
+    addrGpsBusy = true;
+    var btn = $('#addrGps');
+    var old = btn ? btn.innerHTML : '';
+    if(btn){ btn.classList.add('busy'); btn.disabled = true; btn.textContent = '⏳ 위치 찾는 중…'; }
+    var done = false;
+    var fin = function(){
+      done = true; addrGpsBusy = false;
+      if(btn){ btn.classList.remove('busy'); btn.disabled = false; btn.innerHTML = old || '📍 현재 위치'; }
+    };
+    var timer = setTimeout(function(){
+      if(done) return; fin();
+      toast('위치를 받지 못했어요 · 주소를 적거나 🗺️ 지도에서 위치를 찍어 주세요');
+    }, 9000);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      if(done) return;
+      clearTimeout(timer);
+      var la = Number(pos.coords.latitude), ln = Number(pos.coords.longitude);
+      if(!isFinite(la) || !isFinite(ln)){ fin(); toast('위치를 확인하지 못했어요 · 주소를 적어 주세요'); return; }
+      var near = nearestZone(la, ln);
+      var nb = (window.WBMap && WBMap.nearby) ? (WBMap.nearby(la, ln) || {}) : {};
+      var zid = zoneNear(la, ln) || (near && near.id) || '';
+      ADDR.lat = la; ADDR.lng = ln;
+      ADDR.road = nb.road || ''; ADDR.place = nb.place || '';
+      ADDR.text = nb.road ? (nb.road + ' 인근') : (nb.place ? (nb.place + ' 인근') : ((ZONE_BY[zid] || near || {}).short || '와부읍') + ' 인근');
+      if(zid) selZone = zid;
+      var inp = $('#addrInput'); if(inp) inp.value = ADDR.text;
+      hideSug(); paintZone(); fin();
+      toast('📍 현재 위치를 주소로 담았어요 · ' + ((ZONE_BY[selZone] || near || {}).short || '와부읍') + ' 인근');
+      wbDraftSoon(0);
+    }, function(err){
+      if(done) return;
+      clearTimeout(timer); fin();
+      toast(addrGpsFailText(err));
+    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+  }
+
   function clearAddr(keepZone){
     ADDR = { text: '', lat: null, lng: null, road: '', place: '' };
     var el = $('#addrInput');
@@ -13711,6 +13847,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(clr) clr.addEventListener('click', function(){ clearAddr(false); });
     var mapBtn = $('#addrMap');
     if(mapBtn) mapBtn.addEventListener('click', openPinPick);
+    var gpsBtn = $('#addrGps');
+    if(gpsBtn) gpsBtn.addEventListener('click', addrUseGps);
+    var recBox = $('#recentAddrs');
+    if(recBox) recBox.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-recent]') : null;
+      if(!b) return;
+      applyRecentAddr(b.getAttribute('data-recent'));
+    });
     /* 예전 6개 동네 칩 — 접힌 보조 수단. 눌러도 주소·핀은 그대로 두고 동네만 바꿉니다. */
     var chips = $('#zoneChips');
     if(chips) chips.addEventListener('click', function(e){
@@ -13773,12 +13917,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }catch(err){ try{ console.warn('pinpick-map', err && (err.message || err)); }catch(e2){} }
     ppRead();
     setTimeout(function(){ try{ if(PP.m && PP.m.heal) PP.m.heal(); ppRead(); }catch(e){} }, 120);
+    try{ wbBackSync(); }catch(e){}
   }
   function closePinPick(){
     var wrap = $('#pinPick');
     if(wrap) wrap.hidden = true;
     PP.open = false;
     try{ if(PP.m) PP.m.setInset(0, 0); }catch(e){}
+    try{ wbBackSync(); }catch(e){}
   }
   (function bindPinPick(){
     var p = $('#ppClose');
@@ -13949,12 +14095,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var toastTimer = null;
 
   /* ---------------- toast ---------------- */
-  function toast(msg){
+  function toast(msg, ms){
     var t = $('#toast');
     t.textContent = msg;
+    t.classList.toggle('long', String(msg || '').length > 16);
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, ms || 2500);
   }
 
   /* ---------------- mode ---------------- */
@@ -14048,6 +14195,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 📢 반장용 공지 — '미션 도전하기' 탭을 처음 열 때 한 번(2026-12-18 관호님 승인) */
     if(m === 'leader') noticeMaybeLeader();
     if(!noScroll && !wide) window.scrollTo({ top:0, behavior:'smooth' });
+    try{ if(typeof wbBackSync === 'function') wbBackSync(); }catch(e){}   /* 📱 다른 탭에서 뒤로가기 → 미션 주기 탭 */
   }
 
   $$('.switch button').forEach(function(b){
@@ -14269,6 +14417,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ---------------- 맡기기 · 아이콘을 누르면 펼쳐지는 신청 패널 ---------------- */
   var reqOpen = false;
+  /* 💾 임시저장 복구 중 — openReq의 자동 스크롤·커서 이동을 멈춥니다(복구한 스크롤 자리를 지키기 위해). */
+  var wbOpenReqQuiet = false;
   /* 🤖 AI 추천으로 이동해 온 경우 — 신청 패널 머리까지 내려가도록 openReq에 알립니다. */
   var aiFocusPending = false;
   /* ✏️ 검색 결과 없음 → ‘직접 미션주기’으로 이동한 경우 — 패널 머리가 아니라 작업 내용 입력란까지 내려갑니다. */
@@ -14280,6 +14430,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var f = $('#reqFold');
     if(!f) return;
     var wasOpen = reqOpen;
+    var quietNow = wbOpenReqQuiet;   /* 임시저장 복구 중이면 아래 자동 스크롤·커서 이동을 건너뜁니다 */
     reqOpen = true;
     f.classList.add('open');
     f.removeAttribute('inert');
@@ -14288,12 +14439,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     paintWbRole(false);
     paintLoad();
     paintRoll();
+    try{ wbBackSync(); }catch(e){}   /* 📱 뒤로가기 한 번으로 신청 화면을 닫을 수 있게 기록 */
     /* 🤖 AI 추천으로 자동 이동한 경우에는 아이콘이 아니라 신청 화면(패널) 머리까지 부드럽게 내려갑니다. */
-    var focusFold = aiFocusPending;
+    var focusFold = aiFocusPending && !quietNow;
     aiFocusPending = false;
     /* 모든 분야 — 누르면 접기 머리 바로 아래 1단계(무슨 일)가 첫 화면에 오도록 머리까지 올립니다. */
     if(!focusFold && isWide()) return;
     setTimeout(function(){
+      if(quietNow) return;
       if(focusFold){
         /* ‘직접 미션주기’으로 넘어온 경우 — 작업 내용 칸까지 내려가 바로 이어서 쓸 수 있게 커서를 둡니다. */
         var ta = etcFocusPending ? $('#etcTask') : null;
@@ -14331,10 +14484,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!f || !reqOpen) return;
     reqOpen = false;
     wbNbPicked = false;
+    /* ✕ 접기 · 다른 화면으로 나가기 — 쓰던 드래프트는 지웁니다(다음에 열면 첫 화면). */
+    try{ if(!wbDraftRestoring) wbDraftClear(); }catch(e){}
     f.classList.remove('open');
     f.setAttribute('inert', '');
     f.setAttribute('aria-hidden', 'true');
     paintPick(true);   /* 접었을 때는 아이콘 강조도 함께 풀어 깔끔하게 */
+    try{ wbBackSync(); }catch(e){}   /* 📱 뒤로가기 기록 정리 */
   }
 
   var reqCloseBtn = $('#reqClose');
@@ -14707,9 +14863,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     paintCond();
   }
 
-  $('#surveySlot').addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.sv-chip') : null;
-    var mb = e.target.closest ? e.target.closest('[data-microtask]') : null;
+  /* 1단계 맞춤 질문 칩(클릭) — #surveySlot 과 #qsBody(세부 조건, #surveySlot 바깥) 둘 다 이 함수 하나로 받습니다. */
+  function wbSurveyClick(e){
+    var t = e.target;
+    var b = t && t.closest ? t.closest('.sv-chip') : null;
+    var mb = t && t.closest ? t.closest('[data-microtask]') : null;
     if(mb){
       var mk = mb.getAttribute('data-microtask');
       if(!microTaskOf(mk)) return;
@@ -14717,6 +14875,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       microPicked = true;
       renderSurvey();
       updateCta();
+      wbDraftSoon(0);
       return;
     }
     if(!b) return;
@@ -14730,8 +14889,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       qsOpen = !!($('#qsFold') && $('#qsFold').open);
       curAns[b.getAttribute('data-qk')] = b.getAttribute('data-qv');
       renderSurvey();
+      wbDraftSoon(0);
     }
-  });
+  }
+  $('#surveySlot').addEventListener('click', wbSurveyClick);
+  /* 🐞 2026-12-19 #25166 — #qsBody(세부 조건 칩)는 #surveySlot 바깥에 있어 클릭이 먹지 않았습니다.
+     기본값(0번) 말고 다른 선택지를 눌러도 반응이 없던 원인 — 자기 자리에 클릭 핸들러를 붙입니다. */
+  (function(){
+    var qb = $('#qsBody');
+    if(qb) qb.addEventListener('click', wbSurveyClick);
+  })();
 
   /* ⚡ 초간단 10가지 선택 — 접히지 않은 #microSlot 안에서 바로 고릅니다.
      2026-12-18 관호님 지시 — 한 항목을 누르면 ① 접기 머리(#reqHead)에 그 항목이 바로 뜨고
@@ -14973,6 +15140,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     buildRoll(); paintRoll(); syncRollScroll();
     updateCta();
     openReq(srcEl || document.querySelector('#cats .cat[data-cat="micro"]'));
+    wbDraftSoon(0);
   }
 
   function selectCat(k, sub, srcEl){
@@ -14989,6 +15157,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       buildRoll(); paintRoll(); syncRollScroll();
       updateCta();
       openReq(srcEl);
+      wbDraftSoon(0);
       return;
     }
     var prevCat = curCat;
@@ -15020,6 +15189,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(k === 'etc' && !etcQuiet){
       toast('✏️ 무슨 일을 도와드릴까요? 위 칸에 바로 적어 주세요');
     }
+    wbDraftSoon(0);
   }
 
   $$('.cat').forEach(function(b){
@@ -16044,27 +16214,57 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     $('#thumbs').innerHTML = '';
   }
 
-  $('#photo').addEventListener('change', function(e){
-    var files = Array.prototype.slice.call(e.target.files || []).slice(0, 4);
+  /* 📷 사진 고르기(카메라·앨범 공통) — 2026-12-19 #25085 대응으로 다시 씀.
+     · 원본 고화질(4000~12000px) 사진을 화면에 통째로 디코딩하지 않고, 한 장씩 작은 JPEG(긴 변 480px)로
+       줄이면서 그 작은 그림을 미리보기로 바로 보여 줍니다(모바일 메모리 피크 최소화).
+     · 사진 1장이 붙는 순간 paintSpec() 이 '사진 1장' 경고를 다시 평가해 지우고, 드래프트에 저장합니다. */
+  function handlePhotoFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []).slice(0, SPEC_SHOT_MAX);
     if(!files.length) return;
-    var imgs = [];
-    files.forEach(function(f){
-      var u = null;
-      try{ u = URL.createObjectURL(f); }catch(err){ u = null; }
-      if(u){ photoUrls.push(u); imgs.push('<img src="' + u + '" alt="첨부 사진">'); }
-    });
     photos = files;
-    $('#thumbs').innerHTML = imgs.join('');
-    var box = $('#uploadBox');
-    if(files.length){
-      box.classList.add('filled');
-      $('#upTxt').textContent = '사진 ' + files.length + '장 첨부됨 · 다시 선택';
-    }
-    /* 📷 반장님이 다른 폰에서도 볼 수 있게, 고른 사진을 작은 JPEG로 한 번 더 담아 둡니다. */
+    clearPreviews();
     photoList = [];
+    var box = $('#uploadBox');
+    if(box) box.classList.add('filled');
+    wbPhotoBusy = true;
+    var up = $('#upTxt');
+    if(up) up.textContent = '사진 ' + files.length + '장 정리 중…';
     paintSpec();
-    shrinkPhotos(files, function(list){ photoList = list; paintSpec(); });
-  });
+    wbSpecWarnRefresh();
+    var got = [];
+    shrinkPhotos(files, function(list){
+      photoList = list;
+      wbPhotoBusy = false;
+      if(!list.length && photos.length){
+        /* 줄이지 못한 사진(예: 캔버스 미지원)은 원본 미리보기로라도 보여 줍니다. */
+        var imgs = [];
+        files.forEach(function(f){
+          var u = null;
+          try{ u = URL.createObjectURL(f); }catch(err){ u = null; }
+          if(u){ photoUrls.push(u); imgs.push('<img src="' + u + '" alt="첨부 사진">'); }
+        });
+        var th0 = $('#thumbs'); if(th0) th0.innerHTML = imgs.join('');
+      }
+      if(list.length){ pendingPhotoAt = 0; }
+      paintSpec();          /* wbPhotoUpTxt → '사진 N장 첨부됨 · 다시 선택' */
+      wbSpecWarnRefresh();
+      wbDraftFlush();
+    }, function(data){
+      /* 한 장 끝날 때마다 작은 미리보기를 바로 보여 주고, 중간에도 드래프트에 남겨 둡니다. */
+      got.push(data);
+      photoList = got.slice();
+      var th = $('#thumbs');
+      if(th) th.appendChild((function(){ var im = document.createElement('img'); im.src = data; im.alt = '첨부 사진'; return im; })());
+      paintSpec();
+      wbSpecWarnRefresh();
+      wbDraftSoon(0);
+    });
+  }
+  $('#photo').addEventListener('change', function(e){ handlePhotoFiles(e.target.files); });
+  (function(){
+    var pa = $('#photoAlbum');
+    if(pa) pa.addEventListener('change', function(e){ handlePhotoFiles(e.target.files); });
+  })();
 
   /* ---------------- 📷 사진 · 기본 정보(필수) ----------------
      🧹 청소 · 🔧 조립·간단 수리 · 🛍️ 생활 심부름은 9,900원으로 무거운 짐·대량 쓰레기를
@@ -16162,39 +16362,84 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* 사진을 반장님 카드에 그대로 보여 줄 수 있게 작은 JPEG(data: 주소)로 줄입니다(긴 변 480px).
-     캔버스를 쓸 수 없는 화면에서는 줄이지 않고 사진 장수만 남깁니다(카드에 ‘사진 N장’). */
-  function shrinkPhotos(files, cb){
+     캔버스를 쓸 수 없는 화면에서는 줄이지 않고 사진 장수만 남깁니다(카드에 ‘사진 N장’).
+     🧪 2026-12-19 #25085 — 갤럭시 노트20 고화질(12~108MP) 사진에서 메모리가 터져 탭이 다시 시작되던 문제:
+       · createImageBitmap(file, {resizeWidth:480}) 로 지원 기기에서는 줄여서 디코딩합니다
+         (원본 전체 픽셀을 메모리에 올리지 않음 · EXIF 회전은 imageOrientation:'from-image').
+       · 미지원·실패 시에는 Image + canvas 로 줄이고, 끝나면 즉시 revokeObjectURL · canvas 크기 0 ·
+         img.src 비우기로 메모리를 놓아 줍니다.
+       · 파일은 반드시 한 장씩 순차 처리합니다(동시 디코딩 금지). onEach(data) 로 장마다 알려 줍니다. */
+  var WB_PHOTO_SMALL = 480;
+  function wbPhotoCanvasFrom(src, nw, nh){
+    var data = '';
+    var cv = null;
+    try{
+      var sc = Math.min(1, WB_PHOTO_SMALL / Math.max(nw || 1, nh || 1));
+      var cw = Math.max(1, Math.round((nw || 1) * sc)), ch = Math.max(1, Math.round((nh || 1) * sc));
+      cv = document.createElement('canvas');
+      cv.width = cw; cv.height = ch;
+      var g = cv.getContext('2d');
+      if(g){
+        g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch);
+        g.drawImage(src, 0, 0, cw, ch);
+        data = cv.toDataURL('image/jpeg', 0.5);
+      }
+    }catch(e){ data = ''; }
+    try{ if(cv){ cv.width = 0; cv.height = 0; } }catch(e){}
+    return data;
+  }
+  function shrinkPhotos(files, cb, onEach){
     var out = [], i = 0;
     var list = Array.prototype.slice.call(files || []).slice(0, SPEC_SHOT_MAX);
+    function doneOne(data){
+      if(data && data.length > 40){
+        out.push(data);
+        if(onEach){ try{ onEach(data, out.length); }catch(e){} }
+      }
+      next();   /* 한 장 끝난 뒤에야 다음 장 — 동시 디코딩 0 */
+    }
+    function byImage(f){
+      var url = null;
+      try{ url = URL.createObjectURL(f); }catch(e){ url = null; }
+      if(!url){ doneOne(''); return; }
+      var img = new Image();
+      var fin = function(data){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        try{ img.onload = null; img.onerror = null; img.src = ''; }catch(e){}
+        doneOne(data);
+      };
+      img.onload = function(){
+        var data = wbPhotoCanvasFrom(img, img.naturalWidth || img.width || 1, img.naturalHeight || img.height || 1);
+        fin(data);
+      };
+      img.onerror = function(){ fin(''); };
+      img.src = url;
+    }
+    function one(f){
+      if(!f || !/^image\//.test(String(f.type || ''))){ next(); return; }
+      /* ① createImageBitmap 로 줄여서 디코딩 — 원본 전체 픽셀을 메모리에 올리지 않습니다. */
+      if(typeof createImageBitmap === 'function'){
+        var p = null;
+        try{
+          p = createImageBitmap(f, { resizeWidth: WB_PHOTO_SMALL, resizeQuality: 'medium', imageOrientation: 'from-image' });
+        }catch(e){ p = null; }
+        if(p && typeof p.then === 'function'){
+          p.then(function(bmp){
+            var data = '';
+            try{ data = wbPhotoCanvasFrom(bmp, bmp.width || 1, bmp.height || 1); }catch(e){ data = ''; }
+            try{ bmp.close(); }catch(e){}
+            if(data && data.length > 40) doneOne(data);
+            else byImage(f);   /* 줄여 디코딩이 빈 결과면 원래 길로 한 번 더 */
+          }, function(){ byImage(f); });
+          return;
+        }
+      }
+      byImage(f);
+    }
     function next(){
       if(i >= list.length){ cb(out); return; }
       var f = list[i++];
-      if(!f || !/^image\//.test(String(f.type || ''))){ next(); return; }
-      var url = null;
-      try{ url = URL.createObjectURL(f); }catch(e){ url = null; }
-      if(!url){ next(); return; }
-      var img = new Image();
-      img.onload = function(){
-        var data = '';
-        try{
-          var nw = img.naturalWidth || img.width || 1, nh = img.naturalHeight || img.height || 1;
-          var sc = Math.min(1, 480 / Math.max(nw, nh));
-          var cw = Math.max(1, Math.round(nw * sc)), ch = Math.max(1, Math.round(nh * sc));
-          var cv = document.createElement('canvas');
-          cv.width = cw; cv.height = ch;
-          var g = cv.getContext('2d');
-          if(g){
-            g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch);
-            g.drawImage(img, 0, 0, cw, ch);
-            data = cv.toDataURL('image/jpeg', 0.5);
-          }
-        }catch(e){ data = ''; }
-        try{ URL.revokeObjectURL(url); }catch(e){}
-        if(data && data.length > 40) out.push(data);
-        next();
-      };
-      img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} next(); };
-      img.src = url;
+      one(f);
     }
     next();
   }
@@ -16209,6 +16454,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       out.push(s); total += s.length;
     }
     return out;
+  }
+
+  /* 📷 사진 칸 제목 한 곳(#upTxt) — 상태별 문구 (2026-12-19 #25119 · 관호님 지시)
+       · 선택 분야          : 현장 사진 올리기 (선택)
+       · 필수 분야          : 현장 사진 올리기 (필수 · 1~4장)
+       · 사진 없이 접수 체크: 사진 없이 접수 · 반장 확인 후 진행
+       · 사진이 붙은 뒤     : 사진 N장 첨부됨 · 다시 선택 */
+  var wbPhotoBusy = false;
+  function wbPhotoUpTxt(){
+    var el = $('#upTxt'); if(!el) return;
+    if(wbPhotoBusy) return;   /* '사진 N장 정리 중…' 표시 중에는 덮어쓰지 않습니다 */
+    var n = (photoList && photoList.length) || (photos && photos.length) || 0;
+    if(n > 0){ el.textContent = '사진 ' + n + '장 첨부됨 · 다시 선택'; return; }
+    if(specNeeded()){
+      el.textContent = noPhotoOk ? '사진 없이 접수 · 반장 확인 후 진행' : '현장 사진 올리기 (필수 · 1~4장)';
+    } else {
+      el.textContent = '현장 사진 올리기 (선택)';
+    }
   }
 
   /* 사진 칸은 필수 분야일 때만 위 ‘📷 사진 · 기본 정보’ 자리로 옮겼다가, 다른 분야에서는
@@ -16230,14 +16493,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         }
       }
     }
+    /* 📷 사진 칸 제목은 #uploadBox 안 #upTxt 한 곳에만 (2026-12-19 #25119 — 두 줄로 겹쳐 보이던 것 통일). */
     var lb = $('#photoLabel');
-    if(lb){
-      lb.innerHTML = need
-        ? (noPhotoOk
-            ? '📷 사진 첨부 <span class="hint">(사진 없이 접수 · 반장 확인 후 진행)</span>'
-            : '📷 사진 첨부 <span class="hint req">(필수 · 최소 1장 · 최대 4장)</span>')
-        : '📷 현장 사진 올리기 <span class="hint">(선택)</span>';
-    }
+    if(lb){ lb.hidden = true; lb.setAttribute('aria-hidden', 'true'); }
+    wbPhotoUpTxt();
     /* 🧪 사진 없이 접수 칸 — 켜 두면 사진 칸의 빨간 테두리와 안내를 바로 풀어 줍니다. */
     var np = $('#noPhotoOk'), nrow = $('#noPhotoRow');
     if(np && !!np.checked !== !!noPhotoOk) np.checked = !!noPhotoOk;
@@ -16253,6 +16512,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(pf) pf.classList.remove('miss');
       var w = $('#specWarn');
       if(w){ w.hidden = true; w.innerHTML = ''; }
+    } else if(photos.length || photoList.length){
+      /* 사진이 1장 이상 붙었다면, 켜져 있는 경고에서 '사진 1장'을 즉시 지웁니다. */
+      wbSpecWarnRefresh();
     }
     paintSpecCta();
     if(typeof paintStepNext === 'function') paintStepNext();
@@ -16290,6 +16552,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 🛗 엘리베이터 칸은 4단계에 있습니다 — 빠졌으면 그 자리에 빨간 테두리로 표시합니다. */
     var eb = document.getElementById('elevYN');
     if(eb) eb.classList.toggle('miss', miss.indexOf('elevator') >= 0);
+  }
+
+  /* 🧪 켜져 있는 빨간 경고(#specWarn)를 지금 상태로 다시 평가합니다 — 사진이 붙는 순간
+     '사진 1장' 글자가 바로 지워지도록(2026-12-19 #25085). */
+  function wbSpecWarnRefresh(){
+    var w = $('#specWarn');
+    if(!w || w.hidden) return;
+    if(!specNeeded()){ w.hidden = true; w.innerHTML = ''; return; }
+    var miss = specMissing();
+    if(miss.length) specWarnMissing(miss);
+    else { w.hidden = true; w.innerHTML = ''; }
+    var pfl = $('#photoField');
+    if(pfl) pfl.classList.toggle('miss', miss.indexOf('photo') >= 0);
   }
 
   function specClear(){
@@ -16370,6 +16645,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!ov) return;
       ov.hidden = true;
       document.body.style.overflow = '';
+      try{ wbBackSync(); }catch(e){}
     }
     function open(list, i){
       var ov = document.getElementById('shotZoom');
@@ -16394,6 +16670,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       document.body.style.overflow = 'hidden';
       var x = ov.querySelector('.sz-x');
       if(x && x.focus){ try{ x.focus({ preventScroll:true }); }catch(e){ try{ x.focus(); }catch(e2){} } }
+      try{ wbBackSync(); }catch(e){}
     }
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
     document.addEventListener('click', function(e){
@@ -18687,9 +18964,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 📍 주소·동네는 필수 — '와부읍 인근'으로 슬쩍 통과시키지 않습니다(P-07).
        주소가 6개 권역과 맞지 않으면 동네 칩이나 지도 핀으로 직접 정해야 접수됩니다. */
     if(!selZone && typeof ADDR.lat !== 'number'){
-      toast('주소를 찾지 못했어요 · 동네를 직접 고르거나 🗺️ 지도에서 위치를 찍어 주세요');
-      var zf = $('#zoneFold');
-      if(zf) zf.open = true;
+      toast('주소를 찾지 못했어요 · 📍 현재 위치나 🗺️ 지도에서 위치를 찍어 주세요');
       try{ $('#zoneField').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
@@ -18827,6 +19102,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ts: Date.now()
     };
 
+    /* 🏠 최근 주소 — 이번 접수에 쓴 주소·동·호수·권역을 기기에 저장(최대 3개, 1탭 재사용 · 2026-12-19 #25204) */
+    try{
+      recentAddrsSave({
+        text: String(ADDR.text || addrIn || '').slice(0, 60),
+        road: String(ADDR.road || '').slice(0, 60),
+        place: String(ADDR.place || '').slice(0, 60),
+        detail: String(detail || '').slice(0, 40),
+        zone: String(selZone || order.zone || '').slice(0, 20),
+        lat: (typeof ADDR.lat === 'number' ? Math.round(ADDR.lat * 1e6) / 1e6 : null),
+        lng: (typeof ADDR.lng === 'number' ? Math.round(ADDR.lng * 1e6) / 1e6 : null)
+      });
+    }catch(e){}
+
     set('wb.order.' + id, order);
     order.id = id;
     var ids = get('wb.orders', []);
@@ -18863,7 +19151,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!online){ afterSubmit(false); }
     else { postOrder(id, order, function(good){ afterSubmit(!!good); }); }
 
-    /* 폼 초기화 */
+    /* 폼 초기화 — 접수가 끝났으니 쓰던 드래프트도 깨끗이 지웁니다(다음 방문은 첫 화면). */
+    wbDraftClear();
     curCat = null; curAns = {}; curDur = '30'; durCustomOpen = false; workLoad = 'normal';
     curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
@@ -18888,9 +19177,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     photoList = [];
     specClear();
     $('#photo').value = '';
+    var paR = $('#photoAlbum'); if(paR) paR.value = '';
+    wbPhotoBusy = false;
     $('#uploadBox').classList.remove('filled');
-    $('#upTxt').textContent = '사진 올리기';
-    paintSpec();
+    paintSpec();          /* wbPhotoUpTxt → '현장 사진 올리기 (선택)' */
     paintRefer();
     renderMyMissions();
     updateCta();
@@ -19953,6 +20243,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(el) el.hidden = (k !== id);
     });
     if(id !== 'chatSheet'){ try{ chatStopPoll(); }catch(e){} }
+    try{ wbBackSync(); }catch(e){}   /* 📱 뒤로가기 한 번으로 이 시트를 닫을 수 있게 */
   }
   function closeSheets(){
     SHEETS.forEach(function(k){
@@ -19961,6 +20252,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
     try{ chatStopPoll(); CHAT.id = ''; chatSetAlert(''); }catch(e){}
     try{ boxForget(); }catch(e){}
+    try{ wbBackSync(); }catch(e){}
   }
 
   /* ==================================================================
@@ -20316,6 +20608,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(box) box.hidden = true;
     var card = el.querySelector('.notice-card');
     if(card && card.focus){ setTimeout(function(){ try{ card.focus({ preventScroll:true }); }catch(e){} }, 80); }
+    try{ wbBackSync(); }catch(e){}
     return true;
   }
   function noticeClose(which, forever){
@@ -20327,6 +20620,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       else sessionStorage.setItem(c.skipKey, '1');
     }catch(e){}
     if(forever) toast(which === 'leader' ? '반장 공지는 다시 뜨지 않아요' : '이 공지는 다시 뜨지 않아요');
+    try{ wbBackSync(); }catch(e){}
   }
   function noticeCopy(which){
     var c = NOTICE_CFG[which], el = noticeEl(which);
@@ -25177,12 +25471,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       wrap.hidden = false;
       document.body.classList.add('msd-lock');
     }
+    try{ wbBackSync(); }catch(e){}
   }
 
   function msdClose(){
     var wrap = $('#msDetail');
     if(wrap) wrap.hidden = true;
     document.body.classList.remove('msd-lock');
+    try{ wbBackSync(); }catch(e){}
   }
 
   (function bindMsd(){
@@ -25321,12 +25617,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var wrap = $('#msBook');
     if(wrap){ wrap.hidden = false; document.body.classList.add('msd-lock'); }
+    try{ wbBackSync(); }catch(e){}
   }
   function msbClose(){
     var wrap = $('#msBook');
     if(wrap) wrap.hidden = true;
     var det = $('#msDetail');
     if(!det || det.hidden) document.body.classList.remove('msd-lock');
+    try{ wbBackSync(); }catch(e){}
   }
   function msbSubmit(btn){
     if(!msbMaster) return;
@@ -26755,6 +27053,413 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   /* ==================================================================
+     📱 안드로이드 뒤로가기(◀) — 페이지 이탈 대신 앱 안의 직전 화면으로 (2026-12-19 #25153)
+     ------------------------------------------------------------------
+     · 모달·시트·신청 화면(reqFold)·다른 탭이 열려 있을 때만 기록을 하나 쌓습니다(가드, history.pushState).
+     · 폰의 뒤로가기(popstate)가 오면: 열려 있는 모달·시트를 가장 위에서부터 하나 닫고,
+       없으면 신청 화면을 닫아 16칸 첫 화면으로 돌아갑니다. 다른 탭에 있으면 '미션 주기' 탭으로 돌아옵니다.
+     · 아직 닫을 화면이 남아 있으면 가드를 다시 쌓아, 뒤로가기를 연달아 눌러도 차례로 닫힙니다.
+     · 첫 화면(닫을 것 없음)에서의 뒤로가기는 원래대로 페이지를 떠납니다(앱에 가두지 않음).
+     · 닫기 버튼으로 직접 닫으면 쌓아 둔 가드도 history.back()으로 조용히 정리합니다(뒤로 두 번 누르는 일 없음).
+     ================================================================== */
+  var wbBackDepth = 0, wbBackSelf = false, wbBackBusy = false;
+
+  function wbBackAnyOpen(){
+    try{
+      var el;
+      el = document.getElementById('noticeCust'); if(el && !el.hidden) return true;
+      el = document.getElementById('noticeLeader'); if(el && !el.hidden) return true;
+      el = document.getElementById('shotZoom'); if(el && !el.hidden) return true;
+      el = document.getElementById('msBook'); if(el && !el.hidden) return true;
+      el = document.getElementById('msDetail'); if(el && !el.hidden) return true;
+      for(var i = 0; i < SHEETS.length; i++){
+        var sh = document.getElementById(SHEETS[i]); if(sh && !sh.hidden) return true;
+      }
+      el = document.getElementById('pinPick'); if(el && !el.hidden) return true;
+      if(document.querySelector('.wbw-ov')) return true;
+      if(typeof reqOpen !== 'undefined' && reqOpen) return true;
+      if(typeof curMode !== 'undefined' && curMode && curMode !== 'customer') return true;
+    }catch(e){}
+    return false;
+  }
+  function wbBackPushGuard(){
+    try{ history.pushState({ wbGuard: 1 }, ''); wbBackDepth = 1; }catch(e){}
+  }
+  function wbBackSync(){
+    if(wbBackBusy) return;
+    try{
+      var open = wbBackAnyOpen();
+      if(open && wbBackDepth < 1){ wbBackPushGuard(); return; }
+      if(!open && wbBackDepth > 0){
+        wbBackDepth = 0;
+        wbBackSelf = true;
+        try{ history.back(); }catch(e){ wbBackSelf = false; }
+        setTimeout(function(){ wbBackSelf = false; }, 900);
+      }
+    }catch(e){}
+  }
+  function wbBackCloseOne(){
+    var el;
+    el = document.getElementById('noticeCust');
+    if(el && !el.hidden){ noticeClose('cust', false); return true; }
+    el = document.getElementById('noticeLeader');
+    if(el && !el.hidden){ noticeClose('leader', false); return true; }
+    el = document.getElementById('shotZoom');
+    if(el && !el.hidden){ el.hidden = true; try{ document.body.style.overflow = ''; }catch(e){} return true; }
+    el = document.getElementById('msBook');
+    if(el && !el.hidden){ msbClose(); return true; }
+    el = document.getElementById('msDetail');
+    if(el && !el.hidden){ msdClose(); return true; }
+    for(var i = SHEETS.length - 1; i >= 0; i--){
+      var sh = document.getElementById(SHEETS[i]);
+      if(sh && !sh.hidden){ closeSheets(); return true; }
+    }
+    el = document.getElementById('pinPick');
+    if(el && !el.hidden){ closePinPick(); return true; }
+    var wov = document.querySelector('.wbw-ov');
+    if(wov){
+      if(window.WBW && typeof window.WBW.closeModal === 'function'){ try{ window.WBW.closeModal(); }catch(e){} }
+      else { try{ wov.parentNode.removeChild(wov); document.body.style.overflow = ''; }catch(e){} }
+      return true;
+    }
+    if(typeof reqOpen !== 'undefined' && reqOpen){
+      closeReq();
+      if(!isWide()){
+        try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} }
+      }
+      return true;
+    }
+    if(typeof curMode !== 'undefined' && curMode && curMode !== 'customer'){
+      setMode('customer', true);
+      try{ window.scrollTo(0, 0); }catch(e){}
+      return true;
+    }
+    return false;
+  }
+  function fbBackOnPop(){
+    if(wbBackSelf){ wbBackSelf = false; wbBackDepth = 0; return; }
+    wbBackDepth = 0;   /* 사용자가 쌓아 둔 가드 기록을 소비했습니다 */
+    wbBackBusy = true;
+    var closed = false;
+    try{ closed = wbBackCloseOne(); }catch(e){ closed = false; }
+    wbBackBusy = false;
+    if(closed && wbBackAnyOpen()) wbBackPushGuard();   /* 남은 화면이 있으면 다음 뒤로가기도 받도록 */
+  }
+  try{ window.addEventListener('popstate', fbBackOnPop); }catch(e){}
+  try{ window.WBBack = { sync: wbBackSync, arm: wbBackSync }; }catch(e){}
+  function wbBackBoot(){
+    /* 새로고침 뒤 기록에 남아 있는 가드가 있으면 개수를 맞춰 둡니다. */
+    try{
+      if(history.state && history.state.wbGuard){ wbBackDepth = 1; wbBackSync(); }
+      else { wbBackDepth = 0; wbBackSync(); }
+    }catch(e){}
+  }
+
+  /* ==================================================================
+     💾 작성 중 신청서 자동 임시저장 + 카메라 복귀 복구 (2026-12-19 · #25085)
+     ------------------------------------------------------------------
+     갤럭시 노트20(안드로이드)에서 📷 사진 올리기 → 카메라 촬영 → 완료로 돌아오면
+     OS 가 백그라운드 탭을 다시 시작(리로드)하면서 쓰던 신청서가 첫 화면으로 초기화됐습니다.
+     · 입력·선택이 바뀔 때마다 + 📷 사진 칸을 누르는 순간 sessionStorage 에 저장(우선).
+       공개 웹(wooribanjang.kr)에서는 localStorage 에도 30분 TTL 백업을 둡니다
+       (미니앱의 localStorage 는 함께 쓰는 저장값이라 기기 안에만 남는 sessionStorage 만 씁니다).
+     · 다시 열었을 때 30분 안의 드래프트가 있으면 분야·입력·수량·단계·스크롤 자리를 자동 복구.
+     · 카메라에서 돌아왔는데 사진이 안 붙었으면(최근 3분) 사진 칸으로 데려다 주고 안내 토스트.
+     · 접수 완료 · ✕ 접기로 신청서를 닫으면 드래프트를 지웁니다.
+     ================================================================== */
+  var WB_DRAFT_KEY = 'wb_draft_v1';
+  var WB_DRAFT_TTL = 30 * 60 * 1000;       /* 30분 */
+  var WB_PHOTO_RETURN_MS = 3 * 60 * 1000;  /* 3분 */
+  var wbDraftTimer = null, wbDraftRestoring = false, wbDraftReady = false;
+  var pendingPhotoAt = 0;
+  var WB_PHOTO_RETURN_MSG = "📷 카메라에서 돌아왔어요 · 사진이 안 붙었으면 '앨범에서 고르기'로 바로 올릴 수 있어요";
+
+  function wbDraftBackupOn(){ try{ return !!wbIsOffline(); }catch(e){ return false; } }
+  function wbDraftStr(v, n){ return String(v == null ? '' : v).slice(0, n || 120); }
+  function wbPendingPhotoRecent(t){ return !!(t && (Date.now() - Number(t)) < WB_PHOTO_RETURN_MS); }
+
+  function wbDraftClear(){
+    pendingPhotoAt = 0;
+    clearTimeout(wbDraftTimer); wbDraftTimer = null;
+    try{ sessionStorage.removeItem(WB_DRAFT_KEY); }catch(e){}
+    try{ if(wbDraftBackupOn()) localStorage.removeItem(WB_DRAFT_KEY); }catch(e){}
+  }
+
+  function wbDraftCollect(){
+    var y = 0;
+    try{ y = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); }catch(e){}
+    var dv = $('#detail'), zd = $('#zoneDetail'), mm = $('#memo'), ph = $('#phone');
+    return {
+      v: 1, ts: Date.now(),
+      open: !!reqOpen,
+      cat: curCat || '',
+      sub: wbDraftStr(curSubCustom, 60),
+      etc: wbDraftStr(etcTask, 200),
+      etcDur: wbDraftStr(etcDur, 10),
+      title: wbDraftStr(quickTitle, 40),
+      micro: curMicro || '',
+      microPicked: !!microPicked,
+      dur: String(curDur || '30'),
+      durCustomOpen: !!durCustomOpen,
+      load: workLoad || 'light',
+      elev: elevYN || '',
+      qty: specQty || '',
+      noPhoto: !!noPhotoOk,
+      ans: (curAns && typeof curAns === 'object') ? curAns : {},
+      photoList: (typeof photoListForSave === 'function' ? photoListForSave() : []),
+      recur: recurrence === 'weekly' ? 'weekly' : 'once',
+      recurDays: (recurDays || []).slice(0, 2),
+      pref: prefLeader || 'any',
+      date: ymd(selDate),
+      time: (selTime == null) ? null : String(selTime),
+      when: whenStep || 'date',
+      zone: selZone || '',
+      addr: { text: wbDraftStr(ADDR.text, 60), lat: (typeof ADDR.lat === 'number' ? ADDR.lat : null),
+              lng: (typeof ADDR.lng === 'number' ? ADDR.lng : null),
+              road: wbDraftStr(ADDR.road, 60), place: wbDraftStr(ADDR.place, 60) },
+      detail: wbDraftStr(dv ? dv.value : '', 80),
+      zoneDetail: wbDraftStr(zd ? zd.value : '', 30),
+      memo: wbDraftStr(mm ? mm.value : '', 500),
+      phone: wbDraftStr(ph ? ph.value : '', 20),
+      eqPick: (eqPick || []).slice(0, 1),
+      eqMemo: wbDraftStr(eqMemo, 40),
+      y: y,
+      pendingPhotoAt: pendingPhotoAt || 0
+    };
+  }
+
+  function wbDraftWriteNow(){
+    if(!wbDraftReady || wbDraftRestoring) return;
+    if(!curCat || !reqOpen) return;
+    var s = '';
+    try{ s = JSON.stringify(wbDraftCollect()); }catch(e){ return; }
+    try{ sessionStorage.setItem(WB_DRAFT_KEY, s); }catch(e){}
+    if(wbDraftBackupOn()){ try{ localStorage.setItem(WB_DRAFT_KEY, s); }catch(e){} }
+  }
+  function wbDraftSoon(ms){
+    if(!wbDraftReady || wbDraftRestoring) return;
+    if(!curCat || !reqOpen) return;
+    clearTimeout(wbDraftTimer);
+    wbDraftTimer = setTimeout(function(){ wbDraftTimer = null; wbDraftWriteNow(); }, (ms == null ? 260 : ms));
+  }
+  function wbDraftFlush(){
+    clearTimeout(wbDraftTimer); wbDraftTimer = null;
+    wbDraftWriteNow();
+  }
+
+  function wbDraftRead(){
+    var raw = null;
+    try{ raw = sessionStorage.getItem(WB_DRAFT_KEY); }catch(e){}
+    if(!raw && wbDraftBackupOn()){ try{ raw = localStorage.getItem(WB_DRAFT_KEY); }catch(e){} }
+    if(!raw) return null;
+    var d = null;
+    try{ d = JSON.parse(raw); }catch(e){ return null; }
+    if(!d || typeof d !== 'object' || !d.cat) return null;
+    if(Date.now() - (Number(d.ts) || 0) > WB_DRAFT_TTL) return null;
+    return d;
+  }
+
+  /* 복구한 스크롤 자리로 — 사용자가 먼저 화면을 건드리면 더 이상 끌어내리지 않습니다. */
+  function wbDraftRestoreScroll(y){
+    if(!(y > 0)) return;
+    var cancelled = false;
+    var stop = function(){ cancelled = true; };
+    try{
+      ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function(ev){
+        window.addEventListener(ev, stop, { passive: true, once: true });
+      });
+    }catch(e){}
+    [0, 90, 260, 520].forEach(function(ms){
+      setTimeout(function(){ if(cancelled) return; try{ window.scrollTo(0, y); }catch(e){} }, ms);
+    });
+  }
+
+  function wbDraftGoPhoto(){
+    var pf = $('#photoField') || $('#specBlock');
+    if(pf){
+      try{
+        var y = pf.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - topbarOffset();
+        window.scrollTo(0, Math.max(0, y));
+      }catch(e){}
+    }
+    toast(WB_PHOTO_RETURN_MSG, 5200);
+  }
+
+  /* 카메라 앱 → 돌아왔을 때(리로드 없이) 사진이 안 붙었으면 사진 칸으로 안내 */
+  function wbPhotoReturnCheck(){
+    if(!wbDraftReady || !curCat || !reqOpen) return;
+    if(photos.length || photoList.length) return;
+    if(!wbPendingPhotoRecent(pendingPhotoAt)) return;
+    var pAt = pendingPhotoAt;
+    setTimeout(function(){
+      if(!wbDraftReady || !curCat || !reqOpen) return;
+      if(photos.length || photoList.length) return;
+      if(pendingPhotoAt !== pAt || !wbPendingPhotoRecent(pAt)) return;
+      var pf = $('#photoField') || $('#specBlock');
+      if(pf && typeof scrollToEl === 'function') scrollToEl(pf);
+      toast(WB_PHOTO_RETURN_MSG, 5200);
+    }, 1300);
+  }
+
+  function wbDraftRestore(){
+    /* ?cat= · ?go= · ?q= 같은 직접 링크로 들어온 경우에는 링크 목적지가 우선입니다. */
+    try{
+      var de = document.documentElement;
+      if(de.getAttribute('data-entry-cat') || de.getAttribute('data-entry-go') || de.getAttribute('data-entry-q')){
+        wbDraftReady = true; return false;
+      }
+    }catch(e){}
+    var d = wbDraftRead();
+    if(!d){ wbDraftReady = true; return false; }
+    if(!CATS[d.cat] || d.open === false){ wbDraftClear(); wbDraftReady = true; return false; }
+    wbDraftRestoring = true;
+    var pendingRecent = false, restoreY = 0;
+    try{
+      curCat = d.cat;
+      curSubCustom = wbDraftStr(d.sub, 60);
+      etcTask = wbDraftStr(d.etc, 200);
+      etcDur = wbDraftStr(d.etcDur, 10);
+      quickTitle = wbDraftStr(d.title, 40);
+      recurrence = (d.recur === 'weekly') ? 'weekly' : 'once';
+      recurDays = (Array.isArray(d.recurDays) ? d.recurDays : []).filter(function(x){ return REC_DAYS.indexOf(x) >= 0; }).slice(0, 2);
+      curMicro = microTaskOf(d.micro) ? d.micro : MICRO_TASKS[0].k;
+      microPicked = !!d.microPicked;
+      prefLeader = PREF_LABEL[d.pref] ? d.pref : 'any';
+      curDur = (d.cat === 'micro') ? '10' : String(Math.round(Number(d.dur) || 30));
+      durCustomOpen = !!d.durCustomOpen;
+      workLoad = LOAD_TEXT[d.load] ? d.load : 'light';
+      elevYN = (d.elev === '있음' || d.elev === '없음(계단)') ? d.elev : '';
+      specQty = wbDraftStr(d.qty, 20);
+      noPhotoOk = !!d.noPhoto;
+      curAns = (d.ans && typeof d.ans === 'object') ? d.ans : {};
+      photoList = (Array.isArray(d.photoList) ? d.photoList : []).filter(function(s){
+        return typeof s === 'string' && s.indexOf('data:image/') === 0;
+      }).slice(0, SPEC_SHOT_MAX);
+      photos = [];
+      selZone = (d.zone === 'etc' || ZONE_BY[d.zone]) ? d.zone : '';
+      if(d.addr && typeof d.addr === 'object'){
+        ADDR = { text: wbDraftStr(d.addr.text, 60),
+                 lat: (typeof d.addr.lat === 'number' ? d.addr.lat : null),
+                 lng: (typeof d.addr.lng === 'number' ? d.addr.lng : null),
+                 road: wbDraftStr(d.addr.road, 60),
+                 place: wbDraftStr(d.addr.place, 60) };
+      } else {
+        ADDR = { text: '', lat: null, lng: null, road: '', place: '' };
+      }
+      if(/^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''))){
+        var dp = String(d.date).split('-');
+        var nd = new Date(Number(dp[0]), Number(dp[1]) - 1, Number(dp[2]));
+        if(!isNaN(nd.getTime())) selDate = nd;
+      }
+      /* 어제 적던 드래프트를 오늘 열었다면 날짜를 내일로 당깁니다. */
+      if(selDate.getTime() < todayD.getTime()){
+        selDate = new Date(todayD.getFullYear(), todayD.getMonth(), todayD.getDate() + 1);
+      }
+      if('time' in d) selTime = (d.time == null || d.time === '') ? null : String(d.time);
+      if(selTime && !/^\d{2}:\d{2}$/.test(selTime)) selTime = '10:00';
+      if(selTime && sameDay(selDate, todayD) && slotPast(parseSlot(selTime).h, parseSlot(selTime).m)){
+        var fs = firstSlotMin(selDate);
+        selTime = (fs === null) ? null : slotStr(Math.floor(fs / 60), fs % 60);
+      }
+      viewY = selDate.getFullYear(); viewM = selDate.getMonth();
+      eqPick = (Array.isArray(d.eqPick) ? d.eqPick : []).filter(function(x){ return typeof x === 'string' && !!x; }).slice(0, 1);
+      eqMemo = wbDraftStr(d.eqMemo, 40);
+
+      var setVal = function(sel, v){ var el = $(sel); if(el) el.value = v; };
+      setVal('#detail', wbDraftStr(d.detail, 80));
+      setVal('#zoneDetail', wbDraftStr(d.zoneDetail, 30));
+      setVal('#memo', wbDraftStr(d.memo, 500));
+      setVal('#phone', wbDraftStr(d.phone, 20));
+      setVal('#eqMemo', eqMemo);
+      setVal('#addrInput', ADDR.text || '');
+      var ag = $('#agreeAll'); if(ag) ag.checked = false;      /* 약정 동의는 다시 확인받습니다 */
+      var npc = $('#noPhotoOk'); if(npc) npc.checked = !!noPhotoOk;
+
+      paintPick();
+      paintPref();
+      paintRec();
+      paintQuickTitle();
+      paintEq();
+      paintLoad();          /* workLoad → specVol 자동 채움 */
+      paintElevYN();
+      renderSurvey();       /* #subCustom · #etcTask · 맞춤 질문(curAns) */
+      paintSpec();
+      buildRoll();
+      paintRoll();
+      syncRollScroll();
+      whenOpenOnly((d.when === 'time' || d.when === 'dur' || d.when === 'done') ? d.when : 'date');
+      paintRefer();
+      updateCta();
+      paintStepNext();
+      paintSpecCta();
+      paintZone();
+      if(photoList.length){
+        var th = $('#thumbs');
+        if(th) th.innerHTML = photoList.map(function(s){ return '<img src="' + esc(s) + '" alt="첨부 사진">'; }).join('');
+        var ub = $('#uploadBox'); if(ub) ub.classList.add('filled');
+      }
+      wbPhotoUpTxt();
+      wbOpenReqQuiet = true;
+      openReq(null);
+      wbOpenReqQuiet = false;
+      pendingPhotoAt = (wbPendingPhotoRecent(d.pendingPhotoAt) && !photoList.length) ? Number(d.pendingPhotoAt) : 0;
+      pendingRecent = !!pendingPhotoAt;
+      restoreY = Math.max(0, Number(d.y) || 0);
+    }catch(err){
+      try{ mapFail && mapFail('draft:restore', err); }catch(e){}
+    }finally{
+      wbDraftRestoring = false;
+      wbDraftReady = true;
+    }
+    if(pendingRecent){
+      /* 카메라에서 돌아왔는데 사진이 안 붙은 경우 — 사진 칸으로 데려다 주고 안내 */
+      setTimeout(wbDraftGoPhoto, 420);
+    } else {
+      wbDraftRestoreScroll(restoreY);
+    }
+    return true;
+  }
+
+  function wbBindDraftEvents(){
+    var inReq = function(t){ return !!(t && t.closest && t.closest('#reqFold')); };
+    document.addEventListener('input', function(e){
+      if(!inReq(e.target)) return;
+      wbDraftSoon(220);
+    }, true);
+    document.addEventListener('change', function(e){
+      if(!inReq(e.target)) return;
+      wbDraftSoon(120);
+    }, true);
+    /* 칩 · 날짜 · 시간 · 분야 아이콘 등 — 클릭 뒤 상태가 바뀐 다음에 저장 */
+    document.addEventListener('click', function(e){
+      if(!wbDraftReady || !curCat || !reqOpen) return;
+      setTimeout(function(){ wbDraftSoon(60); }, 0);
+    }, true);
+    var scrollT = null;
+    window.addEventListener('scroll', function(){
+      if(!wbDraftReady || !curCat || !reqOpen) return;
+      clearTimeout(scrollT);
+      scrollT = setTimeout(function(){ wbDraftSoon(0); }, 260);
+    }, { passive: true });
+    /* 다른 앱(카메라)으로 나가는 순간 · 돌아오는 순간 */
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ wbDraftFlush(); return; }
+      wbPhotoReturnCheck();
+    });
+    window.addEventListener('pagehide', function(){ wbDraftFlush(); });
+    window.addEventListener('beforeunload', function(){ wbDraftFlush(); });
+    /* 📷 사진 칸을 누르는 순간 — '카메라에서 돌아왔는지' 표시 + 즉시 저장 */
+    ['#photo', '#photoAlbum'].forEach(function(sel){
+      var el = $(sel);
+      if(!el) return;
+      el.addEventListener('click', function(){
+        pendingPhotoAt = Date.now();
+        wbDraftFlush();
+      });
+    });
+  }
+
+  /* ==================================================================
      광고·전단·카톡 유입용 — 분야 직통 주소 (?cat= / #cat=)
      · 2026-12-18 3안 — 16칸(⚡ 6천원 행사 + 15개 생활 분야) 직통 주소
      · ?cat=clean·repair·move·errand·pet·car·farm·digital·care·laundry·parcel·clinic·waste·pest·etc
@@ -26907,6 +27612,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   setMode(savedMode, true);
   bootStep('entry', function(){ if(!wbwEntryRoute() && !wbwQueryRoute() && !wbwMasterRoute()) wbwLeaderRoute(); });   /* ?cat= 직통 · ?q= 검색 · ?go=master · ?go=leader */
   bootStep('cta', function(){ updateCta(); });
+  /* 💾 카메라에서 돌아와도 쓰던 신청서(분야·입력·사진·스크롤)를 그대로 복구 (2026-12-19 #25085) */
+  bootStep('draft', function(){ wbDraftRestore(); wbBindDraftEvents(); });
+  /* 📱 안드로이드 뒤로가기 — 앱 안의 직전 화면으로 (2026-12-19 #25153) */
+  bootStep('back', function(){ wbBackBoot(); });
+  /* 🏠 최근 주소 칩 — 기기에 저장된 최근 주소 표시 (2026-12-19 #25204) */
+  bootStep('recent', function(){ paintRecentAddrs(); });
   bootStep('clock', function(){ wkStartClock(); });   /* 남은 시간 타이머·10분/5분 전 인앱 알림 */
   bootStep('notice', function(){ noticeBoot(); });    /* 📢 고객용 오픈 공지 팝업(처음 접속 1회) */
   /* 첫 화면 지도가 비어 있으면 몇 차례 스스로 다시 그립니다(안드로이드 WebView 첫 레이아웃 대비). */
@@ -27457,6 +28168,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var ov = openOv; openOv = null;
     ov.parentNode && ov.parentNode.removeChild(ov);
     document.body.style.removeProperty('overflow');
+    /* 📱 뒤로가기 가드 정리 (#25153) */
+    try { if (window.WBBack && window.WBBack.sync) window.WBBack.sync(); } catch(e){}
   }
   function modal(opt){
     closeModal();
@@ -27509,6 +28222,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
     openOv = ov;
+    /* 📱 뒤로가기 한 번으로 이 모달을 닫을 수 있게 (#25153) */
+    try { if (window.WBBack && window.WBBack.sync) window.WBBack.sync(); } catch(e){}
     return ov;
   }
 
