@@ -4189,6 +4189,24 @@ body{ font-size:16px; line-height:1.62; }
 .mq-empty{ padding:16px 14px; border-radius:14px; border:1px dashed var(--line); background:var(--paper); text-align:center; }
 .mq-empty b{ display:block; font-size:13.5px; color:var(--ink); }
 .mq-empty span{ display:block; margin-top:3px; font-size:12px; color:var(--muted); }
+/* ---------- 📲 마스터 예약 목록 & 1초 문자 보내기 (대표자 전용 · 2026-12-19 A안) ---------- */
+.mbk-list{ display:grid; gap:9px; margin-top:9px; }
+.mbook-card{ border:1px solid var(--line); border-radius:15px; background:var(--paper); padding:11px 12px 10px; min-width:0; }
+.mbk-badge{ display:inline-flex; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:900; border:1px solid var(--green); color:var(--green); background:var(--green-soft); }
+.mbk-id{ font-size:11px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; }
+.mbk-item{ margin:6px 0 0; font-size:13px; color:var(--ink); word-break:keep-all; }
+.mbk-item b{ font-weight:900; font-variant-numeric:tabular-nums; }
+.mbk-steps{ display:flex; gap:5px; flex-wrap:wrap; margin-top:9px; }
+.mbk-st{ min-height:36px; flex:1 1 auto; padding:0 8px; border:1px solid var(--line); border-radius:999px; background:var(--paper-2); color:var(--ink-2); font-size:11.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
+.mbk-st.on{ background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg); }
+.mbk-st:active{ transform:scale(.98); }
+.mbk-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; flex:1 1 150px; padding:0 12px; border:1px solid var(--line); border-radius:11px; background:var(--paper-2); color:var(--ink-2); font-size:13px; font-weight:900; letter-spacing:-.02em; text-decoration:none; cursor:pointer; }
+.mbk-btn.sms{ background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg); }
+.mbk-btn:active{ transform:scale(.98); }
+.mbk-btn[disabled]{ opacity:.55; cursor:default; }
+.mbk-prebox{ margin-top:9px; border:1px dashed var(--line); border-radius:12px; padding:9px 10px; background:var(--paper-2); }
+.mbk-prebox b{ display:block; margin-bottom:5px; font-size:11.5px; color:var(--muted); }
+.mbk-pre{ margin:0; white-space:pre-wrap; word-break:break-word; font-family:'Pretendard',sans-serif; font-size:12px; line-height:1.55; color:var(--ink-2); -webkit-user-select:text; user-select:text; }
 @media (prefers-color-scheme:dark){
   .mq-badge.pending{ color:#E0C489; }
 }
@@ -7960,6 +7978,11 @@ html.big-font .step-next-hint{font-size:14px}
       <p class="sec-sub">입점 신청을 확인해 <b>승인·게시</b>하거나 <b>숨김</b>할 수 있어요. 승인 즉시 🏆 마스터 반장 탭에 게시되고, 대기 중인 신청서는 고객에게 보이지 않습니다. 카톡·사진으로 받은 가격표는 아래 ‘마스터 반장 직접 등록’으로 바로 올려 주세요.</p>
 
       <div id="masterQueue" class="mq-list" aria-live="polite"></div>
+
+      <!-- 📲 마스터 예약 목록 & 1초 문자 보내기 — 2026-12-19 대표 확정 A안(고객 연락처·상세 동·호수·현관 비번 비공개) -->
+      <div class="sec-head" id="mbookHead"><span class="sec-no">02·B</span><h3>📲 마스터 예약 목록 &amp; 1초 문자 보내기</h3><b class="ibx-n" id="mbookCount" style="margin-left:auto;white-space:nowrap">0건</b></div>
+      <p class="sec-sub">고객이 마스터 정찰가로 접수한 예약이에요. <b>📲 마스터에게 1초 문자 보내기</b>를 누르면 고객 연락처·상세 동·호수·현관 비밀번호를 뺀 의뢰 요약 문자창이 열려요.</p>
+      <div id="mbookAdmin" class="mbk-list" aria-live="polite"></div>
 
       <details class="fold fold-master" id="masterAddFold">
         <summary class="fold-sum">
@@ -26047,7 +26070,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div>🔧 부품 준비 · ' + esc(msbParts || '미정(현장에서 상의)') + '</div>' +
           '<p class="msb-guide">부품·자재는 <b>① 고객님 준비</b> 또는 <b>② 업체 지참 후 현장 실비(업체에 직접 지불)</b> 중 선택해 주세요.</p>' +
           '<p class="msb-guide">현장에서 <b>추가 공사·추가 비용</b>이 생기면 작업 전에 업체가 견적을 안내하고 <b>고객님 동의 후</b> 진행합니다.</p>' +
-          '<p class="pick-hint">대표자 확인 뒤 한빛철물마트에서 연락드려요. 부품·자재는 고객님 준비 또는 현장 실비예요.</p></div>';
+          '<p class="pick-hint">접수 내용을 문자로 업체에 전달해 예비견적을 안내해 드려요. 연결에 동의하시면 사장님이 직접 연락드려요. 부품·자재는 고객님 준비 또는 현장 실비예요.</p></div>';
         body.scrollTop = 0;
       }
       var foot = $('#msbFoot');
@@ -26107,8 +26130,156 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
   })();
 
+  /* ==================================================================
+     📲 마스터 예약 목록 & 1초 문자 보내기 — 2026-12-19 대표 확정 A안
+     · 고객이 마스터 정찰가로 예약한 건(SRV.masterBookings)을 대표자 화면에 카드로 보여 줍니다.
+     · [📲 마스터에게 1초 문자 보내기] → sms:<마스터 ☎>?body=<의뢰 요약 템플릿①>
+     · 고객 개인정보 보호 — 고객 연락처·정확한 동·호수·현관 비밀번호는 문자에 넣지 않습니다.
+       (동네는 리·동까지만, 메모의 전화번호·동/호수·비번은 가려서 넣습니다.)
+     ================================================================== */
+  var MBK_STATUS = ['접수', '문자 전달', '예비견적 도착', '연결 완료'];
+  function mbkStatus(s){
+    var v = String(s || '').trim();
+    if(!v || v === '예약 접수' || v === '예약접수') return '접수';
+    return v;
+  }
+  /* 고객 개인정보 가리기 — 동네는 리·동까지만 · 메모는 전화번호/동·호수/현관 비번을 지웁니다. */
+  function mbkMaskArea(raw){
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if(!s) return '동네 비공개';
+    var m = s.match(/(?:[가-힣]{1,6}(?:읍|면)\s+)?[가-힣]{1,6}(?:리|동)(?=\s|$|[,()]|[0-9])/);
+    if(m) return m[0].replace(/\s+/g, ' ').trim();
+    m = s.match(/[가-힣]{1,6}(?:읍|면|리|동|가)/);
+    if(m) return m[0];
+    s = s.replace(/\S*(?:아파트|빌라|오피스텔|주택|연립|상가)\S*/g, ' ')
+         .replace(/\d+\s*(?:동|호|층|번지?)/g, ' ')
+         .replace(/[0-9#*-]+/g, ' ')
+         .replace(/(?:^|\s)(?:동|호|층|번지?)(?=\s|$)/g, ' ')
+         .replace(/\s+/g, ' ').trim();
+    return s ? s.slice(0, 12) : '동네 비공개';
+  }
+  function mbkMaskMemo(raw){
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if(!s) return '';
+    s = s.replace(/(?:0\d{1,2}[-.\s]?)\d{3,4}[-.\s]?\d{4}/g, '(연락처 비공개)');
+    s = s.replace(/0\d{8,10}/g, '(연락처 비공개)');
+    s = s.replace(/[#＃]\s*\d{4,}/g, '(비번 비공개)');
+    s = s.replace(/(?:현관|도어락|공동\s*현관)?\s*(?:비밀\s*번호|비번)\s*[:：]?\s*[0-9*]{4,}/g, '(비번 비공개)');
+    s = s.replace(/\d{1,4}\s*동(?:\s*\d{1,4}\s*호)?/g, '○○동').replace(/\d{1,4}\s*호/g, '○○호');
+    s = s.replace(/\d{2,4}\s*[-~]\s*\d{2,4}/g, '○○');
+    return s;
+  }
+  /* A안 템플릿① — 마스터에게 보내는 의뢰 요약 문자(고객 연락처·상세 동·호수·현관 비번 없음). */
+  function mbkSmsBody(b, m){
+    b = b || {};
+    var id = String(b.id || '').toUpperCase();
+    var name = String(b.master_name || (m && m.biz_name) || '마스터').trim();
+    var cat = String((m && m.category) || '').trim();
+    var item = String(b.item_name || '작업 항목').trim();
+    var price = Number(b.price || 0);
+    var area = mbkMaskArea(b.area);
+    var when = [String(b.date || '').trim(), String(b.time || '').trim()].filter(Boolean).join(' ') || '협의';
+    var memo = mbkMaskMemo(b.memo);
+    var out = [
+      '[우리동네반장] 마스터 의뢰 요약 (접수번호 ' + id + ')',
+      '사장님, 새 의뢰가 들어와 요약 문자 드립니다.',
+      '',
+      '■ 접수번호: ' + id,
+      '■ 업체: ' + name,
+      '■ 분야: ' + (cat || '마스터 의뢰'),
+      '■ 작업 내용: ' + item + (price > 0 ? ' (정찰가 ' + won(price) + '원 기준)' : ''),
+      '■ 동네: ' + area,
+      '■ 희망 일시: ' + when
+    ];
+    if(memo) out.push('■ 요청 메모: ' + memo);
+    out.push('■ 참고: 고객 연락처·정확한 동·호수·현관 비밀번호는 연결 후 안내드립니다.');
+    out.push('');
+    out.push('아래 양식으로 답장만 주시면 고객께 그대로 전달드립니다.');
+    out.push('① 가능 / 불가:');
+    out.push('② 예상 금액:            원 ~            원  (또는 \'현장 확인 후\')');
+    out.push('③ 포함:               / 별도:');
+    out.push('④ 추가금 조건:');
+    out.push('⑤ 방문 가능 시간 2개:');
+    out.push('');
+    out.push('· 고객 연락처는 첫 연결 전까지 비공개입니다.');
+    out.push('· 회신 기한: 오늘 21시까지 (이후에는 고객께 다른 곳을 안내드립니다)');
+    return out.join('\n');
+  }
+  function mbkSmsHref(b, m){
+    var phone = String((m && m.phone) || '').replace(/[^0-9+]/g, '');
+    if(!phone) return '';
+    return 'sms:' + phone + '?body=' + encodeURIComponent(mbkSmsBody(b, m));
+  }
+  function mbkMasterOf(b){
+    var rows = (SRV.mastersAdmin && SRV.mastersAdmin.length ? SRV.mastersAdmin : SRV.masters) || [];
+    for(var i = 0; i < rows.length; i++){ if(rows[i] && rows[i].id === b.master_id) return rows[i]; }
+    return null;
+  }
+  function mbkCopy(id){
+    var b = null;
+    (SRV.masterBookings || []).forEach(function(x){ if(x && x.id === id) b = x; });
+    if(!b) return;
+    var text = mbkSmsBody(b, mbkMasterOf(b));
+    var ok = false;
+    try{ ok = !!writeClipboard(text); }catch(e){ ok = false; }
+    if(ok){ toast('📋 문자 내용을 복사했어요 · 문자 앱에 붙여넣어 보내세요'); return; }
+    /* 웹뷰에서 자동 복사가 막히면 글자를 그대로 담은 복사 시트를 열어 길게 눌러 복사하게 합니다. */
+    try{ openCopySheet('📋 문자 내용', text); return; }catch(e){}
+    toast('문자 미리보기 글자를 길게 눌러 복사해 주세요');
+  }
+  function mbkSetStatus(id, to){
+    if(!id || !to) return;
+    srvPost('admin/master-bookings/' + encodeURIComponent(id) + '/status', { status: to }).then(function(d){
+      if(!d || d.ok !== true){ toast((d && d.error) || '상태를 바꾸지 못했어요'); return; }
+      toast('예약 상태를 ‘' + to + '’로 바꿨어요');
+      loadAdmin(true, true);
+    }, function(){ toast('서버에 연결하지 못했어요'); });
+  }
+  function renderMasterBookings(){
+    var box = $('#mbookAdmin'), cnt = $('#mbookCount');
+    if(!box) return;
+    if(!SRV.admin){ box.innerHTML = ''; if(cnt) cnt.textContent = '0건'; return; }
+    var rows = SRV.masterBookings || [];
+    if(cnt) cnt.textContent = rows.length + '건';
+    if(!rows.length){
+      box.innerHTML = '<div class="mq-empty"><b>아직 마스터 예약이 없어요</b>' +
+        '<span>고객이 마스터 정찰가로 예약하면 여기에 접수번호·동네·희망 일시가 쌓여요.</span></div>';
+      return;
+    }
+    box.innerHTML = rows.map(function(b){
+      var m = mbkMasterOf(b);
+      var masterPhone = (m && m.phone) ? fmtPhone(m.phone) : '';
+      var smsHref = mbkSmsHref(b, m);
+      var body = mbkSmsBody(b, m);
+      var st = mbkStatus(b.status);
+      var stBtns = MBK_STATUS.map(function(x){
+        var on = (x === st);
+        return '<button type="button" class="mbk-st' + (on ? ' on' : '') + '" data-mbkst="' + esc(b.id) + '" data-mbkto="' + esc(x) + '"' +
+          (on ? ' aria-current="true"' : '') + '>' + esc(x) + '</button>';
+      }).join('');
+      var sendBtn = smsHref
+        ? '<a class="mbk-btn sms" data-mbksms="1" href="' + smsHref + '">📲 마스터에게 1초 문자 보내기</a>'
+        : '<button type="button" class="mbk-btn sms" disabled>📲 마스터 ☎ 없음</button>';
+      return '<div class="mbook-card" data-mbid="' + esc(b.id) + '">' +
+        '<div class="mq-top"><span class="mbk-badge">' + esc(st) + '</span>' +
+          '<span class="mbk-id">접수번호 ' + esc(String(b.id || '').toUpperCase()) + '</span>' +
+          '<span class="mq-name">' + esc(b.master_name || (m && m.biz_name) || '마스터') + '</span></div>' +
+        '<p class="mbk-item">' + esc(b.item_name || '-') + ' · <b>' + won(Number(b.price || 0)) + '원</b></p>' +
+        '<p class="mq-meta">📅 ' + esc(String(b.date || '-')) + ' ' + esc(String(b.time || '')) +
+          ' · 📍 ' + esc(b.area || '-') + '</p>' +
+        (b.memo ? '<p class="mq-meta">📝 ' + esc(b.memo) + '</p>' : '') +
+        '<p class="mq-meta">☎ 마스터 ' + esc(masterPhone || '번호 없음') + '</p>' +
+        '<div class="mbk-steps" role="group" aria-label="예약 상태 바꾸기">' + stBtns + '</div>' +
+        '<div class="mq-acts">' + sendBtn +
+          '<button type="button" class="mbk-btn copy" data-mbkcopy="' + esc(b.id) + '">📋 문자 복사</button></div>' +
+        '<div class="mbk-prebox"><b>문자 미리보기</b><pre class="mbk-pre">' + esc(body) + '</pre></div>' +
+      '</div>';
+    }).join('');
+  }
+
   /* ---------------- ⚙️ 운영 · 마스터 반장 관리 ---------------- */
   function renderMasterAdmin(){
+    renderMasterBookings();
     var box = $('#masterQueue');
     if(!box) return;
     if(!SRV.admin){ box.innerHTML = ''; return; }
@@ -26317,6 +26488,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         add.textContent = was;
         toast('서버에 연결하지 못했어요');
       });
+    });
+  })();
+
+  /* 📲 마스터 예약 목록 — 📋 문자 복사 · 상태 버튼(접수 → 문자 전달 → 예비견적 도착 → 연결 완료) */
+  (function bindMasterBookings(){
+    var q = $('#mbookAdmin');
+    if(!q) return;
+    q.addEventListener('click', function(e){
+      if(!e.target || !e.target.closest) return;
+      var cp = e.target.closest('[data-mbkcopy]');
+      if(cp){ mbkCopy(cp.getAttribute('data-mbkcopy')); return; }
+      var sb = e.target.closest('[data-mbkst]');
+      if(sb && !sb.classList.contains('on')){
+        mbkSetStatus(sb.getAttribute('data-mbkst'), sb.getAttribute('data-mbkto'));
+      }
     });
   })();
 
