@@ -6106,6 +6106,28 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
   letter-spacing:.04em;color:#8A6A24;background:rgba(198,161,91,.16);
   border:1px solid rgba(198,161,91,.45);border-radius:999px;padding:2px 8px}
 
+/* ---------- 1단계 · 다음 단계로 ↓ 버튼 (2026-12-19 관호님 제보 대응) ----------
+   1단계 입력 후 Enter(완료)나 이 버튼으로 다음 단계로 내려갑니다.
+   톤: 크림 바탕(#FFFDF9) + 살구 주황(#F08A3C) · 터치 높이 52px(큰글씨 56px). */
+.step-next-wrap{margin:12px 2px 0}
+.step-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;
+  padding:10px 14px;border:2px solid #F08A3C;border-radius:14px;background:#FFFDF9;color:#B85412;
+  font-family:var(--font-display);font-size:16px;font-weight:900;letter-spacing:-.01em;line-height:1.2;cursor:pointer;
+  box-shadow:0 4px 0 rgba(184,84,18,.16);transition:transform .1s,background .15s,color .15s}
+.step-next:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(184,84,18,.16)}
+.step-next.ready{background:#F08A3C;color:#FFFFFF;border-color:#F08A3C}
+.step-next:focus-visible{outline:3px solid #1F5140;outline-offset:2px}
+.step-next-hint{margin:7px 2px 0;font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+.step-next-hint.miss{color:#8E2F21}
+.step-next-hint.ok{color:#1F5140}
+html.big-font .step-next{min-height:56px;font-size:18px}
+html.big-font .step-next-hint{font-size:14px}
+@media (prefers-color-scheme: dark){
+  .step-next{background:var(--paper);color:#F2A45C}
+  .step-next.ready{background:#F08A3C;color:#1B140E}
+  .step-next-hint.ok{color:#9AD6B8}
+}
+
 /* ---------- 2단계 · 3열 롤 ---------- */
 .roll3{display:grid;grid-template-columns:1.18fr .92fr 1fr;gap:6px;align-items:start;min-width:0}
 .roll-col{min-width:0}
@@ -6622,11 +6644,17 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
              2026-12-18 관호님 지시 — 어떤 분야를 골라도 선택 직후 가장 먼저 보이는 곳에서
              무슨 일인지 바로 적습니다. (짧은 예시 placeholder만) -->
         <section class="st" id="stepDo" aria-labelledby="stepDoT" hidden>
-          <h4 class="st-h" id="stepDoT"><span class="st-n">1단계</span>무슨 일을 도와드릴까요?<em class="st-q">무슨 일</em></h4>
+          <h4 class="st-h" id="stepDoT"><span class="st-n">1단계</span>무슨 일을 도와드릴까요?</h4>
           <div id="surveySlot" class="survey-wrap" hidden></div>
           <div class="etc-first" id="etcFirst" hidden></div>
           <!-- 📷 현장 사진 올리기 — '무슨 일' 입력칸 바로 아래 (2026-12-18) -->
           <div id="photoTopSlot" class="photo-top"></div>
+          <!-- ⬇️ 1단계 다음 단계로 — 2026-12-19: 입력 후 Enter(완료)나 이 버튼으로 다음 단계로 이동.
+               필수 사진·수량이 비어 있으면 그 자리를 짚어 주고, 다 채우면 다음 단계로 내려갑니다. -->
+          <div class="step-next-wrap" id="stepDoNextWrap">
+            <button type="button" class="step-next" id="stepDoNext">다음 단계로 ↓</button>
+            <p class="step-next-hint" id="stepDoNextHint" aria-live="polite"></p>
+          </div>
           <!-- 세부 조건 — 기본값으로 진행, 필요할 때만 펼쳐 변경 -->
           <details class="opt-fold qs-fold" id="qsFold" hidden>
             <summary>세부 조건 <em>(기본값으로 진행 · 필요 시 변경)</em></summary>
@@ -6775,7 +6803,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
              2026-12-19 관호님 지시 — 접기 요약·세로 카드·안내 박스를 걷어내고
              [🙋 일반 반장] | [🏆 마스터 반장] 한 줄로만 고릅니다. -->
         <section class="st" id="stepWho" aria-labelledby="stepWhoT">
-          <h4 class="st-h" id="stepWhoT"><span class="st-n">2단계</span>누가 도와드릴까요?<em class="st-q">누가</em></h4>
+          <h4 class="st-h" id="stepWhoT"><span class="st-n">2단계</span>누가 도와드릴까요?</h4>
           <div class="role-row" id="wbRole" role="group" aria-label="누구에게 맡길까요 · 일반 반장 또는 마스터 반장" hidden></div>
         </section>
 
@@ -6784,7 +6812,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
              '시작 시각'으로, 시각을 고르면 '이용 시간'으로 넘어가고, 이용 시간을 고르면 요약이 접히며
              바로 아래 줄 예상 요금(#stepPrice)이 보입니다. 위 상태 칩 3개를 누르면 언제든 돌아가 수정합니다. -->
         <section class="st" id="stepWhen" aria-labelledby="stepWhenT">
-          <h4 class="st-h" id="stepWhenT"><span class="st-n">3단계</span>언제 할까요?<em class="st-q">언제</em></h4>
+          <h4 class="st-h" id="stepWhenT"><span class="st-n">3단계</span>언제 할까요?</h4>
           <div class="when-tabs" id="whenTabs" role="group" aria-label="날짜 · 시작 시각 · 이용 시간 단계">
             <button type="button" class="wt-step on" data-wstep="date" aria-current="step"><span class="wt-i" aria-hidden="true">📅</span><span class="wt-k">날짜</span><b id="wtDate">—</b></button>
             <span class="wt-sep" aria-hidden="true">›</span>
@@ -6832,9 +6860,12 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
         </section>
 
 
-        <!-- ===================== 3단계 · 얼마 (확정 금액 1줄) ===================== -->
+        <!-- ===================== 4단계 · 얼마 (확정 금액 1줄) =====================
+             (화면에 보이는 단계 번호는 paintSteps()가 실제 표시 순서대로 1,2,3… 다시 매깁니다.
+              여기 적힌 번호는 스크립트 전 기본값 = 무게·강도까지 있는 분야 기준 1 무슨 일 → 2 누가 →
+              3 언제 → 4 얼마 → 5 어디서 → 6 무게 → 7 약정 → 8 부르기) -->
         <section class="st" id="stepPrice" aria-labelledby="stepPriceT">
-          <h4 class="st-h" id="stepPriceT"><span class="st-n">3단계</span>얼마인가요?<em class="st-q">얼마</em></h4>
+          <h4 class="st-h" id="stepPriceT"><span class="st-n">4단계</span>얼마인가요?</h4>
           <div class="pc" id="priceCard" role="status" aria-live="polite">
             <div class="pc-main">
               <span class="pc-k" id="ctaDur">이용 시간을 골라 주세요</span>
@@ -6847,7 +6878,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
 
         <!-- ===================== 4단계 · 어디서 (주소) ===================== -->
         <section class="st" id="stepWhere" aria-labelledby="stepWhereT">
-          <h4 class="st-h" id="stepWhereT"><span class="st-n">4단계</span>어디서 할까요?<em class="st-q">어디서</em></h4>
+          <h4 class="st-h" id="stepWhereT"><span class="st-n">5단계</span>어디서 할까요?</h4>
         <div class="field addr-field" id="zoneField">
           <div class="label" id="zoneLabel">📍 어디로 갈까요? <span class="hint">(주소 또는 방문 위치 · 필수)</span></div>
           <div class="addr-row">
@@ -6900,7 +6931,7 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
              2026-12-18 — 짐·운반·대형폐기물·청소·농촌에만 보입니다. 기본: 가벼움 -->
         <section class="st st-slim" id="stepLoad" hidden>
           <details class="opt-fold load-fold" id="loadFold">
-            <summary id="loadSum"><span class="st-n" id="loadStepNo">5단계</span> <span id="loadSumTxt">무게·강도 선택 <em>(기본 가벼움 · 변경)</em></span></summary>
+            <summary id="loadSum"><span class="st-n" id="loadStepNo">6단계</span> <span id="loadSumTxt">무게·강도 선택 <em>(기본 가벼움 · 변경)</em></span></summary>
             <div class="load" id="loadChips" role="radiogroup" aria-label="업무강도 3단계 선택">
               <button type="button" class="load-c" data-load="light" role="radio" aria-checked="false">
                 <i aria-hidden="true">🪶</i><b>가벼움</b><small>혼자 가능 · 30분~</small>
@@ -6916,9 +6947,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           </details>
         </section>
 
-        <!-- ===================== 6단계 · 약정 (1칸 통합) ===================== -->
+        <!-- ===================== 7단계 · 약정 (1칸 통합) ===================== -->
         <section class="st" id="stepAgree" aria-labelledby="stepAgreeT">
-          <h4 class="st-h" id="stepAgreeT"><span class="st-n">6단계</span>약정에 동의해 주세요<em class="st-q">약정</em></h4>
+          <h4 class="st-h" id="stepAgreeT"><span class="st-n">7단계</span>약정에 동의해 주세요</h4>
           <label class="agree agree-all" id="agreeRow">
             <input type="checkbox" id="agreeAll">
             <span>
@@ -6935,9 +6966,9 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
           </div>
         </section>
 
-        <!-- ===================== 7단계 · 반장 부르기 ===================== -->
+        <!-- ===================== 8단계 · 반장 부르기 ===================== -->
         <section class="st" id="stepCall" aria-labelledby="stepCallT">
-          <h4 class="st-h" id="stepCallT"><span class="st-n">7단계</span>반장 부르기<em class="st-q">부르기</em></h4>
+          <h4 class="st-h" id="stepCallT"><span class="st-n">8단계</span>반장 부르기</h4>
         <div class="field" id="phoneField">
           <label for="phone" class="sub-label">연락처 <span class="hint">(선택 · 반장님이 방문 전에 연락드려요)</span></label>
           <input id="phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
@@ -12860,6 +12891,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var showE = needElev(curCat), showL = needLoad(curCat);
     if(ef){ ef.hidden = !showE; if(!showE) ef.open = false; }
     if(lf){ lf.hidden = !showL; if(!showL) lf.open = false; }
+    if(typeof paintStepNext === 'function') paintStepNext();
   }
 
   function microTaskOf(k){
@@ -14431,11 +14463,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ==================================================================
      📋 신청 단계 번호 — 화면에 실제로 보이는 단계에만 1,2,3… 을 붙입니다.
-       · 일반 분야 : 1 누가 → 2 언제 → 3 얼마 → 4 어디서 → 5 무엇을 → 6 약정 → 7 부르기
-       · ⚡ 초간단 : 1 맡길 일 → 2 언제 → 3 어디서 → 4 무엇을 → 5 약정 → 6 부르기
+       · 일반 분야 : 1 무슨 일 → 2 누가 → 3 언제 → 4 얼마 → 5 어디서 → (6 무게) → 7 약정 → 8 부르기
+       · ⚡ 초간단 : 1 맡길 일 → 2 언제 → 3 어디서 → 4 약정 → 5 부르기
+       · ✏️ 직접 미션주기 : 1 무슨 일 → 2 언제 → 3 얼마 → 4 어디서 → 5 약정 → 6 부르기
      2026-12-18 관호님 지시 — 6,000원 초간단은 10가지 항목마다·접기 머리에도 이미 6,000원이
      적혀 있어서 '얼마인가요?'(#stepPrice)를 한 번 더 보여 주면 이중 안내가 됩니다. 그래서
-     초간단일 때 3단계 '얼마인가요?' 카드를 숨기고, 남은 단계 번호를 건너뛰지 않게 다시 매깁니다.
+     초간단일 때 '얼마인가요?' 카드를 숨기고, 남은 단계 번호를 건너뛰지 않게 다시 매깁니다.
      ================================================================== */
   var STEP_SEQ = [
     { id:'stepMicro', microOnly:true, hideEtc:true },
@@ -14472,6 +14505,124 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var no = el ? el.querySelector('.st-n') : null;
     var m = no ? String(no.textContent || '').match(/(\d+)/) : null;
     return m ? (m[1] + '단계') : '';
+  }
+
+  /* ==================================================================
+     ⬇️ 1단계 '다음 단계로 ↓' — 2026-12-19 관호님 제보 대응
+       (“거실 테이블 정리하기 입니다”라고 적었는데 다음 단계로 넘어가지 않음)
+     · 1단계 입력칸에서 Enter(완료)를 누르거나 [다음 단계로 ↓] 버튼을 누르면
+       ① 아직 비어 있는 필수 항목(무슨 일·사진 1장·수량)을 그 자리에서 짚어 주고
+       ② 모두 채워졌으면 다음 단계(#stepWho → #stepWhen …)로 부드럽게 내려가 커서를 옮깁니다.
+     · 화면에 보이는 단계 번호(stepNoOf)를 그대로 읽어 안내 문구가 어긋나지 않게 합니다.
+     ================================================================== */
+  function nextVisibleStep(id){
+    var seq = ['stepMicro', 'stepDo', 'stepWho', 'stepWhen', 'stepPrice', 'stepWhere', 'stepLoad', 'stepAgree', 'stepCall'];
+    var i = seq.indexOf(id);
+    if(i < 0) return null;
+    for(var j = i + 1; j < seq.length; j++){
+      var el = document.getElementById(seq[j]);
+      if(el && !el.hidden && el.offsetHeight > 0) return el;
+    }
+    return null;
+  }
+  function goNextStepFrom(id, quiet){
+    var el = nextVisibleStep(id);
+    if(!el) return null;
+    if(typeof scrollToEl === 'function') scrollToEl(el);
+    else { try{ el.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+    var f = el.querySelector('input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), button:not([disabled]), select:not([disabled])');
+    if(f){
+      setTimeout(function(){
+        try{ f.focus({ preventScroll:true }); }catch(e){ try{ f.focus(); }catch(e2){} }
+      }, 360);
+    }
+    if(!quiet){
+      var nno = stepNoOf(el.id) || '';
+      var h = el.querySelector('.st-h');
+      var title = '';
+      if(h){
+        var c = h.cloneNode(true);
+        var q = c.querySelector('.st-q'); if(q) q.parentNode.removeChild(q);
+        var n = c.querySelector('.st-n'); if(n) n.parentNode.removeChild(n);
+        title = String(c.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      toast('✅ ' + (stepNoOf(id) || '1단계') + ' 완료 · ' + (nno || '다음 단계') + (title ? ' ' + title : '') + '로 내려왔어요');
+    }
+    return el;
+  }
+  function stepDoAdvance(){
+    if(!curCat) return;
+    if(curCat === 'micro'){
+      if(!microPicked){ toast('1단계에서 맡길 일(10가지 중 1개)을 골라 주세요'); return; }
+      microGoWhen();
+      return;
+    }
+    var txt = (curCat === 'etc') ? String(etcTask || '') : String(curSubCustom || '');
+    if(!txt.trim()){
+      toast((stepNoOf('stepDo') || '1단계') + '에 어떤 일을 도와드릴지 적어 주세요');
+      var inp = (curCat === 'etc') ? $('#etcTask') : $('#subCustom');
+      if(inp){
+        try{ inp.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+        if(inp.focus) inp.focus();
+      }
+      return;
+    }
+    var nextNo = '';
+    var nx0 = nextVisibleStep('stepDo');
+    if(nx0) nextNo = stepNoOf(nx0.id) || '';
+    if(specNeeded(curCat)){
+      var miss = specMissing();
+      if(miss.length){
+        specWarnMissing(miss);
+        paintSpecCta();
+        var hint = $('#stepDoNextHint');
+        if(hint){
+          hint.textContent = '⬇️ 아직 필수: ' + specMissText(miss) + ' — 아래에서 고르면 ' + (nextNo || '다음 단계') + '로 내려갑니다';
+          hint.className = 'step-next-hint miss';
+        }
+        toast('1단계 필수 — ' + specMissText(miss) + ' 을(를) 고르면 다음 단계로 넘어가요');
+        var target = (miss.indexOf('photo') >= 0)
+          ? ($('#photoField') || $('#specBlock'))
+          : ($('#specQtyChips') || $('#specBlock'));
+        if(target){
+          if(typeof scrollToEl === 'function') scrollToEl(target);
+          else { try{ target.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+        }
+        return;
+      }
+    }
+    goNextStepFrom('stepDo');
+  }
+  function paintStepNext(){
+    var btn = $('#stepDoNext'), hint = $('#stepDoNextHint');
+    if(!btn || !hint) return;
+    if(!curCat || curCat === 'micro'){
+      btn.classList.remove('ready');
+      hint.textContent = '';
+      hint.className = 'step-next-hint';
+      return;
+    }
+    var txt = (curCat === 'etc') ? String(etcTask || '') : String(curSubCustom || '');
+    var ok = !!txt.trim();
+    var miss = [];
+    if(ok && specNeeded(curCat)) miss = specMissing();
+    if(!ok){
+      hint.textContent = (stepNoOf('stepDo') || '1단계') + '에 ' + (curCat === 'etc' ? '무슨 일인지' : '무슨 일을 도와드릴지') + ' 적으면 다음 단계로 내려가요';
+      hint.className = 'step-next-hint';
+      btn.classList.remove('ready');
+      return;
+    }
+    if(miss.length){
+      hint.textContent = '⬇️ 아직 필수: ' + specMissText(miss) + ' — 아래에서 고르면 다음 단계로 내려가요';
+      hint.className = 'step-next-hint miss';
+      btn.classList.remove('ready');
+      return;
+    }
+    var nx = nextVisibleStep('stepDo');
+    var nno = nx ? (stepNoOf(nx.id) || '') : '';
+    hint.textContent = '✅ ' + (nno ? nno + '로 내려갈 준비가 됐어요' : '다음 단계로 내려갈 준비가 됐어요') + ' · Enter 또는 위 버튼';
+    hint.className = 'step-next-hint ok';
+    btn.classList.add('ready');
   }
 
   function renderSurvey(){
@@ -14628,10 +14779,29 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(t.id === 'subCustom'){
       curSubCustom = t.value;
       if(t.classList) t.classList.toggle('filled', !!curSubCustom.trim());
+      paintStepNext();
     }
   }
   $('#surveySlot').addEventListener('input', onSurveyInput);
   (function(){ var ef = $('#etcFirst'); if(ef) ef.addEventListener('input', onSurveyInput); })();
+
+  /* 1단계 Enter(완료·다음) · [다음 단계로 ↓] 버튼 — 2026-12-19 */
+  (function bindStepNext(){
+    var btn = $('#stepDoNext');
+    if(btn) btn.addEventListener('click', stepDoAdvance);
+    ['#surveySlot', '#etcFirst'].forEach(function(sel){
+      var box = $(sel);
+      if(!box) return;
+      box.addEventListener('keydown', function(e){
+        var t = e.target;
+        if(!t || !t.id) return;
+        if(e.isComposing || e.keyCode === 229) return;   /* 한글 조합 중 Enter 는 넘기지 않음 */
+        if(e.key !== 'Enter') return;
+        if(t.id === 'subCustom'){ e.preventDefault(); stepDoAdvance(); return; }
+        if(t.id === 'etcTask' && !e.shiftKey){ e.preventDefault(); stepDoAdvance(); return; }
+      });
+    });
+  })();
 
   function paintPick(off){
     $$('.cat').forEach(function(b){
@@ -15263,6 +15433,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     selTime = slotStr(p.h, p.m);
     paintRoll(); updateCta();
     if(!(opts && opts.silent)){
+      /* ⚡ 6,000원 초간단은 이용 시간이 10분 하나로 고정 — 시작 시각을 고르면 바로 요약으로 접고
+         다음 단계(#stepWhere)로 내려갑니다 (2026-12-19). */
+      if(curCat === 'micro'){
+        curDur = '10';
+        whenOpenOnly('done');
+        setTimeout(function(){
+          var nx = (typeof nextVisibleStep === 'function') ? nextVisibleStep('stepWhen') : $('#stepWhere');
+          if(nx && typeof scrollToEl === 'function') scrollToEl(nx);
+          else if(nx){ try{ nx.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+        }, 120);
+        return;
+      }
       whenGoTo('dur');
       setTimeout(function(){ var fc = document.querySelector('#durChips .dur-c.on'); if(fc && fc.focus){ try{ fc.focus({ preventScroll:true }); }catch(e){} } }, 180);
     }
@@ -15277,10 +15459,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     durCustomOpen = false;
     paintDurCustom();
     paintRoll(); updateCta();
-    if(!(opts && opts.silent) && curCat !== 'micro' && !isWide()){
+    if(!(opts && opts.silent) && !isWide()){
       whenOpenOnly('done');
       setTimeout(function(){
-        var pr = $('#stepPrice');
+        var pr = (curCat === 'micro')
+          ? ((typeof nextVisibleStep === 'function') ? nextVisibleStep('stepWhen') : $('#stepWhere'))
+          : $('#stepPrice');
         if(pr && typeof scrollToEl === 'function') scrollToEl(pr);
         else if(pr){ try{ pr.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
       }, 120);
@@ -16071,6 +16255,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(w){ w.hidden = true; w.innerHTML = ''; }
     }
     paintSpecCta();
+    if(typeof paintStepNext === 'function') paintStepNext();
   }
 
   function paintSpecCta(){
@@ -18471,7 +18656,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 📝 5단계 세부 작업 — 2026-12-16부터 칩이 아니라 직접 적는 한 칸입니다.
        비어 있으면 접수하지 않고 입력 칸으로 데려다 줍니다(칸이 없는 초간단 모드는 제외). */
     if(!isEtc && curCat !== 'micro' && !String(curSubCustom || '').trim()){
-      toast('5단계에 어떤 일을 도와드릴지 적어 주세요');
+      toast((stepNoOf('stepDo') || '1단계') + '에 어떤 일을 도와드릴지 적어 주세요');
       var sc = $('#subCustom');
       if(sc){
         try{ sc.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
@@ -26064,7 +26249,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     etcQuiet = true;
     try{ selectCat('etc', null, document.querySelector('.cat[data-cat="etc"]')); }
     finally{ etcQuiet = false; }
-    if(txt && !isWide()) toast('✏️ ‘' + txt + '’를 작업 내용에 채웠어요 · 2단계에서 이용 시간을 골라 주세요');
+    if(txt && !isWide()) toast('✏️ ‘' + txt + '’를 작업 내용에 채웠어요 · ' + (typeof stepNoOf === 'function' ? (stepNoOf('stepWhen') || '2단계') : '2단계') + '에서 이용 시간을 골라 주세요');
   }
 
   function aiGo(kind, cat){
