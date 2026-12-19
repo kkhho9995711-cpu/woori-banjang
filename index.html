@@ -6140,6 +6140,8 @@ html.big-font .chat-chip{min-height:44px;padding:0 10px;font-size:12px}
 .st-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px;
   font-family:var(--font-display);font-size:16px;line-height:1.25;color:var(--ink);
   letter-spacing:-.005em;font-weight:400;word-break:keep-all}
+/* 📱 뒤로가기로 앞 단계에 초점을 옮길 때 머리글에 테두리가 그려지지 않게 (2026-12-19 #25863) */
+.st-h[tabindex="-1"]:focus{outline:none}
 .st-n{flex:0 0 auto;display:inline-grid;place-items:center;height:23px;padding:0 9px;
   border-radius:8px;background:var(--green);color:var(--btn-fg);
   font-family:var(--font-display);font-size:11.5px;letter-spacing:.02em}
@@ -8708,6 +8710,22 @@ html.big-font .step-next-hint{font-size:14px}
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="cancelSheet">돌아가기</button>
       <button type="button" class="sheet-btn danger" id="cnlGo">취소 확정하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 📱 뒤로가기 확인 시트 — 작성 중인 내용을 지우고 나갈지 (2026-12-19 #25863) ----------
+     안드로이드 뒤로가기로 1단계 맨 위에서 내용이 있을 때만 뜹니다.
+     [계속 작성] = 적은 내용 그대로 그 자리에 · [지우고 나가기] = 초기화 후 첫 화면 -->
+<div class="sheet-wrap" id="wbLeaveSheet" hidden>
+  <div class="sheet-bd" data-close="wbLeaveSheet"></div>
+  <div class="sheet wb-leave-sheet" role="dialog" aria-modal="true" aria-labelledby="wbLeaveTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="wbLeaveTitle">작성 중인 내용을 지우고 첫 화면으로 갈까요?</h3>
+    <p class="sheet-sub">지금 적은 내용과 고른 항목이 모두 지워져요.</p>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn solid" id="wbLeaveStay">계속 작성</button>
+      <button type="button" class="sheet-btn danger" id="wbLeaveGo">지우고 나가기</button>
     </div>
   </div>
 </div>
@@ -20418,7 +20436,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
     'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet',
-    'mapLegalSheet', 'relSheet'];
+    'mapLegalSheet', 'relSheet', 'wbLeaveSheet'];
 
   function openSheet(id){
     if(id !== 'boxSheet' && id !== 'giftSheet'){ try{ boxForget(); }catch(e){} }
@@ -27262,14 +27280,26 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   /* ==================================================================
-     📱 안드로이드 뒤로가기(◀) — 페이지 이탈 대신 앱 안의 직전 화면으로 (2026-12-19 #25153)
+     📱 안드로이드 뒤로가기(◀) — 페이지 이탈 대신 앱 안의 직전 화면·직전 단계로
+        (2026-12-19 #25153 → #25863 · #25892)
      ------------------------------------------------------------------
      · 모달·시트·신청 화면(reqFold)·다른 탭이 열려 있을 때만 기록을 하나 쌓습니다(가드, history.pushState).
-     · 폰의 뒤로가기(popstate)가 오면: 열려 있는 모달·시트를 가장 위에서부터 하나 닫고,
-       없으면 신청 화면을 닫아 16칸 첫 화면으로 돌아갑니다. 다른 탭에 있으면 '미션 주기' 탭으로 돌아옵니다.
-     · 아직 닫을 화면이 남아 있으면 가드를 다시 쌓아, 뒤로가기를 연달아 눌러도 차례로 닫힙니다.
-     · 첫 화면(닫을 것 없음)에서의 뒤로가기는 원래대로 페이지를 떠납니다(앱에 가두지 않음).
+     · 폰의 뒤로가기(popstate)가 오면:
+         ① 열려 있는 모달·시트가 있으면 가장 위에서부터 하나만 닫습니다(입력값 그대로).
+         ② 신청서(reqFold) 안이면 — 지금 단계보다 앞 단계로 부드럽게 스크롤/포커스 이동(입력값 100% 보존).
+         ③ 1단계 맨 위에서 적은 내용이 있으면 바로 지우지 않고 확인 시트
+            「작성 중인 내용을 지우고 첫 화면으로 갈까요? [계속 작성] [지우고 나가기]」를 띄웁니다.
+         ④ 아무것도 안 적었을 때만 신청 화면을 닫고 16칸 첫 화면으로 돌아갑니다.
+         ⑤ 다른 탭에 있으면 '미션 주기' 탭으로 돌아옵니다.
+     · ⚠️ 2026-12-19 #25892 — popstate 안에서 history.pushState를 다시 걸면(사용자 손짓 없음)
+       안드로이드 크롬·PWA가 그 기록을 '건너뛸 기록'으로 보고 다음 뒤로가기 때 앱을 끝내
+       폰 바탕화면으로 내보냅니다. 그래서 popstate 안에서는 다시 pushState 하지 않고,
+       앱 안에 머물러 있는 상태에서 사용자가 화면을 터치(pointerdown·click, capture)하는 순간
+       가드가 비어 있으면(wbBackDepth < 1) 그 손짓 안에서 바로 다시 장전합니다(wbBackArmFromGesture).
+     · 손짓(user activation) 없이 지나가는 순간(부팅·임시저장 복원 등)에는 pushState를 쌓지 않습니다 —
+       그 기록도 크롬이 뒤로가기에서 건너뛸 수 있기 때문입니다. 첫 터치 때 손짓 안에서 장전됩니다.
      · 닫기 버튼으로 직접 닫으면 쌓아 둔 가드도 history.back()으로 조용히 정리합니다(뒤로 두 번 누르는 일 없음).
+     · 첫 화면(닫을 것 없음)에서의 뒤로가기는 원래대로 페이지를 떠납니다(앱에 가두지 않음).
      ================================================================== */
   var wbBackDepth = 0, wbBackSelf = false, wbBackBusy = false;
 
@@ -27291,21 +27321,189 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }catch(e){}
     return false;
   }
-  function wbBackPushGuard(){
-    try{ history.pushState({ wbGuard: 1 }, ''); wbBackDepth = 1; }catch(e){}
+  function wbBackHasActivation(){
+    try{
+      if(navigator.userActivation && typeof navigator.userActivation.hasBeenActive === 'boolean'){
+        return navigator.userActivation.hasBeenActive;
+      }
+    }catch(e){}
+    return true;
+  }
+  function wbBackPushGuards(n){
+    try{
+      var base = (history.state && history.state.wbGuard) ? (Number(history.state.wbGuard) || 0) : 0;
+      var cnt = Math.max(1, Math.min(12, Number(n) || 1));
+      for(var i = 1; i <= cnt; i++) history.pushState({ wbGuard: base + i }, '');
+      wbBackDepth = base + cnt;
+    }catch(e){}
+  }
+  /* 한 번에 쌓아 둘 가드 수 — 신청서가 열려 있으면 보이는 단계 수 + 2(확인 시트·여유).
+     그래야 사용자가 화면을 터치하지 않고 뒤로가기를 연달아 눌러도 단계를 하나씩 앱 안에서 거슬러 올라갑니다. */
+  function wbBackGuardBatch(){
+    try{
+      if(typeof reqOpen !== 'undefined' && reqOpen && typeof wbReqStepEls === 'function'){
+        var n = wbReqStepEls().length;
+        if(n > 0) return Math.min(12, n + 2);
+      }
+    }catch(e){}
+    return 2;
+  }
+  function wbBackPushGuard(){ wbBackPushGuards(wbBackGuardBatch()); }
+  /* 미리 쌓아 둔 가드 기록을 조용히 치웁니다(닫기 버튼·모두 닫힘 뒤). */
+  function wbBackDropGuards(){
+    var n = wbBackDepth;
+    if(!(n > 0)) return;
+    wbBackDepth = 0;
+    wbBackSelf = true;
+    try{ history.go(-n); }catch(e){ wbBackSelf = false; }
+    setTimeout(function(){ wbBackSelf = false; }, 900);
   }
   function wbBackSync(){
     if(wbBackBusy) return;
     try{
       var open = wbBackAnyOpen();
-      if(open && wbBackDepth < 1){ wbBackPushGuard(); return; }
-      if(!open && wbBackDepth > 0){
-        wbBackDepth = 0;
-        wbBackSelf = true;
-        try{ history.back(); }catch(e){ wbBackSelf = false; }
-        setTimeout(function(){ wbBackSelf = false; }, 900);
+      var onGuard = !!(history.state && history.state.wbGuard);
+      if(open && wbBackDepth < 1){
+        if(onGuard){ wbBackDepth = Math.max(1, Number(history.state.wbGuard) || 1); return; }   /* 새로고침 뒤 이미 가드 기록 위 */
+        if(!wbBackHasActivation()) return;         /* 손짓 없는 pushState는 크롬이 건너뜀 — 첫 터치 때 장전 */
+        wbBackPushGuard(); return;
       }
+      if(!open && wbBackDepth > 0) wbBackDropGuards();
     }catch(e){}
+  }
+
+  /* ---------- 신청서(reqFold) 단계별 뒤로가기 — 2026-12-19 #25863 ---------- */
+  var WB_REQ_STEP_IDS = ['stepMicro', 'stepDo', 'stepWho', 'stepWhen', 'stepPrice', 'stepWhere', 'stepLoad', 'stepAgree', 'stepCall'];
+  var wbStepBackLock = null;   /* 단계로 부드럽게 이동하는 동안 또 눌러도 같은 단계에 머물지 않게 */
+  function wbReqStepEls(){
+    var out = [];
+    for(var i = 0; i < WB_REQ_STEP_IDS.length; i++){
+      var el = document.getElementById(WB_REQ_STEP_IDS[i]);
+      if(el && !el.hidden && el.offsetHeight > 0) out.push(el);
+    }
+    return out;
+  }
+  /* 적어 둔 내용이 있는지 — 없을 때만 뒤로가기로 바로 닫습니다(절대 임의 초기화 금지). */
+  var wbReqDirtyWhy = [];
+  function wbReqDirty(){
+    var why = [];
+    try{
+      var has = function(v){ return !!(v && String(v).trim()); };
+      if(has(ADDR.text) || has(ADDR.road) || has(ADDR.place) || (typeof ADDR.lat === 'number' && isFinite(ADDR.lat))) why.push('addr');
+      var val = function(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+      if(has(val('addrInput'))) why.push('addrInput');
+      if(has(val('detail'))) why.push('detail');
+      if(has(val('memo'))) why.push('memo');
+      if(has(val('phone'))) why.push('phone');
+      if(has(val('eqMemo'))) why.push('eqMemo');
+      if(curCat === 'micro'){ if(microPicked) why.push('microPicked'); }
+      else { if(has(curSubCustom)) why.push('sub'); if(has(etcTask)) why.push('etc'); if(has(etcDur)) why.push('etcDur'); }
+      if(has(specQty)) why.push('specQty');
+      /* specVol 은 paintLoad 가 기본 업무강도로 자동 채우므로 '적은 내용'이 아닙니다. */
+      if(eqPick && eqPick.length) why.push('eqPick');
+      if((photos && photos.length) || (photoList && photoList.length)) why.push('photo');
+      if(noPhotoOk) why.push('noPhoto');
+      if(wbRolePick) why.push('role');
+      if(wbNbPicked) why.push('nb');
+      if(recurrence === 'weekly' || (recurDays && recurDays.length)) why.push('recur');
+      if(prefLeader && prefLeader !== 'any') why.push('pref');
+      if(whenStep && whenStep !== 'date') why.push('when');   /* 날짜·시각·이용 시간을 고른 적 있음 */
+      var sv = (curCat && typeof SURVEYS !== 'undefined') ? SURVEYS[curCat] : null;
+      if(sv && sv.qs && curAns){
+        for(var i = 0; i < sv.qs.length; i++){
+          var q = sv.qs[i];
+          if(curAns[q.k] && curAns[q.k] !== q.opts[0]) why.push('qs:' + q.k);
+        }
+      }
+    }catch(e){ why.push('err:' + (e && e.message || e)); }
+    wbReqDirtyWhy = why;
+    return why.length > 0;
+  }
+  /* 뒤로가기로 돌아갈 '바로 앞 단계' — 없으면 null(확인 시트 또는 닫기).
+     2단계 이상이면 한 단계씩 위로, 1단계에서 아래로 스크롤해 내려갔으면 1단계 머리로. */
+  function wbReqBackStep(dirty){
+    var steps = wbReqStepEls();
+    if(!steps.length) return null;
+    var base = (typeof topbarOffset === 'function' ? topbarOffset() : 100);
+    var i, idx = -1;
+    if(wbStepBackLock && Date.now() < wbStepBackLock.until){
+      for(i = 0; i < steps.length; i++){ if(steps[i].id === wbStepBackLock.id){ idx = i; break; } }
+      if(idx >= 0) return idx > 0 ? steps[idx - 1] : null;
+    }
+    var th = base + 120;   /* 머리글이 상단 머리(탭바) 바로 아래까지 올라와 있으면 그 단계에 있는 것으로 봅니다 */
+    for(i = 0; i < steps.length; i++){
+      if(steps[i].getBoundingClientRect().top <= th) idx = i;
+    }
+    if(idx > 0) return steps[idx - 1];
+    if(dirty){
+      var s0 = steps[0].getBoundingClientRect();
+      if(s0.top < base - 40) return steps[0];
+    }
+    return null;
+  }
+  function wbReqGoStep(el){
+    if(!el || !el.id) return false;
+    wbStepBackLock = { id: el.id, until: Date.now() + 900 };
+    try{
+      if(typeof scrollToEl === 'function') scrollToEl(el);
+      else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+    try{
+      var h = el.querySelector('.st-h') || el;
+      if(h && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+      if(h && h.focus) setTimeout(function(){ try{ h.focus({ preventScroll: true }); }catch(e){ try{ h.focus(); }catch(e2){} } }, 380);
+    }catch(e){}
+    try{
+      var no = (typeof stepNoOf === 'function' ? stepNoOf(el.id) : '') || '';
+      var t = el.querySelector('.st-h'), title = '';
+      if(t){
+        var c = t.cloneNode(true);
+        var q = c.querySelector('.st-q'); if(q && q.parentNode) q.parentNode.removeChild(q);
+        var n = c.querySelector('.st-n'); if(n && n.parentNode) n.parentNode.removeChild(n);
+        title = String(c.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      if(typeof toast === 'function') toast('◀ ' + (no || '앞 단계') + (title ? ' ' + title : '') + '로 돌아왔어요 · 적은 내용은 그대로예요');
+    }catch(e){}
+    return true;
+  }
+  /* [지우고 나가기] — 접수 완료 때와 같은 값으로 신청서를 첫 상태로 되돌립니다. */
+  function wbReqResetForm(){
+    try{ wbDraftClear(); }catch(e){}
+    curCat = null; curAns = {}; curDur = '30'; durCustomOpen = false; workLoad = 'light';
+    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
+    recurrence = 'once'; recurDays = [];
+    wbRolePick = ''; wbNbPicked = false;
+    try{ paintRec(); }catch(e){}
+    try{ clearQuickTitle(); }catch(e){}
+    try{ clearPopPressed(); }catch(e){}
+    prefLeader = 'any';
+    try{ paintPref(); }catch(e){}
+    try{ renderSurvey(); }catch(e){}
+    try{ whenOpenOnly('date'); }catch(e){}
+    try{ paintPick(true); }catch(e){}
+    var t2 = dayStart(new Date());
+    selDate = new Date(t2.getFullYear(), t2.getMonth(), t2.getDate() + 1);
+    selTime = '10:00';
+    viewY = selDate.getFullYear(); viewM = selDate.getMonth();
+    try{ renderPicker(); }catch(e){}
+    try{ clearZone(); }catch(e){}
+    var d = $('#detail'); if(d) d.value = '';
+    var p = $('#phone'); if(p) p.value = '';
+    var m = $('#memo'); if(m) m.value = '';
+    var ag = $('#agreeAll'); if(ag) ag.checked = false;
+    try{ clearEq(); }catch(e){}
+    try{ clearPreviews(); }catch(e){}
+    photos = []; photoList = [];
+    try{ specClear(); }catch(e){}
+    var ph = $('#photo'); if(ph) ph.value = '';
+    var pa = $('#photoAlbum'); if(pa) pa.value = '';
+    try{ wbPhotoBusy = false; }catch(e){}
+    var ub = $('#uploadBox'); if(ub) ub.classList.remove('filled');
+    try{ paintSpec(); }catch(e){}
+    try{ paintRefer(); }catch(e){}
+    try{ updateCta(); }catch(e){}
+    try{ clearGuardWarn(); }catch(e){}
+    try{ phoneErr(false); }catch(e){}
   }
   function wbBackCloseOne(){
     var el;
@@ -27332,6 +27530,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return true;
     }
     if(typeof reqOpen !== 'undefined' && reqOpen){
+      /* 📱 2026-12-19 #25863 — 뒤로가기로 적은 내용을 절대 바로 지우지 않습니다. */
+      try{ if(typeof wbDraftFlush === 'function') wbDraftFlush(); }catch(e){}
+      var dirty = wbReqDirty();
+      var prev = wbReqBackStep(dirty);
+      if(prev){ wbReqGoStep(prev); return true; }
+      if(dirty){
+        /* 1단계 맨 위 + 적은 내용 있음 → 확인 시트(계속 작성 / 지우고 나가기) */
+        try{ openSheet('wbLeaveSheet'); }catch(e){}
+        return true;
+      }
+      /* 아무것도 안 적었을 때만 바로 닫아 첫 화면으로 */
       closeReq();
       if(!isWide()){
         try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} }
@@ -27347,20 +27556,64 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   function fbBackOnPop(){
     if(wbBackSelf){ wbBackSelf = false; wbBackDepth = 0; return; }
-    wbBackDepth = 0;   /* 사용자가 쌓아 둔 가드 기록을 소비했습니다 */
+    /* 지금 서 있는 기록의 가드 번호로 깊이를 맞춥니다 — 연달아 누르거나 새로고침해도 정확. */
+    wbBackDepth = (history.state && history.state.wbGuard) ? (Number(history.state.wbGuard) || 0) : 0;
     wbBackBusy = true;
-    var closed = false;
-    try{ closed = wbBackCloseOne(); }catch(e){ closed = false; }
+    var handled = false;
+    try{ handled = wbBackCloseOne(); }catch(e){ handled = false; }
     wbBackBusy = false;
-    if(closed && wbBackAnyOpen()) wbBackPushGuard();   /* 남은 화면이 있으면 다음 뒤로가기도 받도록 */
+    /* ⚠️ 여기서 history.pushState를 다시 걸지 않습니다 — 사용자 손짓 없는 pushState는
+       안드로이드 크롬·PWA가 다음 뒤로가기에서 건너뛰어 앱 밖(바탕화면)으로 내보냅니다(#25892).
+       대신 열기·터치 순간에 미리 쌓아 둔 가드(wbBackGuardBatch)로 연달아 뒤로가기를 받고,
+       다 쓴 뒤 앱 안에 남아 있으면 다음 터치(pointerdown/click) 순간 wbBackArmFromGesture()가 다시 장전합니다. */
+    if(wbBackDepth > 0 && !wbBackAnyOpen()) wbBackDropGuards();   /* 다 닫혔는데 가드가 남았으면 치움 */
+  }
+  /* 사용자가 화면을 터치하는 순간 — 앱 안에 머물러 있는데 가드가 비었으면 바로 다시 장전(손짓 있음). */
+  function wbBackArmFromGesture(){
+    try{
+      if(wbBackBusy || wbBackDepth >= 1) return;
+      if(!wbBackAnyOpen()) return;
+      wbBackPushGuard();
+    }catch(e){}
   }
   try{ window.addEventListener('popstate', fbBackOnPop); }catch(e){}
-  try{ window.WBBack = { sync: wbBackSync, arm: wbBackSync }; }catch(e){}
+  try{
+    document.addEventListener('pointerdown', wbBackArmFromGesture, { capture: true, passive: true });
+    document.addEventListener('touchstart', wbBackArmFromGesture, { capture: true, passive: true });
+    document.addEventListener('click', wbBackArmFromGesture, { capture: true, passive: true });
+  }catch(e){}
+  /* 뒤로가기 확인 시트 — [계속 작성]은 지우지 않고 그대로, [지우고 나가기]만 초기화 후 닫기 */
+  (function bindWbLeave(){
+    function hide(){ var sh = document.getElementById('wbLeaveSheet'); if(sh) sh.hidden = true; }
+    var stay = document.getElementById('wbLeaveStay');
+    if(stay) stay.addEventListener('click', function(){
+      hide();
+      try{ wbBackSync(); }catch(e){}   /* 클릭 순간이라 가드를 손짓 안에서 다시 장전 */
+      try{ toast('계속 작성해 주세요 · 적은 내용은 그대로예요'); }catch(e){}
+    });
+    var go = document.getElementById('wbLeaveGo');
+    if(go) go.addEventListener('click', function(){
+      hide();
+      try{ wbReqResetForm(); }catch(e){}
+      try{ closeReq(); }catch(e){}
+      if(!isWide()){
+        var c = $('#cats');
+        try{ (c || $('#reqFold')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
+      }
+      try{ toast('작성 중인 내용을 지우고 첫 화면으로 돌아왔어요'); }catch(e){}
+    });
+  })();
+  try{ window.WBBack = { sync: wbBackSync, arm: wbBackSync, state: function(){ var dirty = (typeof reqOpen !== 'undefined' && reqOpen) ? wbReqDirty() : false; return { depth: wbBackDepth, busy: wbBackBusy, anyOpen: wbBackAnyOpen(), dirty: dirty, why: wbReqDirtyWhy.slice(), whenStep: (typeof whenStep !== 'undefined' ? whenStep : '') }; } }; }catch(e){}
   function wbBackBoot(){
     /* 새로고침 뒤 기록에 남아 있는 가드가 있으면 개수를 맞춰 둡니다. */
     try{
-      if(history.state && history.state.wbGuard){ wbBackDepth = 1; wbBackSync(); }
-      else { wbBackDepth = 0; wbBackSync(); }
+      /* 뒤로가기로 앞 단계에 돌아갈 때 브라우저가 예전 스크롤(맨 위)로 되돌리지 않게 —
+         단계 스크롤은 wbReqGoStep이 직접 부드럽게 옮깁니다(2026-12-19 #25863). */
+      if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    }catch(e){}
+    try{
+      wbBackDepth = (history.state && history.state.wbGuard) ? (Number(history.state.wbGuard) || 0) : 0;
+      wbBackSync();
     }catch(e){}
   }
 
