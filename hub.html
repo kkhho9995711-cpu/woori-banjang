@@ -426,23 +426,63 @@
   footer{ border-top-color:#E3EAF2; }
 
 
-  /* ===== 2026-12-21 첫 화면 — 대표 홍보영상 + 핵심 3줄 + 바로 시작하기 ===== */
+  /* ===== 2026-12-21 초간단 1안 — 고객용 3편 · 반장용 3편 탭 + 가로 스와이프 캐러셀 + 핵심 3줄 + 주 CTA ===== */
   .hubhero{ margin:10px 0 0; }
-  .hero-stage{
-    position:relative; width:100%; height:min(42vh, 400px);
-    border-radius:20px; overflow:hidden;
-    background:linear-gradient(180deg,#1B2B44,#101B2D);
+  .hero-tabs{
+    display:grid; grid-template-columns:1fr 1fr; gap:6px;
+    padding:4px; border-radius:16px; background:#E9EEF5; border:1px solid #D5DFEA;
+  }
+  .hero-tab{
+    min-height:46px; padding:0 8px; border:0; border-radius:12px; background:transparent;
+    font-family:inherit; font-size:16.5px; font-weight:900; letter-spacing:-.03em;
+    color:#4A5C72; cursor:pointer;
+  }
+  .hero-tab.on{ background:#FFFFFF; color:#16263F; box-shadow:0 2px 8px rgba(17,24,39,.14); }
+  .hero-tab:active{ transform:scale(.98); }
+  .hero-tab:focus-visible{ outline:3px solid #16263F; outline-offset:1px; }
+
+  .hero-car[hidden]{ display:none; }
+  .hero-stage{ position:relative; margin:8px 0 0; }
+  .hero-track{
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    width:100%; height:min(41vh, 380px);
+    border-radius:20px; background:linear-gradient(180deg,#1B2B44,#101B2D);
     border:1px solid #E3EAF2;
     box-shadow:0 10px 24px -14px rgba(22,38,63,.55), 0 2px 8px rgba(17,24,39,.05);
+    scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch;
   }
-  .hero-stage video{ display:block; width:100%; height:100%; object-fit:contain; background:transparent; }
-  .hero-cap{
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    margin:7px 0 0; font-size:13px; font-weight:800; color:#5C6E85; letter-spacing:-.02em;
+  .hero-track::-webkit-scrollbar{ display:none; }
+  .hero-slide{
+    position:relative; scroll-snap-align: start; flex: 0 0 100%;
+    width:100%; height:100%; min-width:0;
   }
-  .hero-cap .cico{ width:15px; height:15px; color:#B8470B; }
+  .hero-slide video{ display:block; width:100%; height:100%; object-fit:contain; background:transparent; }
+  .hero-badge{
+    position:absolute; top:10px; right:10px; z-index:2; pointer-events:none;
+    padding:4px 10px; border-radius:999px; background:rgba(16,27,45,.72); color:#FFFFFF;
+    font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; white-space:nowrap;
+  }
+  .hero-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+    width:44px; height:44px; padding:0; border:0; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer;
+    background:rgba(255,255,255,.94); color:#16263F;
+    font-size:27px; font-weight:900; line-height:1;
+    box-shadow:0 2px 10px rgba(0,0,0,.28);
+  }
+  .hero-arrow.hero-prev{ left:6px; }
+  .hero-arrow.hero-next{ right:6px; }
+  .hero-arrow:disabled{ opacity:.3; cursor:default; }
+  .hero-arrow:active:not(:disabled){ transform:translateY(-50%) scale(.94); }
+  .hero-arrow:focus-visible{ outline:3px solid #FFB37A; outline-offset:2px; }
+  .hero-dots{ display:flex; align-items:center; justify-content:center; gap:2px; margin:6px 0 0; min-height:24px; }
+  .hero-dot{ width:28px; height:24px; padding:0; border:0; background:transparent; display:grid; place-items:center; cursor:pointer; }
+  .hero-dot::before{ content:""; display:block; width:8px; height:8px; border-radius:50%; background:#C9D3E0; transition:width .18s, background .18s; }
+  .hero-dot.on::before{ width:20px; border-radius:5px; background:#E2701A; }
+  .hero-count{ margin-left:4px; font-size:13px; font-weight:800; color:#5C6E85; letter-spacing:-.02em; white-space:nowrap; }
+
   .hero-keys{
-    list-style:none; margin:10px 0 0; padding:10px 13px;
+    list-style:none; margin:8px 0 0; padding:10px 13px;
     display:grid; gap:6px; border-radius:16px; background:#FFFFFF;
     border:1px solid #E3EAF2; box-shadow:0 2px 8px rgba(17,24,39,.04);
   }
@@ -458,7 +498,7 @@
   .hero-keys li:nth-child(3) .hk-ico{ background:#F0F9F3; color:#2F6B4F; }
   .hero-cta{
     display:flex; align-items:center; justify-content:center; gap:8px;
-    margin:10px 0 0; min-height:58px; padding:12px 16px; border-radius:16px;
+    margin:8px 0 0; min-height:58px; padding:12px 16px; border-radius:16px;
     background:linear-gradient(180deg,#E2701A,#C25511); color:#FFFFFF;
     font-size:19px; font-weight:900; letter-spacing:-.035em; text-align:center;
     box-shadow:0 10px 20px -10px rgba(194,85,17,.65), inset 0 2px 0 rgba(255,255,255,.22);
@@ -466,8 +506,27 @@
   .hero-cta:active{ transform:scale(.985); filter:brightness(.97); }
   .hero-cta:focus-visible{ outline:3px solid #16263F; outline-offset:2px; }
   .hero-cta .arw{ font-size:20px; line-height:1; }
-  /* 카드 안 링크 복사 버튼을 없앴으니 가격 줄이 카드 전체 폭을 씁니다 */
-  .card .cp{ padding-right:0; }
+
+  /* ===== 초간단 1안 하단 — 오픈 알림 · 링크 복사 · 피클 열기 · 사업자·법적 고지 푸터 ===== */
+  .wlink{ margin:14px 0 0; }
+  .hubcopy{ margin:14px 0 0; }
+  .pk{ margin:12px 0 0; }
+  .bizfoot{
+    margin:22px 0 0; padding:14px 0 env(safe-area-inset-bottom,0px);
+    border-top:1px solid var(--line); text-align:center;
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  }
+  .bizfoot .bf-note{
+    margin:0 0 8px; font-size:10.5px; line-height:1.55; color:var(--muted);
+    letter-spacing:-.01em; word-break:keep-all; text-align:left;
+  }
+  .bizfoot .bf-note b{ color:var(--ink-2); font-weight:800; }
+  .bizfoot .bf-note .cico{ width:11px; height:11px; color:#D9621A; vertical-align:-.12em; }
+  .bizfoot .bf-info{ margin:0; font-size:11px; line-height:1.55; color:var(--muted); letter-spacing:-.015em; word-break:keep-all; }
+  .bizfoot .bf-info p{ margin:0; }
+  .bizfoot .bf-info b{ font-weight:800; color:var(--ink-2); margin-right:3px; }
+  .bizfoot .bf-info i{ font-style:normal; color:var(--line); margin:0 5px; }
+  .bizfoot .pagefoot{ margin:6px 0 0; font-size:9.5px; opacity:.55; }
 </style>
 </head>
 <body>
@@ -483,185 +542,83 @@
     </div>
   </header>
 
-  <!-- ===== 🎬 첫 화면 — 대표 홍보영상(15초) + 핵심 3줄 + 바로 시작하기 (2026-12-21) ===== -->
-  <section class="hubhero" aria-label="우리동네반장 15초 홍보영상과 핵심 혜택">
-    <div class="hero-stage">
-      <video id="hubHeroVideo" controls playsinline preload="metadata"
-             poster="videos/ep01.jpg" src="videos/ep01.mp4" width="1080" height="1920"
-             aria-label="우리동네반장 15초 대표 홍보영상 — 동네 반장이 30분 만에 도와드려요"></video>
+  <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 3편 탭 + 가로 스와이프 영상 캐러셀 + 핵심 3줄 + 주 CTA ===== -->
+  <section class="hubhero" id="hubHero" aria-label="우리동네반장 홍보영상과 핵심 혜택">
+    <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 고객용 3편 · 반장용 3편">
+      <button type="button" class="hero-tab on" id="hubTabCust" data-group="customer" aria-pressed="true">고객용 3편</button>
+      <button type="button" class="hero-tab" id="hubTabLeader" data-group="leader" aria-pressed="false">반장용 3편</button>
     </div>
-    <p class="hero-cap"><span class="cico i-play" aria-hidden="true"></span> 15초 홍보영상 · 보고 바로 시작하세요</p>
-    <ul class="hero-keys">
+
+    <!-- 고객용 3편 (기본 선택) -->
+    <div class="hero-car" id="hubCarCust" data-group="customer" role="group" aria-roledescription="carousel" aria-label="고객용 홍보영상 3편">
+      <div class="hero-stage">
+        <div class="hero-track" id="hubTrackCust" role="group" aria-label="고객용 3편 — 옆으로 넘겨 보세요">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 배추 뽑기">
+            <span class="hero-badge">01편 · 배추 뽑기</span>
+            <video id="hubHeroVideo" controls playsinline preload="metadata" poster="videos/ep01.jpg" src="videos/ep01.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 1편 — 배추 뽑기 · 농촌·텃밭"></video>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 유리창 청소">
+            <span class="hero-badge">02편 · 유리창 청소</span>
+            <video id="hubHeroVideo2" controls playsinline preload="metadata" poster="videos/ep02.jpg" src="videos/ep02.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 2편 — 유리창 청소 · 집안일·청소"></video>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 · 장보기·약국">
+            <span class="hero-badge">03편 · 장보기·약국</span>
+            <video id="hubHeroVideo3" controls playsinline preload="metadata" poster="videos/ep03.jpg" src="videos/ep03.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 3편 — 장보기·약국 · 생활 심부름"></video>
+          </div>
+        </div>
+        <button type="button" class="hero-arrow hero-prev" id="hubPrevCust" aria-label="이전 영상" aria-controls="hubTrackCust">‹</button>
+        <button type="button" class="hero-arrow hero-next" id="hubNextCust" aria-label="다음 영상" aria-controls="hubTrackCust">›</button>
+      </div>
+      <div class="hero-dots" id="hubDotsCust">
+        <button type="button" class="hero-dot on" data-slide="0" aria-label="고객용 1번째 영상 보기" aria-current="true"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="고객용 2번째 영상 보기"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="고객용 3번째 영상 보기"></button>
+        <span class="hero-count" aria-live="polite">1 / 3 · 옆으로 넘겨 보세요</span>
+      </div>
+    </div>
+
+    <!-- 반장용 3편 (탭을 누르면 표시) -->
+    <div class="hero-car" id="hubCarLeader" data-group="leader" role="group" aria-roledescription="carousel" aria-label="반장용 홍보영상 3편" hidden>
+      <div class="hero-stage">
+        <div class="hero-track" id="hubTrackLeader" role="group" aria-label="반장용 3편 — 옆으로 넘겨 보세요">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 가구 이동·조립">
+            <span class="hero-badge">06편 · 가구 이동·조립</span>
+            <video id="hubHeroVideo6" controls playsinline preload="metadata" poster="videos/ep06.jpg" src="videos/ep06.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 6편 — 가구 이동·조립 · 조립·간단 수리"></video>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 숙제 보조">
+            <span class="hero-badge">07편 · 숙제 보조</span>
+            <video id="hubHeroVideo7" controls playsinline preload="metadata" poster="videos/ep07.jpg" src="videos/ep07.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 7편 — 숙제 보조 · 자녀학습·등하원"></video>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 · 산책·배드민턴">
+            <span class="hero-badge">08편 · 산책·배드민턴</span>
+            <video id="hubHeroVideo8" controls playsinline preload="metadata" poster="videos/ep08.jpg" src="videos/ep08.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 8편 — 산책·배드민턴 · 취미·운동 동행"></video>
+          </div>
+        </div>
+        <button type="button" class="hero-arrow hero-prev" id="hubPrevLeader" aria-label="이전 영상" aria-controls="hubTrackLeader">‹</button>
+        <button type="button" class="hero-arrow hero-next" id="hubNextLeader" aria-label="다음 영상" aria-controls="hubTrackLeader">›</button>
+      </div>
+      <div class="hero-dots" id="hubDotsLeader">
+        <button type="button" class="hero-dot on" data-slide="0" aria-label="반장용 1번째 영상 보기" aria-current="true"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="반장용 2번째 영상 보기"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="반장용 3번째 영상 보기"></button>
+        <span class="hero-count" aria-live="polite">1 / 3 · 옆으로 넘겨 보세요</span>
+      </div>
+    </div>
+
+    <ul class="hero-keys" id="hubHeroKeys">
       <li><span class="hk-ico" aria-hidden="true"><span class="cico i-bolt"></span></span><span><b>6천원 행사(10가지 6,000원)</b></span></li>
       <li><span class="hk-ico" aria-hidden="true"><span class="cico i-money"></span></span><span><b>30분 9,900원부터</b></span></li>
       <li><span class="hk-ico" aria-hidden="true"><span class="cico i-gift"></span></span><span><b>지인 소개 시 6,000원 무료 체험 쿠폰</b></span></li>
     </ul>
-    <a class="hero-cta" id="hubStartBtn" href="./"><span>우리동네반장 바로 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
+    <a class="hero-cta" id="hubStartBtn" href="./"><span id="hubStartTx">우리동네반장 바로 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
   </section>
 
-  <p class="trustline">
-    <span class="tk" aria-hidden="true"><span class="cico i-check"></span></span>
-    <span>동네 신원 확인된 반장이 갑니다<span class="tl2">· 앱 설치 없음</span></span>
-  </p>
-
-  <!-- ===== 🔍 한 줄 기본 AI 검색 — 적거나 말하면 메인이 그 분야 신청 화상을 바로 열어 줍니다 ===== -->
-  <form class="hubai" id="hubAiBar" role="search" action="./" method="get" aria-label="기본 AI 검색">
-    <span class="hai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 L20.5 20.5"/></svg></span>
-    <input class="hai-in" id="hubAiInput" name="q" type="search" autocomplete="off" enterkeyhint="search"
-           placeholder="무엇을 도와드릴까요?" title="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기"
-           aria-label="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기">
-    <button type="button" class="hai-mic" id="hubAiMic" aria-pressed="false"
-            aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0 M12 17.8V21 M8.6 21h6.8"/></svg></button>
-    <button type="submit" class="hai-find" id="hubAiFind" aria-label="검색">찾기</button>
-  </form>
-
-  <!-- 🚧 오픈 전 잠금 (2026-12-16 관호님 지시) — 구경은 그대로, 일반 신청·반장 등록만 오픈 후.
-       정식 오픈으로 바뀌면(대표자 앱 스위치 → 다시 배포) 이 줄은 저절로 사라집니다. -->
-  <p class="pre-bar" id="hubPreBar" role="status"><span class="cico i-alert" aria-hidden="true"></span><span>정식 오픈 준비 중 · 둘러보기 전용 (일반 신청/등록 오픈 후 가능)</span></p>
-
-  <!-- 📢 고객용 혜택 두 줄 — 2026-12-18 관호님 승인(공지 팝업과 같은 문구) -->
-  <p class="benefit" id="hubBenefit">
-    <span><span class="bf-ico" aria-hidden="true"><span class="cico i-bolt"></span></span><span>첫 칸 <b>6천원 행사</b> — 세탁소·종량제·음식물·번호표 등 10가지 심부름은 <b>딱 6,000원 정액</b></span></span>
-    <span><span class="bf-ico" aria-hidden="true"><span class="cico i-gift"></span></span><span>지인에게 소개하면 친구는 <b><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사</b> 첫 주문에 <b>6,000원 쿠폰</b>(0원 무료 체험) · 완료 확정되면 나도 <b>6,000원 쿠폰</b> · <b>6천원 행사 전용</b>(일반 미션 미적용)</span></span>
-  </p>
-
-  <!-- 🎬 10편 애니메이션 — 위 버튼(6,000원)은 그대로 맨 위에 두고, 바로 아래 한 줄 -->
-  <a class="vlink" href="videos.html">
-    <span class="vlink-ico" aria-hidden="true"><span class="cico i-movie"></span></span>
-    <span class="vlink-tx"><span class="vlink-b">10편 애니메이션으로 보기</span><span class="vlink-s">15초면 끝 · 보고 바로 신청</span></span>
-    <span class="vlink-go" aria-hidden="true">›</span>
-  </a>
-
-  <!-- 📍 다른 동네 오픈 알림 신청 — 사는 동네가 와부읍이 아니면 대기열로 (2026-12-17) -->
+  <!-- 📍 다른 동네 오픈 알림 신청 — 사는 동네가 와부읍이 아니면 대기열로 -->
   <a class="wlink" href="./?wl=1" id="hubWlLink">
     <span class="vlink-ico" aria-hidden="true"><span class="cico i-pin"></span></span>
     <span class="vlink-tx"><span class="vlink-b">다른 동네 오픈 알림 신청</span><span class="wl-s">사는 동네가 열릴 때 가장 먼저 알려드려요</span></span>
     <span class="vlink-go" aria-hidden="true">›</span>
   </a>
-
-  <!-- 🛠️ 반장 모집 입구 — 반장 혜택을 한 줄로 알리고 지원·모집 화면으로 (2026-12-18) -->
-  <a class="wlink leader" href="./?go=leader" id="hubLeaderLink">
-    <span class="vlink-ico" aria-hidden="true"><span class="cico i-tools"></span></span>
-    <span class="vlink-tx"><span class="vlink-b">덕소에서 반장으로 함께하기</span><span class="wl-s">초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10%·당일 정산</span></span>
-    <span class="vlink-go" aria-hidden="true">›</span>
-  </a>
-
-  <p class="pickguide"><span class="cico i-clipboard" aria-hidden="true"></span> 아래 16개 분야 중 골라 바로 신청하세요</p>
-
-  <ul class="cats" id="cats">
-    <li class="cw">
-      <a class="card hot micro" id="microCard" href="./?cat=micro" data-copy="./?cat=micro">
-        <span class="ci" aria-hidden="true"><img src="ic-micro.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">6천원 행사</span>
-        <span class="cp">6,000원 · 10가지</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=clean" data-copy="./?cat=clean">
-        <span class="ci" aria-hidden="true"><img src="ic-clean.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">청소·정리</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
-        <span class="ci" aria-hidden="true"><img src="ic-repair.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">고치고·설치</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=move" data-copy="./?cat=move">
-        <span class="ci" aria-hidden="true"><img src="ic-move.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">짐·운반</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=errand" data-copy="./?cat=errand">
-        <span class="ci" aria-hidden="true"><img src="ic-errand.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">장보기·심부름</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=pet" data-copy="./?cat=pet">
-        <span class="ci" aria-hidden="true"><img src="ic-pet.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">반려동물</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=car" data-copy="./?cat=car">
-        <span class="ci" aria-hidden="true"><img src="ic-car.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">세차·차량</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=farm" data-copy="./?cat=farm">
-        <span class="ci" aria-hidden="true"><img src="ic-farm.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">농촌·텃밭</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=digital" data-copy="./?cat=digital">
-        <span class="ci" aria-hidden="true"><img src="ic-digital.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">스마트폰·컴퓨터</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=care" data-copy="./?cat=care">
-        <span class="ci" aria-hidden="true"><img src="ic-care.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">어르신·병원동행</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=laundry" data-copy="./?cat=laundry">
-        <span class="ci" aria-hidden="true"><img src="ic-laundry.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">빨래·세탁</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=parcel" data-copy="./?cat=parcel">
-        <span class="ci" aria-hidden="true"><img src="ic-parcel.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">택배·반품·중고</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=clinic" data-copy="./?cat=clinic">
-        <span class="ci" aria-hidden="true"><img src="ic-clinic.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">병원·공공 접수</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=waste" data-copy="./?cat=waste">
-        <span class="ci" aria-hidden="true"><img src="ic-waste.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">대형폐기물·배출</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=pest" data-copy="./?cat=pest">
-        <span class="ci" aria-hidden="true"><img src="ic-pest.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">벌레·해충</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-    <li class="cw">
-      <a class="card" href="./?cat=etc" data-copy="./?cat=etc">
-        <span class="ci" aria-hidden="true"><img src="ic-etc.webp" alt="" width="52" height="52" decoding="async" draggable="false"></span>
-        <span class="cn">직접 미션주기</span>
-        <span class="cp">30분 9,900원</span>
-      </a>
-    </li>
-  </ul>
 
   <div class="hubcopy">
     <button type="button" id="copyHub"><span class="cico i-link" aria-hidden="true"></span> 이 페이지 링크 복사</button>
@@ -676,23 +633,16 @@
     </div>
   </div>
 
-  <section class="trust">
-    <ul class="steps">
-      <li><i aria-hidden="true"><span class="cico i-memo"></span></i>미션 등록</li>
-      <li><i aria-hidden="true"><span class="cico i-person"></span></i>반장 배정</li>
-      <li><i aria-hidden="true"><span class="cico i-lock"></span></i>안심 결제</li>
-      <li><i aria-hidden="true"><span class="cico i-check"></span></i>완료·정산</li>
-    </ul>
-    <p class="fine">
-      도착 전 취소는 <b>100% 전액 환불</b>, 현장 도착 후 취소(노쇼 포함)는 일반 미션 <b>2,970원 공제 후 전액 환불</b>(<span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사는 도착 후 취소 불가), 착수 후에는 30분 단위 실사용 공제예요.
-      결제는 담당자가 내용을 확인한 뒤 신청서에 적어 주신 연락처로 안내드립니다.
-      신청 정보는 접수를 위해 <b>Google LLC(미국)</b>의 구글 폼으로 전송됩니다.
-    </p>
-  </section>
-
-  <footer>
-    우리동네반장 · 와부읍 1기 · 대표 권관호<br>
-    문의: 화면 안 고객센터 (10:00~21:00)
+  <!-- 🦶 사업자 정보 · 법적 고지 푸터 -->
+  <footer class="bizfoot" data-pv-skip aria-label="사업자 정보와 법적 고지">
+    <p class="bf-note">도착 전 취소는 <b>100% 전액 환불</b>, 현장 도착 후 취소(노쇼 포함)는 일반 미션 <b>2,970원 공제 후 전액 환불</b>(<span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사는 도착 후 취소 불가), 착수 후에는 30분 단위 실사용 공제예요. 결제는 담당자가 내용을 확인한 뒤 신청서에 적어 주신 연락처로 안내드립니다. 신청 정보는 접수를 위해 <b>Google LLC(미국)</b>의 구글 폼으로 전송됩니다.</p>
+    <div class="bf-info">
+      <p><b>상호</b>창업공간<i>|</i><b>대표</b>권관호<i>|</i><b>사업자등록번호</b>111-07-92662</p>
+      <p><b>주소</b>경기도 남양주시 와부읍 덕소로2번길 135, 102동 402호</p>
+      <p><b>이메일</b>kkhho9995711@gmail.com<i>|</i><b>통신판매업</b>신고 2026-12-17 처리 완료 · 접수번호 20260521-97867957</p>
+      <p>문의: 화면 안 고객센터 (10:00~21:00)</p>
+    </div>
+    <p class="pagefoot">우리동네반장 · 와부읍 1기</p>
   </footer>
 
 </div>
@@ -700,22 +650,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* 🚧 오픈 전 잠금 값 — 빌드(web/build.py)가 운영 기준을 이 자리에 박습니다.
-   null 이면 잠금(안전한 쪽)으로 보고, 정식 오픈이면 위 안내줄을 감춥니다. */
-window.POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
-(function(){
-  function prelaunchLocked(){
-    var p = window.POLICY_BAKED;
-    if (!p || typeof p !== 'object') return true;
-    if (p.prelaunch_lock === false) return false;
-    if (String(p.prelaunch_lock) === 'false' || String(p.prelaunch_lock) === '0') return false;
-    return true;
-  }
-  try{
-    var pb = document.getElementById('hubPreBar');
-    if (pb && !prelaunchLocked()) pb.hidden = true;
-  }catch(e){}
-})();
 (function(){
   'use strict';
   var toastEl = document.getElementById('toast');
@@ -728,14 +662,9 @@ window.POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발",
     toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2600);
   }
 
-  function abs(rel){
-    try { return new URL(rel, location.href).href; }
-    catch(e){ return rel; }
-  }
-
   /* 클립보드 → 안 되면 옛 방식(textarea) → 그래도 안 되면 골라서 복사할 창 */
   function fallbackCopy(txt){
-    try {
+    try{
       var ta = document.createElement('textarea');
       ta.value = txt;
       ta.setAttribute('readonly', '');
@@ -793,88 +722,6 @@ window.POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발",
     copyText(base, '🔗 허브 주소를 복사했어요 · 광고·전단·프로필에 붙여넣기');
   });
 
-  /* 🔍 한 줄 기본 AI 검색 — 허브에는 AI 표가 없어 메인(index)으로 넘깁니다.
-     메인의 첫 화면 검색창에 그 말이 그대로 들어가고, 1.5초 뒤 그 분야 신청 화상이 열립니다.
-     🎙️는 폰 브라우저에서 바로 되고, 안 되는 화면(iOS 인앱 등)에서는 안내로 바꿉니다. */
-  /* 허브는 글자가 커서(어르신 기준) 예시 두 개만 보입니다 — 전체 예시는 title·aria-label에 있습니다. */
-  var aiForm = document.getElementById('hubAiBar');
-  var aiInp = document.getElementById('hubAiInput');
-  var aiMic = document.getElementById('hubAiMic');
-  if (aiForm && aiInp) aiForm.addEventListener('submit', function(e){
-    if (!String(aiInp.value || '').trim()){
-      e.preventDefault();
-      toast('찾으실 일을 한 줄로 적어 주세요 · 예: 수전 교체');
-      try { aiInp.focus(); } catch(err){}
-    }
-  });
-  var SR = null;
-  try { SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch(e){ SR = null; }
-  var rec = null, listening = false, wantStop = false;
-  function paintMic(on){
-    if (!aiMic) return;
-    aiMic.classList.toggle('on', !!on);
-    aiMic.setAttribute('aria-pressed', on ? 'true' : 'false');
-    aiMic.setAttribute('aria-label', on ? '말로 찾기 멈추기' : '말로 찾기 — 음성으로 적기');
-  }
-  function micStop(){
-    listening = false; wantStop = true;
-    var r = rec; rec = null;
-    try { if (r && r.stop) r.stop(); } catch(e){}
-    paintMic(false);
-  }
-  function micNope(msg){
-    listening = false; rec = null; paintMic(false);
-    toast(msg || '이 화면에서는 글자로 적어 주세요 · 폰 브라우저에서 열면 🎙️가 바로 돼요');
-    try { if (aiInp) aiInp.focus(); } catch(e){}
-  }
-  if (aiMic) aiMic.addEventListener('click', function(){
-    if (listening || rec){ micStop(); return; }
-    if (!SR){ micNope(); return; }
-    var r = null;
-    try { r = new SR(); } catch(e){ r = null; }
-    if (!r){ micNope(); return; }
-    rec = r; wantStop = false;
-    var heard = '', failed = false, started = false, wd = 0;
-    paintMic(true);
-    try { r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1; } catch(e){}
-    r.onstart = function(){ started = true; clearTimeout(wd); listening = true; };
-    r.onresult = function(ev){
-      var interim = '', res = (ev && ev.results) || [];
-      for (var i = (ev && ev.resultIndex) || 0; i < res.length; i++){
-        var one = res[i], txt = (one && one[0] && one[0].transcript) || '';
-        if (one && one.isFinal) heard += txt; else interim += txt;
-      }
-      var show = (heard + interim).replace(/\s+/g, ' ').trim();
-      if (show && aiInp) aiInp.value = show;
-    };
-    r.onerror = function(ev){
-      failed = true; clearTimeout(wd);
-      var code = (ev && ev.error) || '';
-      if (code === 'no-speech') micNope('잘 못 들었어요 · 🎙️를 한 번 더 누르거나 글자로 적어 주세요');
-      else if (code === 'network') micNope('지금은 음성 인식을 쓸 수 없어요 · 글자로 적어 주시면 바로 안내해 드려요');
-      else micNope();
-    };
-    r.onend = function(){
-      clearTimeout(wd); listening = false; rec = null;
-      if (wantStop){ wantStop = false; return; }
-      if (failed) return;
-      paintMic(false);
-      var v = aiInp ? String(aiInp.value || '').trim() : '';
-      if (v.replace(/\s/g, '').length >= 2 && aiForm){
-        try { aiForm.submit(); } catch(e){}
-      } else {
-        micNope('잘 못 들었어요 · 🎙️를 한 번 더 누르거나 글자로 적어 주세요');
-      }
-    };
-    try { r.start(); }
-    catch(e){ clearTimeout(wd); rec = null; micNope(); return; }
-    /* 마이크가 켜지지도, 오류가 오지도 않는 웹뷰 — 먹통이 되지 않게 4초 뒤 안내 */
-    wd = setTimeout(function(){
-      if (started || failed || !rec) return;
-      micNope('이 화면에서는 글자로 적어 주세요 · 폰 브라우저에서 열면 🎙️가 바로 돼요');
-    }, 4000);
-  });
-
   var pkBtn = document.getElementById('pkToggle');
   var pkBox = document.getElementById('pkBox');
   if (pkBtn && pkBox) pkBtn.addEventListener('click', function(){
@@ -882,6 +729,158 @@ window.POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발",
     pkBox.hidden = !open;
     pkBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+})();
+
+/* 🎬 첫 화면 — 고객용 3편 · 반장용 3편 전환 탭 + 가로 스와이프 캐러셀 (2026-12-21 초간단 1안)
+   · 탭을 누르면: 재생 중인 영상 모두 pause() → 해당 3편 캐러셀 표시 → 1번째 슬라이드로 초기화
+                 → 핵심 3줄·주 CTA 문구/링크도 대상에 맞게 전환
+   · 옆으로 스와이프하거나 ‹ › 화살표·점을 누르면 슬라이드가 넘어가고, 넘어간 뒤 활성 번호를 갱신하며
+     이전 슬라이드 영상은 pause() */
+(function(){
+  'use strict';
+  var root = document.getElementById('hubHero');
+  if (!root) return;
+  var tabs = [].slice.call(root.querySelectorAll('.hero-tab'));
+  var cars = [].slice.call(root.querySelectorAll('.hero-car'));
+  var keysUl = document.getElementById('hubHeroKeys');
+  var cta = document.getElementById('hubStartBtn');
+  var ctaTx = document.getElementById('hubStartTx');
+
+  var GROUPS = {
+    customer: {
+      keys: ['6천원 행사(10가지 6,000원)', '30분 9,900원부터', '지인 소개 시 6,000원 무료 체험 쿠폰'],
+      icons: ['i-bolt', 'i-money', 'i-gift'],
+      cta: '우리동네반장 바로 시작하기',
+      href: './'
+    },
+    leader: {
+      keys: ['초간단 5건 수수료 0원', '동료 소개 시 3건 수수료 면제', '오픈 수수료 10% · 당일 정산'],
+      icons: ['i-bolt', 'i-gift', 'i-money'],
+      cta: '덕소에서 반장으로 함께하기',
+      href: './?go=leader'
+    }
+  };
+  var idx = { customer: 0, leader: 0 };
+  var timers = {};
+
+  function carOf(group){
+    for (var i = 0; i < cars.length; i++) if (cars[i].getAttribute('data-group') === group) return cars[i];
+    return null;
+  }
+  function trackOf(car){ return car ? car.querySelector('.hero-track') : null; }
+  function slidesOf(car){ return car ? [].slice.call(car.querySelectorAll('.hero-slide')) : []; }
+  function pauseAllVideos(){
+    [].slice.call(root.querySelectorAll('video')).forEach(function(v){
+      try { if (!v.paused) v.pause(); } catch (e) {}
+    });
+  }
+  function pauseInactive(car, active){
+    slidesOf(car).forEach(function(sl, i){
+      if (i === active) return;
+      [].slice.call(sl.querySelectorAll('video')).forEach(function(v){ try { if (!v.paused) v.pause(); } catch (e) {} });
+    });
+  }
+  function paint(car, i){
+    var dots = [].slice.call(car.querySelectorAll('.hero-dot'));
+    dots.forEach(function(d, k){
+      var on = (k === i);
+      d.classList.toggle('on', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    var cnt = car.querySelector('.hero-count');
+    if (cnt) cnt.textContent = (i + 1) + ' / ' + dots.length + ' · 옆으로 넘겨 보세요';
+    var prev = car.querySelector('.hero-prev'), next = car.querySelector('.hero-next');
+    if (prev) prev.disabled = (i <= 0);
+    if (next) next.disabled = (i >= dots.length - 1);
+    car.setAttribute('data-idx', String(i));
+  }
+  function goTo(car, i, smooth){
+    if (!car) return;
+    var tr = trackOf(car);
+    var n = slidesOf(car).length;
+    if (!tr || !n) return;
+    i = Math.max(0, Math.min(n - 1, i));
+    var group = car.getAttribute('data-group');
+    var x = i * tr.clientWidth;
+    if (smooth) {
+      try { tr.scrollTo({ left: x, behavior: 'smooth' }); } catch (e) { tr.scrollLeft = x; }
+    } else {
+      /* 탭 전환·첫 진입은 애니메이션 없이 1번째 슬라이드로 바로 초기화 */
+      var old = tr.style.scrollBehavior;
+      tr.style.scrollBehavior = 'auto';
+      tr.scrollLeft = x;
+      tr.style.scrollBehavior = old;
+    }
+    var was = idx[group];
+    idx[group] = i;
+    paint(car, i);
+    if (was !== i) pauseInactive(car, i);
+  }
+  function applyGroup(group){
+    var g = GROUPS[group];
+    if (!g) return;
+    if (keysUl) {
+      var lis = [].slice.call(keysUl.children);
+      for (var k = 0; k < lis.length && k < 3; k++) {
+        var b = lis[k].querySelector('b');
+        if (b) b.textContent = g.keys[k];
+        var ic = lis[k].querySelector('.cico');
+        if (ic) ic.className = 'cico ' + g.icons[k];
+      }
+    }
+    if (cta) cta.setAttribute('href', g.href);
+    if (ctaTx) ctaTx.textContent = g.cta;
+  }
+  function selectTab(group){
+    if (!GROUPS[group]) return;
+    pauseAllVideos();
+    tabs.forEach(function(t){
+      var on = (t.getAttribute('data-group') === group);
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    cars.forEach(function(c){ c.hidden = (c.getAttribute('data-group') !== group); });
+    var car = carOf(group);
+    goTo(car, 0, false);
+    applyGroup(group);
+  }
+
+  cars.forEach(function(car){
+    var group = car.getAttribute('data-group');
+    var tr = trackOf(car);
+    if (!tr) return;
+    var prev = car.querySelector('.hero-prev');
+    var next = car.querySelector('.hero-next');
+    if (prev) prev.addEventListener('click', function(){ goTo(car, idx[group] - 1, true); });
+    if (next) next.addEventListener('click', function(){ goTo(car, idx[group] + 1, true); });
+    [].slice.call(car.querySelectorAll('.hero-dot')).forEach(function(d){
+      d.addEventListener('click', function(){
+        var k = parseInt(d.getAttribute('data-slide'), 10);
+        if (!isNaN(k)) goTo(car, k, true);
+      });
+    });
+    tr.addEventListener('scroll', function(){
+      if (car.hidden) return;
+      clearTimeout(timers[group]);
+      timers[group] = setTimeout(function(){
+        if (car.hidden) return;
+        var w = tr.clientWidth || 1;
+        var n = slidesOf(car).length;
+        var i = Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / w)));
+        if (i !== idx[group]) {
+          idx[group] = i;
+          paint(car, i);
+          pauseInactive(car, i);
+        }
+      }, 90);
+    }, { passive: true });
+    paint(car, idx[group] || 0);
+  });
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ selectTab(t.getAttribute('data-group')); });
+  });
+  applyGroup('customer');
 })();
 </script>
 
