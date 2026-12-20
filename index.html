@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261221-034554">
+<meta name="wb-version" content="20261221-081514">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
@@ -29336,7 +29336,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261221-034554";</script>
+<script>window.__WB_BUILD_VERSION = "20261221-081514";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -29438,6 +29438,95 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   font-size:12px; line-height:1.55; color:var(--green); text-align:left; word-break:keep-all;
 }
 .wbw-back b{ color:var(--green); }
+
+/* ============================================================
+   🔐 대표자 비밀 운영 입구 (#ownerGateSheet) — 2026-12-21 관호님 지시
+   - 일반 손님에게는 어떤 버튼도 보이지 않습니다(#admBtn display:none 유지).
+   - 상단 브랜드(.brand · .brand-logo) 2.5초 안 5연타로만 열립니다.
+   - 6자리 비밀번호 입력칸 58px · 큰 글씨(html.big-font 대응) · 버튼 54px+
+   ============================================================ */
+#ownerGateSheet[hidden]{ display:none !important; }
+.og-ov, .og-ov *{ box-sizing:border-box; }
+.og-ov{
+  position:fixed; inset:0; z-index:340;
+  display:flex; align-items:center; justify-content:center;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  background:rgba(10,18,28,.56);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  overscroll-behavior:contain;
+}
+.og-card{
+  width:100%; max-width:430px; max-height:min(90vh, 760px); overflow:auto;
+  background:var(--paper, #FFFDF7); color:var(--ink, #141F2E);
+  border:1px solid var(--line, #E2DAC6); border-radius:22px;
+  box-shadow:0 26px 60px -24px rgba(0,0,0,.6);
+  padding:22px 20px 18px;
+  font-family:var(--font-body, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);
+  animation:wbwIn .2s ease-out;
+}
+.og-auth[hidden], .og-ops[hidden]{ display:none !important; }
+.og-ico{
+  width:54px; height:54px; margin:0 auto 8px; border-radius:50%;
+  display:grid; place-items:center; font-size:27px;
+  background:var(--green-soft, #E7F0E8); border:1px solid var(--line, #E2DAC6);
+}
+.og-title{
+  margin:0; text-align:center; font-family:var(--font-display, inherit);
+  font-size:calc(21px * var(--pv-s, 1)); line-height:1.3; letter-spacing:-.02em;
+}
+.og-sub{
+  margin:8px 0 14px; text-align:center;
+  font-size:calc(15px * var(--pv-s, 1)); line-height:1.55; color:var(--ink-2, #2B3A4E);
+}
+.og-pin{
+  display:block; width:100%; height:58px; padding:0 14px;
+  border:2px solid var(--line, #E2DAC6); border-radius:16px;
+  background:#fff; color:var(--ink, #141F2E);
+  font-family:inherit; font-size:calc(26px * var(--pv-s, 1)); font-weight:800;
+  letter-spacing:.28em; text-align:center;
+}
+.og-pin:focus{ outline:none; border-color:var(--green, #1B4B3B); box-shadow:0 0 0 3px rgba(27,75,59,.14); }
+.og-pin:disabled{ opacity:.55; }
+.og-msg{
+  margin:10px 0 0; text-align:center;
+  font-size:calc(14.5px * var(--pv-s, 1)); font-weight:800; line-height:1.45;
+  color:var(--seal, #A93A26); word-break:keep-all;
+}
+.og-msg[hidden]{ display:none !important; }
+.og-btns{ display:flex; flex-direction:column; gap:9px; margin-top:14px; }
+.og-btn{
+  width:100%; min-height:54px; padding:12px 14px;
+  border:1px solid var(--line, #E2DAC6); border-radius:16px;
+  background:var(--paper-2, #F3EDDE); color:var(--ink, #141F2E);
+  font-family:inherit; font-size:calc(17px * var(--pv-s, 1)); font-weight:900; letter-spacing:-.02em;
+  cursor:pointer; text-align:center; text-decoration:none;
+  display:flex; align-items:center; justify-content:center;
+}
+.og-btn.primary{ background:var(--btn-bg, #1B4B3B); color:var(--btn-fg, #fff); border-color:transparent; }
+.og-btn:active{ transform:translateY(1px); }
+.og-btn:disabled{ opacity:.5; cursor:default; }
+.og-honest{
+  margin:8px 0 12px; padding:12px 13px; border-radius:14px;
+  border:1.5px solid #E4CFA2; background:#FFF7E4; color:#5B451A;
+  font-size:calc(15px * var(--pv-s, 1)); font-weight:800; line-height:1.55;
+  text-align:left; word-break:keep-all;
+}
+.og-open{ background:#1B4B3B; color:#fff; }
+.og-status{
+  margin:12px 0 0; border:1px solid var(--line, #E2DAC6); border-radius:14px;
+  background:var(--paper-2, #F3EDDE); overflow:hidden;
+}
+.og-status div{
+  display:flex; gap:10px; justify-content:space-between; align-items:flex-start;
+  padding:10px 12px; font-size:calc(14px * var(--pv-s, 1)); line-height:1.45;
+  border-top:1px solid var(--line, #E2DAC6);
+}
+.og-status div:first-child{ border-top:0; }
+.og-status span{ color:var(--muted, #5C574D); flex:0 0 auto; font-weight:700; }
+.og-status b{ text-align:right; font-weight:900; word-break:keep-all; overflow-wrap:anywhere; }
+.og-copy{ display:flex; flex-direction:column; gap:8px; margin:12px 0 9px; }
+.og-copy .og-btn{ font-size:calc(15.5px * var(--pv-s, 1)); min-height:50px; }
+.og-small{ margin:10px 0 0; text-align:center; font-size:12px; line-height:1.5; color:var(--muted, #5C574D); word-break:keep-all; }
 
 </style>
 <script>
@@ -30442,6 +30531,328 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
                 body: String(text || ''), at: now });
     return { blocked: false, messages: list, state: chatDemoState(id, role, '') };
   }
+
+  /* ---------- 13. 🔐 대표자 비밀 운영 입구 (2026-12-21 관호님 지시) ----------
+     공개 웹에는 ⚙️ 운영 버튼(#admBtn)이 보이지 않습니다(standalone.css display:none !important).
+     대표님 혼자만 들어가도록 상단 브랜드(.brand / .brand-logo)를 2.5초 안에 5번 연속 탭하면
+     비밀 인증 시트(#ownerGateSheet)가 열립니다.
+     · 비밀번호는 솔트(OWNER_PIN_SALT + 6자리)를 붙인 SHA-256 해시로만 비교합니다 — 평문 저장 0.
+     · 통과하면 sessionStorage 에만 인증 상태를 저장합니다(브라우저를 닫으면 자동 잠금).
+     · 통과 뒤에는 정직한 안내 + 피클 앱 운영 화면 열기 + 공개 웹 상태 요약만 보여 줍니다. */
+  var OWNER_PIN_SALT = 'wb-owner-2026:';
+  var OWNER_PIN_SHA256 = 'be71700e873e408bd93f553f0deedd7e2264cd66905cb6dc051feafd8321157b';
+  var OWNER_AUTH_KEY = 'wbw.ownerGateAuth';
+  var OWNER_APP_URL = 'pickle://mini-app?id=2f88ef32-43bd-4cfc-abbd-0a3416c20bb3';
+  var OWNER_TAP_NEED = 5, OWNER_TAP_MS = 2500;
+  var OWNER_LOCK_FAILS = 5, OWNER_LOCK_MS = 30000;
+  var ogState = { fails: 0, lockUntil: 0, tickTimer: 0, prevOverflow: '', busy: false };
+
+  /* 순수 JS SHA-256 — http 로컬처럼 crypto.subtle 이 없는 곳을 위한 폴백. */
+  function ownerSha256Hex(str){
+    function utf8(s){
+      var out = [];
+      for (var i = 0; i < s.length; i++){
+        var c = s.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800){ out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+        else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length){
+          var c2 = s.charCodeAt(++i);
+          var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+          out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        } else {
+          out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        }
+      }
+      return out;
+    }
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    function rr(x, n){ return (x >>> n) | (x << (32 - n)); }
+    var bytes = utf8(str), bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+               (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var W = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64){
+      var w = W, i;
+      for (i = 0; i < 16; i++){
+        var j = off + i * 4;
+        w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) | 0;
+      }
+      for (i = 16; i < 64; i++){
+        var s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        var s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++){
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (var k = 0; k < 8; k++) hex += ('00000000' + (H[k] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  /* crypto.subtle.digest(SHA-256) 우선 → 없거나 실패하면 순수 JS 폴백. 결과는 소문자 hex. */
+  function ownerPinMatches(pin, cb){
+    var msg = OWNER_PIN_SALT + pin;
+    function done(hex){ cb(String(hex || '').toLowerCase() === OWNER_PIN_SHA256); }
+    try {
+      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+        window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg)).then(function(buf){
+          var b = new Uint8Array(buf), hex = '';
+          for (var i = 0; i < b.length; i++) hex += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+          done(hex);
+        }).catch(function(){ done(ownerSha256Hex(msg)); });
+        return;
+      }
+    } catch(e){}
+    done(ownerSha256Hex(msg));
+  }
+
+  function ownerAuthed(){
+    try { return sessionStorage.getItem(OWNER_AUTH_KEY) === '1'; } catch(e){ return false; }
+  }
+  function ogById(id){ return document.getElementById(id); }
+  function ogMsgShow(t){
+    var m = ogById('ogMsg');
+    if (!m) return;
+    if (t){ m.textContent = String(t); m.hidden = false; }
+    else { m.textContent = ''; m.hidden = true; }
+  }
+
+  function ensureOwnerGate(){
+    var have = ogById('ownerGateSheet');
+    if (have) return have;
+    var wrap = document.createElement('div');
+    wrap.id = 'ownerGateSheet';
+    wrap.className = 'og-ov';
+    wrap.hidden = true;
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-labelledby', 'ogTitle');
+    wrap.innerHTML = ''
+      + '<div class="og-card" role="document">'
+      + '  <div class="og-auth" id="ogAuth">'
+      + '    <div class="og-ico" aria-hidden="true">⚙️</div>'
+      + '    <h2 class="og-title" id="ogTitle">대표자 운영 입구</h2>'
+      + '    <p class="og-sub">대표자 전용입니다.<br>6자리 비밀번호를 입력해 주세요.</p>'
+      + '    <input class="og-pin" id="ogPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="● ● ● ● ● ●" aria-label="대표자 6자리 비밀번호">'
+      + '    <p class="og-msg" id="ogMsg" role="alert" hidden></p>'
+      + '    <div class="og-btns">'
+      + '      <button type="button" class="og-btn primary" id="ogGo">확인</button>'
+      + '      <button type="button" class="og-btn" id="ogClose">닫기</button>'
+      + '    </div>'
+      + '  </div>'
+      + '  <div class="og-ops" id="ogOps" hidden>'
+      + '    <div class="og-ico" aria-hidden="true">⚙️</div>'
+      + '    <h2 class="og-title" id="ogOpsTitle">대표자 운영 안내</h2>'
+      + '    <p class="og-honest">현재 공개 웹(wooribanjang.kr)은 서버가 없는 안내 페이지입니다. 실제 주문·반장 승인·정산·CS 장부는 피클 앱 운영 화면에서 처리됩니다.</p>'
+      + '    <a class="og-btn primary og-open" id="ogAppLink" href="pickle://mini-app?id=2f88ef32-43bd-4cfc-abbd-0a3416c20bb3">⚙️ 피클 앱에서 운영 화면 열기</a>'
+      + '    <div class="og-status" aria-label="현재 공개 웹 상태 요약">'
+      + '      <div><span>오픈 전 잠금</span><b id="ogPreState">확인 중…</b></div>'
+      + '      <div><span>공개 웹 빌드 버전</span><b id="ogBuildVer">—</b></div>'
+      + '    </div>'
+      + '    <div class="og-copy">'
+      + '      <button type="button" class="og-btn" id="ogCopyHub">📋 hub.html 링크 복사</button>'
+      + '      <button type="button" class="og-btn" id="ogCopyMaster">📋 master-apply.html 링크 복사</button>'
+      + '    </div>'
+      + '    <button type="button" class="og-btn" id="ogClose2">닫기</button>'
+      + '    <p class="og-small">인증 상태는 이 브라우저 창(sessionStorage)에만 저장됩니다. 창을 닫으면 자동으로 잠깁니다.</p>'
+      + '  </div>'
+      + '</div>';
+    document.body.appendChild(wrap);
+
+    var pin = ogById('ogPin');
+    if (pin){
+      pin.addEventListener('input', function(){
+        var v = String(pin.value || '').replace(/[^0-9]/g, '').slice(0, 6);
+        if (v !== pin.value) pin.value = v;
+      });
+      pin.addEventListener('keydown', function(e){
+        if ((e.key === 'Enter' || e.keyCode === 13) && !pin.disabled) ownerSubmitPin();
+      });
+    }
+    var go = ogById('ogGo'); if (go) go.addEventListener('click', ownerSubmitPin);
+    var c1 = ogById('ogClose'); if (c1) c1.addEventListener('click', closeOwnerGate);
+    var c2 = ogById('ogClose2'); if (c2) c2.addEventListener('click', closeOwnerGate);
+    var ch = ogById('ogCopyHub'); if (ch) ch.addEventListener('click', function(){ ownerCopyUrl(ownerLink('hub.html'), 'hub.html'); });
+    var cm = ogById('ogCopyMaster'); if (cm) cm.addEventListener('click', function(){ ownerCopyUrl(ownerLink('master-apply.html'), 'master-apply.html'); });
+    wrap.addEventListener('click', function(e){ if (e.target === wrap) closeOwnerGate(); });
+    return wrap;
+  }
+
+  function ownerLink(file){
+    try { return new URL(file, location.href).href; } catch(e){ return siteBase() + file; }
+  }
+  function ownerCopyUrl(url, label){
+    copyLink(url, '📋 ' + label + ' 링크를 복사했어요');
+  }
+
+  function ownerLockRemain(){ return Math.max(0, Math.ceil((ogState.lockUntil - Date.now()) / 1000)); }
+  function ownerStartLock(){
+    ogState.lockUntil = Date.now() + OWNER_LOCK_MS;
+    ogState.fails = 0;
+    var pin = ogById('ogPin'), go = ogById('ogGo');
+    if (pin) pin.disabled = true;
+    if (go) go.disabled = true;
+    ogMsgShow('5회 연속 잘못 입력했어요 · 30초 잠금 — 잠시 후 다시 시도해 주세요.');
+    clearInterval(ogState.tickTimer);
+    ogState.tickTimer = setInterval(function(){
+      var rem = ownerLockRemain();
+      if (rem <= 0){
+        clearInterval(ogState.tickTimer); ogState.tickTimer = 0; ogState.lockUntil = 0; ogState.fails = 0;
+        var p = ogById('ogPin'), g = ogById('ogGo');
+        if (p){ p.disabled = false; p.value = ''; try { p.focus(); } catch(e){} }
+        if (g) g.disabled = false;
+        ogMsgShow('다시 입력할 수 있어요.');
+      } else {
+        ogMsgShow('5회 연속 잘못 입력했어요 · 잠금 중 ' + rem + '초…');
+      }
+    }, 1000);
+  }
+  function ownerSetLockUI(){
+    var pin = ogById('ogPin'), go = ogById('ogGo');
+    var locked = ogState.lockUntil > Date.now();
+    if (pin) pin.disabled = locked;
+    if (go) go.disabled = locked;
+    if (locked) ogMsgShow('5회 연속 잘못 입력했어요 · 잠금 중 ' + ownerLockRemain() + '초…');
+  }
+
+  function ownerSubmitPin(){
+    if (ogState.busy) return;
+    if (ogState.lockUntil > Date.now()){ ownerSetLockUI(); return; }
+    var pinEl = ogById('ogPin');
+    var raw = pinEl ? String(pinEl.value || '').replace(/[^0-9]/g, '') : '';
+    if (raw.length !== 6){
+      ogMsgShow('6자리 숫자를 모두 입력해 주세요.');
+      if (pinEl) try { pinEl.focus(); } catch(e){}
+      return;
+    }
+    ogState.busy = true;
+    var go = ogById('ogGo'); if (go) go.disabled = true;
+    ownerPinMatches(raw, function(ok){
+      ogState.busy = false;
+      if (ok){
+        ogState.fails = 0;
+        ogMsgShow('');
+        try { sessionStorage.setItem(OWNER_AUTH_KEY, '1'); } catch(e){}
+        if (pinEl) pinEl.value = '';
+        ownerShowOps();
+        return;
+      }
+      ogState.fails = (ogState.fails || 0) + 1;
+      if (pinEl){ pinEl.value = ''; try { pinEl.focus(); } catch(e){} }
+      if (ogState.fails >= OWNER_LOCK_FAILS){
+        ownerStartLock();
+      } else {
+        if (go) go.disabled = false;
+        ogMsgShow('비밀번호가 올바르지 않아요 · 다시 확인해 주세요. (' + ogState.fails + '/5)');
+      }
+    });
+  }
+
+  function ownerFillStatus(){
+    var preEl = ogById('ogPreState'), verEl = ogById('ogBuildVer');
+    var pb = null;
+    try { if (typeof window.prelaunchBlocked === 'function') pb = !!window.prelaunchBlocked(); } catch(e){}
+    if (pb === null){
+      try { var pre = document.getElementById('preBar'); if (pre) pb = !pre.hidden; } catch(e){}
+    }
+    if (preEl){
+      preEl.textContent = (pb === null) ? '확인할 수 없음'
+        : (pb ? '잠김 · 일반 신청·등록 차단 중 (prelaunchBlocked = true)'
+              : '열림 · 정식 오픈 상태 (prelaunchBlocked = false)');
+    }
+    if (verEl) verEl.textContent = window.__WB_BUILD_VERSION ? String(window.__WB_BUILD_VERSION) : '없음';
+  }
+
+  function ownerShowOps(){
+    var auth = ogById('ogAuth'), ops = ogById('ogOps');
+    if (!auth || !ops) return;
+    ownerFillStatus();
+    auth.hidden = true;
+    ops.hidden = false;
+    var pin = ogById('ogPin'); if (pin) pin.value = '';
+    ogMsgShow('');
+    var app = ogById('ogAppLink'); if (app) try { app.focus(); } catch(e){}
+  }
+
+  function openOwnerGate(){
+    var wrap = ensureOwnerGate();
+    var auth = ogById('ogAuth'), ops = ogById('ogOps');
+    if (!wrap.hidden) return;
+    ogState.prevOverflow = document.body.style.overflow || '';
+    wrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (ownerAuthed()){
+      ownerShowOps();
+      return;
+    }
+    if (auth) auth.hidden = false;
+    if (ops) ops.hidden = true;
+    var pin = ogById('ogPin'), go = ogById('ogGo');
+    if (pin){ pin.value = ''; pin.disabled = false; }
+    if (go) go.disabled = false;
+    ogMsgShow('');
+    if (ogState.lockUntil > Date.now()) ownerSetLockUI();
+    setTimeout(function(){
+      var p = ogById('ogPin');
+      if (p && !p.disabled) try { p.focus(); } catch(e){}
+    }, 80);
+  }
+
+  function closeOwnerGate(){
+    var wrap = ogById('ownerGateSheet');
+    if (!wrap || wrap.hidden) return;
+    wrap.hidden = true;
+    document.body.style.overflow = ogState.prevOverflow || '';
+  }
+
+  /* 비밀 트리거 — 상단 브랜드 영역(.brand · .brand-logo)을 2.5초 안에 5번 연속 탭/클릭.
+     링크·기본 동작은 막지 않고( preventDefault 0 · stopPropagation 0 ) 탭 횟수만 셉니다. */
+  var ogTaps = [];
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('.brand, .brand-logo')) return;
+    var now = Date.now();
+    var kept = [];
+    for (var i = 0; i < ogTaps.length; i++){ if (now - ogTaps[i] <= OWNER_TAP_MS) kept.push(ogTaps[i]); }
+    kept.push(now);
+    ogTaps = kept;
+    if (ogTaps.length >= OWNER_TAP_NEED){
+      ogTaps = [];
+      openOwnerGate();
+    }
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.keyCode === 27){
+      var w = ogById('ownerGateSheet');
+      if (w && !w.hidden) closeOwnerGate();
+    }
+  });
 
   window.WBW = {
     offline: true,
