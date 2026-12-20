@@ -232,13 +232,18 @@ html.big-font .cat-name{ line-height:1.14; }
    app-shell.js 자동 스케일러 대신 여기서 직접 calc(Npx * var(--pv-s))로 키웁니다. */
 .sec-promo{
   display:flex; flex-wrap:wrap; align-items:center; gap:3px 7px;
-  margin:0 2px 8px; padding:8px 11px;
+  margin:0 2px 8px; padding:8px 11px; min-height:44px; box-sizing:border-box;
   border:1.5px solid #F0A04B; border-radius:14px;
   background:linear-gradient(135deg,#FFF3DA 0%,#FFE1B0 100%);
   color:#7A2A10; line-height:1.3; word-break:keep-all;
-  font-size:calc(16px * var(--pv-s)); font-weight:800; letter-spacing:-.03em;
+  font-family:inherit; font-size:calc(16px * var(--pv-s)); font-weight:800; letter-spacing:-.03em;
+  text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent;
   box-shadow:0 8px 14px -14px rgba(184,84,18,.55);
 }
+.sec-promo:active{ transform:translateY(1px); filter:brightness(.98); }
+.sec-promo:focus-visible{ outline:2px solid #B23C08; outline-offset:2px; }
+/* 2026-12-20 — 배너를 누르면 6천원 행사 화면으로 바로 이동한다는 표시 */
+.sec-promo .sp-go{ margin-left:auto; flex:0 0 auto; font-size:calc(24px * var(--pv-s)); line-height:1; font-weight:900; color:#B23C08; }
 .sec-promo .sp-pill{
   display:inline-flex; align-items:center; gap:2px;
   padding:2px 9px; border-radius:999px;
@@ -252,6 +257,12 @@ html.big-font .cat-name{ line-height:1.14; }
   font-size:calc(21px * var(--pv-s)); line-height:1.2; white-space:nowrap;
 }
 .sec-promo .sp-tail{ color:#7A2A10; }
+@media (prefers-color-scheme:dark){
+  .sec-promo{ background:linear-gradient(135deg,#3A2A1C 0%,#33241A 100%); border-color:#C77A3A; color:#FFE3C2; }
+  .sec-promo .sp-key{ color:#FFC58A; }
+  .sec-promo .sp-tail{ color:#FFE3C2; }
+  .sec-promo .sp-go{ color:#FFB870; }
+}
 
 /* ---------- 하단 고정 탭바: 포근한 둥근 흰 바 · 연노랑 활성 ---------- */
 .switch{

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261220-151743">
+<meta name="wb-version" content="20261220-154139">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#D96E22">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
@@ -4508,11 +4508,36 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
 .sv-micro .svm-item.on .svm-pr{ color:inherit; }
 .sv-micro .svm-fine{ margin:8px 1px 0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
 .sv-micro .svm-fine b{ color:var(--ink-2); font-weight:900; }
+/* 💡 11번 제안 항목 · 별도 제안 패널 (2026-12-20) — 10가지 규격 항목(.svm-item)과 별개라 6,000원 주문으로 잡히지 않습니다. */
+.sv-micro .svm-suggest{
+  display:flex; align-items:center; gap:8px; width:100%; min-height:46px; padding:6px 10px;
+  border:1.5px dashed #F0A04B; border-radius:13px; background:#FFF7E8;
+  font-family:inherit; text-align:left; color:#7A2A10; cursor:pointer; line-height:1.3; word-break:keep-all;
+}
+.sv-micro .svm-suggest i{ font-style:normal; flex:0 0 auto; font-size:19px; }
+.sv-micro .svm-suggest .svm-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sv-micro .svm-suggest .svm-t{ font-size:13.5px; font-weight:900; color:#8A3208; line-height:1.35; }
+.sv-micro .svm-suggest .svm-sp{ font-style:normal; font-size:11px; font-weight:700; color:#6E5238; line-height:1.45; overflow-wrap:anywhere; }
+.sv-micro .svm-suggest .svm-pr{ flex:0 0 auto; font-size:17px; font-weight:900; color:#B85312; }
+.sv-micro .svm-suggest[aria-expanded="true"]{ border-style:solid; background:#FFE9C4; }
+.svm-sg-panel{ margin-top:6px; padding:10px 11px; border:1.5px solid #F0A04B; border-radius:13px; background:#FFFBF2; }
+.svm-sg-lbl{ display:block; margin-bottom:5px; font-size:12px; font-weight:900; color:#7A2A10; }
+.svm-sg-inp{ width:100%; box-sizing:border-box; min-height:44px; padding:9px 11px; border:1.5px solid #E2CBA8; border-radius:11px; background:#fff; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink); }
+.svm-sg-inp:focus{ outline:2px solid #F08A3C; outline-offset:1px; }
+.svm-sg-send{ width:100%; min-height:46px; margin-top:6px; border:0; border-radius:11px; background:#1F5140; color:#fff; font-family:inherit; font-size:14.5px; font-weight:900; cursor:pointer; }
+.svm-sg-send:disabled{ opacity:.6; }
+.svm-sg-note{ margin:7px 1px 0; font-size:11.5px; font-weight:700; line-height:1.55; color:#6E5238; word-break:keep-all; }
 @media (prefers-color-scheme:dark){
   .micro-entry{ background:linear-gradient(180deg,rgba(198,161,91,.17),rgba(198,161,91,.06)); border-color:rgba(198,161,91,.5); }
   .micro-note{ background:rgba(198,161,91,.16); border-color:rgba(198,161,91,.4); }
   .micro-entry .me-t b, .micro-note b{ color:#E0A88F; }
   .sv-micro .svm-item.on{ background:rgba(44,107,84,.24); color:#9FD6BB; }
+  .sv-micro .svm-suggest{ background:rgba(240,160,75,.14); border-color:rgba(240,160,75,.6); color:#FFD9A8; }
+  .sv-micro .svm-suggest .svm-t{ color:#FFD9A8; }
+  .sv-micro .svm-suggest .svm-sp, .svm-sg-note{ color:#D8B896; }
+  .svm-sg-panel{ background:rgba(240,160,75,.08); border-color:rgba(240,160,75,.55); }
+  .svm-sg-lbl{ color:#FFD9A8; }
+  .svm-sg-inp{ background:#2A2420; color:#FFF3E0; border-color:rgba(240,160,75,.5); }
 }
 
 /* ==================================================================
@@ -6676,12 +6701,14 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
       <!-- ===== ① 어떤 도움이 필요하세요? (아이콘 그리드) ===== -->
       <div class="step" id="step1">
         <div class="sec-head"><span class="sec-no">①</span><h3>어떤 도움이 필요하세요?</h3></div>
-        <!-- ⚡ 오픈 기념 6천원 행사 강조 (2026-12-19 관호님 지시 — 기존 안내 부제 줄 교체) -->
-        <p class="sec-promo" id="openPromo" data-pv-skip>
+        <!-- ⚡ 오픈 기념 6천원 행사 강조 (2026-12-19 관호님 지시 — 기존 안내 부제 줄 교체)
+             2026-12-20 #28080 — 누르면 바로 6천원 행사(10+1) 화면으로 이동하는 배너 버튼 -->
+        <button type="button" class="sec-promo" id="openPromo" data-pv-skip aria-label="⚡ 오픈 기념 6천원 행사 — 6천원 행사 화면으로 이동">
           <span class="sp-pill"><i aria-hidden="true">⚡</i> 오픈 기념</span>
           <b class="sp-key">6천원 행사!</b>
           <span class="sp-tail">간단한 일 부담 없이 맡겨 보세요</span>
-        </p>
+          <span class="sp-go" aria-hidden="true">›</span>
+        </button>
 
         <!-- ===== 🔍 기본 AI 검색 — 딱 한 줄 (2026-12-16 관호님 지시) =====
              예전 검색바의 인기 칩·자주 찾는 질문 줄은 두지 않고 입력·🎙️·찾기만 한 줄로.
@@ -7838,6 +7865,18 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
         <div class="wl-adm-zones" id="wlAdmZones"></div>
         <div class="wl-adm-recent-t">최근 신청 내역</div>
         <div class="wl-adm-recent" id="wlAdmRecent"></div>
+      </section>
+
+      <!-- 💡 6천원 행사 고객 제안 모아보기 — 2026-12-20 #28080 (대표자 전용 · GET api/admin/micro-suggestions) -->
+      <section class="wl-adm" id="msugAdmin" aria-label="6천원 행사 고객 제안 모아보기">
+        <div class="wl-adm-h">
+          <h3>💡 6천원 행사 고객 제안 모아보기</h3>
+          <button type="button" class="ibx-refresh" id="msugRefresh">🔄 새로고침</button>
+        </div>
+        <p class="wl-adm-sum" id="msugSum">제안을 불러오고 있어요…</p>
+        <div class="wl-adm-zones" id="msugGroups"></div>
+        <div class="wl-adm-recent-t">최근 제안</div>
+        <div class="wl-adm-recent" id="msugRecent"></div>
       </section>
 
       <!-- §03-B 🎁 지인 선물 쿠폰 (대표자 사비) — 대표자 전용 -->
@@ -11617,6 +11656,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       renderMasterAdmin();
       loadWaitlist(true);
       try{ giftLoad(true); }catch(e){}
+      try{ msugLoad(true); }catch(e){}
       try{ if(!PAYAPP_T.loaded) payappAdminLoad(true); }catch(e){}
       return true;
     }).catch(function(err){
@@ -13664,6 +13704,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ⚡ 6,000원 초간단 — 고객이 10가지 중 직접 고른 항목이 있는지(2026-12-18 지시).
      false면 '집 앞 종량제 버리기'를 미리 박아 두지 않고 '10가지 중 골라 주세요'로 안내합니다. */
   var microPicked = false;
+  /* 💡 11번 제안 항목(2026-12-20 #28080) — 6,000원 주문과 무관한 한 줄 제안 패널 상태 */
+  var microSuggestOpen = false, microSuggestText = '', microSuggestBusy = false;
   function microPickText(){
     if(!microPicked) return '10가지 중 골라 주세요';
     return (microTaskOf(curMicro) || MICRO_TASKS[0]).text;
@@ -14868,7 +14910,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<span class="svm-tx"><b class="svm-t">' + (i + 1) + '. ' + esc(m.text) + '</b><em class="svm-sp">' + esc(m.spec) + '</em></span>' +
         '<span class="svm-pr">' + won(MICRO_PRICE) + '원</span></button>';
     });
+    /* 💡 11번 제안 항목 (2026-12-20 #28080) — data-microtask 가 없어 10가지 항목 선택(6,000원 주문)으로 잡히지 않습니다. */
+    h += '<button type="button" class="svm-suggest" id="microSuggestBtn" data-microsuggest="1" role="button" aria-expanded="' + (microSuggestOpen ? 'true' : 'false') + '" aria-controls="microSuggestPanel">' +
+      '<span class="svm-tx"><b class="svm-t">💡 11. 이런 일도 6천원 일에 포함시켜 주세요</b><em class="svm-sp">원하시는 간단한 일을 남겨 주시면, 많이 모이는 일부터 다음 6천원 행사에 넣을게요</em></span>' +
+      '<span class="svm-pr" aria-hidden="true">' + (microSuggestOpen ? '▾' : '›') + '</span></button>';
     h += '</div>';
+    if(microSuggestOpen){
+      h += '<div class="svm-sg-panel" id="microSuggestPanel">' +
+        '<label class="svm-sg-lbl" for="microSuggestInput">💡 6천원 일 제안 한 줄</label>' +
+        '<input id="microSuggestInput" class="svm-sg-inp" type="text" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="예: 우체국 등기 대신 접수, 자동차 워셔액 보충" value="' + esc(microSuggestText) + '">' +
+        '<button type="button" class="svm-sg-send" id="microSuggestSend" data-microsuggest-send="1">제안 보내기</button>' +
+        '<p class="svm-sg-note">적어 주신 내용은 데이터로 모아 두었다가, 같은 요청이 많이 쌓이면 정식 6,000원 행사 항목으로 추가할게요!</p>' +
+        '</div>';
+    }
     h += '<p class="svm-fine">무게·부피·시간·금지 조건을 넘는 일은 6,000원으로 신청할 수 없어요 — 그 분야 아이콘에서 <b>30분 9,900원</b>부터 신청해 주세요.</p>';
     /* 6,000원 초간단은 일반 이웃 반장(6,000원 정액)이 자동으로 맡습니다 — 무거운 운반·전문 시공은 마스터 반장으로. */
     h += '<p class="micro-auto">🙋 <b>일반 이웃 반장</b>이 6,000원 정액으로 맡아요 · 무거운 운반·전문 시공은 🏆 마스터 반장</p>';
@@ -15185,6 +15239,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var ms = $('#microSlot');
     if(!ms) return;
     ms.addEventListener('click', function(e){
+      /* 💡 11번 제안 항목(2026-12-20 #28080) — 별도 제안 패널을 열고 닫습니다. 10가지 항목 선택(microPicked)과 무관합니다. */
+      var sg = e.target.closest ? e.target.closest('[data-microsuggest]') : null;
+      if(sg){
+        e.preventDefault();
+        microSuggestOpen = !microSuggestOpen;
+        renderSurvey();
+        updateCta();
+        if(microSuggestOpen){
+          var ip = $('#microSuggestInput');
+          if(ip){ try{ ip.focus({ preventScroll:true }); }catch(err){ try{ ip.focus(); }catch(e2){} } }
+          setTimeout(function(){
+            var pn = $('#microSuggestPanel');
+            if(pn){ try{ pn.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(err){} }
+          }, 60);
+        }
+        return;
+      }
+      if(e.target.closest && e.target.closest('[data-microsuggest-send]')){ microSuggestSend(); return; }
       var mb = e.target.closest ? e.target.closest('[data-microtask]') : null;
       if(!mb) return;
       var mk = mb.getAttribute('data-microtask');
@@ -15195,7 +15267,61 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       updateCta();
       microGoWhen();
     });
+    ms.addEventListener('input', function(e){
+      if(e.target && e.target.id === 'microSuggestInput') microSuggestText = String(e.target.value || '');
+    });
+    ms.addEventListener('keydown', function(e){
+      if(e.target && e.target.id === 'microSuggestInput' && e.key === 'Enter'){
+        e.preventDefault();
+        microSuggestSend();
+      }
+    });
   })();
+
+  /* 💡 11번 제안 보내기 — 6,000원 주문을 만들지 않고 서버(micro_suggestions)에 데이터로만 저장합니다.
+     공개 웹(백엔드 없음)에서는 이 기기에만 기록하고 감사 안내를 띄웁니다 (2026-12-20 #28080). */
+  function microSuggestLocalSave(txt){
+    try{
+      var list = [];
+      try{ list = JSON.parse(localStorage.getItem('wb.microsuggest.local') || '[]') || []; }catch(e0){ list = []; }
+      list.push({ text: txt, at: new Date().toISOString() });
+      localStorage.setItem('wb.microsuggest.local', JSON.stringify(list.slice(-30)));
+      return true;
+    }catch(e1){ return false; }
+  }
+  function microSuggestSent(txt){
+    microSuggestBusy = false;
+    microSuggestOpen = false; microSuggestText = '';
+    renderSurvey();
+    updateCta();
+    toast('🙏 제안 고마워요! 많이 모이면 6천원 행사에 넣을게요');
+  }
+  function microSuggestSend(){
+    if(microSuggestBusy) return;
+    var ip = $('#microSuggestInput');
+    var txt = String((ip ? ip.value : microSuggestText) || '').replace(/\s+/g, ' ').trim();
+    microSuggestText = txt;
+    if(txt.length < 2){ toast('제안할 일을 2자 이상 적어 주세요'); if(ip) ip.focus(); return; }
+    if(txt.length > 80){ toast('제안은 80자까지 적을 수 있어요'); return; }
+    if(typeof wbIsOffline === 'function' && wbIsOffline()){
+      microSuggestLocalSave(txt);
+      microSuggestSent(txt);
+      return;
+    }
+    microSuggestBusy = true;
+    var btn = $('#microSuggestSend');
+    if(btn){ btn.disabled = true; btn.textContent = '보내는 중…'; }
+    function fail(msg){
+      microSuggestBusy = false;
+      var b2 = $('#microSuggestSend'); if(b2){ b2.disabled = false; b2.textContent = '제안 보내기'; }
+      toast(msg || '제안을 보내지 못했어요 · 잠시 후 다시 해 주세요');
+    }
+    Promise.resolve(srvPostP('micro-suggest', { text: txt })).then(function(res){
+      if(res && res.ok){ microSuggestSent(txt); return; }
+      if(res && res.status === 400 && res.data && res.data.error){ fail(res.data.error); return; }
+      fail('');
+    }, function(){ fail(''); });
+  }
 
   /* 고른 항목이 상단 요약에 뜬 뒤 다음 단계 '언제 할까요?'로 부드럽게 내려갑니다.
      (넓은 화면은 신청서가 옆에 나란히 보여 스크롤하지 않습니다.) */
@@ -15439,6 +15565,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function selectMicro(sub, srcEl, keepPick){
     if(!keepPick && curCat !== 'micro'){
       microPicked = false;
+      microSuggestOpen = false; microSuggestText = '';
       /* ④⑤ 이전 분야의 필수값(수량·사진 없이·올린 사진)·AI 금지어 잠금이 ⚡ 6천원 행사로 넘어오지 않게 */
       try{ specSwitchReset(); }catch(e){}
       try{ clearGuardWarn(); submitLock(false); }catch(e){}
@@ -15539,6 +15666,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       selectCat(k, null, b);
     });
   });
+
+  /* ⚡ 오픈 기념 6천원 행사 배너 — 누르면 6천원 행사(10+1) 화면을 바로 열고 그 자리로 이동합니다 (2026-12-20 #28080).
+     이미 6천원 행사가 열려 있으면 접지 않고 그 자리로 스크롤합니다. */
+  (function bindOpenPromo(){
+    var op = $('#openPromo');
+    if(!op) return;
+    op.addEventListener('click', function(){
+      var b = document.querySelector('#cats button.cat[data-cat="micro"]');
+      if(!b) return;
+      try{ goCustomer(); }catch(e){}
+      if(curCat === 'micro' && reqOpen){
+        var f = $('#reqFold');
+        if(f && typeof scrollToEl === 'function') scrollToEl(f);
+        else if(f){ try{ f.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){} }
+        return;
+      }
+      b.click();
+    });
+  })();
 
   $('#prefLeader').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-pref]') : null;
@@ -19641,7 +19787,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 폼 초기화 — 접수가 끝났으니 쓰던 드래프트도 깨끗이 지웁니다(다음 방문은 첫 화면). */
     wbDraftClear();
     curCat = null; curAns = {}; curDur = '30'; durCustomOpen = false; workLoad = 'normal';
-    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
+    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false; microSuggestOpen = false; microSuggestText = '';
     recurrence = 'once'; recurDays = []; paintRec(); clearQuickTitle(); clearPopPressed();
     prefLeader = 'any'; paintPref();
     renderSurvey();
@@ -20654,6 +20800,57 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(writeClipboard(GIFT.last.text || '')) toast('복사했어요 · 카톡·문자에 붙여넣기 하세요');
       else toast('문구를 길게 눌러 복사해 주세요');
     });
+  })();
+
+  /* ---------- 💡 6천원 행사 고객 제안 모아보기 (대표자 전용 · 2026-12-20 #28080) ---------- */
+  var MSUG = { groups: [], recent: [], total: 0, busy: false, at: 0, err: '' };
+  function msugTime(iso){
+    var s = String(iso || '');
+    return s.length >= 16 ? (s.slice(5, 10).replace('-', '.') + ' ' + s.slice(11, 16)) : s;
+  }
+  function msugLoad(quiet){
+    if(wbIsOffline()) return;
+    if(MSUG.busy) return;
+    MSUG.busy = true;
+    boxReq('admin/micro-suggestions').then(function(r){
+      MSUG.busy = false;
+      if(!r.ok){
+        MSUG.err = (r.data && r.data.error) || '제안을 불러오지 못했어요';
+        msugPaint();
+        return;
+      }
+      MSUG.err = '';
+      MSUG.groups = (r.data && r.data.groups) || [];
+      MSUG.recent = (r.data && r.data.recent) || [];
+      MSUG.total = Number((r.data && r.data.total) || 0);
+      MSUG.at = Date.now();
+      msugPaint();
+    });
+  }
+  function msugPaint(){
+    var sum = $('#msugSum'), gb = $('#msugGroups'), rc = $('#msugRecent');
+    if(sum){
+      sum.innerHTML = MSUG.err
+        ? esc(MSUG.err)
+        : ('모인 제안 <b>' + MSUG.total + '건</b> · 같은 요청 <b>' + MSUG.groups.length + '가지</b> — 많이 요청된 순서로 보여요');
+    }
+    if(gb){
+      if(!MSUG.groups.length){ gb.innerHTML = '<p class="bx-empty">아직 도착한 제안이 없어요 · 고객이 ⚡ 6천원 행사 11번에 남기면 여기에 모여요</p>'; }
+      else gb.innerHTML = MSUG.groups.map(function(g, i){
+        return '<div class="wl-adm-z"><span class="wl-adm-rk">' + (i + 1) + '</span>' +
+          '<span class="wl-adm-zn"><b>' + esc(g.text) + '</b><em>최근 ' + esc(msugTime(g.last_at)) + '</em></span>' +
+          '<span class="wl-adm-cnt"><b>' + Number(g.count || 0) + '</b>회</span></div>';
+      }).join('');
+    }
+    if(rc){
+      rc.innerHTML = MSUG.recent.length
+        ? MSUG.recent.map(function(x){ return '<div class="wl-adm-row"><em>' + esc(x.text) + '</em><span>' + esc(msugTime(x.created_at)) + '</span></div>'; }).join('')
+        : '<p class="bx-empty">최근 제안이 없어요</p>';
+    }
+  }
+  (function bindMsugAdmin(){
+    var rf = $('#msugRefresh');
+    if(rf) rf.addEventListener('click', function(){ msugLoad(true); toast('💡 고객 제안을 다시 확인했어요'); });
   })();
 
   /* 💳 페이앱 결제 연동 점검 (대표자 전용) — 1,000원 실결제·상태확인·전액/부분 취소 */
@@ -28000,7 +28197,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function wbReqResetForm(){
     try{ wbDraftClear(); }catch(e){}
     curCat = null; curAns = {}; curDur = '30'; durCustomOpen = false; workLoad = 'light';
-    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false;
+    curSubCustom = ''; etcTask = ''; etcDur = ''; curMicro = MICRO_TASKS[0].k; microPicked = false; microSuggestOpen = false; microSuggestText = '';
     recurrence = 'once'; recurDays = [];
     wbRolePick = ''; wbNbPicked = false;
     try{ paintRec(); }catch(e){}
@@ -28913,7 +29110,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261220-151743";</script>
+<script>window.__WB_BUILD_VERSION = "20261220-154139";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
