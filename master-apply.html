@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF3E6">
+<title>우리동네반장 · 마스터 입점 안내 및 설문</title>
+<style>
+  @font-face{font-family:"Jua"; src:url("./fonts/Jua-Regular.ttf") format("truetype"); font-display:swap}
+  :root{
+    --cream:#FBF3E6; --cream2:#F5EAD7; --paper:#FFFDF8;
+    --coral:#EF5B37; --coral-dk:#D14522; --coral-soft:#FDE4DA;
+    --ink:#241F1B; --ink2:#3A322B; --muted:#6F6355; --line:#E8DBC5;
+    --green:#1E7A52; --green-soft:#E4F3EA;
+    --navy:#1F2D3D; --amber:#FFF3CF; --amber-line:#E8B93E; --amber-ink:#5E4400;
+    --font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Pretendard,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --sh:0 2px 6px rgba(58,40,20,.05), 0 16px 30px -22px rgba(58,40,20,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--font);
+    font-size:18px; line-height:1.55; -webkit-text-size-adjust:100%; word-break:keep-all;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit}
+  img{display:block; max-width:100%}
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px}
+
+  /* ---------- 상단 안내줄 ---------- */
+  .notice{
+    background:linear-gradient(180deg,#FFF6D8,#FFEFC0); color:var(--amber-ink);
+    border-bottom:1px solid var(--amber-line);
+    padding:12px 16px; text-align:center;
+    font-size:15px; font-weight:900; letter-spacing:-.03em; line-height:1.45;
+  }
+
+  /* ---------- 머리 ---------- */
+  .hero{padding-top:20px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--coral-soft); color:var(--coral-dk);
+    font-size:13.5px; font-weight:900; letter-spacing:-.02em;
+    border-radius:999px; padding:5px 12px;
+  }
+  h1{
+    margin:10px 0 6px; font-family:"Jua",var(--font); font-weight:400;
+    font-size:32px; line-height:1.24; letter-spacing:-.02em; color:var(--ink);
+  }
+  .sub{margin:0 0 14px; font-size:16px; font-weight:800; color:var(--ink2); letter-spacing:-.02em; line-height:1.55}
+  .gobtn{
+    display:block; width:100%; border:0; border-radius:16px; cursor:pointer;
+    background:var(--navy); color:#FFFDF8;
+    font-size:17px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:15px 14px; box-shadow:0 12px 22px -14px rgba(31,45,61,.85);
+  }
+  .gobtn:active{transform:scale(.985)}
+  .gobtn:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
+
+  /* ---------- 실사 3컷 ---------- */
+  .cuts{display:grid; gap:12px; margin-top:18px}
+  .cut{
+    margin:0; background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--sh); overflow:hidden;
+  }
+  .cut img{width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--cream2)}
+  .cut figcaption{
+    display:flex; align-items:flex-start; gap:8px; padding:11px 14px 13px;
+    font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.025em; line-height:1.45;
+  }
+  .cut__no{
+    flex:0 0 auto; background:var(--coral); color:#fff; border-radius:999px;
+    font-size:12.5px; font-weight:900; padding:2px 9px; margin-top:1px; letter-spacing:0;
+  }
+
+  /* ---------- 공통 섹션 ---------- */
+  .sec{margin-top:34px}
+  .sec__no{
+    display:inline-block; background:var(--navy); color:#FFFDF8; border-radius:8px;
+    font-size:12px; font-weight:900; letter-spacing:.02em; padding:3px 8px; vertical-align:3px;
+  }
+  h2{margin:8px 0 4px; font-size:24px; font-weight:900; letter-spacing:-.04em; line-height:1.3}
+  .lead{margin:0 0 12px; font-size:15.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em}
+
+  /* ---------- 핵심 장점 3가지 ---------- */
+  .perks{list-style:none; margin:0; padding:0; display:grid; gap:11px}
+  .perk{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--paper); border:1px solid var(--line); border-radius:18px;
+    padding:15px 14px; box-shadow:var(--sh);
+  }
+  .perk__no{
+    flex:0 0 40px; width:40px; height:40px; border-radius:14px;
+    background:var(--coral-soft); color:var(--coral-dk);
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:900; line-height:1;
+  }
+  .perk b{display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35; color:var(--ink)}
+  .perk p{margin:4px 0 0; font-size:15.5px; font-weight:700; color:var(--ink2); letter-spacing:-.02em; line-height:1.5}
+
+  /* ---------- 입점 설문 카드 6장 ---------- */
+  .qlist{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .qcard{
+    background:var(--paper); border:1.5px solid var(--line); border-radius:18px;
+    padding:15px 14px 16px; box-shadow:var(--sh); cursor:text;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .qcard.is-focus{border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,91,55,.13), var(--sh)}
+  .qcard--photo{cursor:default}
+  .qhd{display:flex; align-items:flex-start; gap:10px; margin:0 0 12px}
+  .qno{
+    flex:0 0 30px; width:30px; height:30px; margin-top:1px; border-radius:999px;
+    background:var(--coral); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:900; line-height:1; letter-spacing:0;
+  }
+  .qhd .qtx{display:block; min-width:0}
+  .qhd .qtx b{display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.35}
+  .qhd .qtx small{display:block; margin-top:3px; font-size:14.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
+  .field{display:block; margin-top:10px}
+  .field:first-of-type{margin-top:0}
+  .field span{
+    display:block; margin:0 0 5px; font-size:15px; font-weight:900; color:var(--ink2); letter-spacing:-.025em;
+  }
+  .qcard input[type="text"], .qcard textarea{
+    display:block; width:100%; border:1.5px solid #DCCDB4; border-radius:12px; background:#FFF;
+    padding:12px 13px; font-family:inherit; font-size:17px; font-weight:700; color:var(--ink);
+    letter-spacing:-.02em; line-height:1.5; outline:none;
+  }
+  .qcard textarea{resize:vertical}
+  .qcard input::placeholder, .qcard textarea::placeholder{color:#A89A85; font-weight:600; font-size:15.5px}
+  .qcard input[type="text"]:focus, .qcard textarea:focus{border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,91,55,.16)}
+
+  /* 4번 추가금 강조 박스 */
+  .tipbox{
+    margin:0 0 10px; padding:12px 13px;
+    background:var(--amber); border:1.5px solid var(--amber-line); border-radius:12px;
+    color:var(--amber-ink); font-size:15.5px; font-weight:900; letter-spacing:-.025em; line-height:1.5;
+  }
+
+  /* 6번 사진 강조 안내 + 안내 리스트 */
+  .photomust{
+    margin:0 0 10px; padding:12px 13px;
+    background:var(--coral-soft); border:1.5px solid #F1A48D; border-radius:12px;
+    color:var(--coral-dk); font-size:16.5px; font-weight:900; letter-spacing:-.025em; line-height:1.45;
+  }
+  .photolist{
+    list-style:none; margin:0 0 12px; padding:11px 12px; display:grid; gap:6px;
+    background:var(--cream2); border-radius:12px;
+  }
+  .photolist li{font-size:15px; font-weight:800; color:var(--ink2); letter-spacing:-.02em; line-height:1.5; padding-left:1.55em; text-indent:-1.55em}
+  .photolist li b{color:var(--ink); font-weight:900}
+
+  .photobtn{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--navy); color:#FFFDF8;
+    font-size:17px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:15px 12px; box-shadow:0 10px 18px -12px rgba(31,45,61,.8);
+  }
+  .photobtn:active{transform:scale(.985)}
+  .photobtn:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
+  .photocount{margin:9px 2px 0; font-size:14px; font-weight:800; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
+  .photocount b{color:var(--coral-dk)}
+  .thumbs{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .thumbs:empty{display:none}
+  .thumbs li{position:relative; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--cream2)}
+  .thumbs img{width:100%; height:100%; object-fit:cover}
+  .thumbs .x{
+    position:absolute; top:4px; right:4px; width:32px; height:32px; border:0; border-radius:999px;
+    background:rgba(20,20,31,.78); color:#fff; font-size:14px; font-weight:900; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .photofile{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  /* ---------- 04 보내기 ---------- */
+  .formcard{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    padding:16px; box-shadow:var(--sh);
+  }
+  .safenote{
+    margin:0 0 12px; padding:13px 14px;
+    background:var(--green-soft); border:1.5px solid #A9D9BC; border-radius:14px;
+    color:#17543A; font-size:15.5px; font-weight:900; letter-spacing:-.025em; line-height:1.5;
+  }
+  .consent{
+    display:flex; align-items:flex-start; gap:11px; margin:0 0 6px; padding:13px 13px;
+    border:1.5px solid var(--line); border-radius:14px; background:var(--cream);
+    cursor:pointer; min-height:52px;
+  }
+  .consent:focus-within{border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,91,55,.15)}
+  .consent input[type="checkbox"]{
+    flex:0 0 26px; width:26px; height:26px; margin:1px 0 0; accent-color:var(--coral); cursor:pointer;
+  }
+  .consent b{display:block; font-size:16px; font-weight:900; color:var(--ink); letter-spacing:-.025em; line-height:1.45}
+  .consent small{display:block; margin-top:2px; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
+  .consent.is-err{border-color:var(--coral-dk); background:#FFF1EB}
+  .consent-err{
+    margin:0 0 10px; padding:10px 12px; border-radius:12px;
+    background:var(--coral-soft); border:1px solid #F1B39F; color:var(--coral-dk);
+    font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.45;
+  }
+  .sendbtn{
+    display:block; width:100%; margin-top:12px; border:0; border-radius:16px; cursor:pointer;
+    background:linear-gradient(180deg,#FF744D,#E5502B); color:#fff;
+    font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:18px 14px; box-shadow:0 12px 22px -12px rgba(209,69,34,.85);
+    transition:transform .08s;
+  }
+  .sendbtn:active{transform:scale(.985)}
+  .sendbtn:focus-visible{outline:3px solid var(--navy); outline-offset:3px}
+  .copybtn2{
+    display:block; width:100%; margin:10px 0 0; border:1.5px solid var(--navy); border-radius:14px; cursor:pointer;
+    background:var(--paper); color:var(--navy);
+    font-size:15.5px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:12px 14px;
+  }
+  .copybtn2:active{transform:scale(.985)}
+  .copybtn2:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
+  .copynote{margin:10px 2px 0; font-size:14px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.5}
+  .copystatus{
+    margin:12px 0 0; padding:0; min-height:0; font-size:15px; font-weight:900;
+    letter-spacing:-.02em; color:var(--green); text-align:center;
+  }
+  .copystatus[data-ok="1"]{
+    background:var(--green-soft); border:1px solid #A9D9BC; border-radius:12px; padding:12px 12px;
+  }
+  .copystatus[data-ok="0"]{
+    background:var(--coral-soft); border:1px solid #F1B39F; border-radius:12px; padding:12px 12px; color:var(--coral-dk);
+  }
+  .fallback{display:none; margin:12px 0 0}
+  .fallback textarea{
+    width:100%; min-height:180px; border:1.5px solid var(--coral); border-radius:12px;
+    padding:12px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); background:#FFF;
+  }
+  details.preview{margin:14px 0 0; border-top:1px dashed var(--line); padding-top:12px}
+  details.preview summary{
+    cursor:pointer; font-size:14.5px; font-weight:900; color:var(--ink2); letter-spacing:-.02em;
+    list-style:none; display:flex; align-items:center; gap:6px;
+  }
+  details.preview summary::-webkit-details-marker{display:none}
+  details.preview summary::before{content:"▸"; color:var(--coral-dk); font-weight:900}
+  details.preview[open] summary::before{content:"▾"}
+  details.preview pre{
+    margin:10px 0 0; padding:12px; background:var(--cream2); border-radius:12px;
+    white-space:pre-wrap; word-break:break-word;
+    font-family:inherit; font-size:14.5px; font-weight:700; color:var(--ink2); line-height:1.6;
+  }
+
+  footer{
+    margin-top:30px; padding:20px 16px calc(34px + env(safe-area-inset-bottom,0px));
+    text-align:center; font-size:13px; font-weight:700; color:var(--muted);
+    letter-spacing:-.02em; line-height:1.65; border-top:1px solid var(--line);
+  }
+  footer b{color:var(--ink2); font-weight:900}
+
+  /* ---------- 안내 모달(팝업) ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    padding:20px; background:rgba(24,18,12,.58);
+  }
+  .modal[hidden]{display:none}
+  .modal__box{
+    width:100%; max-width:420px; background:var(--paper); border-radius:22px;
+    padding:22px 20px 18px; box-shadow:0 24px 60px -20px rgba(0,0,0,.55); text-align:center;
+  }
+  .modal__msg{
+    margin:0 0 16px; font-size:17.5px; font-weight:900; line-height:1.55;
+    color:var(--ink); letter-spacing:-.025em; word-break:keep-all;
+  }
+  .modal__ok{
+    display:block; width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--coral); color:#fff; font-size:17px; font-weight:900;
+    letter-spacing:-.03em; padding:15px 12px;
+  }
+  .modal__ok:active{transform:scale(.985)}
+  .modal__ok:focus-visible{outline:3px solid var(--navy); outline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note"><b>🚧 시안 확인·입점 신청 전용 · 아직 정식 우리동네반장 앱에는 연결되지 않는 페이지입니다</b></div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">우리동네반장 · 동네 사장님 입점 안내</span>
+    <h1>일하는 중 전화 못 받으셔도,<br>일감은 문자로 옵니다</h1>
+    <p class="sub">동네 주민이 보낸 요청을 정해진 양식의 문자로 요약해 보내 드립니다. 장점을 먼저 보시고, 아래 6가지 설문만 가볍게 적어 보내 주세요.</p>
+    <button type="button" class="gobtn" id="goSurvey">📝 입점 설문 바로 쓰기 ↓</button>
+  </header>
+
+  <main>
+    <!-- ============ 실사 느낌 사진 3컷 ============ -->
+    <section class="sec" id="story" aria-label="동네 현장 사진 3컷">
+      <span class="sec__no">00</span>
+      <h2>이렇게 좋은 일이 동네에서 벌어집니다</h2>
+      <p class="lead">동네 단골과 사장님이 직접 만나, 필요한 만큼만 깔끔하게 고칩니다.</p>
+      <div class="cuts">
+      <figure class="cut">
+        <img src="./assets/master_apply_1.jpg" alt="동네 단골에게 웃으며 작업을 설명하는 친근한 설비·수리 사장님" width="900" height="600" loading="eager">
+        <figcaption><span class="cut__no">사진 1</span><span>동네 단골에게 직접 설명하고, 직접 시공합니다</span></figcaption>
+      </figure>
+      <figure class="cut">
+        <img src="./assets/master_apply_2.jpg" alt="가게에서 휴대폰으로 깔끔한 문자 예비견적 요청을 확인하며 미소 짓는 사장님" width="900" height="506" loading="lazy">
+        <figcaption><span class="cut__no">사진 2</span><span>일하는 중에도 폰에는 필요한 내용만 딱, 문자로</span></figcaption>
+      </figure>
+      <figure class="cut">
+        <img src="./assets/master_apply_3.jpg" alt="깔끔하게 수리·교체 완료된 집과 만족하는 고객" width="900" height="675" loading="lazy">
+        <figcaption><span class="cut__no">사진 3</span><span>수리·교체가 깔끔하게 끝난 집, 만족한 고객</span></figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01 핵심 장점 3가지 ============ -->
+    <section class="sec" id="perks">
+      <span class="sec__no">01</span>
+      <h2>사장님께 좋은 점 3가지</h2>
+      <p class="lead">수수료 부담도, 전화 스트레스도, 먼저 나가는 부담도 없습니다.</p>
+      <ol class="perks">
+      <li class="perk">
+        <span class="perk__no" aria-hidden="true">①</span>
+        <div><b>수수료 0% · 월 정액</b><p>건당 수수료 없이 연결된 고객과 직접 견적·시공·정산합니다.</p></div>
+      </li>
+      <li class="perk">
+        <span class="perk__no" aria-hidden="true">②</span>
+        <div><b>전화 스트레스 없음 · 1초 문자 예비견적</b><p>일하는 중 전화 안 받아도, 정해진 양식 문자로 요약 전달됩니다.</p></div>
+      </li>
+      <li class="perk">
+        <span class="perk__no" aria-hidden="true">③</span>
+        <div><b>먼저 시안으로 보고 OK 후 게시</b><p>사장님 전용 시안을 먼저 만들어 보여 드리고 최종 동의 후에만 앱에 노출됩니다.</p></div>
+      </li>
+      </ol>
+    </section>
+
+    <!-- ============ 02 입점 설문 ============ -->
+    <section class="sec" id="survey">
+      <span class="sec__no">02</span>
+      <h2>입점 설문 · 바로 적어 보내기</h2>
+      <p class="lead">6장 카드 안에 바로 적어 주세요. 6번에는 매장·대표 모델·실제 설치 사진을 올려 주세요.</p>
+      <ol class="qlist">
+        <li class="qcard" data-q="1">
+          <label class="qhd" for="f_shop">
+            <span class="qno" aria-hidden="true">1</span>
+            <span class="qtx"><b>가게명 · 대표자명 · 업종 · 문자 받을 연락처</b><small>가게 기본 정보와, 고객 요청 문자를 받으실 연락처입니다.</small></span>
+          </label>
+          <label class="field" for="f_shop"><span>가게명</span><input type="text" id="f_shop" name="f_shop" placeholder="예) 한빛철물마트 덕소점" autocomplete="off"></label>
+          <label class="field" for="f_owner"><span>대표자명</span><input type="text" id="f_owner" name="f_owner" placeholder="예) 이인환" autocomplete="off"></label>
+          <label class="field" for="f_biz"><span>업종</span><input type="text" id="f_biz" name="f_biz" placeholder="예) 철물·수리 / 전기·수도 / 도어 / 청소" autocomplete="off"></label>
+          <label class="field" for="f_phone"><span>문자 받을 연락처</span><input type="text" id="f_phone" name="f_phone" placeholder="예) 010-0000-0000" autocomplete="off"></label>
+        </li>
+        <li class="qcard" data-q="2">
+          <label class="qhd" for="f_hours">
+            <span class="qno" aria-hidden="true">2</span>
+            <span class="qtx"><b>정확한 영업시간 · 휴무일 · 문자 답장 가능 시간</b><small>문자 답장 가능 시간은 예비견적 회신 안내에 그대로 쓰입니다.</small></span>
+          </label>
+          <label class="field" for="f_hours"><span>정확한 영업시간</span><input type="text" id="f_hours" name="f_hours" placeholder="예) 평일 08:00~19:00 · 토요일 09:00~15:00" autocomplete="off"></label>
+          <label class="field" for="f_off"><span>휴무일</span><input type="text" id="f_off" name="f_off" placeholder="예) 일요일 · 공휴일 휴무" autocomplete="off"></label>
+          <label class="field" for="f_reply"><span>문자 답장 가능 시간</span><input type="text" id="f_reply" name="f_reply" placeholder="예) 08:00~19:00 (그 이후 건은 다음 날 오전 회신)" autocomplete="off"></label>
+        </li>
+        <li class="qcard" data-q="3">
+          <label class="qhd" for="f_price">
+            <span class="qno" aria-hidden="true">3</span>
+            <span class="qtx"><b>분야별 최소 금액 · 기본 모델 기준가</b><small>가장 저렴한 기본 모델 기준으로, 분야별 최소 시작 금액을 적어 주세요.</small></span>
+          </label>
+          <label class="field" for="f_price"><textarea id="f_price" name="f_price" rows="4" placeholder="예) 전기 최소 3만 / 수도(수전·양변기) 최소 3만~ / 도어(손잡이·도어락) 최소 3만~ / 기타 3만~"></textarea></label>
+        </li>
+        <li class="qcard" data-q="4">
+          <label class="qhd" for="f_extra">
+            <span class="qno" aria-hidden="true">4</span>
+            <span class="qtx"><b>추가금 · 고가 제품 변동 기준</b><small>야간·주말·층수·자재비 등 추가금 기준과, 고가 제품 선택 시 변동 안내입니다.</small></span>
+          </label>
+          <p class="tipbox">💡 적어 주시는 최소 금액·추가금 기준 그대로 고객에게 안내됩니다. 가장 저렴한 기본 모델 기준가부터 적어 주시고, 고객이 더 비싼 제품을 선택할 경우 요금 변동이 있다는 안내가 함께 나갑니다.</p>
+          <label class="field" for="f_extra"><textarea id="f_extra" name="f_extra" rows="3" placeholder="예) 야간·주말 +1만 / 2층 이상 +5천 / 자재비 별도 · 고가 제품 선택 시 요금이 달라집니다"></textarea></label>
+        </li>
+        <li class="qcard" data-q="5">
+          <label class="qhd" for="f_area">
+            <span class="qno" aria-hidden="true">5</span>
+            <span class="qtx"><b>출장 가능 지역 · 시공 후 무상 AS 기준 · 고객에게 한마디</b><small>부를 수 있는 동네 범위와 사후 보증 기준, 짧은 소개 한마디입니다.</small></span>
+          </label>
+          <label class="field" for="f_area"><span>출장 가능 지역</span><input type="text" id="f_area" name="f_area" placeholder="예) 덕소·와부읍·도심역 일대" autocomplete="off"></label>
+          <label class="field" for="f_as"><span>시공 후 무상 AS 기준</span><input type="text" id="f_as" name="f_as" placeholder="예) 시공 후 7일 이내 동일 하자 무상 점검" autocomplete="off"></label>
+          <label class="field" for="f_greet"><span>고객에게 한마디</span><textarea id="f_greet" name="f_greet" rows="2" placeholder="예) 20년 경력, 부르시면 바로 달려갑니다"></textarea></label>
+        </li>
+        <li class="qcard qcard--photo" data-q="6">
+          <div class="qhd">
+            <span class="qno" aria-hidden="true">6</span>
+            <span class="qtx"><b>매장 · 대표 모델 · 실제 설치 사진 (최대 8장)</b><small>매장 전경·내부 / 분야별 최저가 기준 모델 + 실제 설치 모습을 올려 주세요.</small></span>
+          </div>
+          <p class="photomust">⚠️ 1번 사진은 반드시 '가장 저렴한 기본 모델/시공' 사진으로 올려 주세요!</p>
+          <ul class="photolist">
+            <li>🏪 <b>매장 전경·내부</b>: 간판과 매장 안 모습 (1~2장)</li>
+            <li>🛠️ <b>분야별 최저가 기준 모델 + 실제 설치 모습</b>: 도어·수도·전기 등 가장 저렴한 기본 모델 사진과 실제로 설치한 모습</li>
+          </ul>
+          <button type="button" class="photobtn" id="photoBtn">📷 사진 찍기 / 앨범에서 고르기</button>
+          <input type="file" id="photoInput" class="photofile" accept="image/*" multiple aria-label="사진 고르기 · 최대 8장">
+          <p class="photocount" id="photoCount">고른 사진 <b>0</b> / 8장</p>
+          <ul class="thumbs" id="photoThumbs" aria-label="고른 매장·대표 모델·설치 사진"></ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 03 보내기 ============ -->
+    <section class="sec" id="answer">
+      <span class="sec__no">03</span>
+      <h2>작성 내용 + 사진 한 번에 보내기</h2>
+      <p class="lead">버튼 한 번이면 카톡 공유창이 열리거나 글이 복사됩니다. 적은 내용은 이 화면 밖으로 저장되지 않습니다.</p>
+      <div class="formcard">
+        <p class="safenote" id="safeNote">🔒 보내주신 내용은 바로 앱에 게시되지 않으며, 사장님 전용 시안을 만들어 최종 OK를 받은 뒤에만 올라갑니다. (접수 확인 후 순차적으로 시안을 제작해 연락드립니다)</p>
+        <label class="consent" id="consentBox" for="consentChk">
+          <input type="checkbox" id="consentChk" name="consentChk">
+          <span><b>[필수] 시안 제작 및 입점 상담을 위한 정보 수집에 동의합니다.</b><small>수집 목적: 시안 제작·입점 안내 · 보유: 미입점 시 즉시 파기</small></span>
+        </label>
+        <p class="consent-err" id="consentErr" role="alert" hidden>전송하려면 [필수] 정보 수집 동의에 체크해 주세요.</p>
+        <button type="button" class="sendbtn" id="sendBtn">📤 설문 작성 + 사진 카톡으로 보내기</button>
+        <button type="button" class="copybtn2" id="copyBtn">📋 글만 복사하기</button>
+        <p class="copystatus" id="sendStatus" role="status" aria-live="polite"></p>
+        <p class="copynote">카톡 인앱 브라우저처럼 사진이 함께 전송되지 않는 곳에서는 <b>설문 글이 자동 복사</b>됩니다. 카톡 대화창에 붙여넣은 뒤, 사진은 카톡 대화창의 사진 버튼으로 함께 첨부해 보내 주세요.</p>
+        <div class="fallback" id="fallbackWrap">
+          <textarea id="copyFallback" readonly aria-label="복사할 내용"></textarea>
+        </div>
+        <details class="preview">
+          <summary>보낼 내용 미리보기</summary>
+          <pre id="copyPreview"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>우리동네반장</b> · 와부읍 1기 · 대표 권관호<br>
+    이 화면은 마스터 입점 안내·설문 전용이며, 정식 우리동네반장 앱에는 아직 연결되지 않는 페이지입니다.
+  </footer>
+</div>
+
+<div class="modal" id="sendModal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="설문 보내기 안내">
+    <p class="modal__msg" id="sendModalMsg"></p>
+    <button type="button" class="modal__ok" id="sendModalOk">확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---------- 위 '입점 설문 바로 쓰기' 버튼 ---------- */
+  var goBtn = document.getElementById('goSurvey');
+  var surveySec = document.getElementById('survey');
+  if (goBtn && surveySec) {
+    goBtn.addEventListener('click', function(){
+      surveySec.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+
+  /* ---------- 카드 터치 → 해당 카드 첫 입력칸으로 포커스 ---------- */
+  var cards = document.querySelectorAll('.qcard');
+  Array.prototype.forEach.call(cards, function(card){
+    var ta = card.querySelector('textarea, input[type="text"]');
+    if (!ta) return;
+    card.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (t && t.closest && t.closest('button, textarea, input, label')) return;
+      ta.focus();
+      try { var n = ta.value.length; ta.setSelectionRange(n, n); } catch(e){}
+    });
+    ta.addEventListener('focus', function(){ card.classList.add('is-focus'); });
+    ta.addEventListener('blur', function(){ card.classList.remove('is-focus'); });
+  });
+
+  /* ---------- 6번 사진: 직접 촬영·앨범에서 최대 8장 누적 ---------- */
+  var MAX_PHOTOS = 8;
+  var photos = [];
+  var photoUrls = [];
+  var photoMsg = '';
+  var photoInput = document.getElementById('photoInput');
+  var photoBtn = document.getElementById('photoBtn');
+  var thumbs = document.getElementById('photoThumbs');
+  var photoCount = document.getElementById('photoCount');
+
+  function renderPhotos(){
+    if (thumbs) {
+      photoUrls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
+      photoUrls = [];
+      thumbs.innerHTML = '';
+      photos.forEach(function(f, idx){
+        var u = URL.createObjectURL(f);
+        photoUrls.push(u);
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.alt = '첨부 사진 ' + (idx + 1);
+        img.src = u;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'x';
+        x.setAttribute('aria-label', '첨부 사진 ' + (idx + 1) + ' 삭제');
+        x.textContent = '✕';
+        x.addEventListener('click', function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          photos.splice(idx, 1);
+          photoMsg = '';
+          renderPhotos();
+          refresh();
+        });
+        li.appendChild(img); li.appendChild(x);
+        thumbs.appendChild(li);
+      });
+    }
+    if (photoCount) {
+      var msg = '고른 사진 <b>' + photos.length + '</b> / ' + MAX_PHOTOS + '장';
+      if (photoMsg) msg += ' · ' + photoMsg;
+      else if (photos.length >= MAX_PHOTOS) msg += ' · 다 골랐습니다. 바꾸려면 사진의 ✕를 누르고 다시 골라 주세요.';
+      photoCount.innerHTML = msg;
+    }
+  }
+  if (photoBtn && photoInput) {
+    photoBtn.addEventListener('click', function(){ photoInput.click(); });
+    photoInput.addEventListener('change', function(){
+      var picked = Array.prototype.slice.call(photoInput.files || []);
+      photoMsg = '';
+      var added = 0;
+      picked.forEach(function(f){
+        if (!f) return;
+        if (f.type && f.type.indexOf('image/') !== 0) return;
+        if (photos.length >= MAX_PHOTOS) return;
+        photos.push(f); added++;
+      });
+      if (picked.length > added) {
+        photoMsg = added > 0 ? ('사진은 최대 ' + MAX_PHOTOS + '장까지라 ' + added + '장만 담았습니다.') : ('사진은 최대 ' + MAX_PHOTOS + '장까지입니다. ✕로 지우고 다시 골라 주세요.');
+      }
+      try { photoInput.value = ''; } catch(e){}
+      renderPhotos();
+      refresh();
+    });
+  }
+  renderPhotos();
+
+  /* ---------- 복사 요약본(이모지 없음) ---------- */
+  var COPY_GROUPS = [
+    ['1) 가게명 · 대표자명 · 업종 · 문자 받을 연락처',
+      [['f_shop','가게명'], ['f_owner','대표자명'], ['f_biz','업종'], ['f_phone','문자 받을 연락처']]],
+    ['2) 정확한 영업시간 · 휴무일 · 문자 답장 가능 시간',
+      [['f_hours','영업시간'], ['f_off','휴무일'], ['f_reply','문자 답장 가능 시간']]],
+    ['3) 분야별 최소 금액 · 기본 모델 기준가',
+      [['f_price','']]],
+    ['4) 추가금 · 고가 제품 변동 기준',
+      [['f_extra','']]],
+    ['5) 출장 가능 지역 · 시공 후 무상 AS 기준 · 고객에게 한마디',
+      [['f_area','출장 가능 지역'], ['f_as','시공 후 무상 AS 기준'], ['f_greet','고객에게 한마디']]]
+  ];
+  var fields = [];
+  COPY_GROUPS.forEach(function(g){
+    g[1].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if (el) fields.push(el);
+    });
+  });
+  var preview = document.getElementById('copyPreview');
+
+  function valOf(id){
+    var el = document.getElementById(id);
+    var v = (el && el.value ? el.value : '').replace(/\s+$/,'').trim();
+    return v ? v : '(아직 안 적음)';
+  }
+  function buildText(withFiles){
+    var lines = ['[우리동네반장 마스터 입점 설문]', ''];
+    lines.push('· 개인정보 수집·이용 동의: 동의함');
+    lines.push('');
+    COPY_GROUPS.forEach(function(g, gi){
+      if (gi > 0) lines.push('');
+      lines.push(g[0]);
+      g[1].forEach(function(pair){
+        var label = pair[1];
+        if (label) lines.push('- ' + label + ': ' + valOf(pair[0]));
+        else lines.push(valOf(pair[0]));
+      });
+    });
+    lines.push('');
+    if (photos.length) {
+      lines.push('6) 사진: 매장·대표 모델·실제 설치 사진 ' + photos.length + '장을 ' +
+        (withFiles ? '함께 보냅니다.' : '이 카톡에 이어서 보내겠습니다.'));
+    } else {
+      lines.push('6) 사진: 매장·대표 모델·실제 설치 사진은 이 카톡에 이어서 보내겠습니다.');
+    }
+    return lines.join('\n');
+  }
+  function refresh(){
+    if (preview) preview.textContent = buildText();
+  }
+  Array.prototype.forEach.call(fields, function(f){
+    f.addEventListener('input', refresh);
+  });
+  refresh();
+
+  /* ---------- 개인정보 동의 체크 ---------- */
+  var consent = document.getElementById('consentChk');
+  var consentBox = document.getElementById('consentBox');
+  var consentErr = document.getElementById('consentErr');
+  function consentOk(){ return !!(consent && consent.checked); }
+  function showConsentErr(on){
+    if (consentErr) consentErr.hidden = !on;
+    if (consentBox) consentBox.classList.toggle('is-err', !!on);
+    if (on && consent) { try { consent.focus(); } catch(e){} }
+  }
+  if (consent) {
+    consent.addEventListener('change', function(){ if (consent.checked) showConsentErr(false); });
+  }
+
+  /* ---------- 안내 모달(팝업) ---------- */
+  var modal = document.getElementById('sendModal');
+  var modalMsg = document.getElementById('sendModalMsg');
+  var modalOk = document.getElementById('sendModalOk');
+  function openModal(msg){
+    if (!modal || !modalMsg) return;
+    modalMsg.textContent = msg;
+    modal.hidden = false;
+    if (modalOk) { try { modalOk.focus(); } catch(e){} }
+  }
+  function closeModal(){ if (modal) modal.hidden = true; }
+  if (modalOk) modalOk.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function(ev){ if (ev.target === modal) closeModal(); });
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+
+  /* ---------- 04 보내기: 글+사진 공유 → 글 공유 → 복사 + 안내 모달 ---------- */
+  var sendBtn = document.getElementById('sendBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var status = document.getElementById('sendStatus');
+  var fb = document.getElementById('copyFallback');
+  var fbWrap = document.getElementById('fallbackWrap');
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showStatus(ok, msg){
+    if (!status) return;
+    status.setAttribute('data-ok', ok ? '1' : '0');
+    status.textContent = msg;
+  }
+  function modalText(n){
+    if (n > 0) {
+      return '✅ 설문 글이 복사되었습니다! 카톡 대화창에 붙여넣기 하신 뒤, 선택하신 사진(' + n + '장)도 카톡 사진 버튼으로 함께 첨부해 보내 주세요.';
+    }
+    return '✅ 설문 글이 복사되었습니다! 카톡 대화창에 붙여넣기 해 주세요. 사진이 있으면 카톡 사진 버튼으로 함께 보내 주시면 됩니다.';
+  }
+  function copyText(text, n, cb){
+    function done(ok){
+      if (ok) {
+        showStatus(true, '✅ 글이 복사되었습니다. 카톡 대화창에 붙여넣어 보내 주세요.' + (n ? (' 그리고 사진 ' + n + '장은 카톡 사진 버튼으로 함께 첨부해 보내 주세요.') : ''));
+        if (fbWrap) fbWrap.style.display = 'none';
+      } else {
+        showStatus(false, '복사가 안 되었습니다. 아래 칸의 글을 길게 눌러 전체 선택 → 복사 해 주세요.');
+        if (fb && fbWrap) { fb.value = text; fbWrap.style.display = 'block'; fb.focus(); fb.select(); }
+      }
+      if (cb) cb(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+  function shareCancelled(){
+    showStatus(false, '보내기를 취소하셨습니다. 다시 누르거나 📋 글만 복사하기를 눌러 보내 주세요.');
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener('click', function(){
+      if (!consentOk()) {
+        showConsentErr(true);
+        showStatus(false, '※ [필수] 개인정보 수집·이용 동의에 체크해 주세요.');
+        return;
+      }
+      showConsentErr(false);
+      var text = buildText(false);
+      var textWithFiles = buildText(true);
+      refresh();
+      var n = photos.length;
+      var title = '우리동네반장 마스터 입점 설문';
+      var files = photos.slice();
+      function fallbackCopy(){
+        copyText(text, n, function(ok){
+          if (ok) openModal(modalText(n));
+          else openModal('복사가 안 되었습니다. 아래 칸의 글을 길게 눌러 전체 선택 → 복사 해 주세요.');
+        });
+      }
+      if (navigator.share && n > 0 && navigator.canShare) {
+        var can = false;
+        try { can = navigator.canShare({ files: files }); } catch(e){ can = false; }
+        if (can) {
+          try {
+            var pf = navigator.share({ title: title, text: textWithFiles, files: files });
+            if (pf && pf.then) {
+              pf.then(function(){
+                showStatus(true, '✅ 카톡으로 보냈습니다. 권관호 대표 대화방에 글과 사진 ' + n + '장이 함께 들어갔는지 확인해 주세요.');
+                openModal('✅ 카톡으로 보내기 창이 열렸습니다. 사진 ' + n + '장이 함께 들어갔는지 확인해 주세요.');
+              }, function(err){
+                if (err && err.name === 'AbortError') shareCancelled();
+                else fallbackCopy();
+              });
+              return;
+            }
+          } catch(e){ /* files 공유 불가 → 아래 글 복사 + 안내 모달로 이어서 */ }
+        }
+      }
+      fallbackCopy();
+    });
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      if (!consentOk()) {
+        showConsentErr(true);
+        showStatus(false, '※ [필수] 개인정보 수집·이용 동의에 체크해 주세요.');
+        return;
+      }
+      showConsentErr(false);
+      var text = buildText(false);
+      refresh();
+      copyText(text, photos.length, function(ok){
+        if (ok) openModal(modalText(photos.length));
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

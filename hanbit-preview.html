@@ -197,6 +197,11 @@
   }
 
   /* 6번 사진 안내 리스트 */
+  .photomust{
+    margin:0 0 10px; padding:12px 13px;
+    background:var(--coral-soft); border:1.5px solid #F1A48D; border-radius:12px;
+    color:var(--coral-dk); font-size:16.5px; font-weight:900; letter-spacing:-.025em; line-height:1.45;
+  }
   .photolist{
     list-style:none; margin:0 0 11px; padding:11px 12px; display:grid; gap:6px;
     background:var(--cream2); border-radius:12px;
@@ -232,8 +237,30 @@
     background:var(--paper); border:1px solid var(--line); border-radius:20px;
     padding:16px; box-shadow:var(--sh);
   }
+  .safenote{
+    margin:0 0 12px; padding:13px 14px;
+    background:var(--green-soft); border:1.5px solid #A9D9BC; border-radius:14px;
+    color:#17543A; font-size:15.5px; font-weight:900; letter-spacing:-.025em; line-height:1.5;
+  }
+  .consent{
+    display:flex; align-items:flex-start; gap:11px; margin:0 0 6px; padding:13px 13px;
+    border:1.5px solid var(--line); border-radius:14px; background:var(--cream);
+    cursor:pointer; min-height:52px;
+  }
+  .consent:focus-within{border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,91,55,.15)}
+  .consent input[type="checkbox"]{
+    flex:0 0 26px; width:26px; height:26px; margin:1px 0 0; accent-color:var(--coral); cursor:pointer;
+  }
+  .consent b{display:block; font-size:16px; font-weight:900; color:var(--ink); letter-spacing:-.025em; line-height:1.45}
+  .consent small{display:block; margin-top:2px; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
+  .consent.is-err{border-color:var(--coral-dk); background:#FFF1EB}
+  .consent-err{
+    margin:0 0 10px; padding:10px 12px; border-radius:12px;
+    background:var(--coral-soft); border:1px solid #F1B39F; color:var(--coral-dk);
+    font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.45;
+  }
   .sendbtn{
-    display:block; width:100%; border:0; border-radius:16px; cursor:pointer;
+    display:block; width:100%; margin-top:12px; border:0; border-radius:16px; cursor:pointer;
     background:linear-gradient(180deg,#FF744D,#E5502B); color:#fff;
     font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
     padding:18px 14px; box-shadow:0 12px 22px -12px rgba(209,69,34,.85);
@@ -285,6 +312,28 @@
     letter-spacing:-.02em; line-height:1.65; border-top:1px solid var(--line);
   }
   footer b{color:var(--ink2); font-weight:900}
+
+  /* ---------- 전송 후 안내 모달(팝업) ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    padding:20px; background:rgba(24,18,12,.58);
+  }
+  .modal[hidden]{display:none}
+  .modal__box{
+    width:100%; max-width:420px; background:var(--paper); border-radius:22px;
+    padding:22px 20px 18px; box-shadow:0 24px 60px -20px rgba(0,0,0,.55); text-align:center;
+  }
+  .modal__msg{
+    margin:0 0 16px; font-size:17.5px; font-weight:900; line-height:1.55;
+    color:var(--ink); letter-spacing:-.025em; word-break:keep-all;
+  }
+  .modal__ok{
+    display:block; width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--coral); color:#fff; font-size:17px; font-weight:900;
+    letter-spacing:-.03em; padding:15px 12px;
+  }
+  .modal__ok:active{transform:scale(.985)}
+  .modal__ok:focus-visible{outline:3px solid var(--navy); outline-offset:3px}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
@@ -429,6 +478,7 @@
             <span class="qno" aria-hidden="true">6</span>
             <span class="qtx"><b>매장 · 대표 모델 · 실제 설치 사진 (최대 8장)</b><small>아래 네 가지를 골고루 담아 주세요. 한 번에 고르거나 이어서 여러 번 더해도 됩니다.</small></span>
           </div>
+          <p class="photomust">⚠️ 1번 사진은 반드시 '가장 저렴한 기본 모델/시공' 사진으로 올려 주세요!</p>
           <ul class="photolist"><li>🏪 <b>매장 모습</b>: 간판·매장 안 (1~2장)</li><li>🚪 <b>도어</b>: 제일 저렴한 기준 모델 사진 + 설치 모습</li><li>🚰 <b>수도</b>: 양변기(또는 수전) 기준 모델 사진 + 설치 모습</li><li>💡 <b>전기</b>: LED 조명 기준 모델 사진 + 설치 모습</li></ul>
           <button type="button" class="photobtn" id="photoBtn">📷 사진 찍기 / 앨범에서 고르기</button>
           <input type="file" id="photoInput" class="photofile" accept="image/*" multiple aria-label="사진 고르기 · 최대 8장">
@@ -444,6 +494,12 @@
       <h2>작성 내용 + 사진 한 번에 보내기</h2>
       <p class="lead">버튼 한 번이면 카톡 공유창이 열리고, 적은 글과 고른 사진(최대 8장)이 함께 담깁니다.</p>
       <div class="formcard">
+        <p class="safenote" id="safeNote">🔒 보내주신 내용은 바로 앱에 게시되지 않으며, 사장님 전용 시안을 만들어 최종 OK를 받은 뒤에만 올라갑니다. (접수 확인 후 순차적으로 시안을 제작해 연락드립니다)</p>
+        <label class="consent" id="consentBox" for="consentChk">
+          <input type="checkbox" id="consentChk" name="consentChk">
+          <span><b>[필수] 시안 제작 및 입점 상담을 위한 정보 수집에 동의합니다.</b><small>수집 목적: 시안 제작·입점 안내 · 보유: 미입점 시 즉시 파기</small></span>
+        </label>
+        <p class="consent-err" id="consentErr" role="alert" hidden>전송하려면 [필수] 정보 수집 동의에 체크해 주세요.</p>
         <button type="button" class="sendbtn" id="sendBtn">📤 작성 내용 + 사진 카톡으로 보내기</button>
         <button type="button" class="copybtn2" id="copyBtn">📋 글만 복사하기</button>
         <p class="copystatus" id="sendStatus" role="status" aria-live="polite"></p>
@@ -463,6 +519,13 @@
     <b>우리동네반장</b> · 와부읍 1기 · 대표 권관호<br>
     이 화면은 한빛철물마트 사장님 시안 확인 전용이며, 정식 우리동네반장 앱에는 아직 연결·사용 전 상태입니다.
   </footer>
+</div>
+
+<div class="modal" id="sendModal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="설문 보내기 안내">
+    <p class="modal__msg" id="sendModalMsg"></p>
+    <button type="button" class="modal__ok" id="sendModalOk">확인</button>
+  </div>
 </div>
 
 <script>
@@ -646,6 +709,40 @@
   var fb = document.getElementById('copyFallback');
   var fbWrap = document.getElementById('fallbackWrap');
 
+  /* ---------- 개인정보 수집 동의 체크 (미체크 시 전송 차단) ---------- */
+  var consent = document.getElementById('consentChk');
+  var consentBox = document.getElementById('consentBox');
+  var consentErr = document.getElementById('consentErr');
+  function consentOk(){ return !!(consent && consent.checked); }
+  function showConsentErr(on){
+    if (consentErr) consentErr.hidden = !on;
+    if (consentBox) consentBox.classList.toggle('is-err', !!on);
+    if (on && consent) { try { consent.focus(); } catch(e){} }
+  }
+  if (consent) {
+    consent.addEventListener('change', function(){ if (consent.checked) showConsentErr(false); });
+  }
+
+  /* ---------- 전송 후 안내 모달(팝업) ---------- */
+  var MODAL_COPY_TEXT = "✅ 설문 글이 복사되었습니다! 카톡 대화창에 붙여넣기 하신 뒤, 고른 사진도 함께 첨부해 보내 주세요.";
+  var modal = document.getElementById('sendModal');
+  var modalMsg = document.getElementById('sendModalMsg');
+  var modalOk = document.getElementById('sendModalOk');
+  function openModal(msg){
+    if (!modal || !modalMsg) return;
+    modalMsg.textContent = msg;
+    modal.hidden = false;
+    if (modalOk) { try { modalOk.focus(); } catch(e){} }
+  }
+  function closeModal(){ if (modal) modal.hidden = true; }
+  if (modalOk) modalOk.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function(ev){ if (ev.target === modal) closeModal(); });
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+
   function legacyCopy(text){
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -667,7 +764,7 @@
   function photoTail(n){
     return n ? (' 그리고 사진 ' + n + '장은 카톡 대화창의 사진 버튼으로 이어서 보내 주세요.') : '';
   }
-  function copyText(text, n){
+  function copyText(text, n, cb){
     function done(ok){
       if (ok) {
         showStatus(true, '✅ 글을 복사했습니다! 권관호 대표와의 카톡 대화창에 붙여넣어 보내 주세요.' + photoTail(n));
@@ -676,6 +773,7 @@
         showStatus(false, '복사가 안 되었습니다. 아래 칸의 글을 길게 눌러 전체 선택 → 복사 해 주세요.');
         if (fb && fbWrap) { fb.value = text; fbWrap.style.display = 'block'; fb.focus(); fb.select(); }
       }
+      if (cb) cb(ok);
     }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
@@ -691,13 +789,24 @@
 
   if (sendBtn) {
     sendBtn.addEventListener('click', function(){
+      if (!consentOk()) {
+        showConsentErr(true);
+        showStatus(false, '※ [필수] 개인정보 수집·이용 동의에 체크해 주세요.');
+        return;
+      }
+      showConsentErr(false);
       var text = buildText(false);
       var textWithFiles = buildText(true);
       refresh();
       var n = photos.length;
       var title = '한빛철물마트 시안 답변';
       var files = photos.slice();
-      function fallbackCopy(){ copyText(text, n); }
+      function fallbackCopy(){
+        copyText(text, n, function(ok){
+          if (ok) openModal(MODAL_COPY_TEXT);
+          else openModal('복사가 안 되었습니다. 아래 칸의 글을 길게 눌러 전체 선택 → 복사 해 주세요.');
+        });
+      }
       if (navigator.share) {
         if (n > 0 && navigator.canShare) {
           var can = false;
@@ -708,6 +817,7 @@
               if (pf && pf.then) {
                 pf.then(function(){
                   showStatus(true, '✅ 카톡으로 보냈습니다. 권관호 대표 대화방에 글과 사진 ' + n + '장이 함께 들어갔는지 확인해 주세요.');
+                  openModal('✅ 카톡으로 보내기 창이 열렸습니다. 사진 ' + n + '장이 함께 들어갔는지 확인해 주세요.');
                 }, function(err){
                   if (err && err.name === 'AbortError') shareCancelled();
                   else fallbackCopy();
@@ -723,6 +833,7 @@
             pt.then(function(){
               if (n) showStatus(true, '✅ 카톡으로 보내기 창이 열렸습니다. 사진 ' + n + '장은 카톡 대화창의 사진 버튼으로 이어서 보내 주세요.');
               else showStatus(true, '✅ 카톡으로 보내기 창이 열렸습니다. 권관호 대표 대화방에 글이 들어갔는지 확인해 주세요.');
+              openModal(n ? ('✅ 카톡으로 보내기 창이 열렸습니다. 사진 ' + n + '장은 카톡 사진 버튼으로 이어서 첨부해 보내 주세요.') : '✅ 카톡으로 보내기 창이 열렸습니다. 대화방에 글이 들어갔는지 확인해 주세요.');
             }, function(err){
               if (err && err.name === 'AbortError') shareCancelled();
               else fallbackCopy();
@@ -736,9 +847,17 @@
   }
   if (copyBtn) {
     copyBtn.addEventListener('click', function(){
+      if (!consentOk()) {
+        showConsentErr(true);
+        showStatus(false, '※ [필수] 개인정보 수집·이용 동의에 체크해 주세요.');
+        return;
+      }
+      showConsentErr(false);
       var text = buildText();
       refresh();
-      copyText(text, photos.length);
+      copyText(text, photos.length, function(ok){
+        if (ok) openModal(MODAL_COPY_TEXT);
+      });
     });
   }
 })();
