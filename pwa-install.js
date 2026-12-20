@@ -57,11 +57,11 @@
     } else if (mode === 'ios') {
       if (t) t.textContent = '우리동네반장 앱으로 쓰기';
       if (s) s.textContent = '홈 화면에 추가하면 링크 없이 1탭에 열려요';
-      if (g) g.textContent = '🍎 아이폰 홈 화면에 추가 방법';
+      if (g) g.textContent = '아이폰 홈 화면에 추가 방법';
     } else {
       if (t) t.textContent = '우리동네반장 앱으로 쓰기';
       if (s) s.textContent = '홈 화면에 설치하면 링크 없이 1탭에 열려요';
-      if (g) g.textContent = '📲 바탕화면에 앱 설치';
+      if (g) g.textContent = '바탕화면에 앱 설치';
     }
   }
 
@@ -146,7 +146,7 @@
       var x = $('#pvInstallX');
       if (x) x.addEventListener('click', function () {
         hideBanner(true);
-        toast('설치 안내를 닫았어요 · 아래 📲 전용앱 까는 방법에서 언제든 다시 볼 수 있어요');
+        toast('설치 안내를 닫았어요 · 아래 전용앱 까는 방법에서 언제든 다시 볼 수 있어요');
       });
     }
     if (guide) {
@@ -258,7 +258,7 @@
       b.className = 'wb-upd-banner';
       b.setAttribute('role', 'status');
       b.setAttribute('aria-live', 'polite');
-      b.innerHTML = '<span class="wb-upd-txt"><span aria-hidden="true">🔄</span> 새 버전이 나왔어요</span>' +
+      b.innerHTML = '<span class="wb-upd-txt"><span class="cico i-refresh" aria-hidden="true"></span> 새 버전이 나왔어요</span>' +
         '<button type="button" class="wb-upd-go" id="wbUpdGo">지금 업데이트</button>';
       var go = b.querySelector('#wbUpdGo');
       if (go) go.addEventListener('click', function () { updDone = true; updReload(); });
