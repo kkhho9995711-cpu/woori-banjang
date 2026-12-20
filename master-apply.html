@@ -100,6 +100,18 @@
   .perk b{display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35; color:var(--ink)}
   .perk p{margin:4px 0 0; font-size:15.5px; font-weight:700; color:var(--ink2); letter-spacing:-.02em; line-height:1.5}
 
+  /* ---------- 입점 플랜 2가지 (2026-12-20 확정) ---------- */
+  .plans2{display:grid; gap:11px}
+  .plan2{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; padding:15px 14px; box-shadow:var(--sh)}
+  .plan2--sig{border-color:var(--coral); background:linear-gradient(160deg,rgba(239,91,55,.08),var(--paper))}
+  .plan2__h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .plan2__n{font-size:19px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+  .plan2__p{flex:0 0 auto; font-size:19px; font-weight:900; color:var(--coral-dk); font-variant-numeric:tabular-nums}
+  .plan2__d{margin:4px 0 0; font-size:15px; font-weight:800; color:var(--ink2); line-height:1.45}
+  .plan2__l{list-style:none; margin:9px 0 0; padding:0; display:grid; gap:4px}
+  .plan2__l li{font-size:15px; font-weight:700; color:var(--ink2); line-height:1.45}
+  .plannote{margin:12px 0 0; padding:11px 13px; border-radius:14px; background:var(--green-soft); border:1px solid rgba(30,122,82,.3); font-size:14.5px; font-weight:800; color:var(--ink2); line-height:1.5}
+
   /* ---------- 입점 설문 카드 6장 ---------- */
   .qlist{list-style:none; margin:0; padding:0; display:grid; gap:12px}
   .qcard{
@@ -337,9 +349,29 @@
       </ol>
     </section>
 
-    <!-- ============ 02 입점 설문 ============ -->
-    <section class="sec" id="survey">
+    <!-- ============ 02 입점 플랜 2가지 ============ -->
+    <section class="sec" id="plans">
       <span class="sec__no">02</span>
+      <h2>입점 플랜 2가지</h2>
+      <p class="lead">부담 없이 명함만 올리는 ① 또는 신뢰로 부르는 ②, 사장님께 맞는 쪽을 고르시면 됩니다.</p>
+      <div class="plans2">
+        <article class="plan2">
+          <div class="plan2__h"><span class="plan2__n">① 기본 명함 등재</span><span class="plan2__p">월 19,000원</span></div>
+          <p class="plan2__d">동네에 명함 올려 두는 입문형</p>
+          <ul class="plan2__l"><li>가게명 · 자기소개 2~3줄</li><li>위치/길찾기</li><li>대표 최소 금액 1~3줄</li><li>매장 사진 1장</li><li>1초 문자 예비견적 연결 (첫 연결은 우리동네반장이 안내)</li></ul>
+        </article>
+        <article class="plan2 plan2--sig">
+          <div class="plan2__h"><span class="plan2__n">② 시그니처 브랜드관</span><span class="plan2__p">월 49,000원</span></div>
+          <p class="plan2__d">한빛 1호처럼 신뢰로 부르는 주력형 · 기본 명함 등재 구성 전체 포함</p>
+          <ul class="plan2__l"><li>사진 최대 8장 (모델·설치)</li><li>전 품목 정찰가표</li><li>10초 공감 영상</li><li>전용 가이드 페이지</li><li>검색/목록 우선 배치 · 1초 문자·정찰가 바로 예약</li></ul>
+        </article>
+      </div>
+      <p class="plannote">두 상품 모두 건당 수수료 0% · 월 정액(VAT 포함) · 첫 1개월 시범(자동결제 없음) · 연결 0건이면 1개월 추가(안심 1개월)</p>
+    </section>
+
+    <!-- ============ 03 입점 설문 ============ -->
+    <section class="sec" id="survey">
+      <span class="sec__no">03</span>
       <h2>입점 설문 · 바로 적어 보내기</h2>
       <p class="lead">6장 카드 안에 바로 적어 주세요. 6번에는 매장·대표 모델·실제 설치 사진을 올려 주세요.</p>
       <ol class="qlist">
@@ -408,9 +440,9 @@
       </ol>
     </section>
 
-    <!-- ============ 03 보내기 ============ -->
+    <!-- ============ 04 보내기 ============ -->
     <section class="sec" id="answer">
-      <span class="sec__no">03</span>
+      <span class="sec__no">04</span>
       <h2>작성 내용 + 사진 한 번에 보내기</h2>
       <p class="lead">버튼 한 번이면 카톡 공유창이 열리거나 글이 복사됩니다. 적은 내용은 이 화면 밖으로 저장되지 않습니다.</p>
       <div class="formcard">
