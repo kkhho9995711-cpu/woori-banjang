@@ -195,6 +195,11 @@
     background:var(--amber); border:1.5px solid var(--amber-line); border-radius:12px;
     color:var(--amber-ink); font-size:15px; font-weight:900; letter-spacing:-.025em; line-height:1.5;
   }
+  .tipbox__em{
+    display:block; margin-top:5px; padding-top:5px;
+    border-top:1px dashed var(--amber-line);
+    color:#B5340F; font-weight:900; letter-spacing:-.02em; line-height:1.45;
+  }
 
   /* 6번 사진 안내 리스트 */
   .photomust{
@@ -210,13 +215,16 @@
   .photolist li b{color:var(--ink); font-weight:900}
 
   /* 6번 매장 사진 2~3장 */
+  .photobtns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .photobtn{
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    width:100%; border:0; border-radius:14px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    width:100%; min-width:0; border:0; border-radius:14px; cursor:pointer;
     background:var(--navy); color:#FFFDF8;
-    font-size:16.5px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
-    padding:14px 12px; box-shadow:0 10px 18px -12px rgba(31,45,61,.8);
+    font-size:15px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:14px 6px; box-shadow:0 10px 18px -12px rgba(31,45,61,.8);
+    white-space:nowrap;
   }
+  .photobtn--album{background:var(--paper); color:var(--navy); box-shadow:inset 0 0 0 1.5px var(--navy)}
   .photobtn:active{transform:scale(.985)}
   .photobtn:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
   .photocount{margin:9px 2px 0; font-size:13.5px; font-weight:800; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
@@ -268,14 +276,6 @@
   }
   .sendbtn:active{transform:scale(.985)}
   .sendbtn:focus-visible{outline:3px solid var(--navy); outline-offset:3px}
-  .copybtn2{
-    display:block; width:100%; margin:10px 0 0; border:1.5px solid var(--navy); border-radius:14px; cursor:pointer;
-    background:var(--paper); color:var(--navy);
-    font-size:15.5px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
-    padding:12px 14px;
-  }
-  .copybtn2:active{transform:scale(.985)}
-  .copybtn2:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
   .copynote{margin:10px 2px 0; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.5}
   .copystatus{
     margin:12px 0 0; padding:0; min-height:0; font-size:15px; font-weight:900;
@@ -456,7 +456,7 @@
             <span class="qno" aria-hidden="true">3</span>
             <span class="qtx"><b>분야별 최소 금액 · 가격표 · 추가금 기준</b><small>전기·수도·도어·기타 각 분야의 최소 시작 금액(출장·시공 포함)과 야간/주말 추가금, 자재 포함/별도 기준을 세밀하게 적어 주세요.</small></span>
           </label>
-          <p class="tipbox">💡 적어 주시는 가격표·최소 금액·추가금 기준 그대로 고객에게 안내됩니다. 대략이 아니라 품목별·상황별 금액을 세밀하게 적어 주세요! 가장 저렴한 기본 모델 기준가부터 적어 주시고, 고객이 더 비싼 제품을 선택할 경우 요금 변동이 있다는 안내가 함께 나갑니다.</p>
+          <p class="tipbox">💡 적어 주신 가격표·추가금 기준 그대로 고객에게 안내됩니다. 가장 저렴한 기본 모델 기준가부터 세밀하게 적어 주세요.<span class="tipbox__em">(고가 제품은 요금 변동이 있습니다.)</span></p>
           <textarea id="q3" name="q3" rows="5" placeholder="예) 전기 최소 3만 / 수도(수전·양변기) 최소 3만~ / 도어(손잡이·도어락) 최소 3만~ / 기타 3만~ · 야간·주말 +1만"></textarea>
         </li>
         <li class="qcard" data-q="4">
@@ -480,8 +480,12 @@
           </div>
           <p class="photomust">⚠️ 1번 사진은 반드시 '가장 저렴한 기본 모델/시공' 사진으로 올려 주세요!</p>
           <ul class="photolist"><li>🏪 <b>매장 모습</b>: 간판·매장 안 (1~2장)</li><li>🚪 <b>도어</b>: 제일 저렴한 기준 모델 사진 + 설치 모습</li><li>🚰 <b>수도</b>: 양변기(또는 수전) 기준 모델 사진 + 설치 모습</li><li>💡 <b>전기</b>: LED 조명 기준 모델 사진 + 설치 모습</li></ul>
-          <button type="button" class="photobtn" id="photoBtn">📷 사진 찍기 / 앨범에서 고르기</button>
-          <input type="file" id="photoInput" class="photofile" accept="image/*" multiple aria-label="사진 고르기 · 최대 8장">
+          <div class="photobtns">
+            <button type="button" class="photobtn" id="photoBtnCam">📷 사진 찍기</button>
+            <button type="button" class="photobtn photobtn--album" id="photoBtnAlbum">🖼️ 앨범에서 고르기</button>
+          </div>
+          <input type="file" id="photoInputCam" class="photofile" accept="image/*" capture="environment" aria-label="사진 찍기 · 최대 8장">
+          <input type="file" id="photoInput" class="photofile" accept="image/*" multiple aria-label="앨범에서 고르기 · 최대 8장">
           <p class="photocount" id="photoCount">고른 사진 <b>0</b> / 8장</p>
           <ul class="thumbs" id="photoThumbs" aria-label="고른 매장·모델·설치 사진"></ul>
         </li>
@@ -501,7 +505,6 @@
         </label>
         <p class="consent-err" id="consentErr" role="alert" hidden>전송하려면 [필수] 정보 수집 동의에 체크해 주세요.</p>
         <button type="button" class="sendbtn" id="sendBtn">📤 작성 내용 + 사진 카톡으로 보내기</button>
-        <button type="button" class="copybtn2" id="copyBtn">📋 글만 복사하기</button>
         <p class="copystatus" id="sendStatus" role="status" aria-live="polite"></p>
         <p class="copynote">사진이 함께 전송되지 않는 폰에서는 <b>글이 자동 복사</b>되니, 카톡 대화창에 붙여넣어 보내고 사진은 카톡의 사진 버튼으로 이어서 보내 주세요. 적은 내용은 이 화면 밖으로 저장되지 않습니다.</p>
         <div class="fallback" id="fallbackWrap">
@@ -618,7 +621,9 @@
   var photoUrls = [];
   var photoMsg = '';
   var photoInput = document.getElementById('photoInput');
-  var photoBtn = document.getElementById('photoBtn');
+  var photoInputCam = document.getElementById('photoInputCam');
+  var photoBtnCam = document.getElementById('photoBtnCam');
+  var photoBtnAlbum = document.getElementById('photoBtnAlbum');
   var thumbs = document.getElementById('photoThumbs');
   var photoCount = document.getElementById('photoCount');
 
@@ -657,10 +662,9 @@
       photoCount.innerHTML = msg;
     }
   }
-  if (photoBtn && photoInput) {
-    photoBtn.addEventListener('click', function(){ photoInput.click(); });
-    photoInput.addEventListener('change', function(){
-      var picked = Array.prototype.slice.call(photoInput.files || []);
+  function addPickedPhotos(input){
+    input.addEventListener('change', function(){
+      var picked = Array.prototype.slice.call(input.files || []);
       photoMsg = '';
       var added = 0;
       picked.forEach(function(f){
@@ -672,11 +676,15 @@
       if (picked.length > added) {
         photoMsg = added > 0 ? ('사진은 최대 ' + MAX_PHOTOS + '장까지라 ' + added + '장만 담았습니다.') : ('사진은 최대 ' + MAX_PHOTOS + '장까지입니다. ✕로 지우고 다시 골라 주세요.');
       }
-      try { photoInput.value = ''; } catch(e){}
+      try { input.value = ''; } catch(e){}
       renderPhotos();
       refresh();
     });
   }
+  if (photoBtnCam && photoInputCam) photoBtnCam.addEventListener('click', function(){ photoInputCam.click(); });
+  if (photoBtnAlbum && photoInput) photoBtnAlbum.addEventListener('click', function(){ photoInput.click(); });
+  if (photoInputCam) addPickedPhotos(photoInputCam);
+  if (photoInput) addPickedPhotos(photoInput);
   renderPhotos();
 
   function buildText(withFiles){
@@ -704,7 +712,6 @@
 
   /* ---------- 04 보내기: 카톡 공유(글+사진) → 글 공유 → 클립보드 복사 ---------- */
   var sendBtn = document.getElementById('sendBtn');
-  var copyBtn = document.getElementById('copyBtn');
   var status = document.getElementById('sendStatus');
   var fb = document.getElementById('copyFallback');
   var fbWrap = document.getElementById('fallbackWrap');
@@ -784,7 +791,7 @@
     }
   }
   function shareCancelled(){
-    showStatus(false, '보내기를 취소하셨습니다. 다시 누르거나 📋 글만 복사하기를 눌러 보내 주세요.');
+    showStatus(false, '보내기를 취소하셨습니다. 다시 버튼을 눌러 보내 주세요.');
   }
 
   if (sendBtn) {
@@ -843,21 +850,6 @@
         } catch(e2){ /* 복사로 이어서 */ }
       }
       fallbackCopy();
-    });
-  }
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function(){
-      if (!consentOk()) {
-        showConsentErr(true);
-        showStatus(false, '※ [필수] 개인정보 수집·이용 동의에 체크해 주세요.');
-        return;
-      }
-      showConsentErr(false);
-      var text = buildText();
-      refresh();
-      copyText(text, photos.length, function(ok){
-        if (ok) openModal(MODAL_COPY_TEXT);
-      });
     });
   }
 })();
