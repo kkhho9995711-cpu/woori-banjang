@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="wb-version" content="20261220-151743">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#D96E22">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
@@ -3540,10 +3541,12 @@ body{ font-size:16px; line-height:1.62; }
   padding:15px 0 env(safe-area-inset-bottom);
   border-top:1px solid var(--line);
   text-align:center;
+  /* 2026-12-20 #28007 — 타사(배민·당근·숨고·쿠팡) 푸터 기준: 작고 쫄쫄하게 · 브라우저 글자 자동 확대에서도 푸터는 과하게 커지지 않게 */
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
-.bf-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 1px;margin:0 0 8px}
+.bf-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 1px;margin:0 0 6px}
 .bf-links button{
-  border:0;background:transparent;border-radius:8px;padding:5px 6px;
+  border:0;background:transparent;border-radius:8px;padding:4px 5px;
   font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;
   color:var(--ink-2);line-height:1.35;cursor:pointer;white-space:nowrap;
   transition:background .15s,color .15s;
@@ -3557,7 +3560,7 @@ body{ font-size:16px; line-height:1.62; }
   .bf-links button:hover{background:rgba(111,199,158,.1)}
 }
 .bf-info{
-  margin:0;font-size:10.5px;line-height:1.72;color:var(--muted);
+  margin:0;font-size:11px;line-height:1.48;color:var(--muted);
   letter-spacing:-.015em;word-break:keep-all;
 }
 .bf-info p{margin:0}
@@ -3579,13 +3582,23 @@ body{ font-size:16px; line-height:1.62; }
   .bf-info .bf-cs-link:hover{background:rgba(111,199,158,.12)}
 }
 .bf-note{
-  margin:7px 0 0;font-size:9.5px;line-height:1.6;color:var(--muted);
+  margin:6px 0 0;font-size:10px;line-height:1.48;color:var(--muted);
   opacity:.85;letter-spacing:-.01em;word-break:keep-all;
 }
-.bizfoot .pagefoot{margin:9px 0 0;font-size:9.5px;opacity:.55}
+.bizfoot .pagefoot{margin:6px 0 0;font-size:9.5px;opacity:.55}
+/* 2026-12-20 #28007 — 푸터(.bizfoot)는 타사(배민·당근·숨고·쿠팡) 기준의 작은 고정 크기.
+   data-pv-skip 으로 자동 글씨 확대에서 빠지고, 큰글씨(html.big-font)가 켜져도 상한을 둡니다. */
+.bizfoot .bf-links button{font-size:11.5px !important}
+.bizfoot .bf-info{font-size:11px !important;line-height:1.48 !important}
+.bizfoot .bf-info p,.bizfoot .bf-info b,.bizfoot .bf-info i,.bizfoot .bf-info .bf-cs-link{font-size:inherit !important;line-height:inherit !important}
+.bizfoot .bf-note{font-size:10px !important;line-height:1.48 !important}
+html.big-font .bizfoot .bf-links button{font-size:12.5px !important}
+html.big-font .bizfoot .bf-info{font-size:12px !important}
+html.big-font .bizfoot .bf-note{font-size:11px !important}
+html.big-font .bizfoot .pagefoot{font-size:10px}
 @media (min-width:1000px){
   .bizfoot{margin-top:32px;padding-top:18px;padding-bottom:env(safe-area-inset-bottom)}
-  .bf-info{font-size:11px}
+  .bizfoot .bf-info{font-size:11px !important}
 }
 @media (max-width:999px){
   /* 플로팅 ＋ 맡기기 버튼이 푸터 글자를 가리지 않도록 아래를 비워 둔다 */
@@ -7272,6 +7285,8 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
         </div>
         <button type="button" class="pvi-go" id="pvInstallGo">📲 바탕화면에 앱 설치</button>
       </div>
+      <!-- 📲 전용앱 까는 방법 — 한 줄 버튼 (2026-12-20 지시 · 공개 웹 전용 · 배너를 닫거나 숨겨도 항상 보임 · ?install=1 로도 열림) -->
+      <button type="button" id="pvGuideLink" class="pv-guide-link" data-pv-skip aria-haspopup="dialog" aria-controls="pvGuide"><span class="pvgl-ico" aria-hidden="true">📲</span><span class="pvgl-t">전용앱 까는 방법</span><span class="pvgl-arrow" aria-hidden="true">›</span></button>
     </section>
 
     <!-- ============ 미션 진행중 ============ -->
@@ -8292,7 +8307,8 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
     </div>
   </div>
 
-  <footer class="bizfoot" aria-label="사업자 정보와 약관">
+  <!-- 2026-12-20 #28007 — data-pv-skip: 글씨 자동 확대 스케일러(app-shell.js)가 푸터를 본문처럼 키우지 않게. 푸터는 타사 기준의 작은 고정 크기 -->
+  <footer class="bizfoot" data-pv-skip aria-label="사업자 정보와 약관">
     <div class="bf-links">
       <button type="button" data-legal="termsSheet">이용약관</button>
       <span class="bf-sep" aria-hidden="true">|</span>
@@ -28233,6 +28249,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     clearTimeout(wbDraftTimer); wbDraftTimer = null;
     wbDraftWriteNow();
   }
+  /* 🔄 2026-12-20 — 공개 웹의 새 버전 새로고침 직전에,
+     입력 중인 신청서를 지금 저장하고 새로고침 뒤 그대로 복원되게 표시하는 바깥 창구.
+     (평소 앱 안에서는 아무도 부르지 않고, 미니앱에서도 무해합니다) */
+  try{
+    window.WBAppDraft = {
+      flush: function(){ try{ wbDraftFlush(); }catch(e){} },
+      flushForReload: function(){ try{ wbCamReturn = true; wbDraftFlush(); }catch(e){} }
+    };
+  }catch(e){}
 
   function wbDraftRead(){
     var raw = null;
@@ -28888,6 +28913,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
+<script>window.__WB_BUILD_VERSION = "20261220-151743";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}

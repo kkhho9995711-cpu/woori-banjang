@@ -136,13 +136,17 @@
   }
 
   function bindInstall() {
+    /* 2026-12-20 지시 — '📲 전용앱 까는 방법' 한 줄 버튼: 배너를 닫았거나 숨겨져 있어도 항상 보이고,
+       누르면 기종별 그림 안내 시트(#pvGuide)를 바로 엽니다. */
+    var glink = $('#pvGuideLink');
+    if (glink) glink.addEventListener('click', function () { openGuide(isInApp); });
     if (banner) {
       var go = $('#pvInstallGo');
       if (go) go.addEventListener('click', installClick);
       var x = $('#pvInstallX');
       if (x) x.addEventListener('click', function () {
         hideBanner(true);
-        toast('설치 안내를 닫았어요 · 다음에 🔍 큰글씨 옆 🧰 내공구함에서 다시 찾을 수 있어요');
+        toast('설치 안내를 닫았어요 · 아래 📲 전용앱 까는 방법에서 언제든 다시 볼 수 있어요');
       });
     }
     if (guide) {
@@ -184,26 +188,158 @@
     showBanner();
   }
 
+  var swReg = null;
   function bindSW() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+        try {
+          navigator.serviceWorker.register('./sw.js').then(function (r) { swReg = r; }).catch(function () {});
+        } catch (e) {}
       });
     }
+  }
+
+  /* ==================================================================
+     🔄 설치된 앱(공개 웹) 즉시 업데이트 (2026-12-20 지시)
+     - 앱 시작 · 다시 앞으로 꺼낼 때(visibilitychange === 'visible') · 30분마다
+       reg.update() + version.json 확인 (최소 30초 쿨다운으로 중복 호출 방지).
+     - 새 버전이면: 첫 화면에서 입력 중이 아닐 때는 바로 새로고침,
+       주문서를 쓰거나 입력창이 열려 있으면 상단 배너 [🔄 새 버전이 나왔어요 · 지금 업데이트] 를 띄우고
+       누를 때 신청서를 저장한 뒤 새로고침합니다.
+     ================================================================== */
+  var BUILD_VER = String(window.__WB_BUILD_VERSION || '');
+  var UPD_COOLDOWN_MS = 30000;        /* 최소 30초 쿨다운 */
+  var UPD_EVERY_MS = 30 * 60 * 1000;  /* 30분마다 */
+  var updLastAt = 0, updBusy = false, updFound = '', updDone = false, updBanner = null;
+
+  function updVisible(el) {
+    if (!el || el.hidden) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function updIsBusy() {
+    try {
+      var rf = document.getElementById('reqFold');
+      if (rf && rf.classList.contains('open')) return true;
+    } catch (e) {}
+    try {
+      var list = document.querySelectorAll('.sheet-wrap, .pv-ov, [role="dialog"]');
+      for (var i = 0; i < list.length; i++) { if (updVisible(list[i])) return true; }
+    } catch (e) {}
+    try {
+      var ae = document.activeElement;
+      if (ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function updSaveDraft() {
+    try {
+      if (window.WBAppDraft && typeof window.WBAppDraft.flushForReload === 'function') {
+        window.WBAppDraft.flushForReload(); return;
+      }
+      if (window.WBAppDraft && typeof window.WBAppDraft.flush === 'function') window.WBAppDraft.flush();
+    } catch (e) {}
+    try {
+      var s = sessionStorage.getItem('wb_draft_v1');
+      if (s) { var d = JSON.parse(s); d.camReturn = true; sessionStorage.setItem('wb_draft_v1', JSON.stringify(d)); }
+    } catch (e) {}
+  }
+  function updReload() {
+    updSaveDraft();
+    location.reload();
+  }
+  function updShowBanner() {
+    if (updBanner) return;
+    try {
+      var b = document.createElement('div');
+      b.id = 'wbUpdBanner';
+      b.className = 'wb-upd-banner';
+      b.setAttribute('role', 'status');
+      b.setAttribute('aria-live', 'polite');
+      b.innerHTML = '<span class="wb-upd-txt"><span aria-hidden="true">🔄</span> 새 버전이 나왔어요</span>' +
+        '<button type="button" class="wb-upd-go" id="wbUpdGo">지금 업데이트</button>';
+      var go = b.querySelector('#wbUpdGo');
+      if (go) go.addEventListener('click', function () { updDone = true; updReload(); });
+      document.body.appendChild(b);
+      updBanner = b;
+    } catch (e) {}
+  }
+  function updOffer(foundVer) {
+    if (updDone || !foundVer) return;
+    updFound = foundVer;
+    if (!updIsBusy()) {
+      /* 이미 새 버전으로 한 번 새로고침했는데도 옛 화면이면(캐시 등) 무한 새로고침 대신 배너로 안내 */
+      var tried = '';
+      try { tried = sessionStorage.getItem('wb.upd.try') || ''; } catch (e) {}
+      if (tried === foundVer) { updShowBanner(); return; }
+      try { sessionStorage.setItem('wb.upd.try', foundVer); } catch (e) {}
+      updDone = true;
+      updReload();
+      return;
+    }
+    updShowBanner();
+  }
+  function updCheck(force) {
+    if (updDone) return;
+    var now = Date.now();
+    if (!force && now - updLastAt < UPD_COOLDOWN_MS) return;
+    updLastAt = now;
+    try {
+      if (swReg && swReg.update) swReg.update().catch(function () {});
+      else if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.update) return r.update(); }).catch(function () {});
+      }
+    } catch (e) {}
+    if (!BUILD_VER || updBusy) return;
+    updBusy = true;
+    try {
+      fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return (r && r.ok) ? r.json() : null; })
+        .then(function (j) {
+          updBusy = false;
+          if (!j || !j.version) return;
+          if (String(j.version) === BUILD_VER) {
+            try { sessionStorage.removeItem('wb.upd.try'); } catch (e) {}
+            return;
+          }
+          updOffer(String(j.version));
+        })
+        .catch(function () { updBusy = false; });
+    } catch (e) { updBusy = false; }
+  }
+  function bindUpdate() {
+    updCheck(true);                                  /* 앱 시작 */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updCheck(false);         /* 다시 앞으로 꺼낼 때 */
+    });
+    window.addEventListener('pageshow', function () { updCheck(false); });
+    window.addEventListener('online', function () { updCheck(false); });
+    setInterval(function () { updCheck(false); }, UPD_EVERY_MS);   /* 30분마다 */
+  }
+
+  /* ?install=1 로 들어오면 페이지를 여는 즉시 설치 그림 안내 시트를 엽니다 (2026-12-20 지시). */
+  function wantsInstallGuide() {
+    try { return /(?:^|[?&])install=1(?:&|$)/.test(String(location.search || '')); } catch (e) { return false; }
   }
 
   function boot() {
     bindInstall();
     bindSW();
+    if (wantsInstallGuide()) openGuide(isInApp);
+    bindUpdate();
     window.PV = {
       installMode: installMode,
       device: device,
       isInApp: isInApp,
+      buildVersion: BUILD_VER,
       setGuideTab: setGuideTab,
       openGuide: openGuide,
       closeGuide: closeGuide,
       showBanner: showBanner,
-      hideBanner: hideBanner
+      hideBanner: hideBanner,
+      checkUpdate: function () { updLastAt = 0; updCheck(true); }
     };
   }
 
