@@ -590,8 +590,10 @@ h1,h2,h3{margin:0;font-weight:400}
   transition:border-color .15s,box-shadow .15s;
   -webkit-appearance:none;appearance:none;
 }
-.inp::placeholder{color:var(--muted);opacity:.75}
+.inp::placeholder{color:var(--muted);opacity:.44}
 .inp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(44,107,84,.13)}
+/* 2026-12-20 #27834 — 터치(포커스)하는 순간 예시 문구가 즉시 사라져 실제 입력값과 헷갈리지 않게 */
+.inp:focus::placeholder{color:transparent;opacity:0}
 textarea.inp{min-height:84px;resize:vertical;line-height:1.55}
 
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -2302,7 +2304,8 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
 }
 .ap-cat3.opt .ap-cat3-n{background:var(--paper-2,rgba(0,0,0,.03));color:var(--muted);border-color:var(--line)}
 .ap-cat3 .inp{flex:1 1 auto;min-width:0;padding:10px 11px;font-size:14px}
-.ap-cat3 .inp::placeholder{color:var(--muted);opacity:.85}
+.ap-cat3 .inp::placeholder{color:var(--muted);opacity:.44}
+.ap-cat3 .inp:focus::placeholder{color:transparent;opacity:0}
 .ap-docpair{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
 .ap-docpair .apfile{margin:0}
 .apfile-prev{margin:7px 0 0;border:1.5px solid var(--line);border-radius:13px;overflow:hidden;background:var(--paper-2,rgba(0,0,0,.03))}
@@ -4801,6 +4804,8 @@ body{ font-size:16px; line-height:1.62; }
 .addr-ho{margin-top:10px}
 .addr-ho .sub-label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
 .addr-ho .inp{font-size:15px;font-weight:700}
+/* 2026-12-20 #27834 — 예시 문구가 길어 360px에서도 잘리지 않게 한 단계 작게 (실제 입력 글씨와 더 확연히 구분) */
+.addr-ho .inp::placeholder{font-size:14px;letter-spacing:-.01em}
 /* ---------- 🛗 엘리베이터 있다 / 없다 (4단계 · 필요한 분야만 한 줄 접힘, 2026-12-18) ---------- */
 .elev-yn{margin-top:11px}
 .elev-lbl{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
@@ -7035,7 +7040,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
           </div>
           <div class="addr-ho">
             <label for="detail" class="sub-label">동·호수 <span class="hint">(선택 · 수락 후에만 공개)</span></label>
-            <input id="detail" class="inp" type="text" autocomplete="off" placeholder="101동 1203호">
+            <input id="detail" class="inp" type="text" autocomplete="off" placeholder="예: 101동 1203호 (없으면 비워 두세요)">
           </div>
           <!-- 🛗 2026-12-18 관호님 지시 — 공통 문구 삭제. 엘리베이터·계단 유무는
                무거운 물건·계단 이동이 있는 분야에만 한 줄로 접어 두고, 빌라 등 필요할 때만 펼쳐 고릅니다.
@@ -7096,7 +7101,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
           <h4 class="st-h" id="stepCallT"><span class="st-n">8단계</span>반장 부르기</h4>
         <div class="field" id="phoneField">
           <label for="phone" class="sub-label">연락처 <span class="hint">(선택)</span></label>
-          <input id="phone" class="inp" type="tel" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="13" placeholder="010-0000-0000 (선택)" aria-describedby="phoneHint" aria-invalid="false">
+          <input id="phone" class="inp" type="tel" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="13" placeholder="예: 010-1234-5678 (선택)" aria-describedby="phoneHint" aria-invalid="false">
           <p class="pick-hint" id="phoneHint">📞 비워 두어도 접수돼요 · 수락 후 앱 대화로 연락해요</p>
           <p class="pick-hint" id="phoneErr" hidden style="color:#8E2F21;font-weight:800">전화번호를 다시 확인해 주세요 (예: 010-1234-5678)</p>
           <p class="pick-hint">🔒 위에서 적은 주소·동·호수와 연락처는 반장님이 수락한 뒤에만 공개돼요.</p>
@@ -7689,7 +7694,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
             <label for="mPhone">연락처 <span class="hint">(전화 또는 카톡)</span></label>
             <div class="pair">
               <div>
-                <input id="mPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" aria-label="연락처">
+                <input id="mPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-1234-5678" aria-label="연락처">
               </div>
               <div>
                 <select id="mContact" class="inp" aria-label="연락 방법">
@@ -8102,7 +8107,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
           </div>
           <div class="field">
             <label for="aPhone">전화번호 <span class="hint">(휴대폰 H.P)</span></label>
-            <input id="aPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000">
+            <input id="aPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-1234-5678">
           </div>
           <div class="field">
             <label for="aTel">매장 전화(TEL) <span class="hint">(명함 앞면 · 선택)</span></label>
@@ -13805,6 +13810,16 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var RECENT_ADDR_MAX = 3;
   var addrGpsBusy = false;
 
+  /* 2026-12-20 #27834 — 입력칸 예시(placeholder) 문구가 실제 값처럼 최근 주소·드래프트·접수에
+     섞여 들어오지 않게 거릅니다. 사용자가 실제로 적은 주소(예: 101동 1203호)는 그대로 통과합니다. */
+  function wbDetailClean(v){
+    var s = String(v == null ? '' : v).trim();
+    if(!s) return '';
+    var el = typeof document !== 'undefined' ? document.getElementById('detail') : null;
+    var ph = el ? String(el.getAttribute('placeholder') || '') : '';
+    if(ph && s === ph) return '';
+    return s;
+  }
   function recentAddrsRead(){
     try{
       var v = JSON.parse(localStorage.getItem(RECENT_ADDR_KEY) || '[]');
@@ -13849,7 +13864,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var inp = $('#addrInput');
     if(inp) inp.value = ADDR.text || a.road || a.place || '';
     var det = $('#detail');
-    if(det && a.detail) det.value = String(a.detail).slice(0, 40);
+    if(det && a.detail){ var cd = wbDetailClean(a.detail); if(cd) det.value = cd.slice(0, 40); }
     hideSug();
     paintZone();
     toast('🏠 최근 주소로 채웠어요' + (ZONE_BY[selZone] ? ' · ' + ZONE_BY[selZone].short + ' 인근' : ''));
@@ -19469,7 +19484,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       try{ $('#guardWarn').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
-    var detail = ($('#detail').value || '').trim();
+    var detail = wbDetailClean($('#detail').value || '');
     var phone = ($('#phone').value || '').replace(/[\s-]/g, '');
     var memo = ($('#memo').value || '').trim();
     /* ✂️ 2026-12-18 관호님 지시 — '대신 신청' 입력칸 삭제. 사진 없이 접수 메모만 남깁니다. */
@@ -28344,7 +28359,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       eqMemo = wbDraftStr(d.eqMemo, 40);
 
       var setVal = function(sel, v){ var el = $(sel); if(el) el.value = v; };
-      setVal('#detail', wbDraftStr(d.detail, 80));
+      setVal('#detail', wbDetailClean(wbDraftStr(d.detail, 80)));
       setVal('#zoneDetail', wbDraftStr(d.zoneDetail, 30));
       setVal('#memo', wbDraftStr(d.memo, 500));
       setVal('#phone', wbDraftStr(d.phone, 20));
