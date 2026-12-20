@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261221-003851">
+<meta name="wb-version" content="20261221-020957">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
@@ -5148,6 +5148,9 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
 .mym-toggle:active{transform:scale(.97)}
 .mym-toggle .tg-ar{font-size:9px;color:var(--muted);transition:transform .18s;display:inline-block}
 .mymcard.open .mym-toggle .tg-ar{transform:rotate(180deg)}
+/* 🗑️ 2026-12-21 내역 삭제(완료·취소 카드 보조 버튼) — 회색 보조 · 터치 44px */
+.mym-del{border:1px solid var(--line);background:var(--paper-2);cursor:pointer;border-radius:11px;padding:8px 10px;font-size:11.5px;font-weight:800;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.mym-del:active{transform:scale(.97)}
 .mym-more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .mym-more[hidden]{display:none}
 .mym-mini{font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid rgba(47,107,79,.3);border-radius:999px;padding:3px 8px;font-variant-numeric:tabular-nums}
@@ -6548,6 +6551,10 @@ html.big-font .step-next-hint{font-size:14px}
 .bx-btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);min-height:38px;cursor:pointer}
 .bx-btn.solid{background:#B8470B;border-color:#B8470B;color:#fff}
 .bx-btn[disabled]{opacity:.5}
+/* 🗑️ 2026-12-21 내역 삭제 — 완료·취소 카드의 보조(회색) 버튼 · 터치 44px · 큰글씨 모드에서도 줄바꿈으로 안 깨짐 */
+.bx-btn.del{background:#F3F4F6;border-color:#D9DEE4;color:#55606E;min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
+.bx-btn.del:active{transform:scale(.97);background:#E7EAEE}
+.del-fine{margin:2px 0 12px;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
 .bx-empty{padding:12px 4px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
 /* ---------- 🎫 A안 · 따뜻한 동네 상품권(티켓)형 선물함 쿠폰 (2026-12-20 관호님 선택) ----------
    크림→오렌지 그라데이션 티켓 · 우측 스텁(D-day/상태 + 바코드) · 점선 절취선 + 위/아래 반원 펀칭 노치 · 원형 도장
@@ -6644,6 +6651,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
   .cpick-b,.gadm-res{background:rgba(120,100,50,.22);border-color:rgba(217,194,138,.45);color:#F2C9A8}
   .bx-tk::before,.bx-tk::after{background:#18242F}
   .cpick-b.on,.bx-btn.solid,.gadm-amt button.on,.gadm-go{background:#2F6B4F;border-color:#2F6B4F;color:#fff}
+  .bx-btn.del{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#C9D2DC}
   .gadm-row .gadm-st.used{color:#9FD8C0}
 }
 
@@ -8989,6 +8997,22 @@ button .cico, a .cico{ vertical-align:-.18em; }
     <div class="sheet-acts">
       <button type="button" class="sheet-btn" data-close="cancelSheet">돌아가기</button>
       <button type="button" class="sheet-btn danger" id="cnlGo">취소 확정하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- 🗑️ 내역 삭제 확인 시트 (2026-12-21 고객 프라이버시) ----------
+     완료·취소된 미션만 · 내 공구함과 내 요청 목록에서만 숨김 · DB·정산 기록은 그대로 보관 -->
+<div class="sheet-wrap" id="delSheet" hidden>
+  <div class="sheet-bd" data-close="delSheet"></div>
+  <div class="sheet del-sheet" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="delTitle">이 내역을 지울까요?</h3>
+    <p class="sheet-sub" id="delTask">—</p>
+    <p class="del-fine">내 공구함과 내 요청 화면에서만 사라져요 · 정산·환불 기록은 전자상거래법에 따라 보관되지만 화면에는 다시 보이지 않아요.</p>
+    <div class="sheet-acts">
+      <button type="button" class="sheet-btn" data-close="delSheet">돌아가기</button>
+      <button type="button" class="sheet-btn danger" id="delGo">내역 삭제</button>
     </div>
   </div>
 </div>
@@ -20453,7 +20477,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var seen = {};
       BOX.items.forEach(function(x){ seen[(x.kind || 'order') + ':' + x.id] = 1; });
       list.forEach(function(x){ if(!seen[(x.kind || 'order') + ':' + x.id]){ BOX.items.push(x); seen[(x.kind || 'order') + ':' + x.id] = 1; } });
-      if(!list.length) BOX.all = true;
+      /* 🐞 2026-12-21 — '전체 내역 보기'를 눌러도 BOX.all 이 켜지지 않아 최근 3건만 계속 보이던 버그 수정(내역 삭제할 옛 건이 안 보임) */
+      if(!list.length || BOX.items.length >= BOX.total) BOX.all = true;
       paintBox();
     });
   }
@@ -20559,6 +20584,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(st === '배정 완료' || st === '이동 중' || st === '작업 중') return '<span class="bx-chip live">' + esc(st) + '</span>';
     return '<span class="bx-chip">' + esc(st || '접수') + '</span>';
   }
+  /* 🗑️ 2026-12-21 내역 삭제(완료·취소만) — 진행 중(모집·배정·이동·작업·확인 대기)에는 버튼을 띄우지 않습니다. */
+  function boxCanDelete(o){
+    if(!o || o.kind === 'booking') return false;
+    var st = String(o.status || ''), low = st.toLowerCase();
+    return st === 'confirmed' || st === '완료' || st === '취소됨' || st === '취소' ||
+      low === 'done' || low === 'canceled' || low === 'cancelled' || low === 'refunded' || low === 'refund';
+  }
   function boxCardHTML(o){
     var when = [o.date || '', o.time || ''].join(' ').trim();
     var pay = (Number(o.coupon || 0) > 0)
@@ -20567,13 +20599,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var st = String(o.status || '');
     var active = (o.kind !== 'booking' && (st === '모집 중' || st === '배정 완료' || st === '이동 중' || st === '작업 중' || st === '확인 대기'));
     var canAgain = (o.kind === 'booking' || st === 'confirmed' || st === '취소됨');
+    var canDel = boxCanDelete(o);
     return '<div class="bx-card">' +
       '<div class="bc-t">' + esc((o.category ? o.category + ' · ' : '') + (o.title || '미션')) + '</div>' +
       '<div class="bc-m">' + (when ? esc(when) + ' · ' : '') + esc(o.area || '와부읍') +
         (o.leader ? ' · 담당 ' + esc(o.leader) : '') + '</div>' +
       '<div class="bc-row">' + pay + boxStatusChip(o) + '</div>' +
-      (canAgain || active ? '<div class="bx-acts">' +
+      (canAgain || active || canDel ? '<div class="bx-acts">' +
         (canAgain ? '<button type="button" class="bx-btn solid" data-boxagain="' + esc(o.id) + '" data-bxkind="' + esc(o.kind || 'order') + '">다시 맡기기</button>' : '') +
+        (canDel ? '<button type="button" class="bx-btn del" data-boxdel="' + esc(o.id) + '">내역 삭제</button>' : '') +
         (active ? '<button type="button" class="bx-btn" data-boxgo="1">진행 중 보기 →</button>' : '') +
         '</div>' : '') +
       '</div>';
@@ -20586,10 +20620,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       el.innerHTML = '<div class="bx-sec-t"><span><span class="cico i-clipboard" aria-hidden="true"></span> 내가 시킨 일</span><span class="bx-score-d">이 기기에서 신청한 내역</span></div>' +
         (locals.length ? locals.slice(0, 5).map(function(o){
           var st = statusOf(o.id);
+          var canDel = (st === 'confirmed' || st === 'cancelled');
           return '<div class="bx-card"><div class="bc-t">' + esc(o.task || '미션') + '</div>' +
             '<div class="bc-m">' + esc((o.slot || '') + ' · ' + (o.area || '와부읍')) + '</div>' +
             '<div class="bc-row"><span><b>' + boxWon(o.total != null ? o.total : (Number(o.price || 0) - Number(o.coupon || 0))) + '</b></span>' +
-            '<span class="bx-chip">' + esc(MY_NB_FLAGS[st] || FLAGS[st] || '접수') + '</span></div></div>';
+            '<span class="bx-chip">' + esc(MY_NB_FLAGS[st] || FLAGS[st] || '접수') + '</span></div>' +
+            (canDel ? '<div class="bx-acts"><button type="button" class="bx-btn del" data-boxdel="' + esc(o.id) + '">내역 삭제</button></div>' : '') +
+            '</div>';
         }).join('') : '<p class="bx-empty">아직 시킨 일이 없어요 · 아래에서 첫 미션을 골라 보세요</p>') +
         '<p class="bx-note">신뢰점수·전체 내역·다시 맡기기는 <b>피클 앱</b>에서 볼 수 있어요.</p>';
       return;
@@ -21061,9 +21098,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }catch(e){}
     var sheet = $('#boxSheet');
     if(sheet) sheet.addEventListener('click', function(e){
-      var t = e.target.closest ? e.target.closest('[data-boxagain],[data-boxgo],[data-boxmore],[data-bxcoupon],[data-bxexempt]') : null;
+      var t = e.target.closest ? e.target.closest('[data-boxagain],[data-boxgo],[data-boxmore],[data-bxcoupon],[data-bxexempt],[data-boxdel]') : null;
       if(!t) return;
       if(t.hasAttribute('data-boxagain')) boxAgain(t.getAttribute('data-boxagain'), t.getAttribute('data-bxkind') || 'order');
+      else if(t.hasAttribute('data-boxdel')) openDelSheet(t.getAttribute('data-boxdel'), 'box');
       else if(t.hasAttribute('data-boxgo')){ closeSheets(); try{ setMode('my', true); }catch(e2){} }
       else if(t.hasAttribute('data-boxmore')) boxMore();
       else if(t.hasAttribute('data-bxexempt')) boxExemptGo();
@@ -21093,7 +21131,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   })();
 
   var SHEETS = ['referSheet', 'copySheet', 'termsSheet', 'privacySheet', 'refundSheet', 'noticeSheet', 'cancelSheet',
-    'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet',
+    'delSheet', 'safeSheet', 'csSheet', 'chatSheet', 'receiptSheet', 'paySheet', 'wlSheet', 'boxSheet', 'giftSheet',
     'mapLegalSheet', 'relSheet', 'wbLeaveSheet'];
 
   function openSheet(id){
@@ -23215,6 +23253,77 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }, function(){ fail(NET, true); });
   }
 
+  /* ---------------- 🗑️ 내역 삭제(완료·취소 미션 고객 화면 숨김) — 2026-12-21 ----------------
+     · 고객 프라이버시: 완료(confirmed)·취소(cancelled) 미션만 삭제 버튼을 띄웁니다(진행 중은 버튼 없음).
+     · 피클 앱: POST api/orders/<id>/hide → DB 행은 그대로 두고 customer_hidden=1(법정 보관·정산 유지)
+     · 일반폰 웹·미리보기: 이 기기(localStorage)의 주문·상태 기록을 지워 다시 열어도 절대 다시 나타나지 않게 합니다. */
+  var DEL = { id: '', from: '', busy: false };
+  var DEL_KEYS = ['wb.order.', 'wb.status.', 'wb.pay.', 'wb.proof.', 'wb.lcheck.', 'wb.review.', 'wb.chatread.', 'wb.creview.', 'wb.workalert.'];
+  function delOrderStorage(id){
+    if(!id) return;
+    DEL_KEYS.forEach(function(k){ try{ del(k + id); }catch(e){} });
+    try{ delete myOpen[id]; }catch(e){}
+    try{
+      var ids = get('wb.orders', []);
+      if(Array.isArray(ids)){
+        var next = ids.filter(function(x){ return x !== id; });
+        if(next.length !== ids.length) set('wb.orders', next);
+      }
+    }catch(e){}
+    try{ if(typeof SRV !== 'undefined' && SRV && Array.isArray(SRV.orders)){ SRV.orders = SRV.orders.filter(function(o){ return !o || o.id !== id; }); SRV_IDX = null; } }catch(e){}
+    try{
+      if(typeof BOX !== 'undefined' && BOX && Array.isArray(BOX.items)){
+        var before = BOX.items.length;
+        BOX.items = BOX.items.filter(function(x){ return !(x && x.id === id && (x.kind || 'order') === 'order'); });
+        var cut = before - BOX.items.length;
+        if(cut) BOX.total = Math.max(0, Number(BOX.total || 0) - cut);
+      }
+    }catch(e){}
+  }
+  function openDelSheet(id, from){
+    if(!id) return;
+    DEL.id = id; DEL.from = (from === 'box') ? 'box' : 'my'; DEL.busy = false;
+    var task = '';
+    if(DEL.from === 'box'){
+      try{ (BOX.items || []).forEach(function(x){ if(x && x.id === id && !task) task = String(x.title || '미션'); }); }catch(e){}
+    }
+    if(!task){ try{ var o = orderOf(id); if(o && o.task) task = String(o.task); }catch(e){} }
+    var t = $('#delTask'); if(t) t.textContent = task || '내역';
+    var go = $('#delGo'); if(go){ go.disabled = false; go.textContent = '내역 삭제'; }
+    openSheet('delSheet');
+  }
+  function doDelOrder(){
+    if(!DEL.id || DEL.busy) return;
+    var id = DEL.id, from = DEL.from;
+    DEL.busy = true;
+    var go = $('#delGo'); if(go){ go.disabled = true; go.textContent = '지우는 중…'; }
+    function unlock(){ DEL.busy = false; if(go){ go.disabled = false; go.textContent = '내역 삭제'; } }
+    function finish(){
+      unlock();
+      DEL.id = '';
+      delOrderStorage(id);
+      try{ closeSheets(); }catch(e){}
+      try{ renderMyMissions(); }catch(e){}
+      try{ renderFeed(); }catch(e){}
+      if(from === 'box'){ try{ boxOpen(); }catch(e){} }
+      toast('🗑️ 내역을 지웠어요 · 공구함과 내 요청에 다시 보이지 않아요');
+    }
+    function fail(msg){ unlock(); toast(msg || '지금은 지울 수 없어요 · 잠시 뒤 다시 시도해 주세요'); }
+    /* 🛡️ 일반폰 웹(백엔드 없음) — 서버 없이 이 기기 저장만 지웁니다. */
+    if(wbIsOffline()){ finish(); return; }
+    boxReq('orders/' + encodeURIComponent(id) + '/hide', {}).then(function(r){
+      if(r.ok){ finish(); return; }
+      if(r.status === 400 && r.data && r.data.error){ fail(r.data.error); return; }
+      /* 서버에 아직 올라가지 않은 이 기기 전용 주문(401·404) → 이 기기에서만 지웁니다. */
+      if(r.status === 401 || r.status === 404){ finish(); return; }
+      fail((r.data && r.data.error) || '');
+    }, function(){ fail(''); });
+  }
+  (function bindDelSheet(){
+    var go = $('#delGo');
+    if(go) go.addEventListener('click', doDelOrder);
+  })();
+
   /* ⏰ 모집 중 30분 경과 — 24시간 배너와 별도로, 30분만 지나도 바로 누를 수 있는 보조 버튼.
      2026-12-16 고객 B: 미배정 30분이 지나면 카드 안내줄에 ↩️ 전액 환불 취소 · 🏆 마스터 연결을 보여 줍니다.
      (24시간이 지나면 아래 stuckBlockHTML 이 세 가지 길을 더 자세히 안내합니다) */
@@ -23762,6 +23871,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         primary = '<button type="button" class="mym-main" data-wkstart="' + esc(o.id) + '">▶️ 작업 시작</button>';
       }
     }
+    /* 🗑️ 2026-12-21 완료·취소 미션 카드 — 상세를 열지 않아도 보이는 자리에 회색 보조 [내역 삭제] 버튼 */
+    if(st === 'confirmed' || st === 'cancelled'){
+      primary = '<button type="button" class="mym-del" data-mydel="' + esc(o.id) + '" aria-label="이 미션 내역 삭제">내역 삭제</button>';
+    }
     var toggle = '<button type="button" class="mym-toggle' + (boardOn ? ' on-board' : '') + '" data-myopen="' + esc(o.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
       (boardOn ? (open ? '접기' : '진행 보드') : '상세 보기') + '<span class="tg-ar" aria-hidden="true">▾</span></button>';
     var summary = '<div class="mym-sum">' +
@@ -24253,6 +24366,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }
     var cnlOpen = t.closest('[data-cnlopen]');
     if(cnlOpen){ openCancelSheet(cnlOpen.getAttribute('data-cnlopen')); return; }
+    var myDel = t.closest('[data-mydel]');
+    if(myDel){ openDelSheet(myDel.getAttribute('data-mydel'), 'my'); return; }
     var bstStep = t.closest('[data-bststep]');
     if(bstStep){
       var bstHost = bstStep.closest('.bst');
@@ -29221,7 +29336,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261221-003851";</script>
+<script>window.__WB_BUILD_VERSION = "20261221-020957";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}

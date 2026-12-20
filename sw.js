@@ -2,7 +2,7 @@
    - 앱 껍데기(HTML·아이콘·manifest·CSS/JS)를 캐시해 두어, 신호가 약해도 바로 열리게 합니다.
    - 화면(HTML)과 파일 모두 네트워크 우선(최신 내용) — 끊겼을 때만 캐시로 엽니다.
    - 외부 요청(구글 폼 등)은 그대로 통과시킵니다. */
-const CACHE = 'wb-app-shell-20261221-003851';
+const CACHE = 'wb-app-shell-20261221-020957';
 const SHELL = [
   './',
   './index.html',
