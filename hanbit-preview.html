@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF3E6">
+<title>한빛철물마트 · 기본 시안 미리보기 (전용)</title>
+<style>
+  @font-face{font-family:"Jua"; src:url("./fonts/Jua-Regular.ttf") format("truetype"); font-display:swap}
+  :root{
+    --cream:#FBF3E6; --cream2:#F5EAD7; --paper:#FFFDF8;
+    --coral:#EF5B37; --coral-dk:#D14522; --coral-soft:#FDE4DA;
+    --ink:#241F1B; --ink2:#3A322B; --muted:#6F6355; --line:#E8DBC5;
+    --green:#1E7A52; --green-soft:#E4F3EA;
+    --navy:#1F2D3D; --amber:#FFF3CF; --amber-line:#E8B93E; --amber-ink:#5E4400;
+    --font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Pretendard,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --sh:0 2px 6px rgba(58,40,20,.05), 0 16px 30px -22px rgba(58,40,20,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--font);
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%; word-break:keep-all;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit}
+  img{display:block; max-width:100%}
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px}
+
+  /* ---------- 상단 안내줄 ---------- */
+  .notice{
+    background:linear-gradient(180deg,#FFF6D8,#FFEFC0); color:var(--amber-ink);
+    border-bottom:1px solid var(--amber-line);
+    padding:12px 16px; text-align:center;
+    font-size:14.5px; font-weight:900; letter-spacing:-.03em; line-height:1.45;
+  }
+  .notice b{display:inline-block}
+
+  /* ---------- 머리 ---------- */
+  .hero{padding-top:18px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--coral-soft); color:var(--coral-dk);
+    font-size:13px; font-weight:900; letter-spacing:-.02em;
+    border-radius:999px; padding:5px 12px;
+  }
+  h1{
+    margin:10px 0 2px; font-family:"Jua",var(--font); font-weight:400;
+    font-size:34px; line-height:1.2; letter-spacing:-.02em; color:var(--ink);
+  }
+  .sub{margin:0 0 12px; font-size:15.5px; font-weight:800; color:var(--muted); letter-spacing:-.02em}
+  .badges{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 14px; padding:0; list-style:none}
+  .badges li{
+    background:var(--paper); border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; font-size:13.5px; font-weight:800; color:var(--ink2); letter-spacing:-.02em;
+  }
+  .badges li b{color:var(--coral-dk); font-weight:900}
+
+  /* ---------- 1호 기본 시안 카드 ---------- */
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--sh); overflow:hidden;
+  }
+  .shot{position:relative; background:#14141F}
+  .shot video{display:block; width:100%; aspect-ratio:540/304; height:auto; object-fit:cover; background:#14141F}
+  .shot__sound{
+    position:absolute; top:10px; right:10px; z-index:3;
+    border:0; border-radius:999px; padding:8px 12px;
+    background:rgba(20,20,31,.72); color:#FFFDF8;
+    font-size:13.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
+  .shot__hint{
+    position:absolute; inset:0; z-index:2; display:none;
+    align-items:center; justify-content:center; pointer-events:none;
+  }
+  .shot__hint span{
+    background:rgba(20,20,31,.78); color:#FFFDF8; border-radius:999px;
+    padding:10px 18px; font-size:15px; font-weight:900; letter-spacing:-.02em;
+  }
+  .shot[data-paused="1"] .shot__hint{display:flex}
+  .shot__cap{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 14px; background:#171722; color:#F4EDE2;
+    font-size:13px; font-weight:800; letter-spacing:-.02em;
+  }
+  .shot__cap em{font-style:normal; color:#FFD9A8}
+  .store{padding:16px 16px 18px}
+  .store__row{display:flex; gap:12px; align-items:center}
+  .store__pic{flex:0 0 84px; width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid var(--line)}
+  .store__name{margin:0; font-size:21px; font-weight:900; letter-spacing:-.035em; line-height:1.25}
+  .store__owner{margin:2px 0 0; font-size:14px; font-weight:800; color:var(--muted)}
+  .store__addr{
+    margin:13px 0 0; padding:11px 13px; border-radius:12px;
+    background:var(--cream2); font-size:15px; font-weight:800; color:var(--ink2); letter-spacing:-.02em;
+    display:flex; gap:7px; align-items:flex-start;
+  }
+  .store__line{margin:11px 0 0; font-size:15px; font-weight:700; color:var(--ink2); letter-spacing:-.02em}
+  .store__line b{color:var(--coral-dk)}
+
+  /* ---------- 공통 섹션 ---------- */
+  .sec{margin-top:30px}
+  .sec__no{
+    display:inline-block; background:var(--navy); color:#FFFDF8; border-radius:8px;
+    font-size:12px; font-weight:900; letter-spacing:.02em; padding:3px 8px; vertical-align:3px;
+  }
+  h2{margin:8px 0 4px; font-size:23px; font-weight:900; letter-spacing:-.04em; line-height:1.3}
+  .lead{margin:0 0 12px; font-size:15px; font-weight:700; color:var(--muted); letter-spacing:-.02em}
+
+  /* ---------- 정찰가 ---------- */
+  .price{background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--sh); overflow:hidden}
+  .price__head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 16px; background:var(--navy); color:#FFFDF8;
+  }
+  .price__head b{font-size:16px; font-weight:900; letter-spacing:-.03em}
+  .price__head span{font-size:12.5px; font-weight:800; color:#CBD6E4}
+  .price ul{list-style:none; margin:0; padding:0}
+  .price li{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:15px 16px; border-top:1px solid var(--line);
+  }
+  .price li:first-child{border-top:0; background:linear-gradient(180deg,#FFF9EC,#FFFDF8)}
+  .price .nm{font-size:16.5px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .price .pr{white-space:nowrap; font-size:24px; font-weight:900; letter-spacing:-.04em; color:var(--coral-dk)}
+  .price .pr small{font-size:15px; font-weight:900; margin-left:1px}
+  .price__note{
+    margin:0; padding:12px 16px; background:var(--cream2);
+    font-size:14px; font-weight:800; color:var(--ink2); letter-spacing:-.02em;
+  }
+  .price__note b{color:var(--coral-dk)}
+
+  /* ---------- 28품목 ---------- */
+  .tabs{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px}
+  .tab{
+    border:1.5px solid var(--line); background:var(--paper); color:var(--ink2);
+    border-radius:999px; padding:9px 13px; font-size:15px; font-weight:900; letter-spacing:-.03em; cursor:pointer;
+  }
+  .tab b{color:var(--coral-dk); font-weight:900; margin-left:2px}
+  .tab[aria-pressed="true"]{background:var(--coral); border-color:var(--coral); color:#fff}
+  .tab[aria-pressed="true"] b{color:#FFF4D6}
+  .groups{display:grid; gap:10px}
+  .grp{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:13px 14px 15px; box-shadow:var(--sh);
+  }
+  .grp[hidden]{display:none}
+  .grp h3{
+    display:flex; align-items:center; gap:8px; margin:0 0 10px;
+    font-size:18px; font-weight:900; letter-spacing:-.03em;
+  }
+  .grp h3 em{
+    font-style:normal; font-size:12.5px; font-weight:900; color:#FFFDF8;
+    background:var(--coral); border-radius:999px; padding:2px 9px;
+  }
+  .grp ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px}
+  .grp li{
+    background:var(--cream2); color:var(--ink2); border-radius:10px;
+    padding:7px 11px; font-size:15px; font-weight:800; letter-spacing:-.025em;
+  }
+  .itemsum{margin:11px 2px 0; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em}
+
+  /* ---------- 설문 체크리스트 6가지 ---------- */
+  .checklist{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  .chk{
+    display:flex; align-items:flex-start; gap:11px;
+    background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+    padding:14px 14px; cursor:pointer; box-shadow:var(--sh);
+    transition:border-color .15s, background .15s;
+  }
+  .chk input{position:absolute; opacity:0; width:1px; height:1px}
+  .chk .box{
+    flex:0 0 28px; width:28px; height:28px; margin-top:1px; border-radius:9px;
+    border:2px solid #CDBDA3; background:#FFF; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:17px; font-weight:900; line-height:1; transition:all .15s;
+  }
+  .chk .box::after{content:""}
+  .chk input:checked + .box{background:var(--green); border-color:var(--green)}
+  .chk input:checked + .box::after{content:"✓"}
+  .chk input:focus-visible + .box{outline:3px solid var(--coral); outline-offset:2px}
+  .chk input:checked ~ .tx b{color:var(--green)}
+  .chk .tx{display:block; min-width:0}
+  .chk .tx b{display:block; font-size:17px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+  .chk .tx small{display:block; margin-top:2px; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.45}
+  .chk .tx code{
+    display:inline-block; margin-top:4px; font-family:inherit; font-size:13px; font-weight:800;
+    color:var(--coral-dk); background:var(--coral-soft); border-radius:7px; padding:2px 7px;
+  }
+
+  /* ---------- 입력·복사 ---------- */
+  .formcard{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    padding:16px; box-shadow:var(--sh);
+  }
+  .field{margin:0 0 13px}
+  .field label{display:block; margin:0 0 6px; font-size:15.5px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+  .field label em{font-style:normal; font-size:12px; font-weight:800; color:var(--muted); margin-left:5px}
+  .field input,.field textarea{
+    width:100%; border:1.5px solid #DCCDB4; border-radius:12px; background:#FFF;
+    padding:13px 13px; font-family:inherit; font-size:17px; font-weight:700; color:var(--ink);
+    letter-spacing:-.02em; line-height:1.45; outline:none;
+  }
+  .field textarea{resize:vertical; min-height:76px}
+  .field input::placeholder,.field textarea::placeholder{color:#A89A85; font-weight:600; font-size:15.5px}
+  .field input:focus,.field textarea:focus{border-color:var(--coral); box-shadow:0 0 0 3px rgba(239,91,55,.16)}
+  .copybtn{
+    display:block; width:100%; border:0; border-radius:16px; cursor:pointer;
+    background:linear-gradient(180deg,#FF744D,#E5502B); color:#fff;
+    font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35;
+    padding:17px 14px; box-shadow:0 12px 22px -12px rgba(209,69,34,.85);
+    transition:transform .08s;
+  }
+  .copybtn:active{transform:scale(.985)}
+  .copybtn:focus-visible{outline:3px solid var(--navy); outline-offset:3px}
+  .copynote{margin:10px 2px 0; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.5}
+  .copystatus{
+    margin:12px 0 0; padding:0; min-height:0; font-size:15px; font-weight:900;
+    letter-spacing:-.02em; color:var(--green); text-align:center;
+  }
+  .copystatus[data-ok="1"]{
+    background:var(--green-soft); border:1px solid #A9D9BC; border-radius:12px; padding:12px 12px;
+  }
+  .copystatus[data-ok="0"]{
+    background:var(--coral-soft); border:1px solid #F1B39F; border-radius:12px; padding:12px 12px; color:var(--coral-dk);
+  }
+  .fallback{display:none; margin:12px 0 0}
+  .fallback textarea{
+    width:100%; min-height:180px; border:1.5px solid var(--coral); border-radius:12px;
+    padding:12px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); background:#FFF;
+  }
+  details.preview{margin:14px 0 0; border-top:1px dashed var(--line); padding-top:12px}
+  details.preview summary{
+    cursor:pointer; font-size:14px; font-weight:900; color:var(--ink2); letter-spacing:-.02em;
+    list-style:none; display:flex; align-items:center; gap:6px;
+  }
+  details.preview summary::-webkit-details-marker{display:none}
+  details.preview summary::before{content:"▸"; color:var(--coral-dk); font-weight:900}
+  details.preview[open] summary::before{content:"▾"}
+  details.preview pre{
+    margin:10px 0 0; padding:12px; background:var(--cream2); border-radius:12px;
+    white-space:pre-wrap; word-break:break-word;
+    font-family:inherit; font-size:14.5px; font-weight:700; color:var(--ink2); line-height:1.6;
+  }
+
+  footer{
+    margin-top:30px; padding:20px 16px calc(34px + env(safe-area-inset-bottom,0px));
+    text-align:center; font-size:13px; font-weight:700; color:var(--muted);
+    letter-spacing:-.02em; line-height:1.65; border-top:1px solid var(--line);
+  }
+  footer b{color:var(--ink2); font-weight:900}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note"><b>🚧 시안 확인 전용 · 아직 정식 우리동네반장 앱에는 연결·사용 전 상태입니다</b></div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">🏆 우리동네반장 1호 매장 · 기본 시안</span>
+    <h1>한빛철물마트 덕소점</h1>
+    <p class="sub">사장님께 보여 드리는 기본 시안입니다 — 수정·보완은 편하게 말씀해 주세요.</p>
+    <ul class="badges">
+      <li><b>덕소역</b> 1번 출구 358m</li>
+      <li>네이버 지도 리뷰 <b>247</b></li>
+      <li><b>28</b>품목</li>
+      <li>정찰가 <b>4</b>줄</li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- ============ 1호 기본 시안 카드 ============ -->
+    <section class="card" aria-label="한빛철물마트 1호 기본 시안 카드">
+      <div class="shot" id="heroShot" data-paused="0">
+        <video id="heroVideo" src="./videos/hanbit_hero_mini.mp4" poster="./hanbit_empathy_1.jpg"
+               autoplay muted loop playsinline preload="metadata"
+               aria-label="한빛철물마트 10초 공감 영상 — 아침 10시 싱크대 누수, 반장 도착, 30,000원 정찰가"></video>
+        <button type="button" class="shot__sound" id="heroSound" aria-pressed="false">🔊 소리 켜기</button>
+        <div class="shot__hint" aria-hidden="true"><span>▶ 탭해서 재생</span></div>
+      </div>
+      <div class="shot__cap"><span>🎬 10초 공감 영상 · 아침 10시 싱크대 누수 → 반장 도착 → 수리 완료</span><em>10초</em></div>
+      <div class="store">
+        <div class="store__row">
+          <img class="store__pic" src="./guide/hb_store.jpg" alt="한빛철물마트 매장 앞 모습" width="84" height="84" loading="lazy">
+          <div>
+            <p class="store__name">한빛철물마트 덕소점</p>
+            <p class="store__owner">대표 이인환 · 전기 · 수도 · 도어 · 기타 집수리</p>
+          </div>
+        </div>
+        <p class="store__addr"><span aria-hidden="true">📍</span><span>경기 남양주시 와부읍 수레로 6 1층<br>덕소역 1번 출구에서 358m</span></p>
+        <p class="store__line">부르기 전에 값부터 보여 드립니다. <b>출장 3만 · 수전 3만 · LED 1개 3만 · 2개 5만.</b></p>
+      </div>
+    </section>
+
+    <!-- ============ ① 정찰가 ============ -->
+    <section class="sec" id="price">
+      <span class="sec__no">01</span>
+      <h2>정찰가 표</h2>
+      <p class="lead">부르기 전에, 나갈 돈이 정해져 있습니다.</p>
+      <div class="price">
+        <div class="price__head"><b>한빛철물마트 정찰가</b><span>공임 기준</span></div>
+        <ul>
+        <li><span class="nm">기본 출장·설치</span><span class="pr">30,000<small>원</small></span></li>
+        <li><span class="nm">수전 1개 교체</span><span class="pr">30,000<small>원</small></span></li>
+        <li><span class="nm">LED 1개 교체</span><span class="pr">30,000<small>원</small></span></li>
+        <li><span class="nm">LED 2개 교체</span><span class="pr">50,000<small>원</small></span></li>
+        </ul>
+        <p class="price__note"><b>부품·자재비는 별도</b>입니다. 현장에서 먼저 알려 드립니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ ② 4대 분야 28품목 ============ -->
+    <section class="sec" id="works">
+      <span class="sec__no">02</span>
+      <h2>4대 분야 · 28품목 전체 보기</h2>
+      <p class="lead">전기 7 · 수도 7 · 도어 6 · 기타 8 — 한 사람이 끝까지 고칩니다.</p>
+      <div class="tabs" id="itemTabs" role="group" aria-label="28품목 분야별 보기">
+      <button type="button" class="tab" data-cat="all" aria-pressed="true">전체 <b>28</b></button>
+      <button type="button" class="tab" data-cat="elec" aria-pressed="false">전기 <b>7</b></button>
+      <button type="button" class="tab" data-cat="water" aria-pressed="false">수도 <b>7</b></button>
+      <button type="button" class="tab" data-cat="door" aria-pressed="false">도어 <b>6</b></button>
+      <button type="button" class="tab" data-cat="etc" aria-pressed="false">기타 <b>8</b></button>
+      </div>
+      <div class="groups" id="itemBoard">
+      <article class="grp" data-cat="elec">
+        <h3>전기<em>7</em></h3>
+        <ul><li>LED 조명등</li><li>콘센트</li><li>환풍기</li><li>차단기</li><li>인터폰</li><li>전기배선</li><li>센서등</li></ul>
+      </article>
+      <article class="grp" data-cat="water">
+        <h3>수도<em>7</em></h3>
+        <ul><li>샤워·싱크수전</li><li>세면기 수전</li><li>양변기</li><li>수도계량기</li><li>수도부속교체</li><li>팝업·트랩</li><li>욕실실리콘</li></ul>
+      </article>
+      <article class="grp" data-cat="door">
+        <h3>도어<em>6</em></h3>
+        <ul><li>디지털도어록</li><li>현관도어록</li><li>방문도어록</li><li>현관보조키</li><li>안전고리</li><li>스토퍼</li></ul>
+      </article>
+      <article class="grp" data-cat="etc">
+        <h3>기타<em>8</em></h3>
+        <ul><li>천장건조대</li><li>커튼봉</li><li>현관방충망</li><li>창문방충망</li><li>문고리</li><li>베란다 선반</li><li>렌지 후드</li><li>다용도실앵글</li></ul>
+      </article>
+      </div>
+      <p class="itemsum">목록에 없는 품목은 상담으로 확인해 드립니다. · 부품·자재비는 별도입니다.</p>
+    </section>
+
+    <!-- ============ ③ 사장님께 여쭐 6가지 (빈칸 설문) ============ -->
+    <section class="sec" id="survey">
+      <span class="sec__no">03</span>
+      <h2>사장님 확인 설문지 · 빈칸 6가지</h2>
+      <p class="lead">시안에 아직 비어 있는 부분입니다. 아시는 것부터 편하게 알려 주세요.</p>
+      <ol class="checklist">
+        <li>
+          <label class="chk" for="chk1">
+            <input type="checkbox" id="chk1">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>1. 사업자등록번호</b><small>가게 정보에 표시할 사업자등록번호</small>
+            <code>예) 123-45-67890</code></span>
+          </label>
+        </li>
+        <li>
+          <label class="chk" for="chk2">
+            <input type="checkbox" id="chk2">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>2. 정확한 영업시간·휴무일</b><small>전화 응대·방문 안내에 그대로 표시됩니다</small>
+            <code>예) 평일 08:00~19:00 · 일요일 휴무</code></span>
+          </label>
+        </li>
+        <li>
+          <label class="chk" for="chk3">
+            <input type="checkbox" id="chk3">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>3. 추가금 기준</b><small>야간·주말·층수·거리 등 추가금이 붙는 경우와 금액</small>
+            <code>예) 야간·주말 출장 +10,000원</code></span>
+          </label>
+        </li>
+        <li>
+          <label class="chk" for="chk4">
+            <input type="checkbox" id="chk4">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>4. 출장 가능 지역</b><small>부를 수 있는 동네 범위</small>
+            <code>예) 덕소·와부읍·도심역 일대</code></span>
+          </label>
+        </li>
+        <li>
+          <label class="chk" for="chk5">
+            <input type="checkbox" id="chk5">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>5. 고객에게 한마디</b><small>가게를 소개하는 짧은 한두 줄</small>
+            <code>예) 20년 경력, 부르시면 바로 달려갑니다</code></span>
+          </label>
+        </li>
+        <li>
+          <label class="chk" for="chk6">
+            <input type="checkbox" id="chk6">
+            <span class="box" aria-hidden="true"></span>
+            <span class="tx"><b>6. 매장 사진 2~3장</b><small>간판 · 매장 안 · 작업 모습 (사진은 카톡으로 바로 보내 주세요)</small></span>
+          </label>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ ④ 입력 → 복사 → 카톡 ============ -->
+    <section class="sec" id="answer">
+      <span class="sec__no">04</span>
+      <h2>빈칸을 여기에 적어 복사해 보내기</h2>
+      <p class="lead">5가지를 적고 버튼을 누르면 카톡에 붙여넣기 좋은 글로 깔끔하게 복사됩니다.</p>
+      <div class="formcard">
+        <div class="field">
+          <label for="q1">1. 사업자등록번호<em>선택</em></label>
+          <input id="q1" name="q1" placeholder="예) 123-45-67890"></input>
+        </div>
+        <div class="field">
+          <label for="q2">2. 정확한 영업시간·휴무일<em>선택</em></label>
+          <input id="q2" name="q2" placeholder="예) 평일 08:00~19:00 · 일요일 휴무"></input>
+        </div>
+        <div class="field">
+          <label for="q3">3. 추가금 기준<em>선택</em></label>
+          <input id="q3" name="q3" placeholder="예) 야간·주말 출장 +10,000원"></input>
+        </div>
+        <div class="field">
+          <label for="q4">4. 출장 가능 지역<em>선택</em></label>
+          <input id="q4" name="q4" placeholder="예) 덕소·와부읍·도심역 일대"></input>
+        </div>
+        <div class="field">
+          <label for="q5">5. 고객에게 한마디<em>선택</em></label>
+          <textarea id="q5" name="q5" placeholder="예) 20년 경력, 부르시면 바로 달려갑니다" rows="2"></textarea>
+        </div>
+        <button type="button" class="copybtn" id="copyBtn">📋 입력한 내용 복사해서 카톡으로 보내기</button>
+        <p class="copystatus" id="copyStatus" role="status" aria-live="polite"></p>
+        <p class="copynote">복사한 뒤 <b>권관호 대표</b>와의 카톡 대화창에 붙여넣어 보내 주세요. 매장 사진 2~3장은 카톡에서 바로 이어서 보내 주시면 됩니다. 적은 내용은 이 화면 밖으로 저장·전송되지 않습니다.</p>
+        <div class="fallback" id="fallbackWrap">
+          <textarea id="copyFallback" readonly aria-label="복사할 내용"></textarea>
+        </div>
+        <details class="preview">
+          <summary>복사될 내용 미리보기</summary>
+          <pre id="copyPreview"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>우리동네반장</b> · 와부읍 1기 · 대표 권관호<br>
+    이 화면은 한빛철물마트 사장님 시안 확인 전용이며, 정식 우리동네반장 앱에는 아직 연결·사용 전 상태입니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* ---------- 28품목 분야 탭 ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  var groups = document.querySelectorAll('.grp');
+  Array.prototype.forEach.call(tabs, function(t){
+    t.addEventListener('click', function(){
+      var cat = t.getAttribute('data-cat');
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+      Array.prototype.forEach.call(groups, function(g){
+        g.hidden = !(cat === 'all' || g.getAttribute('data-cat') === cat);
+      });
+    });
+  });
+
+  /* ---------- 10초 공감 영상: 음소거 자동재생 · 탭 재생 · 소리 켜기 ---------- */
+  var shot = document.getElementById('heroShot');
+  var video = document.getElementById('heroVideo');
+  var snd = document.getElementById('heroSound');
+  function syncSound(){
+    if (!snd || !video) return;
+    var muted = !!video.muted;
+    snd.textContent = muted ? '🔊 소리 켜기' : '🔇 소리 끄기';
+    snd.setAttribute('aria-pressed', muted ? 'false' : 'true');
+  }
+  function setPaused(p){
+    if (shot) shot.setAttribute('data-paused', p ? '1' : '0');
+  }
+  function tryPlay(){
+    if (!video) return;
+    try {
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function(){ if (video.paused) setPaused(true); });
+    } catch(e){ setPaused(true); }
+  }
+  if (video) {
+    video.addEventListener('playing', function(){ setPaused(false); });
+    video.addEventListener('pause', function(){ setPaused(true); });
+    video.addEventListener('loadeddata', function(){
+      syncSound();
+      if (video.paused) setPaused(true);
+    });
+    video.addEventListener('click', function(){
+      if (video.paused) tryPlay(); else video.pause();
+    });
+    if (snd) {
+      snd.addEventListener('click', function(ev){
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        video.muted = !video.muted;
+        if (video.paused) tryPlay();
+        syncSound();
+      });
+    }
+    syncSound();
+    try {
+      var p0 = video.play();
+      if (p0 && p0.catch) p0.catch(function(){ if (video.paused) setPaused(true); });
+    } catch(e){ if (video.paused) setPaused(true); }
+  }
+
+  /* ---------- 설문 체크리스트 + 입력칸 5개 ---------- */
+  var fields = [
+    document.getElementById('q1'),
+    document.getElementById('q2'),
+    document.getElementById('q3'),
+    document.getElementById('q4'),
+    document.getElementById('q5')
+  ];
+  var checks = [
+    document.getElementById('chk1'),
+    document.getElementById('chk2'),
+    document.getElementById('chk3'),
+    document.getElementById('chk4'),
+    document.getElementById('chk5')
+  ];
+  var LABELS = [
+    '1. 사업자등록번호',
+    '2. 정확한 영업시간·휴무일',
+    '3. 추가금 기준',
+    '4. 출장 가능 지역',
+    '5. 고객에게 한마디'
+  ];
+  var preview = document.getElementById('copyPreview');
+
+  function buildText(){
+    var lines = ['[한빛철물마트 시안 · 사장님 답변]', ''];
+    for (var i = 0; i < fields.length; i++) {
+      var v = (fields[i] && fields[i].value ? fields[i].value : '').replace(/\s+$/,'').trim();
+      lines.push(LABELS[i] + ': ' + (v || '(아직 안 적음)'));
+    }
+    lines.push('');
+    lines.push('· 매장 사진 2~3장은 이 카톡에 이어서 보내 드립니다.');
+    return lines.join('\n');
+  }
+  function refresh(){
+    for (var i = 0; i < fields.length; i++) {
+      if (!fields[i] || !checks[i]) continue;
+      checks[i].checked = !!String(fields[i].value || '').trim();
+    }
+    if (preview) preview.textContent = buildText();
+  }
+  Array.prototype.forEach.call(fields, function(f){
+    if (!f) return;
+    f.addEventListener('input', refresh);
+  });
+  refresh();
+
+  /* ---------- 복사 → 카톡에 붙여넣기 ---------- */
+  var btn = document.getElementById('copyBtn');
+  var status = document.getElementById('copyStatus');
+  var fb = document.getElementById('copyFallback');
+  var fbWrap = document.getElementById('fallbackWrap');
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showStatus(ok, msg){
+    if (!status) return;
+    status.setAttribute('data-ok', ok ? '1' : '0');
+    status.textContent = msg;
+  }
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var text = buildText();
+      refresh();
+      function done(ok){
+        if (ok) {
+          showStatus(true, '✅ 복사 완료! 권관호 대표와의 카톡 대화창에 붙여넣어 보내 주세요.');
+          if (fbWrap) fbWrap.style.display = 'none';
+        } else {
+          showStatus(false, '아래 칸의 글을 길게 눌러 전체 선택 → 복사 해 주세요.');
+          if (fb && fbWrap) { fb.value = text; fbWrap.style.display = 'block'; fb.focus(); fb.select(); }
+        }
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
+          done(legacyCopy(text));
+        });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
