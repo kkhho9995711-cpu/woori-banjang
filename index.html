@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261220-170109">
+<meta name="wb-version" content="20261220-202115">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
-<meta name="theme-color" content="#D96E22">
+<meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 15개 생활 분야 · 6천원 행사 · 6,000원 쿠폰">
 <meta property="og:description" content="청소·정리부터 빨래·세탁, 택배·반품, 병원·공공 접수, 대형폐기물·배출, 벌레·해충까지 15개 생활 분야 + ⚡ 6천원 행사. 세탁소·종량제·음식물·번호표 등 10가지 초간단 심부름이 딱 6,000원. 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 첫 주문 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10% · 당일 정산.">
 <meta property="og:type" content="website">
@@ -33,49 +33,51 @@
 <title>우리동네반장 · 와부읍</title>
 <style>
 :root{
-  --bg:#FFF6E8;
-  --bg-2:#FFF1D2;
-  --paper:#FFFDF8;
-  --paper-2:#FFF1D2;
-  --ink:#4A3322;
-  --ink-2:#6B4F3B;
-  --muted:#7A6350;
-  --line:#F0DDBE;
-  --green:#B85312;          /* 3안 포인트(진한 살구·주황) — 흰 바탕 대비 4.5:1 이상 */
-  --green-2:#D96E22;
-  --green-soft:#FFF1D2;     /* 연노랑 활성 배경 */
-  --navy:#4A3322;
-  --seal:#B4432F;
-  --gold:#D9A44B;
-  --sat:#2E6AA8;
-  --btn-bg:#B85412;
-  --btn-fg:#FFFDF8;
-  --btn-bg-2:#4A3322;
-  --shadow:0 2px 0 rgba(240,221,190,.9), 0 12px 24px -18px rgba(150,100,40,.42);
+  --bg:#F8FAFC;
+  --bg-2:#EEF3F8;
+  --paper:#FFFFFF;
+  --paper-2:#F1F5F9;
+  --ink:#16263F;
+  --ink-2:#34475F;
+  --muted:#5C6E85;
+  --line:#DCE4EE;
+  --green:#B8470B;          /* C안 오렌지 포인트(글자용 진한 오렌지) — 흰 바탕 대비 5.3:1 */
+  --green-2:#E2701A;
+  --green-3:#2F6B4F;        /* 딥그린 보조 */
+  --green-soft:#FFF1E5;     /* 연한 오렌지 활성 배경 */
+  --navy:#1E3A5F;
+  --seal:#C0392B;
+  --gold:#B7791F;
+  --sat:#2563EB;
+  --btn-bg:#C24E0E;
+  --btn-fg:#FFFFFF;
+  --btn-bg-2:#16263F;
+  --shadow:0 1px 2px rgba(22,38,63,.05), 0 10px 22px -18px rgba(22,38,63,.28);
   --toast-top:126px;
   --font-display:'Jua','Pretendard',system-ui,sans-serif;
   --font-body:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#1B1510;
-    --bg-2:#140F0B;
-    --paper:#261E17;
-    --paper-2:#31261D;
-    --ink:#F8EFE2;
-    --ink-2:#E8D8C2;
-    --muted:#C4AD95;
-    --line:#49382A;
-    --green:#F2A45C;
-    --green-2:#FFBE78;
-    --green-soft:#3A2A1D;
-    --navy:#1B1510;
-    --seal:#E08A78;
+    --bg:#0F172A;
+    --bg-2:#0B1220;
+    --paper:#16233A;
+    --paper-2:#1D2C44;
+    --ink:#F1F6FC;
+    --ink-2:#D5E0EE;
+    --muted:#A9B9CD;
+    --line:#2C3E59;
+    --green:#FFA45C;
+    --green-2:#FFB877;
+    --green-3:#6FC7A0;
+    --green-soft:#33261A;
+    --navy:#0B1220;
+    --seal:#F08A78;
     --gold:#E0BD7C;
     --sat:#7FB3E8;
-    --btn-bg:#C96A22;
-    --btn-fg:#1B120A;
-    --btn-bg-2:#31261D;
+    --btn-bg:#E2742A;
+    --btn-fg:#1A1108;
+    --btn-bg-2:#1D2C44;
     --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -22px rgba(0,0,0,.9);
   }
 }
@@ -6650,31 +6652,49 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
 <link rel="stylesheet" href="pwa-install.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-micro" viewBox="0 0 48 48"><path d="M28 4.5 L12 26.5 h9.5 l-2.5 17 L35 21.5 h-9.5 z" fill="#F9A825" stroke="#E2701A" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-clean" viewBox="0 0 48 48"><path d="M27 28 L42 25 L44 37 L31 41 Z" fill="#7FB4F5" stroke="#4A86D8" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 5 L21 21" stroke="#B07A45" stroke-width="3" stroke-linecap="round"/><path d="M18 20 L28 25 L22 37 L9 32 Z" fill="#FFD66B" stroke="#E0A63A" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 22.2 L28.2 26" stroke="#4A86D8" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-repair" viewBox="0 0 48 48"><path d="M33.5 6.5 a9.5 9.5 0 0 0-12.4 12 L8.8 30.8 a4.4 4.4 0 0 0 6.2 6.2 L27.3 24.7 A9.5 9.5 0 0 0 39.3 12.3 l-5.6 5.6 -5.6-1.6 -1.6-5.6 z" fill="#C5D1DE" stroke="#7D8FA3" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-move" viewBox="0 0 48 48"><path d="M11 7 V35 H41" fill="none" stroke="#4A5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="13" width="23" height="17" rx="2.2" fill="#D9A066" stroke="#B27B45" stroke-width="1.8"/><path d="M26.5 13 V30" stroke="#F3D3A8" stroke-width="3"/><path d="M15 18.5 H38" stroke="#B27B45" stroke-width="1.3"/><circle cx="16" cy="38.5" r="4" fill="#4A5A6E"/><circle cx="35" cy="38.5" r="4" fill="#4A5A6E"/><circle cx="16" cy="38.5" r="1.5" fill="#DCE4EE"/><circle cx="35" cy="38.5" r="1.5" fill="#DCE4EE"/></symbol>
+<symbol id="i-errand" viewBox="0 0 48 48"><rect x="19" y="7" width="6" height="13" rx="2" fill="#7CC47F" stroke="#4E9A58" stroke-width="1.5"/><circle cx="29.5" cy="13" r="5" fill="#F59A23" stroke="#E2701A" stroke-width="1.5"/><ellipse cx="22" cy="7.5" rx="3" ry="4" fill="#57A45C"/><path d="M11 18 h26 l-2.7 21.5 a2.2 2.2 0 0 1-2.2 1.9 h-16.2 a2.2 2.2 0 0 1-2.2-1.9 z" fill="#E6C48F" stroke="#C2975C" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.5 18 a6.5 6.5 0 0 1 13 0" fill="none" stroke="#B0813F" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-pet" viewBox="0 0 48 48"><ellipse cx="11.5" cy="19" rx="6" ry="10" fill="#B07B4F"/><ellipse cx="36.5" cy="19" rx="6" ry="10" fill="#B07B4F"/><circle cx="24" cy="26" r="13.5" fill="#EBC9A0" stroke="#C79C6B" stroke-width="1.8"/><ellipse cx="24" cy="31.5" rx="7.5" ry="5.5" fill="#FBF0E0"/><circle cx="18.8" cy="23.5" r="2.1" fill="#3B2A1A"/><circle cx="29.2" cy="23.5" r="2.1" fill="#3B2A1A"/><ellipse cx="24" cy="28.8" rx="3.1" ry="2.3" fill="#3B2A1A"/><path d="M21.3 32 q2.7 5.2 5.4 0 z" fill="#F08080"/></symbol>
+<symbol id="i-car" viewBox="0 0 48 48"><circle cx="10" cy="10" r="3" fill="none" stroke="#9CC8F0" stroke-width="1.8"/><circle cx="17" cy="6.5" r="2" fill="none" stroke="#9CC8F0" stroke-width="1.6"/><circle cx="24" cy="10.5" r="1.8" fill="none" stroke="#9CC8F0" stroke-width="1.5"/><path d="M5 31 q0-5 5-6 l4-8 q1-2 3-2 h13 q2 0 3 2 l4 8 q5 1 5 6 v3 q0 2-2 2 h-33 q-2 0-2-2 z" fill="#5B9BE8" stroke="#3B7BC9" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 17 h5.5 v7 h-9 z" fill="#D6EBFF"/><path d="M24.5 17 h4.5 l3.4 7 h-7.9 z" fill="#D6EBFF"/><circle cx="14" cy="35.5" r="4.5" fill="#33475E"/><circle cx="34" cy="35.5" r="4.5" fill="#33475E"/><circle cx="14" cy="35.5" r="1.8" fill="#DCE4EE"/><circle cx="34" cy="35.5" r="1.8" fill="#DCE4EE"/></symbol>
+<symbol id="i-farm" viewBox="0 0 48 48"><path d="M24 28 V19" stroke="#4E9A58" stroke-width="2.6" stroke-linecap="round"/><path d="M24 19 q-8.5-1-10-9.5 q8.5.5 10 9.5 z" fill="#6FC07A" stroke="#4E9A58" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 16.5 q8.5-1 10-9.5 q-8.5.5-10 9.5 z" fill="#57A45C" stroke="#4E9A58" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 30 h22 l-2.6 11 q-.5 2-2.5 2 h-11.8 q-2 0-2.5-2 z" fill="#D98B5F" stroke="#B56B43" stroke-width="1.8" stroke-linejoin="round"/><rect x="10.5" y="26" width="27" height="5.5" rx="2.2" fill="#E09A6F" stroke="#B56B43" stroke-width="1.8"/></symbol>
+<symbol id="i-digital" viewBox="0 0 48 48"><rect x="19" y="10" width="22" height="16" rx="2.4" fill="#4A6E9E" stroke="#33475E" stroke-width="1.8"/><rect x="22" y="13" width="16" height="10" rx="1" fill="#9CC8F5"/><path d="M26 32 H9 l2 4 H24 z" fill="#C5D1DE" stroke="#93A4B8" stroke-width="1.6" stroke-linejoin="round"/><rect x="7" y="18" width="12" height="21" rx="2.6" fill="#33475E"/><rect x="9.2" y="20.5" width="7.6" height="14" rx="1" fill="#9CC8F5"/><circle cx="13" cy="36.4" r="1.1" fill="#9FB3C8"/></symbol>
+<symbol id="i-care" viewBox="0 0 48 48"><path d="M24 25 C20.8 20.8 13 20.8 13 14.8 C13 10.6 18.2 9.2 21 12 L24 14.8 L27 12 C29.8 9.2 35 10.6 35 14.8 C35 20.8 27.2 20.8 24 25 Z" fill="#E8574F" stroke="#C93F38" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 27.5 q-1.5 9.5 7.5 11.5 l8 2 q2.5.5 2.8-2 v-4.2 q0-2-2-2.4 l-5.2-1.1 q-2-.5-2-2.6 q0-2.2 2.4-2.2 l5.5.8" fill="#F5C39B" stroke="#DBA173" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(48 0) scale(-1 1)"><path d="M6.5 27.5 q-1.5 9.5 7.5 11.5 l8 2 q2.5.5 2.8-2 v-4.2 q0-2-2-2.4 l-5.2-1.1 q-2-.5-2-2.6 q0-2.2 2.4-2.2 l5.5.8" fill="#F5C39B" stroke="#DBA173" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
+<symbol id="i-laundry" viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="4.5" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><path d="M8 15 H40" stroke="#B8C6D6" stroke-width="1.8"/><circle cx="15" cy="10" r="1.7" fill="#9FB3C8"/><circle cx="21.5" cy="10" r="1.7" fill="#9FB3C8"/><rect x="28" y="8" width="8" height="4" rx="1.2" fill="#C9D6E4"/><circle cx="24" cy="27.5" r="10.5" fill="#DCEBF8" stroke="#4A86D8" stroke-width="2.4"/><circle cx="24" cy="27.5" r="6.2" fill="#8CC0F0"/><path d="M17.5 27.5 q3.2-2.4 6.5 0 t6.5 0" fill="none" stroke="#DCEBF8" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-parcel" viewBox="0 0 48 48"><path d="M8 15.5 L16 8.5 H39 L40 15.5 Z" fill="#E4B57F" stroke="#B27B45" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="15.5" width="30" height="24" rx="2.2" fill="#D9A066" stroke="#B27B45" stroke-width="1.8"/><rect x="20.5" y="15.5" width="6" height="24" fill="#F5E0BD" opacity=".92"/><rect x="30" y="24" width="6" height="5" rx="1" fill="#F5E0BD" opacity=".85"/></symbol>
+<symbol id="i-clinic" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="10" rx="2.2" fill="#E8574F"/><path d="M24 6.2 V11.8 M21.2 9 H26.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><rect x="10" y="14" width="28" height="29" rx="2.4" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><rect x="10" y="14" width="28" height="5.5" rx="2.4" fill="#7FB4F5"/><rect x="14" y="23" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="28" y="23" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="14" y="31" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="28" y="31" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="21" y="32" width="6" height="11" rx="1.2" fill="#4A86D8"/></symbol>
+<symbol id="i-waste" viewBox="0 0 48 48"><path d="M15 17 h18 l-2 21 a2.2 2.2 0 0 1-2.2 2 H19.2 a2.2 2.2 0 0 1-2.2-2 z" fill="#69B26A" stroke="#4E9A58" stroke-width="1.8" stroke-linejoin="round"/><rect x="12" y="12.5" width="24" height="5.5" rx="2.2" fill="#7CC47F" stroke="#4E9A58" stroke-width="1.8"/><path d="M24 21.5 l3.6 6 h-7.2 z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M21 33 h6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><rect x="32" y="29" width="11" height="11" rx="1.6" fill="#D9A066" stroke="#B27B45" stroke-width="1.7"/><path d="M32 32.5 h11" stroke="#B27B45" stroke-width="1.2"/></symbol>
+<symbol id="i-pest" viewBox="0 0 48 48"><rect x="9" y="21" width="12" height="19" rx="3.2" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><rect x="7.5" y="14.5" width="15" height="6.5" rx="2.2" fill="#F59A23" stroke="#E2701A" stroke-width="1.7"/><path d="M13 21 v6" stroke="#B8C6D6" stroke-width="2"/><circle cx="27" cy="15" r="1.2" fill="#7FB4F5"/><circle cx="31" cy="11.5" r="1.1" fill="#7FB4F5"/><circle cx="28.5" cy="19" r="1" fill="#7FB4F5"/><ellipse cx="34.5" cy="33" rx="6" ry="8" fill="#E8574F" stroke="#B93A34" stroke-width="1.8"/><circle cx="34.5" cy="23.5" r="3.2" fill="#B93A34"/><path d="M29 27 l-4-2 M29.5 32 l-4.5 0 M30 37 l-4 2.5 M40 27 l4-2 M39.5 32 l4.5 0 M39 37 l4 2.5 M33 21 l-2-3.5 M36 21 l2-3.5" stroke="#6B2F2A" stroke-width="1.8" stroke-linecap="round"/><path d="M34.5 29 v8" stroke="#B93A34" stroke-width="1.4"/></symbol>
+<symbol id="i-etc" viewBox="0 0 48 48"><rect x="8" y="8" width="26" height="34" rx="3.2" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><circle cx="14" cy="8" r="2.2" fill="#9FB3C8"/><circle cx="21" cy="8" r="2.2" fill="#9FB3C8"/><circle cx="28" cy="8" r="2.2" fill="#9FB3C8"/><path d="M13.5 17.5 h15 M13.5 23.5 h13 M13.5 29.5 h10" stroke="#C9D6E4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(45 33 29)"><rect x="30" y="12" width="6.5" height="26" rx="1.5" fill="#F7C948" stroke="#D9A62E" stroke-width="1.5"/><path d="M30 38 h6.5 l-3.25 6.5 z" fill="#F5C39B" stroke="#D9A62E" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 16 h6.5" stroke="#D9A62E" stroke-width="1.5"/></g></symbol>
+</defs></svg>
 <div class="app">
 
   <header class="topbar" data-pv-skip>
     <div class="brand">
-      <div class="mark"><img src="logo.png" alt="우리동네반장 로고" width="40" height="40"></div>
+      <div class="mark"><img src="logo.png" alt="우리동네반장 로고 — 지붕 아래 이웃 세 명" width="40" height="40"></div>
       <div class="brand-txt">
         <h1>우리동네반장</h1>
-        <p>와부읍 1기 · 생활 심부름</p>
       </div>
+      <p>함께 만드는 더 좋은 우리 동네</p>
       <!-- 📱 2단 컴팩트 앱 아이콘 버튼 (2026-12-18 승인 시안 · 같은 날 상단 💬 CS상담 삭제) — 위 아이콘 · 아래 라벨
            🔍 큰글씨(토글) · 🧰 내공구함 · ⚙️ 운영(대표자 전용·공개 웹 숨김)
            ※ 고객 CS 상담은 화면 맨 아래 '고객센터 💬 CS 상담'(data-csopen) 하나로 들어갑니다. -->
       <div class="brand-tools">
-        <button type="button" class="adm-btn bigfont-btn" id="bigFontBtn" aria-pressed="false" aria-label="큰글씨 크게 보기 켜기" title="글씨 크게 보기 켜기"><span class="adm-ico" aria-hidden="true">🔍</span><span class="adm-lbl">큰글씨</span></button>
-        <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장"><span class="adm-ico" aria-hidden="true">🧰</span><span class="adm-lbl">내공구함</span><span class="box-badge" id="boxBadge" hidden>0</span></button>
-        <button type="button" class="adm-btn adm-only" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기"><span class="adm-ico" aria-hidden="true">⚙️</span><span class="adm-lbl">운영</span></button>
+        <button type="button" class="adm-btn bigfont-btn" id="bigFontBtn" aria-pressed="false" aria-label="큰글씨 크게 보기 켜기" title="글씨 크게 보기 켜기"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="4.2"/><path d="M6.6 14 L10 5.6 L13.4 14 M7.7 11.6 H12.3"/></svg></span><span class="adm-lbl">큰글씨</span></button>
+        <button type="button" class="adm-btn box-btn" id="boxBtn" aria-haspopup="dialog" aria-controls="boxSheet" aria-label="내 공구함 열기 · 보유 쿠폰 0장"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6.6" width="15.2" height="9.6" rx="2.4"/><path d="M6.8 6.6 V5.2 a1.8 1.8 0 0 1 1.8-1.8 h2.8 a1.8 1.8 0 0 1 1.8 1.8 V6.6 M2.6 10.4 h14.8 M8.4 10.4 v2 h3.2 v-2"/></svg></span><span class="adm-lbl">내공구함</span><span class="box-badge" id="boxBadge" hidden>0</span></button>
+        <button type="button" class="adm-btn adm-only" id="admBtn" aria-pressed="false" aria-controls="panel-admin" aria-label="운영 관리 · 대표자 전용 화면 열기"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.8 v2.2 M10 15 v2.2 M2.8 10 H5 M15 10 h2.2 M4.9 4.9 l1.6 1.6 M13.5 13.5 l1.6 1.6 M15.1 4.9 l-1.6 1.6 M6.5 13.5 l-1.6 1.6"/></svg></span><span class="adm-lbl">운영</span></button>
       </div>
     </div>
     <!-- 🧭 탭 순서 (2026-12-18 관호님 확정) — 1.🏠 미션 주기(첫 화면) → 2.📋 미션 진행중(지도) →
          3.🛠️ 미션 도전하기 → 4.🏆 마스터 반장 -->
     <div class="switch" role="tablist" aria-label="화면 전환" data-pv-skip>
-      <button type="button" role="tab" data-mode="customer" aria-selected="true" class="on" aria-label="미션 주기 · 첫 화면"><span class="sw-ico" aria-hidden="true">🏠</span><span class="sw-txt">미션주기</span></button>
-      <button type="button" role="tab" data-mode="my" aria-selected="false" aria-label="미션 진행중 · 지도"><span class="sw-ico" aria-hidden="true">🗺️<i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">지도</span></button>
-      <button type="button" role="tab" data-mode="leader" aria-selected="false" aria-label="미션 도전하기 · 반장"><span class="sw-ico" aria-hidden="true">🦺</span><span class="sw-txt">반장</span></button>
-      <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true">🏆</span><span class="sw-txt">마스터</span></button>
+      <button type="button" role="tab" data-mode="customer" aria-selected="true" class="on" aria-label="미션 주기 · 첫 화면"><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span class="sw-txt">미션주기</span></button>
+      <button type="button" role="tab" data-mode="my" aria-selected="false" aria-label="미션 진행중 · 지도"><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.3A7 7 0 1 0 5 9.7C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.5"/></svg><i class="sw-badge" id="tabMyCount" hidden>0</i></span><span class="sw-txt">지도</span></button>
+      <button type="button" role="tab" data-mode="leader" aria-selected="false" aria-label="미션 도전하기 · 반장"><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.6" r="5.4"/><path d="M8.6 13.2 L7 21l5-2.7L17 21l-1.6-7.8"/><path d="M10 8.6l1.5 1.5 2.6-2.8"/></svg></span><span class="sw-txt">반장</span></button>
+      <button type="button" role="tab" data-mode="masters" aria-selected="false" aria-label="마스터 반장"><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span><span class="sw-txt">마스터</span></button>
     </div>
   </header>
 
@@ -6703,11 +6723,12 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
         <div class="sec-head"><span class="sec-no">①</span><h3>어떤 도움이 필요하세요?</h3></div>
         <!-- ⚡ 오픈 기념 6천원 행사 강조 (2026-12-19 관호님 지시 — 기존 안내 부제 줄 교체)
              2026-12-20 #28080 — 누르면 바로 6천원 행사(10+1) 화면으로 이동하는 배너 버튼 -->
-        <button type="button" class="sec-promo" id="openPromo" data-pv-skip aria-label="⚡ 오픈 기념 6천원 행사 — 6천원 행사 화면으로 이동">
-          <span class="sp-pill"><i aria-hidden="true">⚡</i> 오픈 기념</span>
-          <b class="sp-key">6천원 행사!</b>
-          <span class="sp-tail">간단한 일 부담 없이 맡겨 보세요</span>
-          <span class="sp-go" aria-hidden="true">›</span>
+        <button type="button" class="sec-promo" id="openPromo" data-pv-skip aria-label="⚡ 오픈 기념 6천원 행사 — 6,000원 행사 화면으로 이동">
+          <span class="sp-copy">
+            <span class="sp-title"><i class="sp-bolt" aria-hidden="true">⚡</i> 오픈 기념 <b class="sp-key">6천원 행사!</b></span>
+            <span class="sp-tail">간단한 일, 부담 없이 맡겨 보세요 <span class="sp-go" aria-hidden="true">›</span></span>
+          </span>
+          <span class="sp-amt" aria-hidden="true">6,000원</span>
         </button>
 
         <!-- ===== 🔍 기본 AI 검색 — 딱 한 줄 (2026-12-16 관호님 지시) =====
@@ -6715,14 +6736,14 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
              적거나 말하면 화면 안 표(AI_MAP)로 분야를 골라 그 분야 신청 화면까지 이어집니다. -->
         <div class="ai ai1" id="aiBar" role="search" aria-label="기본 AI 검색">
           <div class="ai-box">
-            <span class="ai-mark" aria-hidden="true">🤖</span>
+            <span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 L20.5 20.5"/></svg></span>
             <input id="aiInput" type="search" autocomplete="off" enterkeyhint="search"
-                   placeholder="예: 수전 교체, 장보기, 전구 갈기"
-                   title="예: 수전 교체, 장보기, 전구 갈기"
+                   placeholder="무엇을 도와드릴까요?"
+                   title="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기"
                    aria-label="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기">
             <button type="button" class="ai-x" id="aiClear" aria-label="검색어 지우기" hidden>✕</button>
             <button type="button" class="ai-mic" id="aiMic" aria-pressed="false"
-                    aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기">🎙️</button>
+                    aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0 M12 17.8V21 M8.6 21h6.8"/></svg></button>
             <button type="button" class="ai-find" id="aiFind" aria-label="검색">찾기</button>
           </div>
           <div class="ai-slot" id="aiResult" aria-live="polite"></div>
@@ -6735,54 +6756,54 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
         <!-- ⚡ 6천원 행사는 2026-12-18 관호님 지시로 맨 첫 칸(1행 1열)에 두고 따뜻한 주황으로 강조합니다. -->
         <button type="button" class="cat cat-hot" data-cat="micro" data-hot="1" aria-pressed="false" aria-label="⚡ 6천원 행사 — 6,000원 초간단 10가지 맡기기">
           <span class="cat-new cat-new-hot" data-pv-skip>행사</span>
-          <span class="ico" aria-hidden="true">⚡</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-micro"/></svg></span>
           <span class="cat-name">6천원 행사</span>
           <span class="cat-price" data-pv-skip>6,000원</span>
         </button>
         <button type="button" class="cat" data-cat="clean" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🧹</span><span class="cat-name">청소·정리</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-clean"/></svg></span><span class="cat-name">청소·정리</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="repair" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🔧</span><span class="cat-name">고치고·설치</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-repair"/></svg></span><span class="cat-name">고치고·설치</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="move" aria-pressed="false">
-          <span class="ico" aria-hidden="true">📦</span><span class="cat-name">짐·운반</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-move"/></svg></span><span class="cat-name">짐·운반</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="errand" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🛒</span><span class="cat-name">장보기·심부름</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-errand"/></svg></span><span class="cat-name">장보기·심부름</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="pet" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🐶</span><span class="cat-name">반려동물</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-pet"/></svg></span><span class="cat-name">반려동물</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="car" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🚗</span><span class="cat-name">세차·차량</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-car"/></svg></span><span class="cat-name">세차·차량</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="farm" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🌱</span><span class="cat-name">농촌·텃밭</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-farm"/></svg></span><span class="cat-name">농촌·텃밭</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="digital" aria-pressed="false">
-          <span class="ico" aria-hidden="true">💻</span><span class="cat-name">스마트폰·컴퓨터</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-digital"/></svg></span><span class="cat-name">스마트폰·컴퓨터</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="care" aria-pressed="false">
-          <span class="ico" aria-hidden="true">🤝</span><span class="cat-name">어르신·병원동행</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-care"/></svg></span><span class="cat-name">어르신·병원동행</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat cat-newcat" data-cat="laundry" aria-pressed="false">
-          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true">👕</span><span class="cat-name">빨래·세탁</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-laundry"/></svg></span><span class="cat-name">빨래·세탁</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat cat-newcat" data-cat="parcel" aria-pressed="false">
-          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true">📮</span><span class="cat-name">택배·반품·중고</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-parcel"/></svg></span><span class="cat-name">택배·반품·중고</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat cat-newcat" data-cat="clinic" aria-pressed="false">
-          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true">🏥</span><span class="cat-name">병원·공공 접수</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-clinic"/></svg></span><span class="cat-name">병원·공공 접수</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat cat-newcat" data-cat="waste" aria-pressed="false">
-          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true">🪑</span><span class="cat-name">대형폐기물·배출</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-waste"/></svg></span><span class="cat-name">대형폐기물·배출</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat cat-newcat" data-cat="pest" aria-pressed="false">
-          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true">🐜</span><span class="cat-name">벌레·해충</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="cat-new" data-pv-skip>새</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-pest"/></svg></span><span class="cat-name">벌레·해충</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
         <button type="button" class="cat" data-cat="etc" aria-pressed="false">
-          <span class="ico" aria-hidden="true">📝</span><span class="cat-name">직접 미션주기</span><span class="cat-price" data-pv-skip>9,900원~</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-etc"/></svg></span><span class="cat-name">직접 미션주기</span><span class="cat-price" data-pv-skip>9,900원~</span>
         </button>
       </div>
 
@@ -27552,13 +27573,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* 한 줄 검색창 — 예시 문구가 잘리지 않게 화면 너비에 맞춰 고릅니다.
      (지시받은 그대로: 예: 수전 교체, 장보기, 전구 갈기) */
-  var AI_PH_FULL = '예: 수전 교체, 장보기, 전구 갈기';
+  var AI_PH_FULL = '무엇을 도와드릴까요?';
   function aiFitPlaceholder(){
     var i = $('#aiInput');
     if(!i) return;
-    var w = window.innerWidth || 360;
-    i.placeholder = (w >= 360) ? AI_PH_FULL : '예: 수전 교체, 장보기';
-    i.setAttribute('title', AI_PH_FULL);
+    i.placeholder = AI_PH_FULL;
+    i.setAttribute('title', '무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기');
   }
 
   (function bindAI(){
@@ -29114,7 +29134,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261220-170109";</script>
+<script>window.__WB_BUILD_VERSION = "20261220-202115";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}

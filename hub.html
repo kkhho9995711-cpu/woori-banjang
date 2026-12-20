@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 무료 체험 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10%·당일 정산.">
-<meta name="theme-color" content="#D96E22">
+<meta name="theme-color" content="#F8FAFC">
 <title>우리동네반장 · 와부읍 | 6,000원 초간단 · 지인 소개 6,000원 쿠폰</title>
 <link rel="canonical" href="https://kkhho9995711-cpu.github.io/woori-banjang/">
 <meta property="og:title" content="우리동네반장 · 와부읍 — 6,000원 초간단 · 지인 소개 6,000원 쿠폰">
@@ -237,56 +237,90 @@
   .sheet-card .row button{flex:1 1 0; min-height:52px; border-radius:12px; border:1px solid var(--line); background:#fff; font-size:16px; font-weight:900; cursor:pointer}
   .sheet-card .row button.pri{background:var(--green); color:#fff; border-color:var(--green)}
 
-  /* ===== 2026-12-18 3안 · 포근한 동네가게 톤 (공개 웹 허브 공용) ===== */
+  /* ===== 2026-12-20 C안 · 선명한 흰 바탕 + 오렌지/네이비/딥그린 (공개 웹 허브 공용) ===== */
   @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
   :root{
-    --paper:#FFF6E8; --paper-2:#FFF1D2; --ink:#4A3322; --ink-2:#6B4F3B;
-    --muted:#7A6350; --line:#F0DDBE; --green:#B85312; --green-2:#D96E22;
-    --green-soft:#FFF1D2; --seal:#B4432F; --gold:#D9A44B;
+    --paper:#F8FAFC; --paper-2:#F1F5F9; --ink:#16263F; --ink-2:#34475F;
+    --muted:#5C6E85; --line:#DCE4EE; --green:#B8470B; --green-2:#E2701A;
+    --green-soft:#FFF1E5; --seal:#C0392B; --gold:#E8915A;
     --font:'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,-apple-system,'Segoe UI',sans-serif;
     --round:'Jua','Pretendard','Apple SD Gothic Neo',sans-serif;
   }
-  body{
-    background-color:var(--paper);
-    background-image:radial-gradient(rgba(214,160,90,.10) 1px, transparent 1.4px);
-    background-size:16px 16px;
-  }
-  .brand b, .pickguide, .bigbtn .b1, .card .cn, .sheet-card h3, #toast{font-family:var(--round);font-weight:400}
-  .brand img{border:0;border-radius:12px;box-shadow:0 2px 0 #F0DDBE}
-  .trustline{background:#FFF8E3;border:1px solid #FFE1B0;color:#8A4310}
-  .trustline .tl2{color:#A65A1F}
-  .trustline .tk{background:#B85412}
-  .hubai{border:2px solid #FFE1B0;border-radius:999px;padding-left:14px;background:#FFFDF8;box-shadow:0 10px 18px -16px rgba(190,120,45,.55)}
-  .hubai:focus-within{border-color:#F08A3C;box-shadow:0 0 0 3px rgba(240,138,60,.18)}
-  .hai-find{border-radius:999px;background:linear-gradient(180deg,#D06A20,#B85412);color:#fff}
-  .pre-bar{background:#FFF1D2;border-color:#FFD28A;color:#7A4A12}
-  .benefit{border:0;box-shadow:0 2px 0 #F0DDBE, 0 12px 24px -18px rgba(150,100,40,.42)}
-  .vlink,.wlink{border-color:#FFE1B0;background:#FFFDF8;box-shadow:0 2px 0 #F0DDBE}
-  .wlink.leader{background:linear-gradient(180deg,#FFF7E4,#FFEAC4);border-color:#F0C77E}
-  .pickguide{color:#B85312}
-  .card{border:0;border-radius:18px;background:#FFFDF8;box-shadow:0 2px 0 #F0DDBE, 0 12px 24px -18px rgba(150,100,40,.42)}
-  .card.hot{background:linear-gradient(135deg,#FFD27F 0%,#FF9B47 100%);box-shadow:0 14px 22px -16px rgba(217,120,40,.8)}
-  .card.hot .cn{color:#3F250E}
-  .card.hot .cp{color:#6E4417}
-  .card.hot .ci{background:#FFF8E3;border-radius:15px;width:46px;height:46px;display:grid;place-items:center;font-size:23px}
-  .badge{position:absolute;top:9px;right:10px;z-index:2;font-size:11px;font-weight:900;padding:3px 7px;border-radius:999px;background:#F08A3C;color:#fff}
-  .badge.hot{background:#FFF8E3;color:#A3480E}
-  .card .cp{color:#B85312}
-  .cbtn{border:0;background:#FFF1D2;color:#7B5B3A;box-shadow:0 2px 0 #F0DDBE}
-  .cbtn:active{background:#FFE8BF}
-  .hubcopy button{background:#FFFDF8;border:1.5px dashed #E7CFA9}
-  footer{border-top-color:#F0DDBE}
+  body{ background-color:var(--paper); background-image:none; color:var(--ink); }
+  .brand img{ width:42px; height:42px; border-radius:12px; border:0; background:transparent; box-shadow:none; }
+  .brand b{ font-family:var(--font); font-weight:800; font-size:21px; letter-spacing:-.035em; color:#16263F; }
+  .brand span{ font-size:11.5px; font-weight:600; color:#5C6E85; letter-spacing:-.015em; }
+  .trustline{ background:#EEF4FB; border:1px solid #CBD8E8; color:#2C405A; }
+  .trustline .tl2{ color:#5C6E85; }
+  .trustline .tk{ background:#2F6B4F; }
+  .hubai{ border:1.5px solid #D5DFEA; border-radius:999px; padding-left:14px; background:#FFFFFF; box-shadow:0 8px 16px -16px rgba(22,38,63,.35); }
+  .hubai:focus-within{ border-color:#E2701A; box-shadow:0 0 0 3px rgba(238,122,46,.16); }
+  .hai-mark{ color:#5C6E85; display:inline-flex; align-items:center; }
+  .hai-mark svg{ width:19px; height:19px; display:block; }
+  .hai-mic{ width:38px; height:38px; border:0; border-radius:50%; background:transparent; color:#5C6E85; }
+  .hai-mic svg{ width:20px; height:20px; display:block; }
+  .hai-find{ border-radius:999px; background:linear-gradient(180deg,#CC5812,#B8470B); color:#fff; min-height:38px; font-weight:800; }
+  .hai-in::placeholder{ color:#5C6E85; opacity:1; }
+  .pre-bar{ background:#EEF4FB; border:1.5px solid #CBD8E8; color:#2C405A; }
+  .benefit{ border:1px solid var(--line); background:#FFFFFF; box-shadow:0 8px 18px -18px rgba(22,38,63,.35); }
+  .vlink,.wlink{ border-color:var(--line); background:#FFFFFF; box-shadow:0 2px 0 rgba(22,38,63,.04), 0 10px 20px -18px rgba(22,38,63,.3); }
+  .vlink-b{ color:#16263F; }
+  .vlink-s,.wlink .wl-s{ color:#5C6E85; }
+  .vlink-go{ color:#B8470B; }
+  .wlink.leader{ background:#FFF6EC; border-color:#F0C9A6; }
+  .wlink.leader .vlink-b{ color:#8A3A0C; }
+  .wlink.leader .wl-s{ color:#8A4A22; }
+  .pickguide{ color:#16263F; font-family:var(--font); font-weight:800; }
+  .card{ border:1.5px solid rgba(22,38,63,.07); border-radius:18px; background:#FFE7DA; box-shadow:0 2px 0 rgba(22,38,63,.03); }
+  ul.cats .cw:nth-child(5n+1) .card{ background:#FFE7DA; }
+  ul.cats .cw:nth-child(5n+2) .card{ background:#E0F0FF; }
+  ul.cats .cw:nth-child(5n+3) .card{ background:#FFF6D9; }
+  ul.cats .cw:nth-child(5n+4) .card{ background:#E1F5E9; }
+  ul.cats .cw:nth-child(5n+5) .card{ background:#EEE9FF; }
+  .card .ci{ display:flex; align-items:center; }
+  .card .ci svg{ width:44px; height:44px; display:block; }
+  .card .cn{ font-family:var(--font); font-weight:800; color:#16263F; letter-spacing:-.045em; }
+  .card .cp{ color:#4A5C72; }
+  .card.hot{ background:linear-gradient(180deg,#FFEDE2 0%,#FFDFC9 100%); border:1.5px solid #E8915A; box-shadow:0 10px 16px -14px rgba(226,112,26,.75); }
+  .card.hot .ci{ background:transparent; width:auto; height:auto; display:flex; align-items:center; }
+  .card.hot .ci svg{ width:44px; height:44px; }
+  .card.hot .cn{ color:#16263F; }
+  .card.hot .cp{ color:#B8470B; }
+  .badge{ position:absolute; top:9px; right:10px; z-index:2; font-size:11px; font-weight:900; padding:3px 8px; border-radius:999px; background:#2F6B4F; color:#fff; }
+  .badge.hot{ background:#E2701A; color:#fff; }
+  .cbtn{ border:1.5px solid #D5DFEA; background:#FFFFFF; color:#34475F; box-shadow:none; border-radius:12px; }
+  .cbtn:active{ background:#F1F5F9; }
+  .hubcopy button{ background:#FFFFFF; border:1.5px dashed #CBD8E8; color:#34475F; }
+  footer{ border-top-color:var(--line); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-micro" viewBox="0 0 48 48"><path d="M28 4.5 L12 26.5 h9.5 l-2.5 17 L35 21.5 h-9.5 z" fill="#F9A825" stroke="#E2701A" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-clean" viewBox="0 0 48 48"><path d="M27 28 L42 25 L44 37 L31 41 Z" fill="#7FB4F5" stroke="#4A86D8" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 5 L21 21" stroke="#B07A45" stroke-width="3" stroke-linecap="round"/><path d="M18 20 L28 25 L22 37 L9 32 Z" fill="#FFD66B" stroke="#E0A63A" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 22.2 L28.2 26" stroke="#4A86D8" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-repair" viewBox="0 0 48 48"><path d="M33.5 6.5 a9.5 9.5 0 0 0-12.4 12 L8.8 30.8 a4.4 4.4 0 0 0 6.2 6.2 L27.3 24.7 A9.5 9.5 0 0 0 39.3 12.3 l-5.6 5.6 -5.6-1.6 -1.6-5.6 z" fill="#C5D1DE" stroke="#7D8FA3" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-move" viewBox="0 0 48 48"><path d="M11 7 V35 H41" fill="none" stroke="#4A5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="13" width="23" height="17" rx="2.2" fill="#D9A066" stroke="#B27B45" stroke-width="1.8"/><path d="M26.5 13 V30" stroke="#F3D3A8" stroke-width="3"/><path d="M15 18.5 H38" stroke="#B27B45" stroke-width="1.3"/><circle cx="16" cy="38.5" r="4" fill="#4A5A6E"/><circle cx="35" cy="38.5" r="4" fill="#4A5A6E"/><circle cx="16" cy="38.5" r="1.5" fill="#DCE4EE"/><circle cx="35" cy="38.5" r="1.5" fill="#DCE4EE"/></symbol>
+<symbol id="i-errand" viewBox="0 0 48 48"><rect x="19" y="7" width="6" height="13" rx="2" fill="#7CC47F" stroke="#4E9A58" stroke-width="1.5"/><circle cx="29.5" cy="13" r="5" fill="#F59A23" stroke="#E2701A" stroke-width="1.5"/><ellipse cx="22" cy="7.5" rx="3" ry="4" fill="#57A45C"/><path d="M11 18 h26 l-2.7 21.5 a2.2 2.2 0 0 1-2.2 1.9 h-16.2 a2.2 2.2 0 0 1-2.2-1.9 z" fill="#E6C48F" stroke="#C2975C" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.5 18 a6.5 6.5 0 0 1 13 0" fill="none" stroke="#B0813F" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-pet" viewBox="0 0 48 48"><ellipse cx="11.5" cy="19" rx="6" ry="10" fill="#B07B4F"/><ellipse cx="36.5" cy="19" rx="6" ry="10" fill="#B07B4F"/><circle cx="24" cy="26" r="13.5" fill="#EBC9A0" stroke="#C79C6B" stroke-width="1.8"/><ellipse cx="24" cy="31.5" rx="7.5" ry="5.5" fill="#FBF0E0"/><circle cx="18.8" cy="23.5" r="2.1" fill="#3B2A1A"/><circle cx="29.2" cy="23.5" r="2.1" fill="#3B2A1A"/><ellipse cx="24" cy="28.8" rx="3.1" ry="2.3" fill="#3B2A1A"/><path d="M21.3 32 q2.7 5.2 5.4 0 z" fill="#F08080"/></symbol>
+<symbol id="i-car" viewBox="0 0 48 48"><circle cx="10" cy="10" r="3" fill="none" stroke="#9CC8F0" stroke-width="1.8"/><circle cx="17" cy="6.5" r="2" fill="none" stroke="#9CC8F0" stroke-width="1.6"/><circle cx="24" cy="10.5" r="1.8" fill="none" stroke="#9CC8F0" stroke-width="1.5"/><path d="M5 31 q0-5 5-6 l4-8 q1-2 3-2 h13 q2 0 3 2 l4 8 q5 1 5 6 v3 q0 2-2 2 h-33 q-2 0-2-2 z" fill="#5B9BE8" stroke="#3B7BC9" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 17 h5.5 v7 h-9 z" fill="#D6EBFF"/><path d="M24.5 17 h4.5 l3.4 7 h-7.9 z" fill="#D6EBFF"/><circle cx="14" cy="35.5" r="4.5" fill="#33475E"/><circle cx="34" cy="35.5" r="4.5" fill="#33475E"/><circle cx="14" cy="35.5" r="1.8" fill="#DCE4EE"/><circle cx="34" cy="35.5" r="1.8" fill="#DCE4EE"/></symbol>
+<symbol id="i-farm" viewBox="0 0 48 48"><path d="M24 28 V19" stroke="#4E9A58" stroke-width="2.6" stroke-linecap="round"/><path d="M24 19 q-8.5-1-10-9.5 q8.5.5 10 9.5 z" fill="#6FC07A" stroke="#4E9A58" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 16.5 q8.5-1 10-9.5 q-8.5.5-10 9.5 z" fill="#57A45C" stroke="#4E9A58" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 30 h22 l-2.6 11 q-.5 2-2.5 2 h-11.8 q-2 0-2.5-2 z" fill="#D98B5F" stroke="#B56B43" stroke-width="1.8" stroke-linejoin="round"/><rect x="10.5" y="26" width="27" height="5.5" rx="2.2" fill="#E09A6F" stroke="#B56B43" stroke-width="1.8"/></symbol>
+<symbol id="i-digital" viewBox="0 0 48 48"><rect x="19" y="10" width="22" height="16" rx="2.4" fill="#4A6E9E" stroke="#33475E" stroke-width="1.8"/><rect x="22" y="13" width="16" height="10" rx="1" fill="#9CC8F5"/><path d="M26 32 H9 l2 4 H24 z" fill="#C5D1DE" stroke="#93A4B8" stroke-width="1.6" stroke-linejoin="round"/><rect x="7" y="18" width="12" height="21" rx="2.6" fill="#33475E"/><rect x="9.2" y="20.5" width="7.6" height="14" rx="1" fill="#9CC8F5"/><circle cx="13" cy="36.4" r="1.1" fill="#9FB3C8"/></symbol>
+<symbol id="i-care" viewBox="0 0 48 48"><path d="M24 25 C20.8 20.8 13 20.8 13 14.8 C13 10.6 18.2 9.2 21 12 L24 14.8 L27 12 C29.8 9.2 35 10.6 35 14.8 C35 20.8 27.2 20.8 24 25 Z" fill="#E8574F" stroke="#C93F38" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 27.5 q-1.5 9.5 7.5 11.5 l8 2 q2.5.5 2.8-2 v-4.2 q0-2-2-2.4 l-5.2-1.1 q-2-.5-2-2.6 q0-2.2 2.4-2.2 l5.5.8" fill="#F5C39B" stroke="#DBA173" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(48 0) scale(-1 1)"><path d="M6.5 27.5 q-1.5 9.5 7.5 11.5 l8 2 q2.5.5 2.8-2 v-4.2 q0-2-2-2.4 l-5.2-1.1 q-2-.5-2-2.6 q0-2.2 2.4-2.2 l5.5.8" fill="#F5C39B" stroke="#DBA173" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
+<symbol id="i-laundry" viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="4.5" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><path d="M8 15 H40" stroke="#B8C6D6" stroke-width="1.8"/><circle cx="15" cy="10" r="1.7" fill="#9FB3C8"/><circle cx="21.5" cy="10" r="1.7" fill="#9FB3C8"/><rect x="28" y="8" width="8" height="4" rx="1.2" fill="#C9D6E4"/><circle cx="24" cy="27.5" r="10.5" fill="#DCEBF8" stroke="#4A86D8" stroke-width="2.4"/><circle cx="24" cy="27.5" r="6.2" fill="#8CC0F0"/><path d="M17.5 27.5 q3.2-2.4 6.5 0 t6.5 0" fill="none" stroke="#DCEBF8" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-parcel" viewBox="0 0 48 48"><path d="M8 15.5 L16 8.5 H39 L40 15.5 Z" fill="#E4B57F" stroke="#B27B45" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="15.5" width="30" height="24" rx="2.2" fill="#D9A066" stroke="#B27B45" stroke-width="1.8"/><rect x="20.5" y="15.5" width="6" height="24" fill="#F5E0BD" opacity=".92"/><rect x="30" y="24" width="6" height="5" rx="1" fill="#F5E0BD" opacity=".85"/></symbol>
+<symbol id="i-clinic" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="10" rx="2.2" fill="#E8574F"/><path d="M24 6.2 V11.8 M21.2 9 H26.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><rect x="10" y="14" width="28" height="29" rx="2.4" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><rect x="10" y="14" width="28" height="5.5" rx="2.4" fill="#7FB4F5"/><rect x="14" y="23" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="28" y="23" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="14" y="31" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="28" y="31" width="6" height="5.5" rx="1" fill="#9CC8F5"/><rect x="21" y="32" width="6" height="11" rx="1.2" fill="#4A86D8"/></symbol>
+<symbol id="i-waste" viewBox="0 0 48 48"><path d="M15 17 h18 l-2 21 a2.2 2.2 0 0 1-2.2 2 H19.2 a2.2 2.2 0 0 1-2.2-2 z" fill="#69B26A" stroke="#4E9A58" stroke-width="1.8" stroke-linejoin="round"/><rect x="12" y="12.5" width="24" height="5.5" rx="2.2" fill="#7CC47F" stroke="#4E9A58" stroke-width="1.8"/><path d="M24 21.5 l3.6 6 h-7.2 z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M21 33 h6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><rect x="32" y="29" width="11" height="11" rx="1.6" fill="#D9A066" stroke="#B27B45" stroke-width="1.7"/><path d="M32 32.5 h11" stroke="#B27B45" stroke-width="1.2"/></symbol>
+<symbol id="i-pest" viewBox="0 0 48 48"><rect x="9" y="21" width="12" height="19" rx="3.2" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><rect x="7.5" y="14.5" width="15" height="6.5" rx="2.2" fill="#F59A23" stroke="#E2701A" stroke-width="1.7"/><path d="M13 21 v6" stroke="#B8C6D6" stroke-width="2"/><circle cx="27" cy="15" r="1.2" fill="#7FB4F5"/><circle cx="31" cy="11.5" r="1.1" fill="#7FB4F5"/><circle cx="28.5" cy="19" r="1" fill="#7FB4F5"/><ellipse cx="34.5" cy="33" rx="6" ry="8" fill="#E8574F" stroke="#B93A34" stroke-width="1.8"/><circle cx="34.5" cy="23.5" r="3.2" fill="#B93A34"/><path d="M29 27 l-4-2 M29.5 32 l-4.5 0 M30 37 l-4 2.5 M40 27 l4-2 M39.5 32 l4.5 0 M39 37 l4 2.5 M33 21 l-2-3.5 M36 21 l2-3.5" stroke="#6B2F2A" stroke-width="1.8" stroke-linecap="round"/><path d="M34.5 29 v8" stroke="#B93A34" stroke-width="1.4"/></symbol>
+<symbol id="i-etc" viewBox="0 0 48 48"><rect x="8" y="8" width="26" height="34" rx="3.2" fill="#FFFFFF" stroke="#B8C6D6" stroke-width="2"/><circle cx="14" cy="8" r="2.2" fill="#9FB3C8"/><circle cx="21" cy="8" r="2.2" fill="#9FB3C8"/><circle cx="28" cy="8" r="2.2" fill="#9FB3C8"/><path d="M13.5 17.5 h15 M13.5 23.5 h13 M13.5 29.5 h10" stroke="#C9D6E4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(45 33 29)"><rect x="30" y="12" width="6.5" height="26" rx="1.5" fill="#F7C948" stroke="#D9A62E" stroke-width="1.5"/><path d="M30 38 h6.5 l-3.25 6.5 z" fill="#F5C39B" stroke="#D9A62E" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 16 h6.5" stroke="#D9A62E" stroke-width="1.5"/></g></symbol>
+</defs></svg>
 <div class="wrap">
 
   <header>
     <div class="brand">
-      <img src="logo.png" alt="우리동네반장 로고" width="46" height="46">
+      <img src="logo.png" alt="우리동네반장 로고 — 지붕 아래 이웃 세 명" width="46" height="46">
       <div>
         <b>우리동네반장</b>
-        <span>와부읍 1기 · 생활 심부름</span>
+        <span>함께 만드는 더 좋은 우리 동네</span>
       </div>
     </div>
   </header>
@@ -298,12 +332,12 @@
 
   <!-- ===== 🔍 한 줄 기본 AI 검색 — 적거나 말하면 메인이 그 분야 신청 화상을 바로 열어 줍니다 ===== -->
   <form class="hubai" id="hubAiBar" role="search" action="./" method="get" aria-label="기본 AI 검색">
-    <span class="hai-mark" aria-hidden="true">🤖</span>
+    <span class="hai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 L20.5 20.5"/></svg></span>
     <input class="hai-in" id="hubAiInput" name="q" type="search" autocomplete="off" enterkeyhint="search"
-           placeholder="예: 수전 교체, 장보기" title="예: 수전 교체, 장보기, 전구 갈기"
+           placeholder="무엇을 도와드릴까요?" title="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기"
            aria-label="무엇을 도와드릴까요? 예: 수전 교체, 장보기, 전구 갈기">
     <button type="button" class="hai-mic" id="hubAiMic" aria-pressed="false"
-            aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기">🎙️</button>
+            aria-label="말로 찾기 — 음성으로 적기" title="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0 M12 17.8V21 M8.6 21h6.8"/></svg></button>
     <button type="submit" class="hai-find" id="hubAiFind" aria-label="검색">찾기</button>
   </form>
 
@@ -344,7 +378,7 @@
     <li class="cw">
       <a class="card hot micro" id="microCard" href="./?cat=micro" data-copy="./?cat=micro">
         <span class="badge hot" aria-hidden="true">행사</span>
-        <span class="ci" aria-hidden="true">⚡</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-micro"/></svg></span>
         <span class="cn">6천원 행사</span>
         <span class="cp">6,000원 · 10가지</span>
       </a>
@@ -352,7 +386,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=clean" data-copy="./?cat=clean">
-        <span class="ci" aria-hidden="true">🧹</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-clean"/></svg></span>
         <span class="cn">청소·정리</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -360,7 +394,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=repair" data-copy="./?cat=repair">
-        <span class="ci" aria-hidden="true">🔧</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-repair"/></svg></span>
         <span class="cn">고치고·설치</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -368,7 +402,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=move" data-copy="./?cat=move">
-        <span class="ci" aria-hidden="true">📦</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-move"/></svg></span>
         <span class="cn">짐·운반</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -376,7 +410,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=errand" data-copy="./?cat=errand">
-        <span class="ci" aria-hidden="true">🛒</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-errand"/></svg></span>
         <span class="cn">장보기·심부름</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -384,7 +418,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=pet" data-copy="./?cat=pet">
-        <span class="ci" aria-hidden="true">🐶</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-pet"/></svg></span>
         <span class="cn">반려동물</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -392,7 +426,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=car" data-copy="./?cat=car">
-        <span class="ci" aria-hidden="true">🚗</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-car"/></svg></span>
         <span class="cn">세차·차량</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -400,7 +434,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=farm" data-copy="./?cat=farm">
-        <span class="ci" aria-hidden="true">🌱</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-farm"/></svg></span>
         <span class="cn">농촌·텃밭</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -408,7 +442,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=digital" data-copy="./?cat=digital">
-        <span class="ci" aria-hidden="true">💻</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-digital"/></svg></span>
         <span class="cn">스마트폰·컴퓨터</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -416,7 +450,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=care" data-copy="./?cat=care">
-        <span class="ci" aria-hidden="true">🤝</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-care"/></svg></span>
         <span class="cn">어르신·병원동행</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -425,7 +459,7 @@
     <li class="cw">
       <a class="card" href="./?cat=laundry" data-copy="./?cat=laundry">
         <span class="badge" aria-hidden="true">new</span>
-        <span class="ci" aria-hidden="true">👕</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-laundry"/></svg></span>
         <span class="cn">빨래·세탁</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -434,7 +468,7 @@
     <li class="cw">
       <a class="card" href="./?cat=parcel" data-copy="./?cat=parcel">
         <span class="badge" aria-hidden="true">new</span>
-        <span class="ci" aria-hidden="true">📮</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-parcel"/></svg></span>
         <span class="cn">택배·반품·중고</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -443,7 +477,7 @@
     <li class="cw">
       <a class="card" href="./?cat=clinic" data-copy="./?cat=clinic">
         <span class="badge" aria-hidden="true">new</span>
-        <span class="ci" aria-hidden="true">🏥</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-clinic"/></svg></span>
         <span class="cn">병원·공공 접수</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -452,7 +486,7 @@
     <li class="cw">
       <a class="card" href="./?cat=waste" data-copy="./?cat=waste">
         <span class="badge" aria-hidden="true">new</span>
-        <span class="ci" aria-hidden="true">🪑</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-waste"/></svg></span>
         <span class="cn">대형폐기물·배출</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -461,7 +495,7 @@
     <li class="cw">
       <a class="card" href="./?cat=pest" data-copy="./?cat=pest">
         <span class="badge" aria-hidden="true">new</span>
-        <span class="ci" aria-hidden="true">🐜</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-pest"/></svg></span>
         <span class="cn">벌레·해충</span>
         <span class="cp">30분 9,900원</span>
       </a>
@@ -469,7 +503,7 @@
     </li>
     <li class="cw">
       <a class="card" href="./?cat=etc" data-copy="./?cat=etc">
-        <span class="ci" aria-hidden="true">📝</span>
+        <span class="ci" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-etc"/></svg></span>
         <span class="cn">직접 미션주기</span>
         <span class="cp">30분 9,900원</span>
       </a>
