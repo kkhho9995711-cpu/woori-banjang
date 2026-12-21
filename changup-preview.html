@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>창업공간 · 시그니처 브랜드관 기준 시안 | 우리동네반장</title>
+<meta name="description" content="창업공간 — 동네 사장님 디지털·홍보 제작소 — 시그니처 브랜드관(월 49,000원) 기준점 틀입니다. 15초 홍보 영상, 정찰가 6종, 예시 이미지 8장, 진행 순서 안내.">
+<meta name="theme-color" content="#16263F">
+<meta property="og:title" content="창업공간 · 시그니처 브랜드관 기준 시안">
+<meta property="og:description" content="동네 사장님 디지털·홍보 제작소 — 시그니처 브랜드관(월 49,000원) 기준점 틀입니다.">
+<meta property="og:image" content="https://wooribanjang.kr/changup_sig_01.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="./icon-192.png">
+<style>
+  @font-face{font-family:"Jua"; src:url("./fonts/Jua-Regular.ttf") format("truetype"); font-display:swap}
+  :root{
+    --cream:#F8FAFC; --cream2:#F1F5F9; --paper:#FFFFFF;
+    --coral:#C24E0E; --coral-dk:#9A3D0A; --coral-soft:#FFF1E5; --coral-line:#F2B58C;
+    --ink:#16263F; --ink2:#34475F; --muted:#5C6E85; --line:#DCE4EE;
+    --green:#2F6B4F; --green-soft:#F0F9F3;
+    --navy:#16263F; --amber:#FFF4EC; --amber-line:#E8915A; --amber-ink:#8A4A22;
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --sh:0 2px 8px rgba(17,24,39,.04), 0 16px 30px -22px rgba(22,38,63,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--font);
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%; word-break:keep-all;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit}
+  img{display:block; max-width:100%}
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px}
+
+  /* ---------- 상단 안내줄 ---------- */
+  .notice{
+    background:linear-gradient(180deg,#FFF4EC,#FFE3CC); color:var(--amber-ink);
+    border-bottom:1px solid var(--amber-line);
+    padding:12px 16px; text-align:center;
+    font-size:14.5px; font-weight:900; letter-spacing:-.03em; line-height:1.45;
+  }
+  .notice b{display:inline-block}
+
+  /* ---------- 머리 ---------- */
+  .hero{padding-top:18px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--coral-soft); color:var(--coral-dk);
+    font-size:13px; font-weight:900; letter-spacing:-.02em;
+    border-radius:999px; padding:5px 12px;
+  }
+  h1{
+    margin:10px 0 2px; font-family:"Jua",var(--font); font-weight:400;
+    font-size:40px; line-height:1.2; letter-spacing:-.02em; color:var(--ink);
+  }
+  .sub{margin:0 0 12px; font-size:15.5px; font-weight:800; color:var(--muted); letter-spacing:-.02em}
+  .badges{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 14px; padding:0; list-style:none}
+  .badges li{
+    background:var(--paper); border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; font-size:13.5px; font-weight:800; color:var(--ink2); letter-spacing:-.02em;
+  }
+
+  /* ---------- 영상·소개 카드 ---------- */
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--sh); overflow:hidden;
+  }
+  .shot{position:relative; background:#0F1B2D}
+  .shot video{display:block; width:100%; aspect-ratio:540/304; height:auto; object-fit:cover; background:#0F1B2D}
+  .shot__sound{
+    position:absolute; top:10px; right:10px; z-index:3; border:0; border-radius:999px;
+    padding:8px 12px; background:rgba(20,20,31,.72); color:#FFFFFF;
+    font-size:13.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer;
+  }
+  .shot__hint{position:absolute; inset:0; z-index:2; display:none; align-items:center; justify-content:center; pointer-events:none}
+  .shot__hint span{background:rgba(20,20,31,.78); color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:15px; font-weight:900; letter-spacing:-.02em}
+  .shot[data-paused="1"] .shot__hint{display:flex}
+  .shot[data-paused="1"] video{opacity:.86}
+  .shot__cap{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 14px; background:#0F1B2D; color:#EEF2F7; font-size:13px; font-weight:800; letter-spacing:-.02em;
+  }
+  .shot__cap em{font-style:normal; color:#FFE3CC; white-space:nowrap}
+  .store{padding:16px 16px 18px}
+  .store__row{display:flex; gap:12px; align-items:center}
+  .store__pic{flex:0 0 84px; width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid var(--line)}
+  .store__name{margin:0; font-size:22px; font-weight:900; letter-spacing:-.035em; line-height:1.25}
+  .store__owner{margin:2px 0 0; font-size:14px; font-weight:800; color:var(--muted)}
+  .store__scope{
+    margin:13px 0 0; padding:11px 13px; border-radius:12px; background:var(--cream2);
+    font-size:15px; font-weight:800; color:var(--ink2); letter-spacing:-.02em; line-height:1.5;
+  }
+  .store__line{margin:11px 0 0; font-size:15px; font-weight:700; color:var(--ink2); letter-spacing:-.02em}
+  .store__line b{color:var(--coral-dk)}
+
+  /* ---------- 섹션 ---------- */
+  .sec{margin-top:30px}
+  .sec h2{
+    margin:6px 0 2px; font-size:24px; font-weight:900; letter-spacing:-.035em; line-height:1.3; color:var(--ink);
+  }
+  .sec__no{
+    display:inline-block; background:var(--navy); color:#FFFFFF; border-radius:8px;
+    font-size:12px; font-weight:900; letter-spacing:.02em; padding:3px 8px; vertical-align:3px;
+  }
+  .lead{margin:0 0 12px; font-size:15px; font-weight:700; color:var(--muted); letter-spacing:-.02em}
+
+  /* ---------- 01 소개 ---------- */
+  .feats{display:grid; gap:9px; margin:0; padding:0; list-style:none}
+  .feat{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:13px 14px;
+    display:flex; gap:11px; align-items:flex-start;
+  }
+  .feat i{
+    flex:0 0 auto; font-style:normal; background:var(--coral-soft); color:var(--coral-dk);
+    border:1px solid var(--coral-line); border-radius:10px; padding:3px 8px; font-size:12.5px; font-weight:900;
+    margin-top:2px;
+  }
+  .feat b{display:block; font-size:16.5px; font-weight:900; letter-spacing:-.03em}
+  .feat span{display:block; font-size:14.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.5}
+
+  /* ---------- 02 정찰가 ---------- */
+  .price{background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--sh); overflow:hidden}
+  .price__head{display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:var(--navy); color:#FFFFFF}
+  .price__head b{font-size:16px; font-weight:900; letter-spacing:-.03em}
+  .price__head span{font-size:12.5px; font-weight:800; color:#CBD8E8}
+  .price ul{list-style:none; margin:0; padding:0}
+  .price li{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-top:1px solid var(--line)}
+  .price li:first-child{border-top:0; background:linear-gradient(180deg,#FFF4EC,#FFFFFF)}
+  .price .nm{font-size:16.5px; font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.3}
+  .price .nm small{display:block; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:-.02em; margin-top:2px}
+  .price .prwrap{text-align:right; flex:0 0 auto}
+  .price .pr{display:block; white-space:nowrap; font-size:25px; font-weight:900; letter-spacing:-.04em; color:var(--coral-dk); line-height:1.1}
+  .price .pr small{font-size:14px; font-weight:900; margin-left:1px}
+  .price .mk{display:block; font-size:12.5px; font-weight:800; color:var(--muted); margin-top:3px}
+  .price__note{margin:0; padding:12px 16px; background:var(--cream2); font-size:13.5px; font-weight:800; color:var(--ink2); letter-spacing:-.02em; line-height:1.5}
+
+  /* ---------- 03 갤러리 ---------- */
+  .gal{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+  .gal__btn{
+    display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:var(--paper); text-align:left; cursor:pointer; box-shadow:var(--sh);
+  }
+  .gal__btn img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+  .gal__cap{display:block; padding:9px 11px 11px}
+  .gal__cap b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.03em; color:var(--ink); line-height:1.3}
+  .gal__cap span{display:block; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:-.02em; margin-top:2px; line-height:1.4}
+  .gal__hint{margin:8px 2px 0; font-size:13px; font-weight:800; color:var(--muted)}
+  .lb{position:fixed; inset:0; z-index:100; background:rgba(8,13,25,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px}
+  .lb[hidden]{display:none}
+  .lb img{max-width:min(92vw,560px); max-height:74vh; width:auto; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .lb__cap{margin-top:12px; color:#FFF3E8; font-size:15px; font-weight:900; text-align:center; letter-spacing:-.02em}
+  .lb__cap small{display:block; color:#C9D6E8; font-size:13px; font-weight:700; margin-top:2px}
+  .lb__x{
+    position:absolute; top:14px; right:14px; border:0; width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.16); color:#fff; font-size:22px; font-weight:900; cursor:pointer;
+  }
+
+  /* ---------- 04 진행 순서 ---------- */
+  .steps{list-style:none; margin:0; padding:0; display:grid; gap:9px; counter-reset:none}
+  .step{
+    display:flex; gap:12px; align-items:flex-start; background:var(--paper); border:1px solid var(--line);
+    border-radius:16px; padding:13px 14px; box-shadow:var(--sh);
+  }
+  .step__no{
+    flex:0 0 42px; height:42px; border-radius:50%; background:var(--coral-soft); border:1.5px solid var(--coral-line);
+    color:var(--coral-dk); font-family:"Jua",var(--font); font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  .step b{display:block; font-size:16.5px; font-weight:900; letter-spacing:-.03em; line-height:1.35}
+  .step div span{display:block; font-size:14.5px; font-weight:700; color:var(--muted); letter-spacing:-.02em; line-height:1.5; margin-top:2px}
+
+  /* ---------- 05 복사용 홍보글 ---------- */
+  .promo{
+    margin:0; padding:15px 16px; background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    font-family:var(--font); font-size:14.5px; line-height:1.65; color:var(--ink2); white-space:pre-wrap;
+    font-weight:600; letter-spacing:-.02em; box-shadow:var(--sh);
+  }
+  .copybtn{
+    display:block; width:100%; margin-top:10px; border:0; border-radius:16px; padding:16px 14px;
+    background:var(--coral); color:#FFFFFF; font-size:17px; font-weight:900; letter-spacing:-.02em;
+    cursor:pointer; box-shadow:0 10px 22px -12px rgba(194,78,14,.7);
+  }
+  .copybtn:active{transform:translateY(1px)}
+  .copynote{margin:9px 2px 0; font-size:13px; font-weight:700; color:var(--muted); line-height:1.5; letter-spacing:-.02em}
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(18px);
+    background:#16263F; color:#fff; padding:12px 18px; border-radius:999px; font-size:14.5px; font-weight:900;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:120; white-space:nowrap;
+  }
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 꼬리 ---------- */
+  .foot{margin:34px 0 0; padding:18px 16px 34px; border-top:1px solid var(--line); text-align:center}
+  .foot p{margin:0 auto; max-width:460px; font-size:13px; font-weight:700; color:var(--muted); line-height:1.55}
+  .foot .topbtn{
+    margin-top:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink2);
+    border-radius:999px; padding:9px 18px; font-size:13.5px; font-weight:900; cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note"><b>시안 확인 전용 · 아직 정식 우리동네반장 앱에는 연결·사용 전 상태입니다</b></div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">우리동네반장 마스터 · 시그니처 브랜드관 기준 시안</span>
+    <h1>창업공간</h1>
+    <p class="sub">동네 사장님 디지털·홍보 제작소 — 시그니처 브랜드관(월 49,000원) 기준점 틀입니다.</p>
+    <ul class="badges"><li>정찰가 6종</li><li>예시 이미지 8장</li><li>15초 홍보 영상</li><li>2~3일 완성</li></ul>
+  </header>
+
+  <main>
+    <!-- ============ 홍보 영상 · 기본 카드 ============ -->
+    <section class="card" aria-label="창업공간 시그니처 브랜드관 기준 시안 카드">
+      <div class="shot" id="heroShot" data-paused="0">
+        <video id="heroVideo" src="./videos/changup_hero_mini.mp4" poster="./changup_poster.jpg"
+               autoplay muted loop playsinline preload="metadata"
+               aria-label="창업공간 15초 홍보 영상 — 밋밋한 가게가 완성본으로 바뀌고 정찰가 6종을 보여 줍니다"></video>
+        <button type="button" class="shot__sound" id="heroSound" aria-pressed="false">♪ 소리 켜기</button>
+        <div class="shot__hint" aria-hidden="true"><span>▶ 탭해서 재생</span></div>
+      </div>
+      <div class="shot__cap"><span>▶ 15초 홍보 영상 · 밋밋한 가게 → 완성본 · 정찰가 6종</span><em>15초</em></div>
+      <div class="store">
+        <div class="store__row">
+          <img class="store__pic" src="./changup_sig_01.png" alt="창업공간 시그니처 브랜드관 대표 이미지" width="84" height="84" loading="lazy">
+          <div>
+            <p class="store__name">창업공간</p>
+            <p class="store__owner">동네 사장님 디지털·홍보 제작소 · 운영 대표 권관호</p>
+          </div>
+        </div>
+        <p class="store__scope">온라인 명함 · 매장 홍보 이미지 · A4 전단 · 15초 숏폼 · 네이버 지도 등록 · 홍보 동영상(30초)</p>
+        <p class="store__line">가게는 그대로, 보이는 방법만 바꿉니다. <b>정찰가 9,900원부터.</b></p>
+      </div>
+    </section>
+
+    <!-- ============ 01 소개 ============ -->
+    <section class="sec" id="intro">
+      <span class="sec__no">01</span>
+      <h2>창업공간 소개</h2>
+      <p class="lead">동네 가게에 꼭 필요한 홍보물만 골라, 거품 뺀 정찰가로 2~3일 안에 만들어 드립니다.</p>
+      <ul class="feats"><li class="feat"><i>01</i><div><b>정찰가 6종</b><span>온라인 명함 9,900원부터. 추가 옵션 없이 처음부터 값이 정해져 있습니다.</span></div></li><li class="feat"><i>02</i><div><b>Before → After</b><span>밋밋한 사진·메모·빈 지도가 손님 눈에 띄는 완성본으로 바뀝니다.</span></div></li><li class="feat"><i>03</i><div><b>수정 1회 · 2~3일</b><span>카톡·문자로 자료를 보내면 같은 기간 안에 완성본 파일을 드립니다.</span></div></li></ul>
+    </section>
+
+    <!-- ============ 02 정찰가 6종 ============ -->
+    <section class="sec" id="price">
+      <span class="sec__no">02</span>
+      <h2>정찰가 6종</h2>
+      <p class="lead">부르기 전에, 나갈 돈이 정해져 있습니다. 주변 시세와 비교해 보세요.</p>
+      <div class="price">
+        <div class="price__head"><b>창업공간 정찰가</b><span>VAT 포함</span></div>
+        <ul><li><span class="nm">온라인 명함<small>카톡·문자로 보내는 모바일 명함</small></span><span class="prwrap"><span class="pr">9,900<small>원</small></span><span class="mk">시세 2.2~5만 원</span></span></li><li><span class="nm">매장 홍보 이미지<small>SNS·당근·매장 배너 1장</small></span><span class="prwrap"><span class="pr">12,000<small>원</small></span><span class="mk">시세 2.5~5만 원</span></span></li><li><span class="nm">A4 전단 디자인<small>게시판·우편함·매장 비치용</small></span><span class="prwrap"><span class="pr">19,000<small>원</small></span><span class="mk">시세 5~12만 원</span></span></li><li><span class="nm">15초 숏폼 영상<small>릴스·쇼츠·당근용 짧은 클립</small></span><span class="prwrap"><span class="pr">39,000<small>원</small></span><span class="mk">시세 3~6.2만 원</span></span></li><li><span class="nm">네이버 지도 등록<small>사진·영업시간·메뉴 세팅</small></span><span class="prwrap"><span class="pr">39,000<small>원</small></span><span class="mk">시세 7.4만 원~</span></span></li><li><span class="nm">홍보 동영상 (30초)<small>자막·BGM·가게 소개 본편</small></span><span class="prwrap"><span class="pr">79,000<small>원</small></span><span class="mk">시세 7.5~15만 원</span></span></li></ul>
+        <p class="price__note">주변 시세는 2026년 외주 시장 조사 기준(크몽·숨고·비즈하우스 등) · VAT 포함 · 수정 1회 포함 · 추가 옵션 없음</p>
+      </div>
+    </section>
+
+    <!-- ============ 03 예시 이미지 8장 ============ -->
+    <section class="sec" id="gallery">
+      <span class="sec__no">03</span>
+      <h2>예시 이미지 8장</h2>
+      <p class="lead">8장 모두 Before → After 비교톤입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
+      <div class="gal" id="galleryGrid"><button type="button" class="gal__btn" data-src="./changup_sig_01.png" data-title="대표 브랜드 카드" data-desc="가게는 그대로, 보이는 방법만 바꿉니다"><img src="./changup_sig_01.png" alt="대표 브랜드 카드 — 가게는 그대로, 보이는 방법만 바꿉니다" loading="lazy" width="540" height="540"><span class="gal__cap"><b>01 · 대표 브랜드 카드</b><span>가게는 그대로, 보이는 방법만 바꿉니다</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_02.png" data-title="정찰가 6종 표" data-desc="주변 시세와 비교한 한눈에 보는 가격표"><img src="./changup_sig_02.png" alt="정찰가 6종 표 — 주변 시세와 비교한 한눈에 보는 가격표" loading="lazy" width="540" height="540"><span class="gal__cap"><b>02 · 정찰가 6종 표</b><span>주변 시세와 비교한 한눈에 보는 가격표</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_03.png" data-title="예시 ① 온라인 명함" data-desc="한 줄 소개 → 카톡에서 바로 보이는 명함"><img src="./changup_sig_03.png" alt="예시 ① 온라인 명함 — 한 줄 소개 → 카톡에서 바로 보이는 명함" loading="lazy" width="540" height="540"><span class="gal__cap"><b>03 · 예시 ① 온라인 명함</b><span>한 줄 소개 → 카톡에서 바로 보이는 명함</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_04.png" data-title="예시 ② 매장 홍보 이미지" data-desc="평범한 매장 사진 → 오늘의 이벤트 배너"><img src="./changup_sig_04.png" alt="예시 ② 매장 홍보 이미지 — 평범한 매장 사진 → 오늘의 이벤트 배너" loading="lazy" width="540" height="540"><span class="gal__cap"><b>04 · 예시 ② 매장 홍보 이미지</b><span>평범한 매장 사진 → 오늘의 이벤트 배너</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_05.png" data-title="예시 ③ A4 전단지" data-desc="손글씨 메모 → 동네 게시판용 A4 전단"><img src="./changup_sig_05.png" alt="예시 ③ A4 전단지 — 손글씨 메모 → 동네 게시판용 A4 전단" loading="lazy" width="540" height="540"><span class="gal__cap"><b>05 · 예시 ③ A4 전단지</b><span>손글씨 메모 → 동네 게시판용 A4 전단</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_06.png" data-title="예시 ④ 홍보 동영상 · 15초 숏폼" data-desc="정지 사진 1장 → 자막·BGM 들어간 영상"><img src="./changup_sig_06.png" alt="예시 ④ 홍보 동영상 · 15초 숏폼 — 정지 사진 1장 → 자막·BGM 들어간 영상" loading="lazy" width="540" height="540"><span class="gal__cap"><b>06 · 예시 ④ 홍보 동영상 · 15초 숏폼</b><span>정지 사진 1장 → 자막·BGM 들어간 영상</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_07.png" data-title="예시 ⑤ 네이버 지도 세팅" data-desc="빈 지도 → 사진·영업시간·메뉴가 채워진 지도"><img src="./changup_sig_07.png" alt="예시 ⑤ 네이버 지도 세팅 — 빈 지도 → 사진·영업시간·메뉴가 채워진 지도" loading="lazy" width="540" height="540"><span class="gal__cap"><b>07 · 예시 ⑤ 네이버 지도 세팅</b><span>빈 지도 → 사진·영업시간·메뉴가 채워진 지도</span></span></button><button type="button" class="gal__btn" data-src="./changup_sig_08.png" data-title="진행 순서 안내" data-desc="상담·자료 전달 → 시안 확인 → 수정 1회 → 완성본"><img src="./changup_sig_08.png" alt="진행 순서 안내 — 상담·자료 전달 → 시안 확인 → 수정 1회 → 완성본" loading="lazy" width="540" height="540"><span class="gal__cap"><b>08 · 진행 순서 안내</b><span>상담·자료 전달 → 시안 확인 → 수정 1회 → 완성본</span></span></button></div>
+      <p class="gal__hint">※ 예시 속 가게 이름·가격은 시안용 예시입니다.</p>
+    </section>
+
+    <!-- ============ 04 진행 순서 ============ -->
+    <section class="sec" id="steps">
+      <span class="sec__no">04</span>
+      <h2>진행 순서</h2>
+      <p class="lead">상담·자료 전달부터 완성본 전달까지 2~3일, 수정 1회 포함.</p>
+      <ol class="steps"><li class="step"><span class="step__no">01</span><div><b>상담 · 자료 전달</b><span>가게 이름, 메뉴·가격, 사진, 주소를 카톡·문자로 보내주세요.</span></div></li><li class="step"><span class="step__no">02</span><div><b>시안 확인</b><span>1차 시안을 받아 보시고 고칠 점을 편하게 말씀해 주세요.</span></div></li><li class="step"><span class="step__no">03</span><div><b>수정 1회</b><span>색·문구·사진 배치를 한 번에 다듬어 드립니다.</span></div></li><li class="step"><span class="step__no">04</span><div><b>2~3일 내 완성본 전달</b><span>인쇄용 파일·이미지·영상 파일을 바로 쓸 수 있게 전달해 드립니다.</span></div></li></ol>
+    </section>
+
+    <!-- ============ 05 복사용 홍보글 ============ -->
+    <section class="sec" id="promo">
+      <span class="sec__no">05</span>
+      <h2>복사용 홍보글</h2>
+      <p class="lead">아래 버튼을 누르면 홍보글이 복사됩니다. 카톡·문자에 붙여넣어 보내세요.</p>
+      <pre class="promo" id="promoText">[창업공간] 동네 가게 홍보물, 거품 뺀 정찰가로 만들어 드립니다.
+
+동네 가게에 꼭 필요한 온라인 명함·매장 홍보 이미지·A4 전단·15초 숏폼 영상·네이버 지도 등록까지 직접 제작해 드립니다. 처음 가게를 여시거나 단골을 늘리고 싶은 사장님께, 꼭 필요한 것만 쉽고 빠르게 맞춰 드려요.
+
+· 온라인 명함 9,900원 (시세 2.2~5만 원)
+· 매장 홍보 이미지 12,000원 (시세 2.5~5만 원)
+· A4 전단 디자인 19,000원 (시세 5~12만 원)
+· 15초 숏폼 영상 39,000원 (시세 3~6.2만 원)
+· 네이버 지도 등록 39,000원 (시세 7.4만 원~)
+· 홍보 동영상 30초 79,000원 (시세 7.5~15만 원)
+
+수정 1회 포함 · 2~3일 내 완성 · VAT 포함 · 추가 옵션 없음
+우리동네반장 마스터 &#x27;창업공간&#x27;에서 문의하세요.</pre>
+      <button type="button" class="copybtn" id="copyBtn">홍보글 복사하기</button>
+      <p class="copynote">복사한 글은 이 화면 밖으로 저장되지 않습니다. 가격·문구는 정찰가 6종 표와 같습니다.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>이 화면은 창업공간 시그니처 브랜드관 기준 시안이며, 정식 우리동네반장 앱에는 아직 연결·사용 전 상태입니다.</p>
+    <button type="button" class="topbtn" id="topBtn">맨 위로</button>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <button type="button" class="lb__x" id="lbClose" aria-label="닫기">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb__cap" id="lbCap"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- 15초 홍보 영상: 음소거 자동재생 · 탭 재생 · 소리 켜기 ---------- */
+  var shot = document.getElementById('heroShot');
+  var video = document.getElementById('heroVideo');
+  var snd = document.getElementById('heroSound');
+  function syncSound(){
+    if (!snd || !video) return;
+    var muted = !!video.muted;
+    snd.innerHTML = muted ? '♪ 소리 켜기' : '♪ 소리 끄기';
+    snd.setAttribute('aria-pressed', muted ? 'false' : 'true');
+  }
+  function setPaused(p){ if (shot) shot.setAttribute('data-paused', p ? '1' : '0'); }
+  function tryPlay(){
+    if (!video) return;
+    try {
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function(){ if (video.paused) setPaused(true); });
+    } catch(e){ setPaused(true); }
+  }
+  if (video) {
+    video.addEventListener('playing', function(){ setPaused(false); });
+    video.addEventListener('pause', function(){ setPaused(true); });
+    video.addEventListener('loadeddata', function(){ syncSound(); if (video.paused) setPaused(true); });
+    video.addEventListener('click', function(){ if (video.paused) tryPlay(); else video.pause(); });
+    if (snd) {
+      snd.addEventListener('click', function(ev){
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        video.muted = !video.muted;
+        if (video.paused) tryPlay();
+        syncSound();
+      });
+    }
+    syncSound();
+    try {
+      var p0 = video.play();
+      if (p0 && p0.catch) p0.catch(function(){ if (video.paused) setPaused(true); });
+    } catch(e){ if (video.paused) setPaused(true); }
+  }
+
+  /* ---------- 예시 이미지 8장: 눌러서 크게 보기 ---------- */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  function openLb(btn){
+    if (!lb || !lbImg) return;
+    lbImg.src = btn.getAttribute('data-src') || '';
+    lbImg.alt = btn.getAttribute('data-title') || '예시 이미지';
+    lbCap.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = btn.getAttribute('data-title') || '';
+    var sm = document.createElement('small'); sm.textContent = btn.getAttribute('data-desc') || '';
+    lbCap.appendChild(b); lbCap.appendChild(sm);
+    lb.hidden = false;
+  }
+  function closeLb(){ if (lb) lb.hidden = true; }
+  Array.prototype.forEach.call(document.querySelectorAll('.gal__btn'), function(btn){
+    btn.addEventListener('click', function(){ openLb(btn); });
+  });
+  if (lb) lb.addEventListener('click', function(ev){
+    if (ev.target === lb || ev.target.id === 'lbClose') closeLb();
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeLb(); });
+
+  /* ---------- 복사용 홍보글 ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.className = 'toast on';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.className = 'toast'; }, 2200);
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  var copyBtn = document.getElementById('copyBtn');
+  var promoText = document.getElementById('promoText');
+  if (copyBtn && promoText) {
+    copyBtn.addEventListener('click', function(){
+      var text = promoText.textContent || '';
+      function done(ok){ showToast(ok ? '홍보글이 복사되었습니다 — 카톡에 붙여넣어 보내세요' : '복사가 막혔습니다. 글을 길게 눌러 직접 복사해 주세요'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  }
+
+  /* ---------- 맨 위로 ---------- */
+  var topBtn = document.getElementById('topBtn');
+  if (topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
