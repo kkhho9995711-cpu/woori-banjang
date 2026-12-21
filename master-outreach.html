@@ -71,8 +71,7 @@
     background:var(--amber); color:#5B451A; font-size:14px; font-weight:800; line-height:1.5;
   }
   @media (prefers-color-scheme: dark){ #spamWarn{ color:#F1D9A0; } }
-  .tabs{ display:flex; gap:6px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; }
-  .tabs::-webkit-scrollbar{ display:none; }
+  .tabs{ display:flex; flex-wrap:wrap; gap:6px; padding:2px 2px 8px; }
   .tab{
     flex:0 0 auto; min-height:48px; padding:0 15px; border-radius:999px; border:1.5px solid var(--line);
     background:var(--paper); color:var(--ink-2); font-size:16px; font-weight:900; cursor:pointer; white-space:nowrap;
