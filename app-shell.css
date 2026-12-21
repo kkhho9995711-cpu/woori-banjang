@@ -465,3 +465,25 @@ body.kb-open .toast{ bottom:14px; }
   }
   html.wb-socar .app{ padding-bottom:0; }
 }
+
+/* ---------- 👉 좌우 스와이프 v2 (2026-12-21) — 미는 동안 지금 화면과 옆 탭 화면이 나란히 손가락을 따라옵니다 ----------
+   · html.wb-swiping 이 붙은 동안만: 지금 탭 패널은 불투명 바탕으로 위에(z-index 2),
+     옆 탭 패널(.wb-sw-peer)은 화면에 고정해 놓고 translate 로 옆에서 끌어옵니다.
+   · hidden 속성은 그대로 두고 CSS 로만 잠깐 보여 줍니다(스와이프가 끝나면 클래스만 뗍니다). */
+html.wb-swiping .panel.wb-sw-cur{ position:relative; z-index:2; background:var(--bg,#F8FAFC); }
+html.wb-swiping #panel-my.wb-sw-cur{ background:transparent; }
+html.wb-swiping .panel.wb-sw-peer{
+  display:block !important; position:fixed !important; left:0; top:0; width:100%;
+  min-height:100vh; margin:0; padding:0 16px 4px; box-sizing:border-box;
+  background:var(--bg,#F8FAFC); z-index:1; pointer-events:none;
+}
+html.wb-swiping #panel-my.wb-sw-peer{
+  padding:0; margin:0; height:calc(100dvh - var(--pv-nav-live,70px)) !important;
+  background:var(--m-bg,#EEF2F7); overflow:hidden;
+}
+html.wb-swiping #panel-my.wb-sw-peer .socar-stage{
+  position:absolute !important; inset:0; height:auto !important; border-radius:0; box-shadow:none;
+}
+html.wb-swiping .wb-sheet.wb-sw-peer-sheet{
+  display:flex !important; bottom:var(--pv-nav-live,70px);
+}

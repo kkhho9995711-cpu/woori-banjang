@@ -248,19 +248,25 @@
   });
 
   /* ==================================================================
-     5. 👉 좌우 스와이프 탭 전환 (2026-12-21 관호님 요청 — "좌측우측으로 자연스럽게 넘기게")
+     5. 👉 좌우 스와이프 탭 전환 v2 (2026-12-21 관호님 — "첫페이지는 안넘어가네요")
      ------------------------------------------------------------------
      순서: 미션주기(customer) ↔ 지도(my) ↔ 반장(leader) ↔ 마스터(masters) · 운영(admin)은 제외
-     · 하단 탭 단추(.switch button[data-mode])를 programmatic click → 기존 setMode 경로(탭 표시·
-       aria-selected·panel hidden·wb.mode·지도 재그리기·스크롤 맨 위)를 그대로 탑니다.
-     · 손가락을 따라 현재 화면을 translateX 로 움직이고, 화면 폭의 22% 이상(또는 빠른 플릭)을
-       넘으면 다음/이전 탭으로 스냅, 못 넘으면 180~260ms ease-out 으로 제자리 복귀.
+     · 버튼·링크·카드(첫 화면 16칸 `.cat` · 6천원 배너 · 반장/마스터 카드 등) 위에서 시작한 터치도
+       스와이프 후보로 받습니다.
+     · 손가락이 가로로 12px 넘게 확정(|dx| > 12 && |dx| > |dy|×1.2) 되기 전까지는 아무것도 막지 않아
+       그냥 톡 누르면 기존처럼 버튼·링크가 그대로 눌립니다.
+       가로 스와이프로 확정되면 preventDefault 하고, 손을 뗀 직후 따라오는 click 1회를 캡처 단계에서
+       막아(e.preventDefault·stopPropagation) 버튼이 잘못 눌리지 않게 합니다.
+     · 미는 동안 지금 화면이 손가락을 따라 움직이고, 옆 탭 화면도 나란히 따라 들어와
+       놓으면 다음/이전 탭으로 스냅합니다(화면 폭 22% 이상 또는 빠른 플릭).
        prefers-reduced-motion 이면 애니메이션 없이 즉시 전환합니다.
      · 무시(시작한 터치): 지도(#zmapCanvas·.zmap·.socar-stage·.wbm·canvas), 가로 스크롤 줄
-       (overflow-x:auto/scroll 조상), input/textarea/select/button/a/label, 시트 끌기 손잡이
-       (touch-action:none · #wbSheetGrip · #wbSheetHead), 모달(.sheet-wrap 등), [data-pv-skip],
-       멀티터치(핀치), 세로 스크롤(|dx| ≤ |dy|×1.2 — 인식 전에는 passive 리스너로만 듣고
-       preventDefault 하지 않음), 스와이프 도중 스크롤 위치가 바뀌는 경우, 넓은 화면(≥1000px).
+       (overflow-x:auto/scroll 조상), input/textarea/select/option/[contenteditable],
+       시트 끌기 손잡이(touch-action:none · #wbSheetGrip · #wbSheetHead), 모달(.sheet-wrap 등),
+       화면 껍데기([data-pv-skip] 중 상단바·하단 탭바·푸터·설치 배너·토스트 — 버튼·카드 안쪽 글씨에
+       붙은 data-pv-skip 은 버튼의 일부로 보고 받음), 멀티터치(핀치), 세로 스크롤(|dx| ≤ |dy|×1.2 —
+       인식 전에는 passive 리스너로만 듣고 preventDefault 하지 않음), 스와이프 도중 스크롤 위치가
+       바뀌는 경우, 넓은 화면(≥1000px).
      · 첫/마지막 탭에서 더 밀면 저항(0.28배)만 받고 튕겨 돌아옵니다(순환 없음).
      ================================================================== */
   (function initTabSwipe() {
@@ -273,16 +279,23 @@
     var EDGE_K = 0.28;         /* 첫/마지막 탭에서 더 밀 때의 저항 */
     var ANIM = 210;            /* 스냅 애니메이션 ms (180~260) */
     var EASE = 'cubic-bezier(.22,.75,.24,1)';
-    var SKIP_SEL = 'input,textarea,select,option,button,a,label,summary,[contenteditable="true"]';
+    /* 스와이프를 시작하지 않는 입력칸만 — 버튼·링크·카드는 스와이프를 받습니다 */
+    var SKIP_SEL = 'input,textarea,select,option,[contenteditable]';
     var MAP_SEL = '#zmapCanvas,.zmap-canvas,.zmap,.socar-stage,.wbm,#fsMap,.leaflet-container,canvas';
     var SHEET_DRAG_SEL = '#wbSheetGrip,.wb-sheet-grip,#wbSheetHead,.wb-sheet-head';
     var MODAL_SEL = '.sheet-wrap,.notice-wrap,.pinpick,.shotzoom,.wbm-fs,.wb-map-full';
+    /* [data-pv-skip] 은 원래 글씨 자동 확대에서 빼는 표시 — 그중 '화면 껍데기'만 스와이프에서 무시하고,
+       16칸 버튼·배너·카드 안쪽 글씨(cat-name·cat-price 등)의 data-pv-skip 은 버튼의 일부로 봅니다. */
+    var CHROME_SEL = '.topbar,.switch,.bizfoot,#pvInstall,#pvGuide,#toast,.pv-toast';
+    var ACTION_SEL = 'button,a,.cat,.sec-promo,.mcard,.hero-banner';
 
     var CAN_X = (function () {
       try { return !!(window.CSS && CSS.supports && CSS.supports('translate', '1px 0')); } catch (e) { return false; }
     })();
     var g = null;        /* 진행 중인 터치 제스처 */
-    var pending = null;  /* 스냅 애니메이션 예약 { t1, els } */
+    var pending = null;  /* 스냅 애니메이션 예약 { t1, els, peerEls, gg } */
+    var clickGuard = null;   /* 스와이프 직후 따라오는 click 1회 차단 { el, until } */
+    var clickGuardT = 0;
 
     try { html.setAttribute('data-wb-swipe', '1'); } catch (e) {}
 
@@ -307,14 +320,19 @@
       return null;
     }
 
-    /* 이 영역에서 시작한 터치는 스와이프로 쓰지 않습니다 */
+    /* 이 영역에서 시작한 터치는 스와이프로 쓰지 않습니다 (버튼·링크·카드는 제외 대상에서 뺐습니다) */
     function ignoreTarget(t) {
       if (!t || t.nodeType !== 1 || !t.closest) return true;
       if (t.closest(SKIP_SEL)) return true;
-      if (t.closest('[data-pv-skip]')) return true;
       if (t.closest(MAP_SEL)) return true;
       if (t.closest(SHEET_DRAG_SEL)) return true;
       if (t.closest(MODAL_SEL)) return true;
+      var pv = t.closest('[data-pv-skip]');
+      if (pv) {
+        var chrome = pv.closest(CHROME_SEL);
+        var act = t.closest(ACTION_SEL);
+        if (chrome || !act) return true;   /* 상단바·하단 탭바·푸터 같은 껍데기이거나 버튼·카드 밖 장식 */
+      }
       var el = t;
       while (el && el !== document.body && el !== document.documentElement) {
         var cs = getComputedStyle(el);
@@ -341,6 +359,36 @@
       return out;
     }
 
+    /* 미는 동안 옆 탭 화면도 나란히 따라오게 — 클래스(CSS)로만 잠깐 띄우고 hidden 속성은 건드리지 않습니다 */
+    function openPeer(tgt) {
+      if (!tgt) return null;
+      var panel = document.getElementById('panel-' + tgt);
+      if (!panel) return null;
+      var peer = { panel: panel, sheet: null, els: [panel] };
+      panel.classList.add('wb-sw-peer');
+      if (tgt === 'my') {
+        var sh = document.getElementById('wbSheet');
+        if (sh) {
+          sh.classList.add('wb-sw-peer-sheet');
+          peer.sheet = sh;
+          peer.els.push(sh);
+        }
+      }
+      return peer;
+    }
+    function endPreview(gg) {
+      if (!gg) return;
+      var curP = document.getElementById('panel-' + gg.mode);
+      if (curP) curP.classList.remove('wb-sw-cur');
+      if (gg.peer) {
+        if (gg.peer.panel) gg.peer.panel.classList.remove('wb-sw-peer');
+        if (gg.peer.sheet) gg.peer.sheet.classList.remove('wb-sw-peer-sheet');
+      }
+      html.classList.remove('wb-swiping');
+      if (gg.els) clearX(gg.els);
+      if (gg.peer && gg.peer.els) clearX(gg.peer.els);
+    }
+
     /* transform 이 아닌 translate 속성만 씁니다 — 지도 탭의 fixed 바텀시트(transform 으로 위치를 잡음)와 겹치지 않게 */
     function setX(els, x, animate) {
       if (!CAN_X) return;
@@ -360,16 +408,17 @@
       }
     }
     function settleNow() {
-      if (pending) {
-        clearTimeout(pending.t1);
-        clearX(pending.els);
-        pending = null;
-      }
-      if (g && g.els) clearX(g.els);
+      if (!pending) return;
+      clearTimeout(pending.t1);
+      clearX(pending.els);
+      if (pending.peerEls) clearX(pending.peerEls);
+      var pg = pending.gg;
+      pending = null;
+      if (pg) endPreview(pg);
     }
     function scheduleClear(els) {
-      var st = { t1: 0, els: els };
-      if (pending) { clearTimeout(pending.t1); clearX(pending.els); }
+      var st = { t1: 0, els: els, peerEls: null, gg: null };
+      if (pending) { clearTimeout(pending.t1); clearX(pending.els); if (pending.peerEls) clearX(pending.peerEls); }
       pending = st;
       st.t1 = setTimeout(function () {
         if (pending !== st) return;
@@ -383,14 +432,44 @@
       document.removeEventListener('touchend', onEnd);
       document.removeEventListener('touchcancel', onCancel);
     }
+    function backToRest(gg) {
+      /* 제자리 복귀 — 옆 화면은 제 방향으로 빠지고, 끝나면 미리보기 흔적을 지웁니다 */
+      if (reduced() || !CAN_X) { endPreview(gg); return; }
+      setX(gg.els, 0, true);
+      if (gg.peer && gg.peer.els) setX(gg.peer.els, gg.dir * gg.w, true);
+      var st0 = { t1: 0, els: gg.els, peerEls: gg.peer ? gg.peer.els : null, gg: gg };
+      pending = st0;
+      st0.t1 = setTimeout(function () {
+        if (pending !== st0) return;
+        pending = null;
+        endPreview(gg);
+      }, ANIM + 40);
+    }
     function cancelGesture() {
       if (!g) return;
       var gg = g; g = null; detach();
-      if (gg.locked && gg.els) {
-        if (reduced()) clearX(gg.els);
-        else { setX(gg.els, 0, true); scheduleClear(gg.els); }
-      }
+      if (gg.locked && gg.els) backToRest(gg);
     }
+
+    /* 스와이프 직후 따라오는 click 1회 차단 — 버튼이 잘못 눌리지 않게 (캡처 단계) */
+    function armClickGuard(gg) {
+      clickGuard = { el: gg.startTarget || null, until: Date.now() + 460 };
+      clearTimeout(clickGuardT);
+      clickGuardT = setTimeout(function () { clickGuard = null; }, 500);
+    }
+    document.addEventListener('click', function (e) {
+      if (!clickGuard) return;
+      if (Date.now() > clickGuard.until) { clickGuard = null; return; }
+      if (e.isTrusted === false) return;            /* 탭 전환용 programmatic click(btn.click())은 막지 않음 */
+      var t = e.target, el = clickGuard.el, rel = false;
+      try { rel = !!(el && t && (el === t || (el.contains && el.contains(t)) || (t.contains && t.contains(el)))); } catch (err) {}
+      if (rel) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      }
+      clickGuard = null;   /* 한 번 지나가면 해제 — 다른 곳을 새로 누른 것은 막지 않음 */
+    }, true);
 
     function btnGo(gg, tgt) {
       var btn = tabBtn(tgt);
@@ -402,6 +481,7 @@
     }
 
     function onStart(e) {
+      if (g && Date.now() - g.t0 > 4000) cancelGesture();   /* touchend 가 끝내 오지 않은 오래된 제스처 정리 */
       if (g) return;
       if (!e.touches || e.touches.length !== 1) return;
       if (wide()) return;
@@ -415,7 +495,8 @@
         x0: t.clientX, y0: t.clientY, t0: Date.now(),
         dx: 0, dy: 0, mode: mode, idx: ORDER.indexOf(mode),
         w: window.innerWidth || document.documentElement.clientWidth || 390,
-        locked: false, els: null,
+        locked: false, els: null, peer: null, peerEls: null, dir: 0, tgt: null,
+        startTarget: e.target,
         sy: window.pageYOffset || document.documentElement.scrollTop || 0,
         sb: sb, sbTop: sb ? sb.scrollTop : 0
       };
@@ -435,20 +516,29 @@
       if (Math.abs(sy - g.sy) > 2 || (g.sb && Math.abs(g.sb.scrollTop - g.sbTop) > 2)) { cancelGesture(); return; }
       if (!g.locked) {
         var adx = Math.abs(dx), ady = Math.abs(dy);
-        if (adx < LOCK_DX && ady < LOCK_DX) return;           /* 아직 방향 미정 */
+        if (adx < LOCK_DX && ady < LOCK_DX) return;           /* 아직 방향 미정 — 아무것도 막지 않음(탭은 그대로 클릭) */
         if (!(adx > ady * RATIO && adx > LOCK_DX)) { g = null; detach(); return; }   /* 세로 스크롤 — 아무것도 안 함 */
         g.locked = true;
+        g.dir = dx < 0 ? 1 : -1;
+        g.tgt = neighbor(g.idx, g.dir);
         g.els = surfacesFor(g.mode);
         if (!g.els.length) { g = null; detach(); return; }
+        if (pending) settleNow();
+        var curP = document.getElementById('panel-' + g.mode);
+        if (curP) curP.classList.add('wb-sw-cur');
+        html.classList.add('wb-swiping');
+        if (g.tgt) {
+          g.peer = openPeer(g.tgt);
+          if (g.peer) g.peerEls = g.peer.els;
+        }
       }
       if (e.cancelable) e.preventDefault();
       g.dx = dx; g.dy = dy;
-      var dir = dx < 0 ? 1 : -1;
-      var tgt = neighbor(g.idx, dir);
       var x;
-      if (tgt === null) x = dx * EDGE_K;                       /* 첫/마지막 탭 — 저항만 */
+      if (g.tgt === null) x = dx * EDGE_K;                       /* 첫/마지막 탭 — 저항만 */
       else x = Math.max(-g.w, Math.min(g.w, dx));
       setX(g.els, x, false);
+      if (g.peerEls) setX(g.peerEls, x + g.dir * g.w, false);    /* 옆 탭 화면이 나란히 따라 들어옴 */
     }
 
     function onEnd(e) {
@@ -458,37 +548,41 @@
       var t = (e.changedTouches && e.changedTouches[0]) || null;
       var dx = t ? (t.clientX - gg.x0) : gg.dx;
       var dt = Math.max(1, Date.now() - gg.t0);
-      var dist = Math.abs(dx), v = dist / dt;
-      var dir = dx < 0 ? 1 : -1;
+      var dir = gg.dir;
+      var along = dx * dir;                 /* 민 방향 쪽 순이동 거리 */
+      var dist = Math.abs(along);
+      var v = dist / dt;
       var tgt = neighbor(gg.idx, dir);
       var passed = (dist >= gg.w * THRESH_RATIO) || (v >= FLICK_V && dist >= FLICK_MIN);
+      armClickGuard(gg);
       var rm = reduced();
-      if (tgt === null || !passed) {
-        if (rm || !CAN_X) clearX(gg.els);
-        else { setX(gg.els, 0, true); scheduleClear(gg.els); }
-        return;
-      }
-      if (rm || !CAN_X) { clearX(gg.els); btnGo(gg, tgt); return; }
+      if (tgt === null || !passed) { backToRest(gg); return; }
+      if (rm || !CAN_X) { endPreview(gg); btnGo(gg, tgt); return; }
       if (pending) settleNow();
-      /* 1) 지금 화면을 민 쪽으로 끝까지 밀어 내고 → 2) 탭을 바꾼 뒤 새 화면을 반대쪽에서 들여옵니다 */
+      /* 1) 지금 화면은 민 쪽으로 끝까지, 옆 화면은 손가락 따라온 자리에서 제자리로 → 2) 탭을 바꿉니다 */
       setX(gg.els, -dir * gg.w, true);
-      var st = { t1: 0, els: gg.els };
+      if (gg.peerEls) setX(gg.peerEls, 0, true);
+      var st = { t1: 0, els: gg.els, peerEls: gg.peerEls, gg: gg };
       pending = st;
       st.t1 = setTimeout(function () {
         if (pending !== st) return;
         pending = null;
-        if (curMode() !== gg.mode) { clearX(gg.els); return; }   /* 그 사이 다른 탭을 눌렀으면 양보 */
-        clearX(gg.els);
-        if (!btnGo(gg, tgt)) return;
-        var els2 = surfacesFor(tgt);
-        if (!els2.length) return;
-        for (var i = 0; i < els2.length; i++) {
-          els2[i].style.transition = 'none';
-          els2[i].style.translate = (dir * gg.w) + 'px 0';
+        if (curMode() !== gg.mode) { endPreview(gg); return; }   /* 그 사이 다른 탭을 눌렀으면 양보 */
+        var hadPeer = !!(gg.peer && gg.peer.els);
+        btnGo(gg, tgt);
+        endPreview(gg);
+        if (!hadPeer) {
+          /* 옆 화면 미리보기를 못 띄웠을 때만 예전처럼 새 화면을 반대쪽에서 들여옵니다 */
+          var els2 = surfacesFor(tgt);
+          if (!els2.length) return;
+          for (var i = 0; i < els2.length; i++) {
+            els2[i].style.transition = 'none';
+            els2[i].style.translate = (dir * gg.w) + 'px 0';
+          }
+          void els2[0].getBoundingClientRect();                    /* 시작 위치를 먼저 반영 */
+          setX(els2, 0, true);
+          scheduleClear(els2);
         }
-        void els2[0].getBoundingClientRect();                    /* 시작 위치를 먼저 반영 */
-        setX(els2, 0, true);
-        scheduleClear(els2);
       }, ANIM + 10);
     }
 
