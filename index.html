@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-004013">
+<meta name="wb-version" content="20261223-004504">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -4115,6 +4115,12 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
   font-size:13px; font-weight:900; color:var(--green); letter-spacing:-.02em; word-break:keep-all;
 }
 .ms-sub-h span{ display:block; margin-top:2px; font-size:11px; font-weight:700; color:var(--muted); }
+.ms-err{
+  margin:10px 0 0; padding:11px 13px; border-radius:12px;
+  background:rgba(180,67,47,.12); border:1.5px solid rgba(180,67,47,.55);
+  font-size:13px; font-weight:900; line-height:1.5; color:#8E2F21; word-break:keep-all;
+}
+.ms-err[hidden]{ display:none; }
 .ms-mono{ font-family:'JetBrains Mono','Pretendard',monospace; font-size:12px; }
 .ms-edit-on{
   margin:0 0 11px; padding:9px 11px; border-radius:11px;
@@ -8097,12 +8103,14 @@ button .cico, a .cico{ vertical-align:-.18em; }
           <span class="fold-mark" aria-hidden="true">▸</span>
           <span class="fold-txt">
             <span class="fold-t">＋ 마스터 반장 직접 등록 · 수정</span>
-            <span class="fold-s">받은 사진·가격표를 옮겨 적으면 바로 게시 · 아래 목록의 ‘수정’으로 불러오기</span>
+            <span class="fold-s">1단계 기본 정보 → 2단계 상품·가격 → 3단계 추가 정보(선택) · 목록의 ‘수정’으로 불러오기</span>
           </span>
         </summary>
         <div class="fold-body">
           <p class="pick-hint" style="margin:0 0 12px">대표자가 확인한 업체는 <b>저장하는 순간 바로 게시</b>됩니다. 사업자·자격증은 직접 확인한 뒤 적어 주세요.</p>
           <p class="ms-edit-on" id="mEditOn" hidden><span class="cico i-memo" aria-hidden="true"></span> <b>수정 중</b> · <span id="mEditName"></span> <button type="button" class="ms-edit-x" id="mEditCancel">새로 등록으로 바꾸기</button></p>
+
+          <p class="ms-sub-h"><span class="cico i-memo" aria-hidden="true"></span> 1단계 · 기본 정보 <span>필수 — 상호명 · 업종 · 사업자등록번호(10자리)</span></p>
 
           <div class="field">
             <label for="aBiz">상호명</label>
@@ -8129,65 +8137,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
             </select>
           </div>
           <div class="field">
-            <label for="aArea">사업장 소재지</label>
-            <input id="aArea" class="inp" type="text" autocomplete="off" placeholder="예: 남양주시 와부읍 덕소로 00">
-          </div>
-          <div class="field">
-            <label for="aLicense">사업자·자격증 확인 내용</label>
-            <input id="aLicense" class="inp" type="text" autocomplete="off" placeholder="예: 사업자 000-00-00000 · 보일러기능사">
-          </div>
-          <div class="field">
-            <label for="aPrice">대표 가격표</label>
-            <textarea id="aPrice" class="inp" rows="2" placeholder="예: 기본 출장·점검 3만 원~ · 누수 탐지 5만 원"></textarea>
-          </div>
-          <div class="field">
-            <label for="aIntro">한 줄 소개</label>
-            <input id="aIntro" class="inp" type="text" autocomplete="off" placeholder="예: 20년 경력 설비·배관 전문">
-          </div>
-          <div class="field">
-            <label for="aHours">영업시간</label>
-            <input id="aHours" class="inp" type="text" autocomplete="off" placeholder="예: 평일 09:00~18:00">
-          </div>
-          <div class="field">
-            <label for="aPhone">전화번호 <span class="hint">(휴대폰 H.P)</span></label>
-            <input id="aPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-1234-5678">
-          </div>
-          <div class="field">
-            <label for="aTel">매장 전화(TEL) <span class="hint">(명함 앞면 · 선택)</span></label>
-            <input id="aTel" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
-          </div>
-          <div class="field">
-            <label for="aFax">팩스(FAX) <span class="hint">(명함 앞면 · 선택)</span></label>
-            <input id="aFax" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
-          </div>
-          <div class="field">
-            <label for="aEmail">이메일(E-mail) <span class="hint">(명함 앞면 · 선택)</span></label>
-            <input id="aEmail" class="inp" type="email" autocomplete="off" placeholder="예: hello@example.com">
-          </div>
-          <div class="field">
-            <label for="aPromo">게시 요금제</label>
-            <select id="aPromo" class="inp">
-              <option value="기본 명함 등재 월 19,000원">① 기본 명함 등재 · 월 19,000원</option>
-              <option value="시그니처 브랜드관 월 49,000원">② 시그니처 브랜드관 · 월 49,000원</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="aTier">광고 상품 <span class="hint">(기본 명함 등재 / 시그니처 브랜드관)</span></label>
-            <select id="aTier" class="inp">
-              <option value="">미정 (기본값 = 기본 명함 등재)</option>
-              <option value="basic">① 기본 명함 등재 — 가게명·자기소개·위치·최소 금액·사진 1장·1초 문자 연결</option>
-              <option value="premium">② 시그니처 브랜드관 — + 사진 최대 8장 · 전 품목 정찰가표 · 10초 영상 · 전용 가이드 페이지</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="aNo">1호 마스터 번호 <span class="hint">(<span class="cico i-trophy" aria-hidden="true"></span> 배지 · 없으면 비워 두세요)</span></label>
-            <input id="aNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1">
-          </div>
-
-          <p class="ms-sub-h"><span class="cico i-store" aria-hidden="true"></span> 매장 상세 페이지 <span>사진·가격표·위치·사업자 정보 — 고객이 ‘상세 보기’로 보는 한 장</span></p>
-
-          <div class="field">
-            <label for="aBizNo">사업자등록번호 <span class="hint">(전자상거래법 제20조② 필수)</span></label>
+            <label for="aBizNo">사업자등록번호 <span class="hint">(필수 · 10자리)</span></label>
             <input id="aBizNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 000-00-00000">
           </div>
           <div class="field">
@@ -8195,36 +8145,104 @@ button .cico, a .cico{ vertical-align:-.18em; }
             <input id="aRep" class="inp" type="text" autocomplete="off" placeholder="예: 홍길동">
           </div>
           <div class="field">
-            <label for="aAddr">사업장 주소 <span class="hint">(도로명 + 상세)</span></label>
-            <input id="aAddr" class="inp" type="text" autocomplete="off" placeholder="예: 남양주시 와부읍 덕소로 00">
+            <label for="aArea">사업장 주소 <span class="hint">(도로명 주소)</span></label>
+            <input id="aArea" class="inp" type="text" autocomplete="off" placeholder="예: 남양주시 와부읍 덕소로 00">
+          </div>
+          <div class="field">
+            <label for="aPhone">휴대폰 <span class="hint">(H.P)</span></label>
+            <input id="aPhone" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 010-1234-5678">
+          </div>
+          <div class="field">
+            <label for="aHours">영업시간</label>
+            <input id="aHours" class="inp" type="text" autocomplete="off" placeholder="예: 평일 09:00~18:00">
+          </div>
+
+          <p class="ms-sub-h"><span class="cico i-store" aria-hidden="true"></span> 2단계 · 상품 · 가격</p>
+
+          <div class="field">
+            <label for="aTier">광고 상품</label>
+            <select id="aTier" class="inp">
+              <option value="">미정 (기본값 = 기본 명함 등재)</option>
+              <option value="basic">① 기본 명함 등재 — 가게명·자기소개·위치·최소 금액·사진 1장·1초 문자 연결</option>
+              <option value="premium">② 시그니처 브랜드관 — 기본 전체 + 사진 최대 8장·전 품목 정찰가표·10초 영상·전용 가이드 페이지</option>
+            </select>
+            <!-- 2026-12-23 — 금액 문구를 뺀 숨김 칸. #aTier 선택에 맞춰 자동 동기화(예전 저장값과의 호환용) -->
+            <select id="aPromo" class="inp" hidden style="display:none" aria-hidden="true" tabindex="-1">
+              <option value="기본 명함 등재" selected>① 기본 명함 등재</option>
+              <option value="시그니처 브랜드관">② 시그니처 브랜드관</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aIntro">한 줄 소개</label>
+            <input id="aIntro" class="inp" type="text" autocomplete="off" placeholder="예: 20년 경력 설비·배관 전문">
+          </div>
+          <div class="field">
+            <label for="aPrice">대표 가격 요약 <span class="hint">(1~2줄 · 선택)</span></label>
+            <textarea id="aPrice" class="inp" rows="2" placeholder="예: 기본 출장·점검 3만 원~ · 누수 탐지 5만 원"></textarea>
           </div>
           <div class="field">
             <label for="aTable">표준 가격표 <span class="hint">(한 줄에 항목 | 금액 | 조건)</span></label>
             <textarea id="aTable" class="inp ms-mono" rows="5" placeholder="싱크대 막힘 뚫기 | 80,000원 | 자재(부품) 별도&#10;수전 교체 | 60,000원 | 수전 본체 별도"></textarea>
             <p class="pick-hint">표에 조건(별도·최소 조건)을 꼭 적어 주세요 — 추가금을 숨기면 기만 광고가 됩니다.</p>
           </div>
-          <div class="field">
-            <label for="aCatalog">명함 전체 품목 <span class="hint">(한 줄에 분야 | 품목1, 품목2 … · 선택)</span></label>
-            <textarea id="aCatalog" class="inp ms-mono" rows="4" placeholder="전기 | LED 조명등, 콘센트, 환풍기&#10;수도 | 샤워·싱크수전, 세면기 수전, 양변기"></textarea>
-          </div>
-          <div class="field">
-            <label for="aNotice">홍보 알림판 <span class="hint">(이번 달 혜택·휴무·주차)</span></label>
-            <textarea id="aNotice" class="inp" rows="3" placeholder="예: 12월 한파 대비 보일러 점검 10% 할인 · 주차는 건물 뒤 2대"></textarea>
-          </div>
-          <div class="field">
-            <label for="aPhotos">사진 주소 <span class="hint">(한 줄에 1개 · 최대 10장)</span></label>
-            <textarea id="aPhotos" class="inp ms-mono" rows="3" placeholder="https://.../간판.jpg&#10;https://.../내부.jpg"></textarea>
-            <p class="pick-hint">카톡으로 받은 사진은 주소로 바꾸기 어려우면 대표자 PC에 올린 뒤 링크를 넣어 주세요.</p>
-          </div>
-          <div class="field">
-            <label for="aVideo">홍보 영상 링크 <span class="hint">(유튜브 등 · 선택)</span></label>
-            <input id="aVideo" class="inp" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
-          </div>
 
+          <details class="fold" id="masterAddMoreFold" style="margin-top:14px">
+            <summary class="fold-sum">
+              <span class="fold-mark" aria-hidden="true">▸</span>
+              <span class="fold-txt">
+                <span class="fold-t">3단계 · 추가 정보 (선택)</span>
+                <span class="fold-s">자격증 확인 · 상세 주소 · 매장 전화 · 명함 품목 · 사진 · 영상 · 1호 번호</span>
+              </span>
+            </summary>
+            <div class="fold-body">
+              <div class="field">
+                <label for="aLicense">사업자·자격증 확인 내용 <span class="hint">(선택)</span></label>
+                <input id="aLicense" class="inp" type="text" autocomplete="off" placeholder="예: 사업자 000-00-00000 · 보일러기능사">
+              </div>
+              <div class="field">
+                <label for="aAddr">사업장 상세 주소 <span class="hint">(비우면 1단계 주소 사용)</span></label>
+                <input id="aAddr" class="inp" type="text" autocomplete="off" placeholder="예: 남양주시 와부읍 덕소로 00">
+              </div>
+              <div class="field">
+                <label for="aTel">매장 전화(TEL) <span class="hint">(명함 앞면 · 선택)</span></label>
+                <input id="aTel" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
+              </div>
+              <div class="field">
+                <label for="aFax">팩스(FAX) <span class="hint">(명함 앞면 · 선택)</span></label>
+                <input id="aFax" class="inp" type="tel" inputmode="tel" autocomplete="off" placeholder="예: 031-000-0000">
+              </div>
+              <div class="field">
+                <label for="aEmail">이메일(E-mail) <span class="hint">(명함 앞면 · 선택)</span></label>
+                <input id="aEmail" class="inp" type="email" autocomplete="off" placeholder="예: hello@example.com">
+              </div>
+              <div class="field">
+                <label for="aCatalog">명함 전체 품목 <span class="hint">(한 줄에 분야 | 품목1, 품목2 … · 선택)</span></label>
+                <textarea id="aCatalog" class="inp ms-mono" rows="4" placeholder="전기 | LED 조명등, 콘센트, 환풍기&#10;수도 | 샤워·싱크수전, 세면기 수전, 양변기"></textarea>
+              </div>
+              <div class="field">
+                <label for="aNotice">홍보 알림판 <span class="hint">(이번 달 혜택·휴무·주차)</span></label>
+                <textarea id="aNotice" class="inp" rows="3" placeholder="예: 12월 한파 대비 보일러 점검 10% 할인 · 주차는 건물 뒤 2대"></textarea>
+              </div>
+              <div class="field">
+                <label for="aPhotos">사진 주소 <span class="hint">(한 줄에 1개 · 최대 10장)</span></label>
+                <textarea id="aPhotos" class="inp ms-mono" rows="3" placeholder="https://.../간판.jpg&#10;https://.../내부.jpg"></textarea>
+                <p class="pick-hint">카톡으로 받은 사진은 주소로 바꾸기 어려우면 대표자 PC에 올린 뒤 링크를 넣어 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="aVideo">홍보 영상 링크 <span class="hint">(유튜브 등 · 선택)</span></label>
+                <input id="aVideo" class="inp" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
+              </div>
+              <div class="field">
+                <label for="aNo">1호 마스터 번호 <span class="hint">(<span class="cico i-trophy" aria-hidden="true"></span> 배지 · 없으면 비워 두세요)</span></label>
+                <input id="aNo" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1">
+              </div>
+            </div>
+          </details>
+
+          <p class="ms-err" id="mAddErr" role="alert" hidden></p>
           <button type="button" class="btn-call" id="mAddSubmit">바로 게시하기</button>
         </div>
       </details>
-
       </div><!-- /adminBody -->
 
     </section>
@@ -26883,6 +26901,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var msEditId = '';
   var msEditStatus = 'approved';
 
+  /* 2026-12-23 — 저장 버튼 바로 위 굵은 인라인 오류(토스트가 모바일 키보드에 가려도 보이게) */
+  function msAddErrShow(msg, el){
+    var box = $('#mAddErr');
+    if(box){
+      box.hidden = false; box.textContent = msg;
+      try{ box.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+    }
+    if(el && el.focus){ try{ el.focus(); }catch(e){} }
+    toast(msg);
+  }
+  function msAddErrHide(){
+    var box = $('#mAddErr'); if(box){ box.hidden = true; box.textContent = ''; }
+  }
+  function msTierToPromo(t){ return t === 'premium' ? '시그니처 브랜드관' : '기본 명함 등재'; }
+
   function msFormReset(){
     msEditId = '';
     msEditStatus = 'approved';
@@ -26894,6 +26927,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if($('#aCat')) $('#aCat').value = '';
     if($('#aPromo')) $('#aPromo').selectedIndex = 0;
     if($('#aTier')) $('#aTier').value = '';
+    msAddErrHide();
+    var more = $('#masterAddMoreFold'); if(more) more.open = false;
     var on = $('#mEditOn'); if(on) on.hidden = true;
     var sub = $('#mAddSubmit'); if(sub) sub.textContent = '바로 게시하기';
   }
@@ -26902,6 +26937,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!m) return;
     msEditId = String(m.id || '');
     msEditStatus = m.status || 'approved';
+    msAddErrHide();
     var set = function(sel, v){ var el = $(sel); if(el) el.value = v == null ? '' : String(v); };
     set('#aBiz', m.biz_name); set('#aArea', m.area); set('#aLicense', m.license_info);
     set('#aPrice', m.price_summary); set('#aIntro', m.intro); set('#aHours', m.hours);
@@ -26916,21 +26952,34 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }).join('\n'));
     set('#aPhotos', (Array.isArray(m.photos) ? m.photos : []).join('\n'));
     if($('#aCat')) $('#aCat').value = m.category || '';
-    if($('#aTier')) $('#aTier').value = m.tier || '';
     set('#aNo', (parseInt(m.master_no || 0, 10) || 0) > 0 ? String(m.master_no) : '');
+    /* 2026-12-23 — 상품은 #aTier 하나로 고르고, 숨김 #aPromo 는 예전 저장값과의 호환용으로 동기화합니다. */
+    var pv = String(m.promo_plan || '');
+    var pOpts = $('#aPromo') ? [].slice.call($('#aPromo').options) : [];
+    var opt = pOpts.filter(function(o){
+      return o.value === pv || (pv && (o.value.indexOf(pv + ' ') === 0 || pv.indexOf(o.value) === 0));
+    })[0];
     if($('#aPromo')){
-      var pv = m.promo_plan || '';
-      var pOpts = [].slice.call($('#aPromo').options);
-      /* 2026-12-23 — 새 신청은 금액 없는 상품명만 저장됩니다. 관리 목록의 기존 항목(금액 포함)과 앞부분이 같으면 그 항목을 고릅니다. */
-      var opt = pOpts.filter(function(o){ return o.value === pv || (pv && o.value.indexOf(pv + ' ') === 0); })[0];
-      /* 예전에 접수된 신청서의 요금제 값은 지우지 않고 ‘기존 약정’으로 그대로 보여 줍니다. */
       if(!opt && pv){
         opt = document.createElement('option');
         opt.value = pv; opt.textContent = '기존 약정 · ' + pv;
         $('#aPromo').appendChild(opt);
       }
-      var defOpt = pOpts.filter(function(o){ return o.value.indexOf(MS_PLAN_DEF) === 0; })[0];
-      $('#aPromo').value = opt ? opt.value : (defOpt ? defOpt.value : MS_PLAN_DEF);
+      $('#aPromo').value = opt ? opt.value : msTierToPromo(String(m.tier || ''));
+    }
+    var tierVal = String(m.tier || '');
+    if(!tierVal){
+      if(/시그니처|premium/i.test(pv)) tierVal = 'premium';
+      else if(/기본|basic/i.test(pv)) tierVal = 'basic';
+    }
+    if($('#aTier')) $('#aTier').value = tierVal;
+    /* 3단계(선택) 안에 이미 값이 있으면 수정 모드에서 자동으로 펼칩니다. */
+    var more = $('#masterAddMoreFold');
+    if(more){
+      more.open = ['#aLicense', '#aAddr', '#aTel', '#aFax', '#aEmail', '#aCatalog',
+                   '#aNotice', '#aPhotos', '#aVideo', '#aNo'].some(function(sel){
+        var el = $(sel); return !!(el && String(el.value || '').trim());
+      });
     }
     var on = $('#mEditOn'); if(on) on.hidden = false;
     var nm = $('#mEditName'); if(nm) nm.textContent = m.biz_name || '업체';
@@ -26963,27 +27012,45 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       toast('새로 등록 모드로 바꿨어요');
     });
 
+    /* 상품 선택 하나로 숨김 요금제 칸(#aPromo)을 동기화 — 기존 백엔드 호환 유지 */
+    var tierSel = $('#aTier');
+    if(tierSel) tierSel.addEventListener('change', function(){
+      var aP = $('#aPromo'); if(!aP) return;
+      var want = msTierToPromo(tierSel.value);
+      aP.value = want;
+      if(aP.value !== want){
+        var o = document.createElement('option');
+        o.value = want; o.textContent = want; aP.appendChild(o); aP.value = want;
+      }
+    });
+
     var add = $('#mAddSubmit');
     if(add) add.addEventListener('click', function(){
+      msAddErrHide();
       var val = function(sel){ var el = $(sel); return el ? String(el.value || '').trim() : ''; };
       var biz = val('#aBiz');
       var cat = $('#aCat') ? $('#aCat').value : '';
-      var area = val('#aArea');
-      if(!biz){ toast('상호명을 적어 주세요'); try{ $('#aBiz').focus(); }catch(e){} return; }
-      if(!cat){ toast('업종을 골라 주세요'); try{ $('#aCat').focus(); }catch(e){} return; }
-      if(!area){ toast('사업장 소재지를 적어 주세요'); try{ $('#aArea').focus(); }catch(e){} return; }
+      var areaEl = $('#aArea');
+      var area = val('#aArea') || val('#aAddr');
+      if(!biz){ msAddErrShow('상호명을 적어 주세요.', $('#aBiz')); return; }
+      if(!cat){ msAddErrShow('업종을 골라 주세요.', $('#aCat')); return; }
+      if(!area){ msAddErrShow('사업장 주소를 적어 주세요.', areaEl || $('#aAddr')); return; }
+      var bizNoEl = $('#aBizNo');
       var bizNo = val('#aBizNo');
       var digits = bizNo.replace(/\D/g, '');
       if(!bizNo){
-        toast('사업자등록번호를 적어 주세요 · 전자상거래법 제20조② 필수');
-        try{ $('#aBizNo').focus(); }catch(e){}
+        msAddErrShow('사업자등록번호 10자리를 적어 주세요 · 필수 항목이에요.', bizNoEl);
         return;
       }
       if(digits.length !== 10){
-        toast('사업자등록번호 10자리를 확인해 주세요 (예: 000-00-00000)');
-        try{ $('#aBizNo').focus(); }catch(e){}
+        msAddErrShow('사업자등록번호 10자리를 확인해 주세요 (예: 000-00-00000)', bizNoEl);
         return;
       }
+      var tierVal = ($('#aTier') && $('#aTier').value) || '';
+      var planVal = ($('#aPromo') && $('#aPromo').value) || '';
+      if(tierVal === 'premium') planVal = '시그니처 브랜드관';
+      else if(tierVal === 'basic') planVal = '기본 명함 등재';
+      if(!planVal) planVal = msTierToPromo(tierVal);
       var payload = {
         biz_name: biz,
         category: cat,
@@ -26997,15 +27064,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         fax: val('#aFax'),
         email: val('#aEmail'),
         catalog: val('#aCatalog'),
-        promo_plan: (($('#aPromo') && $('#aPromo').value) || MS_PLAN_DEF),
+        promo_plan: planVal,
         biz_no: bizNo,
         rep_name: val('#aRep'),
-        biz_addr: val('#aAddr'),
+        biz_addr: val('#aAddr') || area,
         price_table: val('#aTable'),
         notice: val('#aNotice'),
         photos: val('#aPhotos'),
         video_url: val('#aVideo'),
-        tier: (($('#aTier') && $('#aTier').value) || ''),
+        tier: tierVal,
         master_no: (parseInt(($('#aNo') && $('#aNo').value) || '0', 10) || 0)
       };
       if(msEditId){
@@ -27020,7 +27087,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       srvPost('admin/masters', payload).then(function(d){
         add.disabled = false;
         add.textContent = was;
-        if(!d || d.ok !== true){ toast((d && d.error) || '등록하지 못했어요'); return; }
+        if(!d || d.ok !== true){
+          msAddErrShow((d && (d.error || d.message)) || '등록하지 못했어요 · 잠시 후 다시 시도해 주세요.');
+          return;
+        }
         var edited = !!msEditId;
         msFormReset();
         var fold = $('#masterAddFold');
@@ -27032,7 +27102,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }, function(){
         add.disabled = false;
         add.textContent = was;
-        toast('서버에 연결하지 못했어요');
+        msAddErrShow('서버에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요.');
       });
     });
   })();
@@ -29277,7 +29347,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-004013";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-004504";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
