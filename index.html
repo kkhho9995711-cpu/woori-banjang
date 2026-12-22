@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261222-090745">
+<meta name="wb-version" content="20261222-095824">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -6839,71 +6839,77 @@ button .cico, a .cico{ vertical-align:-.18em; }
           <div class="ai-slot" id="aiResult" aria-live="polite"></div>
         </div>
 
-        <!-- ⚡ 오픈 기념 6천원 행사 강조 (2026-12-19 관호님 지시 — 기존 안내 부제 줄 교체)
+        <!-- ⚡ 오픈 기념 6천원 행사 강조 (2026-12-22 v2 최종 시안 — 하늘·초록 배너 + 좌측 글자 / 우하단 흰색 6,000원 알약)
              2026-12-20 #28080 — 누르면 바로 6천원 행사(10+1) 화면으로 이동하는 배너 버튼 -->
         <button type="button" class="sec-promo" id="openPromo" data-pv-skip aria-label=" 오픈 기념 6천원 행사 — 6,000원 행사 화면으로 이동">
           <span class="sp-copy">
-            <span class="sp-title"><i class="sp-bolt" aria-hidden="true"><span class="cico i-bolt" aria-hidden="true"></span></i> 오픈 기념 <b class="sp-key">6천원 행사!</b></span>
-            <span class="sp-tail">간단한 일, 부담 없이 맡겨 보세요 <span class="sp-go" aria-hidden="true">›</span></span>
+            <span class="sp-badge"><i class="sp-bolt" aria-hidden="true"><span class="cico i-bolt" aria-hidden="true"></span></i> 오픈 기념</span>
+            <span class="sp-title"><b class="sp-key">6천원 행사!</b></span>
+            <span class="sp-tail">간단한 일, 부담 없이 맡겨 보세요<span class="sp-go" aria-hidden="true">›</span></span>
           </span>
           <span class="sp-amt" aria-hidden="true">6,000원</span>
         </button>
 
+        <!-- 한 줄 가격 안내 (2026-12-22 v2 — 타일마다 반복되던 9,900원~ 를 한 곳으로) -->
+        <div class="priceline" role="note" data-pv-skip aria-label="기본 30분 9,900원부터, 6천원 행사는 10분 간단한 일">
+          <span class="pl-a">기본 30분 9,900원~</span><span class="pl-dot" aria-hidden="true">·</span><span class="pl-b">6천원 행사는 10분 간단 일</span>
+        </div>
 
       <!-- 🔗 ?ref= 추천 링크로 들어왔을 때만 보이는 받은 추천 코드 배너 (paintRefer 가 채웁니다) -->
       <div class="ref-who ref-topref" id="refTopWho" role="status" hidden></div>
 
       <div class="cats" id="cats" role="group" aria-label="도움 분야 16가지">
-        <!-- ⚡ 6천원 행사는 2026-12-18 관호님 지시로 맨 첫 칸(1행 1열)에 두고 따뜻한 주황으로 강조합니다. -->
+        <!-- ⚡ 6천원 행사는 2026-12-18 관호님 지시로 맨 첫 칸(1행 1열)에 두고 v2 시안의 연한 하늘 테두리·흰색 6,000원 알약으로 강조합니다.
+             ※ 타일 글자만 1줄 짧은 이름 · 실제 분야 키(data-cat)·CATS 이름·검색어·aria-label 은 그대로입니다. -->
         <button type="button" class="cat cat-hot" data-cat="micro" data-hot="1" aria-pressed="false" aria-label=" 6천원 행사 — 6,000원 초간단 10가지 맡기기">
-          <span class="ico" aria-hidden="true"><img src="ic-micro.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span>
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-micro.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.08"></span>
           <span class="cat-name" data-pv-skip>6천원 행사</span>
           <span class="cat-price" data-pv-skip>6,000원</span>
         </button>
-        <button type="button" class="cat" data-cat="clean" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-clean.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>청소·정리</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="clean" aria-pressed="false" aria-label="청소·정리 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-clean.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1"></span><span class="cat-name" data-pv-skip>청소·정리</span>
         </button>
-        <button type="button" class="cat" data-cat="repair" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-repair.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>고치고·설치</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="repair" aria-pressed="false" aria-label="고치고·설치 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-repair.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:.98"></span><span class="cat-name" data-pv-skip>고치고·설치</span>
         </button>
-        <button type="button" class="cat" data-cat="move" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-move.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>짐·운반</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="move" aria-pressed="false" aria-label="짐·운반 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-move.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:.98"></span><span class="cat-name" data-pv-skip>짐·운반</span>
         </button>
-        <button type="button" class="cat" data-cat="errand" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-errand.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>장보기·심부름</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="errand" aria-pressed="false" aria-label="장보기·심부름 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-errand.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.03"></span><span class="cat-name" data-pv-skip>장보기</span>
         </button>
-        <button type="button" class="cat" data-cat="pet" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-pet.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>반려동물</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="pet" aria-pressed="false" aria-label="반려동물 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-pet.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.03"></span><span class="cat-name" data-pv-skip>반려동물</span>
         </button>
-        <button type="button" class="cat" data-cat="car" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-car.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>세차·차량</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="car" aria-pressed="false" aria-label="세차·차량 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-car.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1"></span><span class="cat-name" data-pv-skip>세차·차량</span>
         </button>
-        <button type="button" class="cat" data-cat="farm" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-farm.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>농촌·텃밭</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="farm" aria-pressed="false" aria-label="농촌·텃밭 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-farm.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.07"></span><span class="cat-name" data-pv-skip>농촌·텃밭</span>
         </button>
-        <button type="button" class="cat" data-cat="digital" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-digital.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>스마트폰·컴퓨터</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="digital" aria-pressed="false" aria-label="스마트폰·컴퓨터 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-digital.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.03"></span><span class="cat-name" data-pv-skip>폰·컴퓨터</span>
         </button>
-        <button type="button" class="cat" data-cat="care" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-care.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>어르신·병원동행</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="care" aria-pressed="false" aria-label="어르신·병원동행 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-care.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:.99"></span><span class="cat-name" data-pv-skip>어르신동행</span>
         </button>
-        <button type="button" class="cat cat-newcat" data-cat="laundry" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-laundry.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>빨래·세탁</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat cat-newcat" data-cat="laundry" aria-pressed="false" aria-label="빨래·세탁 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-laundry.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1.03"></span><span class="cat-name" data-pv-skip>빨래·세탁</span>
         </button>
-        <button type="button" class="cat cat-newcat" data-cat="parcel" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-parcel.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>택배·반품·중고</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat cat-newcat" data-cat="parcel" aria-pressed="false" aria-label="택배·반품·중고 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-parcel.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:.98"></span><span class="cat-name" data-pv-skip>택배·반품</span>
         </button>
-        <button type="button" class="cat cat-newcat" data-cat="clinic" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-clinic.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>병원·공공 접수</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat cat-newcat" data-cat="clinic" aria-pressed="false" aria-label="병원·공공 접수 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-clinic.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1"></span><span class="cat-name" data-pv-skip>병원·접수</span>
         </button>
-        <button type="button" class="cat cat-newcat" data-cat="waste" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-waste.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>대형폐기물·배출</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat cat-newcat" data-cat="waste" aria-pressed="false" aria-label="대형폐기물·배출 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-waste.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1"></span><span class="cat-name" data-pv-skip>폐기물·배출</span>
         </button>
-        <button type="button" class="cat cat-newcat" data-cat="pest" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-pest.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>벌레·해충</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat cat-newcat" data-cat="pest" aria-pressed="false" aria-label="벌레·해충 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-pest.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:1"></span><span class="cat-name" data-pv-skip>벌레·해충</span>
         </button>
-        <button type="button" class="cat" data-cat="etc" aria-pressed="false">
-          <span class="ico" aria-hidden="true"><img src="ic-etc.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="cat-name" data-pv-skip>직접 미션주기</span><span class="cat-price" data-pv-skip>9,900원~</span>
+        <button type="button" class="cat" data-cat="etc" aria-pressed="false" aria-label="직접 미션주기 — 기본 30분 9,900원~">
+          <span class="ico" aria-hidden="true" data-pv-skip><img src="ic-etc.webp" alt="" width="40" height="40" decoding="async" draggable="false" style="--s:.99"></span><span class="cat-name" data-pv-skip>직접요청</span>
         </button>
       </div>
 
@@ -24090,7 +24096,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     { cat:'care',   task:'배드민턴 같이 하기 (30분)',     area:'와부읍 덕소리 · 덕소역 인근',    day:0, at:'19:00', dur:'30', st:'moving' },
     { cat:'cook',   task:'집밥 반찬 함께 조리 (2가지)',   area:'와부읍 덕소리 · 두산위브 인근',  day:2, at:'11:00', dur:'60', st:'open' },
     { cat:'repair', task:'싱크대 수전 교체',             area:'와부읍 도심리 · 한양수자인 인근', day:0, at:'14:00', dur:'30', st:'working' },
-    { cat:'errand', task:'약국 처방약 픽업 + 장보기',     area:'와부읍 덕소리 · 덕소역 인근',    day:0, at:'20:00', dur:'30', st:'open' },
+    { cat:'errand', task:'생필품 픽업 + 장보기',         area:'와부읍 덕소리 · 덕소역 인근',    day:0, at:'20:00', dur:'30', st:'open' },
     { cat:'pet',    task:'반려견 산책 (30분)',          area:'와부읍 팔당리 · 팔당역 인근',    day:3, at:'10:00', dur:'30', st:'assigned' },
     { cat:'study',  task:'초등 저학년 등하원',           area:'와부읍 도심리 · 도심초 인근',    day:1, at:'13:50', dur:'30', st:'open' }
   ];
@@ -29418,7 +29424,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261222-090745";</script>
+<script>window.__WB_BUILD_VERSION = "20261222-095824";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
