@@ -79,6 +79,56 @@
   .tab[aria-selected="true"]{ background:var(--green); color:#fff; border-color:transparent; }
   @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{ color:#10241A; } }
   .tabs-note{ margin:0 4px 10px; font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.5; }
+  /* ── 발송판 상단 탭 (마스터 63곳 / 요양센터 39곳) ── */
+  .maintabs{
+    position:sticky; top:0; z-index:8; display:flex; gap:7px; padding:8px 0 9px; margin:0 0 6px;
+    background:var(--paper); border-bottom:1px solid var(--line);
+  }
+  .mtab{
+    flex:1 1 0; min-width:0; min-height:54px; padding:4px 6px; border-radius:16px; border:2px solid var(--line);
+    background:var(--paper-2); color:var(--ink-2); font-size:17px; font-weight:900; letter-spacing:-.02em;
+    line-height:1.2; cursor:pointer;
+  }
+  .mtab[aria-selected="true"]{ background:var(--green); color:#fff; border-color:var(--green); }
+  @media (prefers-color-scheme: dark){ .mtab[aria-selected="true"]{ color:#10241A; } }
+  /* ── 요양센터 39곳 ── */
+  .care-remind{
+    margin:0 0 8px; padding:12px 13px; border-radius:14px; background:var(--green-soft);
+    border:1.5px solid var(--green); color:var(--ink); font-size:14.5px; font-weight:900;
+    line-height:1.5; letter-spacing:-.01em;
+  }
+  .ccode{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:27px;
+    padding:0 7px; border-radius:8px; background:var(--paper-2); border:1px solid var(--line);
+    font-size:12.5px; font-weight:900; color:var(--muted); margin-top:2px; white-space:nowrap;
+  }
+  .cbadges{ display:flex; flex-wrap:wrap; gap:5px; margin:7px 0 0; }
+  .badge.top{ background:#FFF3D6; color:#7A4B00; border-color:#E8C77A; }
+  .badge.tpla{ background:#EAF3EE; color:#1B4B3B; border-color:#BFD8C9; }
+  .badge.tplb{ background:#EEF0FA; color:#32417A; border-color:#C9D0EE; }
+  .badge.m010{ background:#E9F4FB; color:#125478; border-color:#B7D9EC; }
+  .badge.wb{ background:#FBE9E5; color:#8E2A18; border-color:#EBB8AB; }
+  @media (prefers-color-scheme: dark){
+    .badge.top{ background:#33290F; color:#F4D68E; border-color:#5E4C22; }
+    .badge.tpla{ background:#1C2E24; color:#9FD8C0; border-color:#2F5744; }
+    .badge.tplb{ background:#1E2438; color:#C9D0FF; border-color:#3A466E; }
+    .badge.m010{ background:#142B38; color:#A6D9F2; border-color:#29546C; }
+    .badge.wb{ background:#3A1D18; color:#FFB4A2; border-color:#6B342B; }
+  }
+  .care-meta{ margin:7px 0 0; font-size:13.5px; font-weight:800; color:var(--ink-2); line-height:1.5; }
+  .care-meta .ck{ color:var(--green); }
+  .card-ph a{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  .ph-note{ margin-left:4px; font-size:12px; font-weight:700; color:var(--muted); }
+  .care-warn{
+    margin:7px 0 0; padding:8px 10px; border-radius:11px; background:var(--amber);
+    border:1px solid var(--amber-line); color:#6A4A12; font-size:13px; font-weight:800; line-height:1.45;
+  }
+  @media (prefers-color-scheme: dark){ .care-warn{ color:#F1D9A0; } }
+  .cand-h{ margin:12px 4px 0; font-size:14px; font-weight:900; color:var(--seal); line-height:1.4; }
+  #careList{ display:flex; flex-direction:column; gap:10px; }
+  .act.wide{ grid-column:1 / -1; }
+  .act.call.wide{ background:var(--green); color:#fff; border-color:transparent; font-size:17px; }
+  @media (prefers-color-scheme: dark){ .act.call.wide{ color:#10241A; } }
   #list{ display:flex; flex-direction:column; gap:10px; }
   .card{
     background:var(--paper); border:1.5px solid var(--line); border-radius:18px; padding:13px 13px 12px;
@@ -143,10 +193,16 @@
     <span class="top-ico" aria-hidden="true">📲</span>
     <div>
       <h1 class="top-t">마스터 원터치 문자 발송판</h1>
-      <p class="top-s">우리동네반장 · 대표자 전용 · 010 번호 63곳</p>
+      <p class="top-s">우리동네반장 · 대표자 전용 · 마스터 63곳 · 요양센터 39곳</p>
     </div>
   </div>
 
+  <div class="maintabs" id="maintabs" role="tablist" aria-label="발송판 고르기">
+    <button type="button" class="mtab" role="tab" data-main="master" aria-selected="true">🏪 마스터 63곳</button>
+    <button type="button" class="mtab" role="tab" data-main="care" aria-selected="false">🏥 요양센터 39곳</button>
+  </div>
+
+  <section id="panel-master" role="tabpanel" aria-label="마스터 63곳">
   <div class="counter" id="counter" role="status" aria-live="polite">오늘 발송 <b>0</b>건 / 전체 완료 <b>0</b> / 63</div>
   <div id="spamWarn" role="note" hidden></div>
 
@@ -161,6 +217,23 @@
 
   <div id="list" aria-live="polite"></div>
   <p class="foot-note">※ 발송 완료 표시는 이 브라우저(폰)에만 저장됩니다. 폰을 바꾸거나 인터넷 기록을 지우면 초기화됩니다.<br>※ 문자 문구는 그대로 보내지 마시고, 사장님 이름만 확인해 보내 주세요.</p>
+  </section>
+
+  <section id="panel-care" role="tabpanel" aria-label="요양센터 39곳" hidden>
+    <div class="care-remind" role="note">평일 09~18시 발송 · 하루 20~30곳 이내 · 장기요양보험/의료행위 제외 · (광고) 및 무료수신거부 포함</div>
+    <div class="counter" id="careCounter" role="status" aria-live="polite">오늘 발송 <b>0</b>건 / 전체 완료 <b>0</b> / 39</div>
+    <div id="careWarn" role="note" hidden></div>
+    <div class="tabs" id="ctabs" role="tablist" aria-label="요양센터 묶음 고르기">
+      <button type="button" class="ctab" role="tab" data-ctab="all" aria-selected="true">전체 39</button>
+      <button type="button" class="ctab" role="tab" data-ctab="top" aria-selected="false">TOP 12 우선</button>
+      <button type="button" class="ctab" role="tab" data-ctab="A" aria-selected="false">방문요양 A안</button>
+      <button type="button" class="ctab" role="tab" data-ctab="B" aria-selected="false">주야간·요양원 B안</button>
+      <button type="button" class="ctab" role="tab" data-ctab="warn" aria-selected="false">확인 필요 ⚠</button>
+    </div>
+    <p class="tabs-note">010 휴대전화 번호가 있는 곳만 '문자 보내기' 버튼으로 문자 앱에 문구가 <b>미리 채워집니다</b>. 031·070 유선번호는 '전화 걸기' 버튼으로 연결하고 '문자 복사' 버튼으로 문구를 복사해 문자·카톡에 붙여넣으세요.<br>010 번호는 대표번호로 먼저 연락하고, 답이 없을 때만 쓰는 편이 안전합니다.</p>
+    <div id="careList" aria-live="polite"></div>
+    <p class="foot-note">※ 발송 완료 체크는 <b>마스터 63곳과 따로</b> 이 브라우저(폰)에만 저장됩니다. 폰을 바꾸거나 기록을 지우면 초기화됩니다.<br>※ 수신거부 요청이 오면 그 기관은 다음 발송부터 빼 주세요.</p>
+  </section>
 </div>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -179,8 +252,8 @@
   var fails = 0, lockUntil = 0, lockTimer = 0, busy = false;
 
   var TPL = {
-    visited: "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 지난번 명함 주셨던 권관호 대표입니다.\n덕소 주민들을 위한 전용 앱 오픈 전에 사장님 업체를 먼저 모시고 싶어 15초 소개 영상과 안내 링크 보내드립니다.\n\n▼ 소개 영상 보기 & 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=5\n\n편하실 때 영상 한번 보시고 궁금한 점 있으시면 편하게 답장 주세요!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711",
-    'new': "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 와부읍·덕소 주민과 동네 사장님을 직접 연결하는 '우리동네반장' 권관호입니다.\n오픈 전 업종별 선착순 소수 업체만 먼저 모시고 있습니다.\n\n▼ 15초 소개 영상 보기 & 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=5\n\n편하실 때 영상 한번 보시고 관심 있으시면 답장 부탁드립니다!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711"
+    visited: "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 지난번 명함 주셨던 권관호 대표입니다.\n덕소 주민들을 위한 전용 앱 오픈 전에 사장님 업체를 먼저 모시고 싶어 15초 소개 영상과 안내 링크 보내드립니다.\n\n▼ 소개 영상 보기 · 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=5\n\n편하실 때 영상 한번 보시고 궁금한 점 있으시면 편하게 답장 주세요!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711",
+    'new': "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 와부읍·덕소 주민과 동네 사장님을 직접 연결하는 '우리동네반장' 권관호입니다.\n오픈 전 업종별 선착순 소수 업체만 먼저 모시고 있습니다.\n\n▼ 15초 소개 영상 보기 · 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=5\n\n편하실 때 영상 한번 보시고 관심 있으시면 답장 부탁드립니다!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711"
   };
   var DATA = [
 {
@@ -688,6 +761,802 @@
 "visited": false
 }
 ];
+  var TPL_CARE = { A: "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 기관장님. 와부읍·덕소에서 동네 생활 도움 앱 '우리동네반장'을 준비하는 권관호 대표입니다.\n\n요양보호사님이 해 주시는 장기요양보험 급여와 의료 행위는 전혀 건드리지 않습니다. 대신 돌봄 시간에는 손이 잘 안 가는 전구 교체·소수리, 무거운 짐 옮기기, 장보기 같은 생활 심부름, 병원·관공서 단순 동행만 동네 반장이 30분 단위로 돕는 '빈틈 보조' 협업을 제안드립니다.\n\n어르신 댁에서 생기는 이런 일을 기관장님이 앱으로 편하게 넘겨 주실 수 있게 준비했고, 쉬는 시간에 요양보호사님이나 지역 어르신이 반장으로 활동하실 길도 함께 열어 두려 합니다.\n\n1월 초 오픈 전에 짧게 인사 한번 드리고 싶습니다. 원하시면 기관으로 찾아가 5분이면 설명드리겠습니다.\n▶ https://wooribanjang.kr/hub.html?v=4\n문의: 010-7932-5711 (대표 권관호)\n무료수신거부: 010-7932-5711", B: "(광고) [덕소 전용 앱 · 1월 초 오픈 예정] 우리동네반장\n안녕하세요, 기관장님. 와부읍·덕소에서 동네 생활 도움 앱 '우리동네반장'을 준비하는 권관호 대표입니다.\n\n시설 안 돌봄, 장기요양보험 급여, 의료 행위는 저희가 전혀 다루지 않습니다. 대신 어르신과 가족분들이 시설 밖에서 겪는 생활 불편 — 전구 교체·소수리, 무거운 짐 옮기기, 장보기 같은 생활 심부름, 병원·관공서 단순 동행 — 을 동네 반장이 30분 단위로 가볍게 돕는 '빈틈 보조' 협업입니다.\n\n보호자분께 이런 도움을 안내해 주시면, 시설 밖 일은 동네 반장이 맡고 시설 안 돌봄은 기관장님이 집중하시는 구조입니다.\n\n1월 초 오픈 전에 짧게 인사 한번 드리고 싶습니다. 원하시면 기관으로 찾아가 5분이면 설명드리겠습니다.\n▶ https://wooribanjang.kr/hub.html?v=4\n문의: 010-7932-5711 (대표 권관호)\n무료수신거부: 010-7932-5711" };
+  var CARE = [
+{
+"id": "A1",
+"name": "와부효방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 224 2층 (도심역 인근·와부농협 도곡지점 2층)",
+"phones": [
+{
+"num": "031-577-7540",
+"digits": "0315777540",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 A(2024) · 요양보호사 131명",
+"top": 1,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A2",
+"name": "사랑드림방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 224 2층2호 (와부효와 같은 건물)",
+"phones": [
+{
+"num": "031-577-3335",
+"digits": "0315773335",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 A(2023) · 요양보호사 80명 (지도 미등재)",
+"top": 6,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A3",
+"name": "바로케어",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 72 2층208호 (덕소한강벽산메가트리움, 덕소역 도보 ~5분)",
+"phones": [
+{
+"num": "031-521-0011",
+"digits": "0315210011",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 A(2023) · 요양보호사 78명",
+"top": 5,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A4",
+"name": "덕소가정방문재가센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 73 2층206-2호 (세양아르비채리버)",
+"phones": [
+{
+"num": "031-521-6767",
+"digits": "0315216767",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 D(2023) · 요양보호사 66명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A5",
+"name": "덕소노인요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 72 1층139호 (덕소한강벽산메가트리움)",
+"phones": [
+{
+"num": "031-521-3031",
+"digits": "0315213031",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 A(2023) · 요양보호사 40명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A6",
+"name": "덕소참사랑방문재가센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 72 상가 206호 (덕소한강벽산메가트리움)",
+"phones": [
+{
+"num": "031-521-4480",
+"digits": "0315214480",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 D(2024) · 요양보호사 42명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A7",
+"name": "나누미방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "수레로 16-2 101호 (덕소역 동측)",
+"phones": [
+{
+"num": "031-510-9800",
+"digits": "0315109800",
+"note": "카카오맵",
+"mobile": false
+},
+{
+"num": "031-510-9805",
+"digits": "0315109805",
+"note": "시복지재단·공단",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 B(2023) · 요양보호사 37명 · 번호 2개",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A8",
+"name": "++산들방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "수레로 20 (덕소역 동측)",
+"phones": [
+{
+"num": "031-576-7095",
+"digits": "0315767095",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 B(2024) · 요양보호사 34명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A9",
+"name": "다산효방문요양센터",
+"kind": "방문요양",
+"addr": "덕소로2번길 37 상가동 지층2호",
+"phones": [
+{
+"num": "031-521-3434",
+"digits": "0315213434",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "요양보호사 34명 (지도 미등재)",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A10",
+"name": "성심효방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로97번길 9 504A호 (일신프라자)",
+"phones": [
+{
+"num": "031-577-7935",
+"digits": "0315777935",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "요양보호사 32명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A11",
+"name": "A+와부방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 85 2층 (덕소역 동측)",
+"phones": [
+{
+"num": "031-521-1293",
+"digits": "0315211293",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "2026-01-01 지정 · 요양보호사 31명",
+"top": 3,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A12",
+"name": "인정방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "수레로1번길 28-12 1층2호",
+"phones": [
+{
+"num": "031-576-7097",
+"digits": "0315767097",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "요양보호사 23명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A13",
+"name": "덕소으뜸방문요양센터",
+"kind": "방문요양",
+"addr": "수레로116번길 16 202-2호",
+"phones": [
+{
+"num": "031-521-1250",
+"digits": "0315211250",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "2024-08 지정 · 요양보호사 22명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A14",
+"name": "다산케어노인복지센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 274 우성상가 A동 210호 (도심역 인근)",
+"phones": [
+{
+"num": "031-576-0555",
+"digits": "0315760555",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "요양보호사 16명",
+"top": 0,
+"warn": true,
+"warnNote": "주소가 두 가지 — 공단 자료엔 '덕소로284번길 13 2층 203호'. 방문 전 확인 필요"
+},
+{
+"id": "A15",
+"name": "아산재가방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "경강로849번길 49 3층 (경강로, 덕소 남측)",
+"phones": [
+{
+"num": "070-8833-9648",
+"digits": "07088339648",
+"note": "인터넷전화",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "평가 D(2023) · 요양보호사 15명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A16",
+"name": "해온방문요양센터",
+"kind": "방문요양",
+"addr": "덕소로 73 204-1호 (세양아르비채리버)",
+"phones": [
+{
+"num": "070-4337-6777",
+"digits": "07043376777",
+"note": "인터넷전화",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "요양보호사 14명",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A17",
+"name": "그리다방문요양센터",
+"kind": "방문요양",
+"addr": "덕소로116번길 20 2층 1-205호 (세양청마루)",
+"phones": [
+{
+"num": "070-7607-8253",
+"digits": "07076078253",
+"note": "인터넷전화",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "2024-12 개원",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A18",
+"name": "삼성케어방문요양센터",
+"kind": "방문요양",
+"addr": "덕소로97번길 6 302호",
+"phones": [
+{
+"num": "010-4334-7654",
+"digits": "01043347654",
+"note": "휴대전화",
+"mobile": true
+}
+],
+"tpl": "A",
+"facts": "공단 기반 정리 사이트만 확인 · 지도 미등재",
+"top": 10,
+"warn": true,
+"warnNote": "공개된 010 번호가 기관장님 개인 휴대전화일 수 있음 — 문자는 (광고)·수신거부 포함 1회만"
+},
+{
+"id": "A19",
+"name": "미소동행방문요양센터",
+"kind": "방문요양·방문목욕",
+"addr": "덕소로 146 상가동 102호 (강변현대아파트)",
+"phones": [
+{
+"num": "031-522-5263",
+"digits": "0315225263",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "2026-07-01 신설 · 요양보호사 6명",
+"top": 12,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "A20",
+"name": "에덴방문요양센터",
+"kind": "방문요양",
+"addr": "석실로488번길 12 2층",
+"phones": [
+{
+"num": "031-522-4906",
+"digits": "0315224906",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "A",
+"facts": "2026-07-01 신설 · 요양보호사 20명",
+"top": 12,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "B1",
+"name": "A+성심주야간보호센터",
+"kind": "주야간보호·방문요양·방문목욕",
+"addr": "덕소로97번길 9 5~6층 504B~506호 (일신프라자)",
+"phones": [
+{
+"num": "031-521-6200",
+"digits": "0315216200",
+"note": "대표",
+"mobile": false
+},
+{
+"num": "031-553-3200",
+"digits": "0315533200",
+"note": "남양주시 공개자료",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 A(2023) · 정원 49·현원 43",
+"top": 3,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "B2",
+"name": "와부데이케어센터",
+"kind": "주야간보호·단기보호",
+"addr": "궁촌로 95-22 (와부읍 동편, 도심역에서 차로 ~5분)",
+"phones": [
+{
+"num": "031-551-8503",
+"digits": "0315518503",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "주야간보호·단기보호 전문",
+"top": 4,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "B3",
+"name": "다원노인복지센터",
+"kind": "주야간보호·단기보호·방문요양·방문목욕",
+"addr": "덕소로 278 3층 304~5,7호 (강변스포렉스, 도심역 인근)",
+"phones": [
+{
+"num": "031-577-5320",
+"digits": "0315775320",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "주야간 B(2024) · 정원 42·현원 39(93%) · 방문요양도 운영(A안 가능)",
+"top": 2,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "B4",
+"name": "미소실버노인복지센터",
+"kind": "주야간보호·방문요양·방문목욕",
+"addr": "덕소로 146 107동 105호 (강변현대아파트)",
+"phones": [
+{
+"num": "031-577-8850",
+"digits": "0315778850",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "주야간 E(2023) · 정원 14·현원 5",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "B5",
+"name": "A+서울실버단기보호센터",
+"kind": "단기보호",
+"addr": "석실로율석길 95 (율석리)",
+"phones": [
+{
+"num": "031-577-7076",
+"digits": "0315777076",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 B · 정원 23·현원 18",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C1",
+"name": "덕소효드림요양원",
+"kind": "노인요양시설",
+"addr": "덕소로 278 401~404호 (강변스포렉스 4층)",
+"phones": [
+{
+"num": "031-576-5357",
+"digits": "0315765357",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 B · 정원 23·현원 23 (만실)",
+"top": 9,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C2",
+"name": "성림케어 덕소센터 요양원",
+"kind": "노인요양시설",
+"addr": "수레로1번길 8 (선플렉스 별관 5층)",
+"phones": [
+{
+"num": "031-553-2001",
+"digits": "0315532001",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C3",
+"name": "덕소행복한요양원",
+"kind": "노인요양공동생활가정",
+"addr": "덕소로 73 3층 301호 (세양아르비채리버)",
+"phones": [
+{
+"num": "031-577-8030",
+"digits": "0315778030",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "같은 번호로 '덕소행복한재가복지센터'도 등재",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C4",
+"name": "한사랑요양원",
+"kind": "노인요양시설",
+"addr": "수레로9번길 13 402,403호 (아이비타워)",
+"phones": [
+{
+"num": "031-577-0133",
+"digits": "0315770133",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 A · 정원 16·현원 15",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C5",
+"name": "봄날한강요양원",
+"kind": "노인요양시설",
+"addr": "덕소로 196-63 (도곡리, 도심역 서측)",
+"phones": [
+{
+"num": "031-577-2000",
+"digits": "0315772000",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C6",
+"name": "보노요양원",
+"kind": "노인요양시설",
+"addr": "양정로219번길 197 (와부읍 북측)",
+"phones": [
+{
+"num": "031-577-7208",
+"digits": "0315777208",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "공단엔 '사라노인요양시설' — 같은 주소·같은 번호",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C7",
+"name": "삼성스위트너싱홈",
+"kind": "노인요양시설",
+"addr": "팔당로139번길 11-45 (팔당리)",
+"phones": [
+{
+"num": "031-577-3340",
+"digits": "0315773340",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 A · 정원 49·현원 46(94%)",
+"top": 7,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C8",
+"name": "팔당한강요양원",
+"kind": "노인요양시설",
+"addr": "팔당로139번길 15 (팔당리)",
+"phones": [
+{
+"num": "031-521-7700",
+"digits": "0315217700",
+"note": "카카오맵",
+"mobile": false
+},
+{
+"num": "031-559-7575",
+"digits": "0315597575",
+"note": "시복지재단·공단",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 B · 정원 97·현원 83 (와부읍 최대)",
+"top": 8,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C9",
+"name": "한강요양원",
+"kind": "노인요양시설",
+"addr": "팔당로139번길 11-16 (팔당리)",
+"phones": [
+{
+"num": "031-566-7575",
+"digits": "0315667575",
+"note": "대표",
+"mobile": false
+},
+{
+"num": "010-5288-0333",
+"digits": "01052880333",
+"note": "구글지도",
+"mobile": true
+}
+],
+"tpl": "B",
+"facts": "팔당 요양원 · 010은 대표번호로 먼저 연락 후 사용",
+"top": 11,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C10",
+"name": "A+서울실버노인전문요양원",
+"kind": "노인요양시설",
+"addr": "석실로율석길 95 (율석리)",
+"phones": [
+{
+"num": "031-577-7076",
+"digits": "0315777076",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 B · 정원 29·현원 29",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C11",
+"name": "성심실버요양원 2호점",
+"kind": "노인요양공동생활가정",
+"addr": "덕소로97번길 9 508,509호 (일신프라자)",
+"phones": [
+{
+"num": "031-577-1611",
+"digits": "0315771611",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 C · 정원 9·현원 6",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C12",
+"name": "새순요양원",
+"kind": "노인요양공동생활가정",
+"addr": "수레로9번길 11 3층 302-A,B호 (선플렉스)",
+"phones": [
+{
+"num": "031-576-0122",
+"digits": "0315760122",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "평가 C · 정원 9·현원 9",
+"top": 0,
+"warn": false,
+"warnNote": ""
+},
+{
+"id": "C13",
+"name": "강변휴요양원 1",
+"kind": "노인요양공동생활가정",
+"addr": "수레로9번길 11 301-A호 (선플렉스)",
+"phones": [
+{
+"num": "031-576-6236",
+"digits": "0315766236",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "시복지재단 옛 '한사랑너싱홈1' 번호",
+"top": 0,
+"warn": true,
+"warnNote": "공단 현행 목록엔 '강변휴요양원1'로 등재 — 옛 번호라 방문 전 확인 필요"
+},
+{
+"id": "C14",
+"name": "강변휴요양원 2",
+"kind": "노인요양공동생활가정",
+"addr": "수레로9번길 11 301B,301C호 (선플렉스)",
+"phones": [
+{
+"num": "031-576-6235",
+"digits": "0315766235",
+"note": "",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "시복지재단 옛 '한사랑너싱홈2' 번호",
+"top": 0,
+"warn": true,
+"warnNote": "공단 현행 목록엔 '강변휴요양원2'로 등재 — 옛 번호라 방문 전 확인 필요"
+}
+];
+  var CARE_CANDS = [
+{
+"id": "확인1",
+"name": "다사랑요양원",
+"kind": "노인요양시설",
+"addr": "수레로1번길 16",
+"phones": [
+{
+"num": "010-3736-1390",
+"digits": "01037361390",
+"note": "구글지도",
+"mobile": true
+},
+{
+"num": "031-521-7968",
+"digits": "0315217968",
+"note": "2021년 남양주시 자료",
+"mobile": false
+}
+],
+"tpl": "B",
+"facts": "공단 최신(2026-06) 목록에 없음",
+"top": 0,
+"warn": true,
+"warnNote": "운영 여부 확인 필요 — 전화로 확인된 뒤에만 명단에 넣고 발송하세요"
+}
+];
+  var CARE_SENT_KEY = 'wbw.outreach.care.sent.v1';
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -917,6 +1786,139 @@
     }
   }
 
+  /* ── 🏥 요양센터 39곳 (마스터 63곳과 탭·저장키 완전히 분리) ── */
+  var MAIN_TAB = 'master';
+  var CARE_TAB = 'all';
+
+  function digitsOf(p){ return String(p || '').replace(/[^0-9]/g, ''); }
+  function loadCareSent(){
+    try {
+      var v = JSON.parse(localStorage.getItem(CARE_SENT_KEY) || '{}');
+      return (v && typeof v === 'object') ? v : {};
+    } catch(e){ return {}; }
+  }
+  function saveCareSent(o){
+    try { localStorage.setItem(CARE_SENT_KEY, JSON.stringify(o || {})); } catch(e){}
+  }
+  function careTodayCount(sent){
+    var t0 = startOfToday(), n = 0;
+    CARE.forEach(function(it){ var ts = Number(sent[it.id] || 0); if (ts && ts >= t0) n++; });
+    return n;
+  }
+  function careTotalDone(sent){
+    var n = 0;
+    CARE.forEach(function(it){ if (Number(sent[it.id] || 0) > 0) n++; });
+    return n;
+  }
+  function findCare(id){
+    var all = CARE.concat(CARE_CANDS);
+    for (var i = 0; i < all.length; i++){ if (all[i].id === id) return all[i]; }
+    return null;
+  }
+  function careTemplateOf(it){ return TPL_CARE[it.tpl === 'B' ? 'B' : 'A']; }
+  function careSmsHref(phone, it){
+    return 'sms:' + digitsOf(phone) + '?body=' + encodeURIComponent(careTemplateOf(it));
+  }
+  function careFilter(it){
+    if (CARE_TAB === 'all') return true;
+    if (CARE_TAB === 'top') return !!it.top;
+    if (CARE_TAB === 'A') return it.tpl === 'A';
+    if (CARE_TAB === 'B') return it.tpl === 'B';
+    if (CARE_TAB === 'warn') return !!it.warn;
+    return true;
+  }
+  function careCardHTML(it, sent){
+    var isSent = Number(sent[it.id] || 0) > 0;
+    var phones = it.phones || [];
+    var primary = phones[0] || {num:'', digits:'', note:'', mobile:false};
+    var mobilePhones = phones.filter(function(ph){ return ph.mobile; });
+    var primaryMobile = !!primary.mobile;
+    var smsPhone = primaryMobile ? primary.num : (mobilePhones.length ? mobilePhones[0].num : '');
+    var badges = '<span class="badge ' + (it.tpl === 'B' ? 'tplb' : 'tpla') + '">' + (it.tpl === 'B' ? 'B안 · 주야간·요양원' : 'A안 · 재가·방문요양') + '</span>';
+    if (it.top) badges += '<span class="badge top">TOP ' + it.top + ' 우선</span>';
+    if (mobilePhones.length) badges += '<span class="badge m010">010 휴대전화</span>';
+    if (it.warn) badges += '<span class="badge wb">⚠ 확인 필요</span>';
+    var phonesHTML = phones.map(function(ph){
+      var tag = ph.mobile ? '휴대전화' : '';
+      var parts = [];
+      if (tag) parts.push(tag);
+      if (ph.note && ph.note !== tag) parts.push(ph.note);
+      var note = parts.join(' · ');
+      return '<p class="card-ph"><a href="tel:' + esc(ph.digits) + '" aria-label="' + esc(it.name + ' ' + ph.num + ' 전화 걸기') + '">' + esc(ph.num) + '</a>' +
+        (note ? '<span class="ph-note">' + esc(note) + '</span>' : '') + '</p>';
+    }).join('');
+    var acts = '';
+    var doneBtn = '<button type="button" class="act done' + (primaryMobile ? ' wide' : '') + '" data-cdone="' + esc(it.id) + '" aria-pressed="' + (isSent ? 'true' : 'false') + '">' + (isSent ? '✅ 발송 완료 체크 ✓' : '✅ 발송 완료 체크') + '</button>';
+    if (primaryMobile){
+      acts += '<a class="act sms wide" href="' + esc(careSmsHref(primary.num, it)) + '" aria-label="' + esc(it.name + ' ' + primary.num + ' 문자 보내기') + '">📲 문자 보내기</a>';
+      acts += '<a class="act call" href="tel:' + esc(primary.digits) + '">📞 전화 걸기</a>';
+      acts += '<button type="button" class="act copy" data-ccopy="' + esc(it.id) + '">📋 문자 복사</button>';
+      acts += doneBtn;
+    } else {
+      acts += '<a class="act call wide" href="tel:' + esc(primary.digits) + '" aria-label="' + esc(it.name + ' ' + primary.num + ' 전화 걸기') + '">📞 전화 걸기</a>';
+      if (smsPhone){
+        acts += '<a class="act sms wide" href="' + esc(careSmsHref(smsPhone, it)) + '" aria-label="' + esc(it.name + ' ' + smsPhone + ' 문자 보내기') + '">📲 문자 보내기 (' + esc(smsPhone) + ')</a>';
+      }
+      acts += '<button type="button" class="act copy" data-ccopy="' + esc(it.id) + '">📋 문자 복사</button>';
+      acts += doneBtn;
+    }
+    return '<article class="card care-card' + (isSent ? ' sent' : '') + '" data-cid="' + esc(it.id) + '">' +
+      '<div class="card-top"><span class="ccode">' + esc(it.id) + '</span><h2 class="card-nm">' + esc(it.name) + '</h2></div>' +
+      '<div class="cbadges">' + badges + '</div>' +
+      '<p class="care-meta"><span class="ck">' + esc(it.kind) + '</span> · ' + esc(it.addr) + '</p>' +
+      phonesHTML +
+      ((it.facts || isSent) ? '<p class="card-sub">' + esc(it.facts || '') + (it.facts && isSent ? ' · ' : '') + (isSent ? '✅ 발송 완료' : '') + '</p>' : '') +
+      (it.warnNote ? '<p class="care-warn">⚠ ' + esc(it.warnNote) + '</p>' : '') +
+      '<div class="acts">' + acts + '</div>' +
+    '</article>';
+  }
+  function paintCareCounter(sent){
+    var td = careTodayCount(sent), dn = careTotalDone(sent);
+    var c = $('careCounter');
+    if (c) c.innerHTML = '오늘 발송 <b>' + td + '</b>건 / 전체 완료 <b>' + dn + '</b> / 39';
+    var warn = $('careWarn');
+    if (warn){
+      if (td >= 20){
+        warn.hidden = false;
+        warn.textContent = td > 30
+          ? '⚠️ 오늘 ' + td + '곳 발송 — 통신사 스팸 차단 위험이 커요. 나머지는 내일 나눠 보내 주세요.'
+          : '⚠️ 오늘 ' + td + '곳 발송 — 하루 20~30곳 이내로 나눠 보내 주세요. 지금은 잠시 멈추고 내일 이어서 보내는 것이 안전합니다.';
+      } else { warn.hidden = true; warn.textContent = ''; }
+    }
+  }
+  function renderCare(){
+    var sent = loadCareSent();
+    paintCareCounter(sent);
+    var list = $('careList');
+    if (!list) return;
+    var rows = CARE.filter(function(it){ return careFilter(it); });
+    var html = rows.map(function(it){ return careCardHTML(it, sent); }).join('');
+    if (!rows.length) html = '<div class="empty">이 묶음에 해당하는 요양센터가 없어요.</div>';
+    if (CARE_TAB === 'all' || CARE_TAB === 'warn'){
+      var cands = CARE_CANDS.filter(function(it){ return CARE_TAB !== 'warn' || !!it.warn; });
+      if (cands.length){
+        html += '<div class="cand-h">⚠ 39곳에 넣기 전에 확인이 필요한 후보</div>';
+        html += cands.map(function(it){ return careCardHTML(it, sent); }).join('');
+      }
+    }
+    list.innerHTML = html;
+    var tabs = document.querySelectorAll('.ctab');
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-ctab') === CARE_TAB ? 'true' : 'false');
+    }
+  }
+  function setMainTab(name){
+    MAIN_TAB = (name === 'care') ? 'care' : 'master';
+    var pm = $('panel-master'), pc = $('panel-care');
+    if (pm) pm.hidden = MAIN_TAB !== 'master';
+    if (pc) pc.hidden = MAIN_TAB !== 'care';
+    var mt = document.querySelectorAll('.mtab');
+    for (var i = 0; i < mt.length; i++){
+      mt[i].setAttribute('aria-selected', mt[i].getAttribute('data-main') === MAIN_TAB ? 'true' : 'false');
+    }
+    if (MAIN_TAB === 'care') renderCare(); else render();
+  }
+
   var toastTimer = 0;
   function toast(t){
     var el = $('toast');
@@ -949,13 +1951,42 @@
     var gate = $('gate'), board = $('board');
     if (gate) gate.hidden = true;
     if (board) board.hidden = false;
-    render();
+    setMainTab(MAIN_TAB);
   }
 
   document.addEventListener('click', function(e){
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('#go')){ submitPin(); return; }
+    var mt = t.closest('.mtab');
+    if (mt){
+      setMainTab(mt.getAttribute('data-main') || 'master');
+      return;
+    }
+    var ct = t.closest('.ctab');
+    if (ct){
+      CARE_TAB = ct.getAttribute('data-ctab') || 'all';
+      renderCare();
+      return;
+    }
+    var cc = t.closest('[data-ccopy]');
+    if (cc){
+      var cce = findCare(cc.getAttribute('data-ccopy') || '');
+      if (!cce) return;
+      if (writeClipboard(careTemplateOf(cce))) toast('📋 ' + cce.name + ' ' + (cce.tpl === 'B' ? 'B안' : 'A안') + ' 문구를 복사했어요 · 문자·카톡에 붙여넣기 하세요');
+      else toast('복사가 막혀 있어요 · [📞 전화 걸기]로 연결해 주세요');
+      return;
+    }
+    var cd = t.closest('[data-cdone]');
+    if (cd){
+      var cid = cd.getAttribute('data-cdone') || '';
+      var csent = loadCareSent();
+      if (Number(csent[cid] || 0) > 0){ delete csent[cid]; toast('↩️ 발송 완료 표시를 풀었어요'); }
+      else { csent[cid] = Date.now(); toast('✅ 발송 완료로 표시했어요'); }
+      saveCareSent(csent);
+      renderCare();
+      return;
+    }
     var tab = t.closest('.tab');
     if (tab){
       CUR_TAB = tab.getAttribute('data-tab') || 'all';
