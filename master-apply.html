@@ -136,6 +136,26 @@
   .perk b{display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35; color:var(--ink)}
   .perk p{margin:4px 0 0; font-size:15.5px; font-weight:700; color:var(--ink2); letter-spacing:-.02em; line-height:1.5}
 
+  /* ---------- 🎬 가게 매장 홍보 영상 제작 지원 — 함께 드리는 혜택 (2026-12-22) ---------- */
+  .videocallout{
+    display:flex; gap:12px; align-items:flex-start; margin-top:11px;
+    background:linear-gradient(160deg,var(--coral-soft),var(--paper) 78%);
+    border:1.5px solid var(--coral); border-radius:18px;
+    padding:15px 14px; box-shadow:var(--sh);
+  }
+  .videocallout__ic{
+    flex:0 0 40px; width:40px; height:40px; border-radius:14px;
+    background:var(--coral); color:#FFFFFF; font-size:22px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .videocallout__tx{min-width:0}
+  .videocallout__tag{
+    display:inline-block; margin:0 0 4px; padding:2px 8px; border-radius:999px;
+    background:var(--coral); color:#FFFFFF; font-size:12px; font-weight:900; letter-spacing:-.01em;
+  }
+  .videocallout b{display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; line-height:1.35; color:var(--ink)}
+  .videocallout p{margin:4px 0 0; font-size:15.5px; font-weight:700; color:var(--ink2); letter-spacing:-.02em; line-height:1.5}
+
   /* ---------- 입점 플랜 2가지 (2026-12-20 확정) ---------- */
   .plans2{display:grid; gap:11px}
   .plan2{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; padding:15px 14px; box-shadow:var(--sh)}
@@ -505,6 +525,14 @@
         <div><b>먼저 시안으로 보고 OK 후 게시</b><p>사장님 전용 시안을 먼저 만들어 보여 드리고 최종 동의 후에만 앱에 노출됩니다.</p></div>
       </li>
       </ol>
+      <div class="videocallout" id="videoPerk">
+        <span class="videocallout__ic" aria-hidden="true"><span class="cico i-movie"></span></span>
+        <div class="videocallout__tx">
+          <span class="videocallout__tag">함께 드리는 혜택</span>
+          <b>가게 매장 홍보 영상 제작 지원</b>
+          <p>우리 가게의 매력을 담은 짧은 매장 홍보 영상(15초)도 함께 제작해 드려요. 세부 구성과 일정은 입점 상담 시 안내드립니다.</p>
+        </div>
+      </div>
     </section>
 
     <!-- ============ 02 입점 구성 2가지 ============ -->
