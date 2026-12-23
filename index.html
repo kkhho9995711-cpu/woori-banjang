@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-095358">
+<meta name="wb-version" content="20261223-110952">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -4150,7 +4150,27 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
   color:var(--ink-2); font-size:13px; font-weight:900; letter-spacing:-.02em;
 }
 .mq-btn.ok{ background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg); }
+.mq-btn.reject{ color:#9A3D0A; border-color:rgba(194,78,14,.45); background:rgba(194,78,14,.08); }
+.mq-btn.danger{ color:#A3261B; border-color:rgba(180,67,47,.5); background:rgba(180,67,47,.08); }
 .mq-btn:active{ transform:scale(.98); }
+.mq-btn[disabled]{ opacity:.55; cursor:default; }
+.mq-card.rejected{ border-color:rgba(180,67,47,.55); background:linear-gradient(160deg,rgba(180,67,47,.07),var(--paper)); }
+.mq-badge.rejected{ color:#A3261B; border-color:rgba(180,67,47,.5); background:rgba(180,67,47,.12); }
+.mq-reason{ color:#8E2F21; background:rgba(180,67,47,.08); border:1px solid rgba(180,67,47,.25); border-radius:10px; padding:6px 9px; }
+.mq-reason b{ font-weight:900; }
+.mq-inline{ margin-top:9px; padding:10px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper-2); }
+.mq-inline-rej{ border-color:rgba(194,78,14,.45); background:rgba(194,78,14,.05); }
+.mq-inline-del{ border-color:rgba(180,67,47,.5); background:rgba(180,67,47,.06); }
+.mq-inlbl{ display:block; margin-bottom:6px; font-size:12px; font-weight:900; color:var(--ink); }
+.mq-inlbl span{ font-weight:700; color:var(--muted); }
+.mq-intext{ display:block; width:100%; min-height:62px; padding:9px 10px; border:1px solid var(--line); border-radius:10px;
+  background:var(--paper); color:var(--ink); font-family:'Pretendard',sans-serif; font-size:13px; line-height:1.5; resize:vertical; box-sizing:border-box; }
+.mq-intext:focus{ outline:2px solid var(--green); outline-offset:1px; }
+.mq-delq{ margin:0 0 3px; font-size:13.5px; font-weight:900; color:#8E2F21; word-break:keep-all; }
+.mq-delsub{ margin:0 0 8px; font-size:11.5px; line-height:1.5; color:var(--ink-2); word-break:keep-all; }
+.mq-inacts{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.mq-inacts .mq-btn{ min-height:44px; }
+.mq-acts .mq-btn{ min-height:44px; }
 /* 🏪 상세 페이지 입력침 — 등록 폼 구역 나누기 · 수정 중 표시 */
 .ms-sub-h{
   display:block; margin:16px 0 9px; padding-top:12px; border-top:1px dashed var(--line);
@@ -4199,6 +4219,8 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
 .mbk-pre{ margin:0; white-space:pre-wrap; word-break:break-word; font-family:'Pretendard',sans-serif; font-size:12px; line-height:1.55; color:var(--ink-2); -webkit-user-select:text; user-select:text; }
 @media (prefers-color-scheme:dark){
   .mq-badge.pending{ color:#F2C9A8; }
+  .mq-badge.rejected{ color:#FFB4A6; }
+  .mq-reason{ color:#FFB4A6; }
 }
 
 /* ==================================================================
@@ -5195,6 +5217,8 @@ body.msd-lock{overflow:hidden}
   letter-spacing:-.02em;color:var(--ink);word-break:keep-all;
 }
 .msd-sub{margin:3px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.msd-intro{margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--green-soft);
+  border:1px solid rgba(47,107,79,.22); font-size:13.5px; font-weight:800; line-height:1.55; color:var(--ink); word-break:keep-all}
 .msd-x{
   flex:0 0 auto;width:34px;height:34px;border-radius:999px;
   border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
@@ -11267,7 +11291,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   global.WBMap = WBMap;
 })(window);
 </script>
-<script>window.WB_HERO_MINI = "hanbit_hero_mini.mp4";</script>
+<script>window.WB_HERO_MINI = "hanbit_hero_mini.mp4";</script><script>window.WB_CHANGUP_VIDEO = "videos/changup_promo_15s.mp4";</script>
 <script>
 (function(){
   'use strict';
@@ -13868,7 +13892,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var POLICY_BAKED = {"cat_max": 3, "cat_min": 1, "forbidden_words": ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "새끼", "씹", "미친", "tlqkf", "wlfkf", "qudtls", "qkek"], "nick_max": 8, "nick_min": 2, "notice_banner": "", "phone_unique": true, "prelaunch_lock": true, "source": "default", "updated_at": ""};
   /* 🏆 마스터 반장 게시 업체 — 공개 웹(백엔드 없음)은 빌드할 때 api/load 의 masters 를 이 자리에 박습니다.
      (web/build.py → web/masters_baked.json · python3 web/masters_bake.py) 앱은 서버 api/load 에서 바로 읽습니다. */
-  var MASTERS_BAKED = [{"approved_at": "2026-12-18T10:01:01+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "팝업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌지 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "", "fax": "", "first_connect": true, "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 등록 업체 (정식 계약 협의 중)", "phone": "", "photos": ["hanbit_empathy_1.jpg", "hanbit_empathy_2.jpg", "hanbit_empathy_3.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "specialties": ["도어락", "수전·배관", "LED·전기"], "tel": "", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}];
+  var MASTERS_BAKED = [{"approved_at": "2026-12-18T10:01:01+00:00", "area": "남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_addr": "경기도 남양주시 와부읍 수레로 6 (덕소리 474-14)", "biz_name": "한빛철물마트", "biz_no": "", "booking_count": 0, "catalog": [{"items": ["LED 조명등", "콘센트", "환풍기", "차단기", "인터폰", "전기배선", "센서등"], "name": "전기"}, {"items": ["샤워·싱크수전", "세면기 수전", "양변기", "수도계량기", "수도부속교체", "팝업·트랩", "욕실실리콘"], "name": "수도"}, {"items": ["디지털도어록", "현관도어록", "방문도어록", "현관보조키", "안전고리", "스토퍼"], "name": "도어"}, {"items": ["천장건조대", "커튼봉", "현관방충망", "창문방충망", "문고리", "베란다 선반", "렌지 후드", "다용도실앵글"], "name": "기타"}], "category": "공구·설비", "email": "", "fax": "", "first_connect": true, "fixed_booking": {"fee_rate": 0, "items": [{"key": "visit", "name": "기본 출장·설치", "price": 30000}, {"key": "faucet1", "name": "수전 1개 교체", "price": 30000}, {"key": "led1", "name": "LED 조명등 1개 교체", "price": 30000}, {"key": "led2", "name": "LED 조명등 2개 교체", "price": 50000}], "label": "한빛철물마트 전용 정찰가", "notice": "공임 기준 · 부품/자재비 별도(고객 준비 또는 현장 실비)"}, "hours": "", "id": "ms-hanbit01", "intro": "출장·설치 전문 집수리 철물점 — 전기 LED 조명등·콘센트·환풍기·차단기·인터폰·배선·센서등 / 수도 샤워·싱크·세면기 수전·양변기·계량기·트랩·실리콘 / 도어 디지털·현관·방문 도어록·보조키·안전고리·스토퍼 / 기타 천장건조대·커튼봉·방충망·문고리·선반·후드·앵글", "is_sample": false, "license_info": "집수리전문철물점 · 출장·설치 전문 한빛철물마트 · 전기·수도·도어·기타 4대 분야", "master_no": 1, "notice": "🏆 우리동네반장 1호 마스터 · 등록 업체 (정식 계약 협의 중)", "phone": "", "photos": ["hanbit_empathy_1.jpg", "hanbit_empathy_2.jpg", "hanbit_empathy_3.jpg"], "price_summary": "출장·설치 30,000원 · 수전 교체 30,000원 · LED 1개 30,000원 / 2개 50,000원", "price_table": [{"item": "기본 출장·설치비", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "수전 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 1개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "30,000원"}, {"item": "LED 조명등 2개 교체", "note": "공임 기준 · 부품/자재비 별도", "price": "50,000원"}], "rep_name": "이인환", "specialties": ["도어락", "수전·배관", "LED·전기"], "tel": "", "tier": "premium", "video_url": "videos/master_01_hanbit.mp4"}, {"approved_at": "2026-12-23T01:58:10+00:00", "area": "경기도 남양주시 와부읍 덕소로2번길 135", "biz_addr": "경기도 남양주시 와부읍 덕소로2번길 135", "biz_name": "창업공간", "biz_no": "111-07-92662", "booking_count": 0, "catalog": [], "category": "디지털·홍보 제작", "email": "", "fax": "", "first_connect": true, "fixed_booking": {"fee_rate": 0, "items": [{"key": "card", "name": "온라인 명함", "price": 9900}, {"key": "image1", "name": "매장 홍보 이미지", "price": 12000}, {"key": "flyer_a4", "name": "A4 전단 디자인", "price": 19000}, {"key": "shortform", "name": "15초 숏폼 영상", "price": 39000}, {"key": "naver_map", "name": "네이버 지도 등록", "price": 39000}, {"key": "promo_video", "name": "홍보 동영상 (30초)", "price": 79000}], "label": "창업공간 전용 정찰가", "notice": "제작비 6종 정찰가 · VAT 포함 · 수정 1회 포함 · 2~3일 완성 · 문자 상담 기준 1~2일 내 회신"}, "hours": "평일 10:00~20:00 · 문자 상담 기준 · 1~2일 내 회신", "id": "ms-changup02", "intro": "가게는 그대로, 보이는 방법만 바꿉니다 — 동네 사장님 디지털·홍보 제작소", "is_sample": false, "license_info": "사업자등록번호 111-07-92662 · 통신판매업신고 제 2026-와부조안-0385 호", "master_no": 2, "notice": "🏆 우리동네반장 2호 마스터 · 대표자 직접 운영 (제작비 6종 정찰가 · VAT 포함 · 수정 1회 포함 · 2~3일 완성)\n문자 상담 기준 · 1~2일 내 회신 · 통신판매업신고 제 2026-와부조안-0385 호\n※ 전·후 비교 및 예시 사진은 이해를 돕기 위한 예시 연출 사진입니다. 주변 시세는 2026년 외주 시장 조사 기준이며, 실제 견적은 작업 범위에 따라 달라질 수 있습니다.", "phone": "", "photos": ["changup02_hero_ba.png", "changup_sig_02.png", "changup02_real_1.jpg", "changup_sig_04.png", "changup_sig_03.png", "changup_sig_05.png", "changup_sig_06.png", "changup_sig_07.png", "changup_sig_08.png", "changup02_real_2.jpg"], "price_summary": "온라인 명함 9,900원 · 매장 홍보 이미지 12,000원 · A4 전단 19,000원 · 15초 숏폼 39,000원 · 네이버 지도 39,000원 · 홍보 동영상 79,000원", "price_table": [{"item": "온라인 명함", "note": "카톡·문자로 보내는 모바일 명함 · 시세 2.2~5만 원", "price": "9,900원"}, {"item": "매장 홍보 이미지", "note": "SNS·당근·매장 배너 1장 · 시세 2.5~5만 원", "price": "12,000원"}, {"item": "A4 전단 디자인", "note": "게시판·우편함·매장 비치용 · 시세 5~12만 원", "price": "19,000원"}, {"item": "15초 숏폼 영상", "note": "릴스·쇼츠·당근용 짧은 클립 · 시세 3~6.2만 원", "price": "39,000원"}, {"item": "네이버 지도 등록", "note": "사진·영업시간·메뉴 세팅 · 시세 7.4만 원~", "price": "39,000원"}, {"item": "홍보 동영상 (30초)", "note": "자막·BGM·가게 소개 본편 · 시세 7.5~15만 원", "price": "79,000원"}], "rep_name": "권관호", "specialties": ["온라인 명함", "15초 숏폼", "네이버 지도"], "tel": "", "tier": "premium", "video_url": "videos/changup_promo_15s.mp4"}];
 
   /* 공개 웹 빌드도 함께 쓰는 자리 — 실서비스에는 가짜 샘플 미션을 넣지 않습니다.
      (데모용 샘플 주문은 '예시' 배지로 따로 격리해 보여 주는 카드로만 남깁니다.) */
@@ -25976,6 +26000,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function msVideoSrc(m){
     var id = String((m && m.id) || '');
     if(MS_VIDEO_EMPATHY[id]) return (typeof window !== 'undefined' && window.WB_HERO_MINI) || 'hanbit_hero_mini.mp4';
+    /* 🏪 2호 창업공간 15초 소개 영상 — 미니앱은 페이지 안 base64(WB_CHANGUP_VIDEO), 공개 웹은 videos/changup_promo_15s.mp4 */
+    if(id === 'ms-changup02' || String((m && m.video_url) || '').indexOf('changup_promo_15s') >= 0)
+      return (typeof window !== 'undefined' && window.WB_CHANGUP_VIDEO) || 'videos/changup_promo_15s.mp4';
     var map = (typeof window !== 'undefined' && window.WB_MASTER_VIDEO) || {};
     var v = String((m && m.video_url) || '');
     if(!v || /^https?:\/\//i.test(v)) return '';
@@ -26391,6 +26418,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(firstOnly){
       out += '<p class="msd-firstline"><span class="cico i-link" aria-hidden="true"></span> ' + MS_LINK_LINE + '</p>';
     }
+    /* 🏪 2026-12-23 — 2호 창업공간 등 한 줄 소개(intro)를 상세 맨 위에도 보여 줍니다(1호 한빛은 28품목 안내로 대신). */
+    if(String(m.id || '') !== HB_GUIDE_ID && m.intro){
+      out += '<p class="msd-intro">' + esc(m.intro) + '</p>';
+    }
 
     /* 🎬 소개 영상 — 시그니처 브랜드관(1호 한빛철물마트)은 사진 바로 아래에서 한 번에 재생
        2026-12-19 (#26600) 한빛은 사장님 개인 번호가 없는 10초 공감 영상(hanbit_hero_mini)으로 교체 */
@@ -26398,7 +26429,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var vsrc = msVideoSrc(m);
     var vtitle = msVideoTitle(m);
     if(vsrc && pref){
-      var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata" ' +
+      var vposter = (String(m.id || '') === 'ms-changup02') ? ' poster="changup_poster.jpg"' : '';
+      var vin = '<video class="msd-video-el" id="msdVideo" controls playsinline preload="metadata"' + vposter + ' ' +
           'aria-label="' + esc((m.biz_name || '업체') + ' ' + vtitle) + '">' +
           '<source src="' + esc(vsrc) + '" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없어요</video>' +
         '<p class="msd-video-n"><span class="cico i-movie" aria-hidden="true"></span> ' + esc(vtitle) + ' — 재생 버튼을 누르면 바로 재생됩니다</p>';
@@ -27015,6 +27047,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
 
   /* ---------------- ⚙️ 운영 · 마스터 반장 관리 ---------------- */
+  /* 2026-12-23 관호님 지시 — 받지 않을 마스터 업체 처리는 '반려(사유 기록)'와 '완전 삭제' 둘 다.
+     미니앱 WebView 는 prompt()/confirm()/alert() 창을 띄우지 못하므로 카드 안 인라인으로 처리합니다. */
+  var msAdmUi = { reject: '', del: '', reason: '' };
+
   function renderMasterAdmin(){
     renderMasterBookings();
     var box = $('#masterQueue');
@@ -27024,20 +27060,26 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     (function(){
       var pend = rows.filter(function(m){ return m && (m.status || 'pending') === 'pending'; }).length;
       var show = rows.filter(function(m){ return m && m.status === 'approved'; }).length;
-      admSetBadge('admBadgeMaster', pend ? ('승인 대기 ' + pend + '건') : (rows.length ? (show + '곳 게시 중') : '0곳'), pend > 0);
+      var rej = rows.filter(function(m){ return m && m.status === 'rejected'; }).length;
+      var badge = pend ? ('승인 대기 ' + pend + '건') : (rows.length ? (show + '곳 게시 중') : '0곳');
+      if(!pend && rej) badge += ' · 반려 ' + rej + '건';
+      admSetBadge('admBadgeMaster', badge, pend > 0);
     })();
     if(!rows.length){
       box.innerHTML = '<div class="mq-empty"><b>아직 마스터 반장 입점 신청이 없어요</b>' +
-        '<span>신청이 들어오면 여기에서 승인·게시하거나 숨길 수 있어요.</span></div>';
+        '<span>신청이 들어오면 여기에서 승인·게시하거나 반려·삭제할 수 있어요.</span></div>';
       return;
     }
     box.innerHTML = rows.map(function(m){
       var st = m.status || 'pending';
-      var label = m.status_label || ({ pending:'승인 대기', approved:'게시 중', hidden:'숨김' }[st] || st);
+      var label = m.status_label || ({ pending:'승인 대기', approved:'게시 중', hidden:'숨김', rejected:'반려' }[st] || st);
+      var mid = String(m.id || '');
       var acts = '<button type="button" class="mq-btn" data-medit="' + esc(m.id) + '"><span class="cico i-memo" aria-hidden="true"></span> 수정</button>';
       if(st !== 'approved') acts += '<button type="button" class="mq-btn ok" data-mst="' + esc(m.id) + '" data-mstst="approved">승인·게시</button>';
       if(st !== 'hidden') acts += '<button type="button" class="mq-btn" data-mst="' + esc(m.id) + '" data-mstst="hidden">숨김</button>';
       if(st === 'approved') acts += '<button type="button" class="mq-btn" data-mst="' + esc(m.id) + '" data-mstst="pending">검수 대기로</button>';
+      if(st !== 'rejected') acts += '<button type="button" class="mq-btn reject" data-mrej="' + esc(m.id) + '"><span class="cico i-alert" aria-hidden="true"></span> 반려</button>';
+      acts += '<button type="button" class="mq-btn danger" data-mdel="' + esc(m.id) + '"><span class="cico i-close" aria-hidden="true"></span> 삭제</button>';
       /* 🏪 상세 페이지 준비 상황 — 사업자정보·가격표·사진이 다 차 있는지 한눈에 */
       var nPh = Array.isArray(m.photos) ? m.photos.length : 0;
       var nPt = Array.isArray(m.price_table) ? m.price_table.length : 0;
@@ -27050,10 +27092,26 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           (m.tel ? 'TEL ' + esc(fmtPhone(msDigits(m.tel))) : '') +
           (m.fax ? ' · FAX ' + esc(fmtPhone(msDigits(m.fax))) : '') +
           (m.email ? ' · ✉ ' + esc(m.email) : '') + '</p>' : '');
-      return '<div class="mq-card ' + esc(st) + '">' +
+      var inline = '';
+      if(msAdmUi.reject === mid){
+        inline = '<div class="mq-inline mq-inline-rej" data-rejbox="' + esc(mid) + '">' +
+          '<label class="mq-inlbl" for="mqRejReason">반려 사유 <span>선택 · 최대 300자</span></label>' +
+          '<textarea id="mqRejReason" class="mq-intext" rows="2" maxlength="300" placeholder="예: 사업자등록번호 확인 불가 · 사진·가격표 미비 — 보완 후 다시 신청해 주세요">' + esc(msAdmUi.reason || '') + '</textarea>' +
+          '<div class="mq-inacts"><button type="button" class="mq-btn danger" data-rejok="' + esc(mid) + '">반려 확정</button>' +
+          '<button type="button" class="mq-btn" data-rejcancel="1">취소</button></div></div>';
+      } else if(msAdmUi.del === mid){
+        inline = '<div class="mq-inline mq-inline-del" data-delbox="' + esc(mid) + '">' +
+          '<p class="mq-delq">정말 완전 삭제할까요? (되돌릴 수 없어요)</p>' +
+          '<p class="mq-delsub">' + esc(m.biz_name || '업체') + ' 입점 정보와 사진·가격표 설정이 모두 사라져요.' +
+            (mid === 'ms-hanbit01' ? ' 1호 한빛철물마트는 삭제할 수 없어요.' : '') + '</p>' +
+          '<div class="mq-inacts"><button type="button" class="mq-btn danger" data-delok="' + esc(mid) + '">완전 삭제</button>' +
+          '<button type="button" class="mq-btn" data-delcancel="1">취소</button></div></div>';
+      }
+      return '<div class="mq-card ' + esc(st) + '" data-mqid="' + esc(m.id) + '">' +
         '<div class="mq-top"><span class="mq-badge ' + esc(st) + '">' + esc(label) + '</span>' +
           '<span class="mq-name">' + esc(m.biz_name || '상호 미정') + '</span>' +
           '<span class="mq-cat">' + esc(m.category || '') + '</span></div>' +
+        (m.reject_reason ? '<p class="mq-meta mq-reason"><b>반려 사유</b> · ' + esc(m.reject_reason) + '</p>' : '') +
         '<p class="mq-meta"><span class="cico i-pin" aria-hidden="true"></span> ' + esc(m.area || '-') + ' · ☎ ' + esc(m.phone ? fmtPhone(m.phone) : '연락처 없음') + '</p>' +
         ready +
         (m.license_info ? '<p class="mq-meta"><span class="cico i-idcard" aria-hidden="true"></span> ' + esc(m.license_info) + '</p>' : '') +
@@ -27063,6 +27121,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         '<p class="mq-time">신청 ' + esc(srvStamp(m.created_at) || '-') +
           (m.approved_at ? ' · 승인 ' + esc(srvStamp(m.approved_at)) : '') + '</p>' +
         '<div class="mq-acts">' + acts + '</div>' +
+        inline +
       '</div>';
     }).join('');
   }
@@ -27072,7 +27131,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     srvPost('admin/masters/' + encodeURIComponent(id) + '/status', { status: status }).then(function(d){
       if(!d || d.ok !== true){ toast((d && d.error) || '상태를 바꾸지 못했어요'); return; }
       toast(status === 'approved' ? '🏆 마스터 반장 게시 완료 · 마스터 반장 탭에 바로 보여요'
-        : (status === 'hidden' ? '마스터 반장 카드를 숨겼어요' : '검수 대기로 되돌렸어요'));
+        : (status === 'hidden' ? '마스터 반장 카드를 숨겼어요'
+        : (status === 'rejected' ? '🚫 반려 처리했어요 · 고객 화면에는 보이지 않아요' : '검수 대기로 되돌렸어요')));
       loadAdmin(true, true);
       refreshServer(true);
     }, function(){ toast('서버에 연결하지 못했어요'); });
@@ -27171,6 +27231,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   (function bindMasterAdmin(){
     var q = $('#masterQueue');
+    if(q) q.addEventListener('input', function(e){
+      if(e.target && e.target.id === 'mqRejReason') msAdmUi.reason = String(e.target.value || '');
+    });
     if(q) q.addEventListener('click', function(e){
       if(!e.target || !e.target.closest) return;
       var ed = e.target.closest('[data-medit]');
@@ -27180,6 +27243,65 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         if(!m){ toast('업체 정보를 불러오지 못했어요'); return; }
         msFormFill(m);
         toast('✏️ 입력폼에 불러왔어요 · 고친 뒤 ‘수정 저장하기’를 눌러 주세요');
+        return;
+      }
+      /* 🚫 반려 — 카드 안 인라인 사유 입력 → 반려 확정 (prompt() 금지) */
+      var rj = e.target.closest('[data-mrej]');
+      if(rj){
+        var rid = String(rj.getAttribute('data-mrej') || '');
+        var rm = (SRV.mastersAdmin || []).filter(function(x){ return String(x.id) === rid; })[0] || {};
+        msAdmUi = { reject: rid, del: '', reason: String(rm.reject_reason || '') };
+        renderMasterAdmin();
+        var ta = $('#mqRejReason'); if(ta){ try{ ta.focus(); }catch(e0){} }
+        return;
+      }
+      if(e.target.closest('[data-rejcancel]')){
+        msAdmUi = { reject: '', del: '', reason: '' };
+        renderMasterAdmin();
+        return;
+      }
+      var rjo = e.target.closest('[data-rejok]');
+      if(rjo){
+        var rjid = String(rjo.getAttribute('data-rejok') || '');
+        var taEl = $('#mqRejReason');
+        var reason = taEl ? String(taEl.value || '').trim().slice(0, 300) : '';
+        rjo.disabled = true;
+        srvPost('admin/masters/' + encodeURIComponent(rjid) + '/status', { status: 'rejected', reason: reason }).then(function(d){
+          if(!d || d.ok !== true){ rjo.disabled = false; toast((d && d.error) || '반려하지 못했어요 · 잠시 후 다시 시도해 주세요'); return; }
+          msAdmUi = { reject: '', del: '', reason: '' };
+          toast('🚫 반려 처리했어요 · 고객 화면에는 보이지 않아요');
+          loadAdmin(true, true);
+          refreshServer(true);
+        }, function(){ rjo.disabled = false; toast('서버에 연결하지 못했어요'); });
+        return;
+      }
+      /* 🗑 완전 삭제 — 카드 안 인라인 2단계 확인 (confirm() 금지) */
+      var md = e.target.closest('[data-mdel]');
+      if(md){
+        msAdmUi = { reject: '', del: String(md.getAttribute('data-mdel') || ''), reason: '' };
+        renderMasterAdmin();
+        return;
+      }
+      if(e.target.closest('[data-delcancel]')){
+        msAdmUi = { reject: '', del: '', reason: '' };
+        renderMasterAdmin();
+        return;
+      }
+      var mdo = e.target.closest('[data-delok]');
+      if(mdo){
+        var did = String(mdo.getAttribute('data-delok') || '');
+        mdo.disabled = true;
+        srvPost('admin/masters/' + encodeURIComponent(did) + '/delete', {}).then(function(d){
+          if(!d || d.ok !== true){
+            mdo.disabled = false;
+            toast((d && (d.error || d.message)) || '삭제하지 못했어요 · 잠시 후 다시 시도해 주세요');
+            return;
+          }
+          msAdmUi = { reject: '', del: '', reason: '' };
+          toast('🗑 마스터 입점 정보를 완전 삭제했어요');
+          loadAdmin(true, true);
+          refreshServer(true);
+        }, function(){ mdo.disabled = false; toast('서버에 연결하지 못했어요'); });
         return;
       }
       var b = e.target.closest('[data-mst]');
@@ -29551,7 +29673,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-095358";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-110952";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
