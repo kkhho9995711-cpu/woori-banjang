@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-110952">
+<meta name="wb-version" content="20261223-133231">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -1314,7 +1314,7 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
 .track i{flex:1;height:5px;border-radius:99px;background:var(--line);transition:background .3s}
 .plabels{display:flex;margin-top:6px}
 .plabels span{
-  flex:1;text-align:center;font-size:9.5px;letter-spacing:-.01em;
+  flex:1;text-align:center;font-size:8px;letter-spacing:-.06em;word-break:keep-all;line-height:1.2;
   color:var(--muted);transition:color .2s;
 }
 .plabels span:first-child{text-align:left}
@@ -1324,10 +1324,10 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
 .st-accepted .plabels span:nth-child(1){color:var(--green);font-weight:800}
 .st-moving .track i:nth-child(-n+2){background:var(--green)}
 .st-moving .plabels span:nth-child(-n+2){color:var(--green);font-weight:800}
-.st-arrived .track i:nth-child(-n+3){background:var(--green)}
-.st-arrived .plabels span:nth-child(-n+3){color:var(--green);font-weight:800}
+.st-arrived .track i:nth-child(-n+4){background:var(--green)}
+.st-arrived .plabels span:nth-child(-n+4){color:var(--green);font-weight:800}
 .st-done .track i{background:var(--green)}
-.st-done .plabels span{color:var(--green);font-weight:800}
+.st-done .plabels span:nth-child(-n+6){color:var(--green);font-weight:800}
 .st-confirmed .track i{background:var(--green)}
 .st-confirmed .plabels span{color:var(--green);font-weight:800}
 
@@ -5791,8 +5791,8 @@ body.wbm-lock{overflow:hidden}
 .sh-t{font-family:var(--font-display);font-size:13px;color:var(--green);letter-spacing:-.02em;white-space:nowrap}
 .sh-who{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:900;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
 .sh-body{padding:10px 12px 12px;min-width:0}
-.sh-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
-.sh-steps li{min-width:0;text-align:center;font-size:9px;font-weight:800;color:var(--muted);line-height:1.2;word-break:keep-all;letter-spacing:-.04em}
+.sh-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}
+.sh-steps li{min-width:0;text-align:center;font-size:9px;font-weight:800;color:var(--muted);line-height:1.2;word-break:keep-all;letter-spacing:-.06em}
 .sh-steps li i{display:block;height:4px;border-radius:3px;background:var(--line);margin-bottom:5px}
 .sh-steps li.done i{background:var(--green-2)}
 .sh-steps li.now{color:var(--green)}
@@ -5847,14 +5847,88 @@ body.wbm-lock{overflow:hidden}
 .socar-stage .zmap-canvas{position:absolute;inset:0;margin:0;border:0;border-radius:0;background:transparent}
 .socar-stage .wbm{height:100%;border-radius:0}
 .socar-stage .wbm-legend{display:none}
-.socar-stage .wbm-open{top:auto;bottom:auto;right:10px;top:104px;height:32px;font-size:11.5px;padding:0 10px;border-radius:10px}
-.socar-stage .wbm-ctrl{right:10px;top:144px;bottom:auto;gap:7px}
+.socar-stage .wbm-open{top:auto;bottom:auto;right:10px;top:var(--wbm-top-h,104px);height:32px;font-size:11.5px;padding:0 10px;border-radius:10px}
+.socar-stage .wbm-ctrl{right:10px;top:calc(var(--wbm-top-h,104px) + 38px);bottom:auto;gap:6px;display:grid;grid-template-columns:repeat(4,36px);grid-auto-rows:36px}
 .socar-stage .wbm-foot{left:10px;top:104px;bottom:auto;gap:5px}
+/* 🗺️ 2026-12-23 — 360px 반열림 시트에 조작부가 가리지 않게 2×2로 줄이고, 축척·배율은 왼쪽 아래(시트 위)로 내립니다 */
+@media (max-width:999px){
+  .socar-stage .wbm-foot{left:10px;top:auto;bottom:calc(var(--wbm-credit-bottom,252px) + 22px)}
+  .socar-stage .wbm-dnote{bottom:calc(var(--wbm-credit-bottom,252px) + 52px)}
+}
 /* 지도 맨 아래 — 모바일은 반열림 시트(620px × 40% = 248px)가 지도 아래를 덮으므로 그 위에 놓습니다 */
 .socar-stage .wbm-credit{left:12px;right:auto;top:auto;bottom:8px}
 @media (max-width:999px){ .socar-stage .wbm-credit{bottom:var(--wbm-credit-bottom,252px)} }
 .socar-stage .wbm-btn{width:36px;height:36px;border-radius:10px;font-size:18px}
 .socar-stage .wbm-scale{height:24px}
+/* ---------- 🗺️ 지도 탭 진행 화면 (2026-12-23 · 고객·반장 양방향) ---------- */
+.socar-row1{display:flex;align-items:center;gap:6px;min-width:0}
+.socar-row1 .socar-base{flex:1 1 auto;min-width:0;max-width:none}
+.socar-row1 .socar-base .zmap-sel{flex:1 1 auto;min-width:0;max-width:100%;width:100%}
+.mpv-jump{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 11px;border:1.2px solid var(--btn-bg,#B8470B);background:var(--btn-bg,#B8470B);color:var(--btn-fg,#FFFFFF);border-radius:13px;font-family:var(--font-ui,sans-serif);font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 22px -16px rgba(16,26,38,.85)}
+.mpv-jump[hidden]{display:none}
+.mpv-rib{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin:8px 0 0;padding:0 10px;border-radius:12px;border:1.2px solid var(--green-2);background:var(--green-soft);color:var(--green);font-family:var(--font-ui,sans-serif);font-size:12.5px;font-weight:900;text-align:left;cursor:pointer;min-width:0}
+.mpv-rib[hidden]{display:none}
+.mpv-rib-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpv-go{flex:0 0 auto;white-space:nowrap}
+.mpv{position:absolute;inset:0;z-index:60;background:var(--paper,#FFFFFF);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 14px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.mpv[hidden]{display:none}
+.mpv-head{display:flex;align-items:center;gap:8px;min-width:0;flex:0 0 auto}
+.mpv-title{margin:0;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-display);font-size:18px;line-height:1.25;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.mpv-pickrow{display:flex;justify-content:center;flex:0 0 auto;margin-top:-4px}
+.mpv-pick{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.mpv-pick[hidden]{display:none}
+.mpv-pick button{width:40px;height:40px;border-radius:12px;border:1.2px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:14px;font-weight:900;cursor:pointer}
+.mpv-pick b{font-size:13px;font-weight:900;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mpv-sw{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 11px;border-radius:12px;border:1.2px solid var(--line);background:var(--paper);color:var(--green);font-family:var(--font-ui,sans-serif);font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.mpv-body{flex:1 1 auto;min-width:0}
+.mpv-card{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:12px 13px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.mpv-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.mpv-role{font-size:11px;font-weight:900;border-radius:999px;padding:3px 8px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-2);white-space:nowrap}
+.mpv-role.leader{background:rgba(232,145,90,.16);color:var(--ink-2);border-color:rgba(232,145,90,.5)}
+.mpv-no{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mpv-task{margin:0;font-family:var(--font-display);font-size:18px;line-height:1.3;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.mpv-sub{margin:0;font-size:12px;font-weight:800;color:var(--muted);line-height:1.45;word-break:keep-all}
+.mpv-pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mpv-pay-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border-radius:11px;border:1.2px solid var(--line);background:var(--paper-2);font-size:11.5px;font-weight:900;color:var(--muted);text-align:center;line-height:1.25;word-break:keep-all}
+.mpv-pay-c i{display:block;width:100%;height:5px;border-radius:3px;background:var(--line)}
+.mpv-pay-c.on{color:var(--ink);border-color:var(--green-2);background:var(--green-soft)}
+.mpv-pay-c.on i{background:var(--green)}
+.mpv-pay-cancel .mpv-pay-c.on{color:var(--seal);border-color:rgba(180,67,47,.45);background:rgba(180,67,47,.08)}
+.mpv-pay-cancel .mpv-pay-c.on i{background:var(--seal)}
+.mpv-pay-note{margin:-3px 0 0;font-size:11.5px;font-weight:800;color:var(--ink-2);word-break:keep-all}
+.mpv-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mpv-step{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.mpv-step i{display:block;width:100%;height:6px;border-radius:3px;background:var(--line)}
+.mpv-step b{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.06em;line-height:1.2;word-break:keep-all}
+.mpv-step span{font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.15;min-height:11px;white-space:nowrap;max-width:100%}
+.mpv-step.done i{background:var(--green-2)}
+.mpv-step.done b{color:var(--ink-2)}
+.mpv-step.now i{background:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.mpv-step.now b{color:var(--green)}
+.mpv-step.now span{color:var(--green)}
+.mpv-note{margin:0;font-size:13px;font-weight:900;color:var(--ink);line-height:1.45;word-break:keep-all}
+.mpv-actions{display:flex;flex-direction:column;gap:7px}
+.mpv-act{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--btn-bg,#B8470B);color:var(--btn-fg,#FFFFFF);font-family:var(--font-ui,sans-serif);font-size:16px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 20px -14px rgba(184,71,11,.9)}
+.mpv-act:active{transform:scale(.99)}
+.mpv-act[disabled]{opacity:.55}
+.mpv-tools{display:flex;flex-direction:column;gap:7px}
+.mpv-chat{min-height:48px;border-radius:14px;border:1.2px solid var(--green-2);background:var(--green-soft);color:var(--green);font-family:var(--font-ui,sans-serif);font-size:14.5px;font-weight:900;cursor:pointer}
+.mpv-loc{min-height:46px;border-radius:14px;border:1.2px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-family:var(--font-ui,sans-serif);font-size:13px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px}
+.mpv-loc small{font-size:10.5px;font-weight:700;color:var(--muted);word-break:keep-all}
+.mpv-fine{margin:0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+/* 노안 큰글씨 — 단계 칸은 자동 확대에서 빼되(7칸에 맞게) 큰글씨 모드에서는 한 단계 더 키웁니다 */
+html.big-font .mpv-step b{font-size:12px}
+html.big-font .mpv-step span{font-size:10.5px}
+html.big-font .sh-steps li{font-size:10px}
+@media (max-width:999px){
+  /* 시트·지도는 display:none 대신 visibility:hidden — 시트 높이 계산(offsetHeight)을 그대로 둬서 돌아올 때 위치가 틀어지지 않게 합니다 */
+  #panel-my.mpv-on .socar-stage, #panel-my.mpv-on #wbSheet{visibility:hidden!important;pointer-events:none!important}
+}
+@media (min-width:1000px){
+  .mpv{position:relative;inset:auto;z-index:auto;overflow:visible;padding:0;border:0}
+  #panel-my.mpv-on{display:flex;flex-direction:column;gap:14px}
+  #panel-my.mpv-on .mpv-body .mpv-card{max-width:640px}
+}
 /* 지도 엔진이 어떤 이유로 그리지 못했을 때 — 빈 판 대신 안내와 '다시 그리기' 버튼 */
 .socar-stage .zmap-fallback{position:absolute;left:0;right:0;top:36%;display:none;flex-direction:column;align-items:center;gap:9px;padding:0 26px;text-align:center;z-index:6;pointer-events:none}
 .socar-stage .zmap-fallback.on{display:flex;pointer-events:auto}
@@ -6026,7 +6100,7 @@ body.wbm-lock{overflow:hidden}
 
 /* 진행 안심 바 — 접수 ● 배정 ○ 이동 ○ 도착 ○ 완료 */
 .safe-bar{display:flex;align-items:center;gap:6px;margin:8px 0 2px;flex-wrap:nowrap;overflow:hidden}
-.safe-bar .sb-st{flex:1;min-width:0;text-align:center;font-size:10px;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.safe-bar .sb-st{flex:1;min-width:0;text-align:center;font-size:9px;letter-spacing:-.04em;line-height:1.2;color:var(--muted);white-space:normal;word-break:keep-all}
 .safe-bar .sb-st i{display:block;height:5px;border-radius:99px;background:var(--line);margin-bottom:5px}
 .safe-bar .sb-st.on{color:var(--green);font-weight:800}
 .safe-bar .sb-st.on i{background:var(--green)}
@@ -7438,6 +7512,15 @@ button .cico, a .cico{ vertical-align:-.18em; }
 
     <!-- ============ 미션 진행중 ============ -->
     <section class="panel panel-my-socar" id="panel-my" role="tabpanel" aria-label="미션 진행중" hidden>
+      <!-- 🗺️ 2026-12-23 지도 탭 진행 화면 — 진행 중인 미션이 있으면 자동으로 이 화면을 보여 주고, [🗺 동네 지도] 버튼으로 일반 동네 지도와 전환합니다. -->
+      <div class="mpv" id="mpv" hidden aria-label="내 미션 진행 화면">
+        <div class="mpv-head">
+          <h2 class="mpv-title"><span class="cico i-flag" aria-hidden="true"></span> 내 미션 진행</h2>
+          <button type="button" class="mpv-sw" id="mpvMapBtn" data-mpvview="map"><span class="cico i-map" aria-hidden="true"></span> 동네 지도</button>
+        </div>
+        <div class="mpv-pickrow"><div class="mpv-pick" id="mpvPick" data-activepick hidden></div></div>
+        <div class="mpv-body" id="mpvBody"></div>
+      </div>
       <!-- 🚗 쏘카형 첫 화면 — 지도가 화면을 가득 채우고, 위에는 얇은 필터 칩, 아래에는
            끌어올리는 바텀시트가 뜹니다. 깃발·가격 핀은 실제 위·경도에 1:1로 고정됩니다.
            권역 중심점과 시작 금액만 보이고, 상세 주소(동·호수)는 수락·배정 당사자에게만 보여요. -->
@@ -7460,10 +7543,13 @@ button .cico, a .cico{ vertical-align:-.18em; }
         </div>
 
         <div class="socar-top">
-          <div class="zmap-base socar-base">
-            <label class="zmap-bl" for="zmapBase"><span class="cico i-pin" aria-hidden="true"></span></label>
-            <select id="zmapBase" class="zmap-sel" aria-label="내 동네(기준 위치) 고르기"></select>
-            <button type="button" class="zmap-gps" id="zmapGps" aria-label="현재 위치로 내 동네 찾기" title="현재 위치로 내 동네 찾기"><span class="cico i-radar" aria-hidden="true"></span></button>
+          <div class="socar-row1">
+            <div class="zmap-base socar-base">
+              <label class="zmap-bl" for="zmapBase"><span class="cico i-pin" aria-hidden="true"></span></label>
+              <select id="zmapBase" class="zmap-sel" aria-label="내 동네(기준 위치) 고르기"></select>
+              <button type="button" class="zmap-gps" id="zmapGps" aria-label="현재 위치로 내 동네 찾기" title="현재 위치로 내 동네 찾기"><span class="cico i-radar" aria-hidden="true"></span></button>
+            </div>
+            <button type="button" class="mpv-jump" id="mpvJump" data-mpvview="progress" hidden aria-label="내 미션 진행 화면 열기"><span class="cico i-flag" aria-hidden="true"></span> 진행 화면</button>
           </div>
           <div class="socar-chips" id="socarChips" role="group" aria-label="지도 미션 필터">
             <button type="button" class="s-chip on" data-schip="all" aria-pressed="true">전체</button>
@@ -7493,6 +7579,10 @@ button .cico, a .cico{ vertical-align:-.18em; }
             <button type="button" class="sh-fold" id="shFold" aria-label="목록 접기" aria-expanded="true">▾</button>
             <button type="button" class="sh-legal" id="shLegalBtn" data-legal="mapLegalSheet" aria-haspopup="dialog" aria-controls="mapLegalSheet" aria-label="사업자 정보 · 약관 · 고객센터 열기">ⓘ 사업자·약관·CS</button>
           </div>
+          <!-- 🗺️ 2026-12-23 — 진행 중 미션이 있으면 시트 머리에서도 진행 화면으로 바로 갑니다(동네 지도를 보는 중에도 보임). -->
+          <button type="button" class="mpv-rib" id="mpvRibbon" data-mpvview="progress" hidden aria-label="내 미션 진행 화면 열기">
+            <span class="mpv-rib-t" id="mpvRibT">내 미션 진행 중</span><span class="mpv-go">진행 화면 →</span>
+          </button>
           <!-- 💸 2026-12-16 고객 B — 모집 중 내 요청이 있으면 스크롤 없이 바로 '금액 올리기'로 갈 수 있게
                시트 머리(늘 보이는 자리)에 바로가기를 둡니다. 내 요청이 없으면 숨김. -->
           <button type="button" class="my-quick" id="myQuickBar" data-myquick="1" hidden aria-label="내 요청 모집 중 · 금액 올리기 바로가기">
@@ -13824,9 +13914,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!at){
       if(st !== 'accepted' && st !== 'moving' && st !== 'arrived') return '';
       return '<div class="wk" data-wk="' + esc(id) + '">' +
-        '<button type="button" class="wk-start" data-wkstart="' + esc(id) + '">▶️ 작업 시작 <small>현장 확인 후</small></button>' +
-        '<p class="wk-note">반장님이 현장에 도착해 확인한 뒤 누르면 <b>시작 시각이 고객 화면에도 바로</b> 찍혀요.' +
-          (tot != null ? ' 예약 ' + minText(tot) + ' 기준으로 남은 시간이 줄어들어요.' : '') +
+        '<p class="wk-note">반장님이 현장에 도착해 <b>작업을 시작하면</b> 시작 시각이 여기에 바로 찍히고 남은 시간이 줄어들어요.' +
+          (tot != null ? ' 예약 ' + minText(tot) + ' 기준입니다.' : '') +
         '</p></div>';
     }
     var endTxt = (tot == null) ? ('시작 ' + hm(at))
@@ -13848,11 +13937,14 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
   }
 
-  /* ▶️ 작업 시작 — 시작 시각을 기기에 남기고 서버에도 기록합니다. */
+  /* ▶️ 작업 시작 — 반장님만(배정된 그 미션) 시작할 수 있어요 · 시작 시각을 기기에 남기고 서버에도 기록합니다. */
   function startWork(id){
     var o = orderOf(id);
     if(!o) return;
     var st = statusOf(id);
+    var srow = srvRow(id) || {};
+    /* 🛠️ 2026-12-23 — 권한·버튼 가드: 고객 카드에서는 이 버튼을 그리지 않고, 혹시 불려도 기기 상태를 바꾸지 않습니다. */
+    if(!srow.assigned_me){ toast('반장님만 작업을 시작할 수 있어요 · 고객님은 진행 화면에서 단계를 확인해 주세요'); return; }
     if(st === 'done' || st === 'confirmed'){ toast('이미 작업이 끝난 미션은 시작할 수 없어요'); return; }
     if(workAtOf(o)){ toast('이미 작업이 시작된 미션은 시작 시각이 그대로 유지돼요'); return; }
     var now = Date.now();
@@ -13900,7 +13992,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var SEED = window.WBW_OFFLINE ? [] : [
   ];
 
-  var STEPS = ['수락', '이동 중', '도착', '완수', '확인'];
+  var STEPS = ['접수 완료', '반장 배정', '출발 중', '현장 도착', '작업 중', '작업 완료', '정산/확인'];
   var STORDER = { 'new':0, 'accepted':1, 'moving':2, 'arrived':3, 'done':4, 'confirmed':5, 'cancelled':5 };
   /* 진행 순서 — 서버 상태를 기기 카드에 맞출 때 '앞으로만' 진행하는 데 씁니다. */
   var ST_ORDER = ['new', 'accepted', 'moving', 'arrived', 'done', 'confirmed', 'cancelled'];
@@ -14719,6 +14811,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 🗺️ 지도 탭은 이제 첫 화면이 아니라 두 번째 탭입니다 — 숨은 채로 만들어지므로,
        탭을 열면 그때 실제 크기를 재어 한 번 더 그립니다(빈 판 방지). */
     if(m === 'my' && !wide) setTimeout(function(){ if(curMode === 'my') mapHeal('mode'); }, 60);
+    /* 🗺️ 2026-12-23 — 지도 탭을 열면 진행 중인 미션이 있을 때 진행 화면을 먼저 보여 줍니다(자동 전환) */
+    if(m === 'my'){ MPV.view = 'progress'; try{ mpvPaint(); }catch(e){} }
     /* 우측 하단 플로팅 '＋ 맡기기' — 미션 주기·내 미션·반장 도전·마스터·운영 탭과 넓은 화면에서는 숨깁니다(카드 버튼과 겹침 방지).
        F-1(2026-12-15): 승인 반장 '미션 도전하기' 탭의 `01 🎁 소개 리워드` 카드 맨 아래
        '카톡 반장 초대 문구 복사' 버튼 오른쪽을 이 버튼이 덮어(390px 2,281px²·360px 2,260px²)
@@ -17946,6 +18040,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function syncMapCredit(){
     var st = document.getElementById('zmapStage');
     if(!st) return;
+    /* 상단(내 동네 + 칩) 줄이 끝나는 자리를 재어 '크게 보기'·조작부를 그 바로 아래에 붙입니다(겹침 0) */
+    var r0 = st.getBoundingClientRect();
+    var top0 = st.querySelector('.socar-top');
+    if(top0 && r0.height > 0){
+      var th = Math.round(top0.getBoundingClientRect().bottom - r0.top) + 6;
+      if(isFinite(th) && th > 0) st.style.setProperty('--wbm-top-h', th + 'px');
+    }
     if(sheetWide()){ st.style.removeProperty('--wbm-credit-bottom'); return; }
     var sh = sheetEl(); if(!sh) return;
     var r = st.getBoundingClientRect(), q = sh.getBoundingClientRect();
@@ -18888,6 +18989,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(arriveShots.length){
         proofHTML += '<div class="proof"><div class="m-meta" style="margin:0">도착 인증 사진 ' + arriveShots.length + '장 · ' + (m.arrivedAt ? hm(m.arrivedAt) : '') + '</div>' + thumbs(arriveShots, true, 'arrive') + '</div>';
       }
+      if(!workAtOf(m)){
+        /* 🔧 2026-12-23 — 현장 도착 다음 칸은 '작업 중'이에요 · 작업 시작 시각을 먼저 기록해야 완료로 넘어갑니다(건너뛰기 차단) */
+        action = '<button type="button" class="act act-3" data-act="working" data-mid="' + esc(m.id) + '">🔧 작업 시작 (시작 시각 기록)</button>' + relAct;
+      } else {
       proofHTML += '<div class="proof">' +
         '<label class="proof-up' + (doneShots.length ? ' filled' : '') + '">' +
           '<input type="file" accept="image/*" capture="environment" multiple data-mid="' + esc(m.id) + '" data-stage="done">' +
@@ -18900,6 +19005,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         'autocomplete="off" placeholder="완료 내용 한 줄 (선택) · 예: 창틀까지 닦았어요" value="' + esc(m.doneNote || '') + '" aria-label="완료 내용">';
       action = '<button type="button" class="act act-3" data-act="finish" data-mid="' + esc(m.id) + '">미션 완수' + (doneShots.length ? ' (사진 ' + doneShots.length + '장)' : '') + '</button>' +
         '<button type="button" class="act-skip" data-act="finish" data-skip="1" data-mid="' + esc(m.id) + '">사진 없이 빠르게 넘어가기</button>' + relAct;
+      }
     } else if(st === 'done'){
       /* 📮 고객 확인 대기 — 반장도 이용 시간·금액·실수령액을 미리 봅니다. 카드 위 숫자와 아래 정산 패널이 같은 실수령을 보여 줍니다. */
       action = '<div class="settle-done">' + (m.sample ? '✅ 정산 대기 · 실수령 ' : '📮 고객 확인 대기 · 실수령 ') + settleNetTxt + '</div>' + settleWhNote +
@@ -19102,6 +19208,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     renderZmap();
     renderSheetMissions();
     shareSync();
+    try{ mpvPaint(); }catch(e){}
   }
 
   function renderFeed(){
@@ -19210,6 +19317,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       stamp(id, '도착');
       toast('현장 도착 ' + hm(now) + ' 기록 · 이제 작업을 시작하세요');
       return;
+    }
+    if(act === 'working' && cur === 'arrived'){
+      /* 🔧 2026-12-23 — 현장 도착 → 작업 시작(작업 중) · 서버(진행 보드와 같은 API)에 started_at 을 기록합니다. */
+      if(workAtOf(orderOf(id) || {})){ toast('이미 작업을 시작한 미션이에요'); return; }
+      var nowW = Date.now();
+      var oW = orderOf(id) || {};
+      setOrderField(id, { workAt: nowW, arrivedAt: Number(oW.arrivedAt || 0) || nowW });
+      renderFeed();
+      sharePost(id, { kind: 'action', action: 'working' });
+      stamp(id, '작업 시작');
+      toast('🔧 작업 시작 ' + hm(nowW) + ' 기록 · 남은 시간이 줄어들기 시작했어요');
+      return;
+    }
+    if(act === 'finish' && cur === 'arrived'){
+      if(!workAtOf(orderOf(id) || {})){
+        toast('먼저 [🔧 작업 시작]을 눌러 시작 시각을 기록해 주세요');
+        return;
+      }
     }
     if(act === 'finish' && (cur === 'arrived' || cur === 'accepted')){
       /* 🎫 수수료 면제 2종 분리 — 미션 종류에 맞는 면제 1종만 적용됩니다(중복·합산 불가).
@@ -22393,22 +22518,26 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   function custTimeline(o){
     var st = statusOf(o.id);
-    var n = STORDER[st] || 0;
-    var nowIdx = { 'new':0, 'accepted':-1, 'moving':1, 'arrived':3, 'done':4, 'confirmed':-1 }[st];
+    var r = srvRow(o.id) || {};
+    var stage = mpvStageOf(o, r, st);
+    function p(v){ var x = v ? Date.parse(String(v)) : 0; return (x && isFinite(x)) ? x : 0; }
     var rows = [
-      { t: '수락 완료', lit: n >= 1, time: o.acceptedAt },
-      { t: '이동 중', lit: n >= 2, time: o.startedAt, extra: o.eta ? '약 ' + o.eta + '분' : '' },
-      { t: '현장 도착', lit: n >= 3, time: o.arrivedAt },
-      { t: '미션 완수', lit: n >= 4, time: o.doneAt },
-      { t: '고객 확인 완료', lit: n >= 5, time: o.confirmedAt }
+      { t: '접수 완료', time: Number(o.ts || 0) || p(r.created_at) },
+      { t: '반장 배정', time: Number(o.acceptedAt || 0) || p(r.accepted_at) },
+      { t: '출발 중', time: Number(o.startedAt || 0) || p(r.departed_at), extra: o.eta ? '약 ' + o.eta + '분' : '' },
+      { t: '현장 도착', time: Number(o.arrivedAt || 0) || p(r.arrived_at) },
+      { t: '작업 중', time: Number(o.workAt || 0) || p(r.started_at) },
+      { t: '작업 완료', time: Number(o.doneAt || 0) || p(r.done_at) },
+      { t: '정산/확인', time: Number(o.confirmedAt || 0) || p(r.confirmed_at) }
     ];
-    return '<ol class="tl">' + rows.map(function(r, i){
-      var cls = r.lit ? 'done' : '';
-      if(i === nowIdx) cls = 'now';
+    return '<ol class="tl">' + rows.map(function(x, i){
+      var lit = (stage >= 0 && i <= stage);
+      var cls = lit ? 'done' : '';
+      if(i === stage) cls = 'now';
       var time = '';
-      if(r.lit && r.time) time = hm(r.time) + (r.extra ? ' · ' + r.extra : '');
-      else if(i === nowIdx && r.extra) time = r.extra;
-      return '<li class="' + cls + '"><b>' + r.t + '</b>' + (time ? '<em>' + time + '</em>' : '') + '</li>';
+      if(lit && x.time) time = hm(x.time) + (x.extra ? ' · ' + x.extra : '');
+      else if(i === stage && x.extra) time = x.extra;
+      return '<li class="' + cls + '"><b>' + x.t + '</b>' + (time ? '<em>' + time + '</em>' : '') + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -22421,7 +22550,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   var shareWarn = {};
   var shareBusy = {};
   var SHARE_ST = { accepted: 1, moving: 1, arrived: 1, done: 1 };
-  var SH_STEPS = ['접수', '배정', '이동·도착', '진행 중', '완료'];
+  var SH_STEPS = ['접수 완료', '반장 배정', '출발 중', '현장 도착', '작업 중', '작업 완료', '정산/확인'];
   var SH_CUST = ['🚪 문 앞에 둬 주세요', '💬 확인했어요', '🙏 감사합니다'];
   var SH_LEAD = [
     { k: 'depart',  t: '🚗 지금 출발해요' },
@@ -22456,8 +22585,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(st === '취소됨') return '취소됨';
     var at = t.started_at ? Date.parse(t.started_at) : 0;
     if(!at || !isFinite(at)){
-      if(Number(t.stage) === 2) return (st === '작업 중') ? '도착 · 곧 시작' : '이동 중';
-      return (Number(t.stage) === 1 ? '출발 대기' : '시작 전');
+      if(Number(t.stage) === 3) return '도착 · 작업 시작 전';
+      if(Number(t.stage) === 2) return '이동 중';
+      return (Number(t.stage) === 1 ? '출발 대기' : '접수 완료');
     }
     if(t.reserved_min == null || t.reserved_min === ''){
       return '경과 ' + clockText(Math.round((Date.now() - at) / 1000));
@@ -22478,10 +22608,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function shareInnerHTML(o, t){
     var id = o.id;
     var stage = Number(t.stage);
-    var names = (t.stages && t.stages.length === 5) ? t.stages : SH_STEPS;
+    var names = (t.stages && t.stages.length === MPV_STEPS.length) ? t.stages : SH_STEPS;
     var steps = names.map(function(s, i){
       var cls = (stage >= 0 && i < stage) ? 'done' : (i === stage ? 'now' : '');
-      return '<li class="' + cls + '"><i></i>' + esc(s) + '</li>';
+      return '<li class="' + cls + '" data-pv-skip><i></i>' + esc(s) + '</li>';
     }).join('');
     var who = t.party === 'leader' ? '나: 반장' : (t.party === 'customer' ? '나: 고객' : '나: 운영');
     var h = '<div class="sh-head"><span class="sh-t"><span class="cico i-person" aria-hidden="true"></span> 함께 보는 진행 보드</span>' +
@@ -22575,6 +22705,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       status: res.status || '',
       stages: res.stages || SH_STEPS,
       started_at: res.started_at || '',
+      accepted_at: res.accepted_at || '',
+      departed_at: res.departed_at || '',
+      arrived_at: res.arrived_at || '',
+      done_at: res.done_at || '',
+      confirmed_at: res.confirmed_at || '',
+      settle_at: res.settle_at || '',
       reserved_min: (res.reserved_min == null ? null : Number(res.reserved_min)),
       prep: res.prep || [],
       prep_note: res.prep_note || '',
@@ -22668,6 +22804,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         try{ inp.focus(); if(pos != null) inp.setSelectionRange(pos, pos); }catch(e){}
       }
     }
+    try{ if(id === MPV.pick && !document.getElementById('mpv').hidden) mpvPaint(); }catch(e){}
   }
 
   /* 원터치·메모 — 누르는 즉시 한 줄을 그리고(낙관적), 서버 저장 뒤 서버 값으로 바꿉니다. */
@@ -22681,7 +22818,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var role = (kind === 'action') ? 'leader' : (t.party === 'leader' ? 'leader' : 'customer');
     t.entries.push({ role: role, kind: kind, text: text, at: new Date().toISOString(), pending: true });
     if(kind === 'action'){
-      var map = { depart: [2, '반장님 이동 중'], arrive: [2, '현장 도착'], working: [3, '진행 중'], finish: [3, '작업 완료 · 고객 확인 대기'] };
+      var map = { depart: [2, '출발 중 · 반장님 이동 중'], arrive: [3, '현장 도착'], working: [4, '작업 중'], finish: [5, '작업 완료 · 고객 확인 대기'] };
       var m = map[body.action];
       if(m && Number(t.stage) < m[0]){ t.stage = m[0]; t.stage_label = m[1]; }
     }
@@ -22709,6 +22846,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         shareStore(id, res);
         shareWarn[id] = '';
         sharePaint(id);
+        mpvAfterStage(id, res);
         return;
       }
       shareDropPending(id);
@@ -22770,6 +22908,297 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(id) shareLoad(id);
     });
   }
+
+  /* ==================================================================
+     🗺️ 2026-12-23 지도 탭 진행 화면 (고객·반장 양방향 · 자동 전환)
+     · 진행 중인 미션(배정 이후 ~ 확인 대기)이 있으면 지도 탭을 열 때 이 화면이 먼저 보입니다.
+     · [🗺 동네 지도] ↔ [📍 진행 화면] 버튼으로 일반 동네 지도와 오갑니다.
+     · 단계 버튼: 접수 완료 → 반장 배정 → 출발 중 → 현장 도착 → 작업 중 → 작업 완료 → 정산/확인
+       (서버가 '바로 다음 한 칸'만 허용 · 단계마다 시각을 기록)
+     · 위치 공유는 B안 — 버튼을 누를 때만 기기 안에서 가까운 동네 이름을 골라
+       "📍 덕소역 인근 · 출발 중" 한 줄을 1:1 대화로 보냅니다(좌표는 서버로 보내지 않음).
+     ================================================================== */
+  var MPV_STEPS = ['접수 완료', '반장 배정', '출발 중', '현장 도착', '작업 중', '작업 완료', '정산/확인'];
+  var MPV_ACT = { 1: ['depart', '🚗 출발 중'], 2: ['arrive', '📍 현장 도착'], 3: ['working', '🔧 작업 시작'], 4: ['finish', '✅ 작업 완료'] };
+  var MPV_PHASE = { 1: '출발 준비', 2: '출발 중', 3: '현장 도착', 4: '작업 중', 5: '작업 완료', 6: '정산/확인 중' };
+  var MPV = { view: 'progress', pick: '', lastKey: '', geo: '' };
+
+  function mpvStageOf(o, r, st){
+    if(st === 'cancelled') return -1;
+    if(st === 'new') return 0;
+    if(st === 'accepted') return 1;
+    if(st === 'moving') return 2;
+    if(st === 'arrived'){
+      var at = Number((o || {}).workAt || 0) || (r && r.started_at ? (Date.parse(String(r.started_at)) || 0) : 0);
+      return at ? 4 : 3;
+    }
+    if(st === 'done') return 5;
+    if(st === 'confirmed') return 6;
+    return 0;
+  }
+  function mpvActiveList(){
+    var out = [], seen = {};
+    function pushIt(id, st, role){
+      if(!id || seen[id]) return;
+      if(st !== 'accepted' && st !== 'moving' && st !== 'arrived' && st !== 'done'){
+        if(st !== 'cancelled') return;
+        /* 방금 취소된 미션은 1시간 동안 진행 화면에 남겨 '환불·취소' 상태를 보여 줍니다 */
+        var oc = orderOf(id) || {}, rc = srvRow(id) || {};
+        var cat = Number(oc.cancelAt || 0) || (rc.cancelled_at ? (Date.parse(String(rc.cancelled_at)) || 0) : 0);
+        if(!cat || Date.now() - cat > 3600000) return;
+      }
+      seen[id] = 1;
+      var o = orderOf(id);
+      var m = null;
+      try{ missionList().forEach(function(x){ if(x && x.id === id) m = x; }); }catch(e){}
+      var r = srvRow(id) || {};
+      var role2 = (r.assigned_me || (m && m.assignedMe)) ? 'leader' : role;
+      out.push({ id: id, role: role2, o: o, m: m, r: r, st: st,
+                 task: (o && o.task) || (m && m.task) || r.title || '내 미션' });
+    }
+    myOrders().forEach(function(o){ if(o && o.id) pushIt(o.id, statusOf(o.id), 'customer'); });
+    try{
+      missionList().forEach(function(m){
+        if(!m || !m.id) return;
+        if(m.assignedMe || get('wb.status.' + m.id, null)) pushIt(m.id, statusOf(m.id), 'leader');
+      });
+    }catch(e){}
+    out.sort(function(a, b){
+      function pr(x){ return x.st === 'cancelled' ? 2 : (x.st === 'done' ? 1 : 0); }
+      var pa = pr(a), pb = pr(b);
+      if(pa !== pb) return pa - pb;
+      return Number((b.o || {}).ts || (b.m || {}).ts || 0) - Number((a.o || {}).ts || (a.m || {}).ts || 0);
+    });
+    return out;
+  }
+  function mpvItemStage(it){
+    if(!it) return 0;
+    var o = it.o || orderOf(it.id) || {};
+    var t = THREAD[it.id] || {};
+    if(it.st === 'arrived' && !Number(o.workAt || 0) && t.started_at) return 4;
+    return mpvStageOf(o, it.r, it.st);
+  }
+  function mpvStepTimes(it){
+    var o = it.o || orderOf(it.id) || {};
+    var r = it.r || {};
+    var t = THREAD[it.id] || {};
+    function p(v){ var x = v ? Date.parse(String(v)) : 0; return (x && isFinite(x)) ? x : 0; }
+    return [
+      Number(o.ts || 0) || p(r.created_at),
+      Number(o.acceptedAt || 0) || p(r.accepted_at) || p(t.accepted_at),
+      Number(o.startedAt || 0) || p(r.departed_at) || p(t.departed_at),
+      Number(o.arrivedAt || 0) || p(r.arrived_at) || p(t.arrived_at),
+      Number(o.workAt || 0) || p(r.started_at) || p(t.started_at),
+      Number(o.doneAt || 0) || p(r.done_at) || p(t.done_at),
+      Number(o.confirmedAt || 0) || p(r.confirmed_at) || p(t.confirmed_at) || p(r.settle_at) || p(t.settle_at)
+    ];
+  }
+  function mpvPayBar(o, r, st){
+    var rstat = String(r.status || '');
+    var kind = (st === 'cancelled' || rstat === '취소됨') ? 'cancel' : (payDone({ id: o.id || r.id }) ? 'done' : 'wait');
+    var refund = Number(r.refund_amount || o.cancelAmount || 0) || 0;
+    var sub = kind === 'done' ? '결제가 확인돼 반장님께 전달됐어요'
+      : (kind === 'cancel' ? (refund > 0 ? '환불·취소 · ' + won(refund) + '원 환불 처리' : '환불·취소 처리') :
+         (payStatusOf(o.id || r.id) === 'waiting' ? '입금 확인 중 · 담당자 확인을 기다리고 있어요' : '아직 결제가 확인되지 않았어요'));
+    var cells = [['wait', '결제 대기'], ['done', '결제 완료'], ['cancel', '환불·취소']];
+    var label = kind === 'done' ? '결제 완료' : (kind === 'cancel' ? '환불·취소' : '결제 대기');
+    return '<div class="mpv-pay mpv-pay-' + kind + '" data-mpvpay="' + kind + '" role="img" aria-label="결제 상태: ' + label + '">' +
+      cells.map(function(c){ return '<span class="mpv-pay-c' + (c[0] === kind ? ' on' : '') + '"><i></i>' + c[1] + '</span>'; }).join('') +
+      '</div><p class="mpv-pay-note">' + esc(sub) + '</p>';
+  }
+  function mpvStageNote(st, role, o, r){
+    if(st === 'cancelled') return '취소된 미션 · 환불 금액과 처리 상태는 영수증에서 확인할 수 있어요';
+    if(st === 'accepted') return role === 'leader' ? '출발할 때 [🚗 출발 중]을 눌러 주세요' : '반장님이 미션을 맡았어요 · 출발하면 도착 예정 시간이 보여요';
+    if(st === 'moving') return role === 'leader' ? '현장에 도착하면 [📍 현장 도착]을 눌러 주세요' : '반장님이 출발했어요' + (Number(o.eta || 0) ? ' · 약 ' + o.eta + '분' : '');
+    if(st === 'arrived') return role === 'leader' ? '도착을 기록했어요 · 작업을 시작할 때 [🔧 작업 시작]을 눌러 주세요' : '반장님이 현장에 도착했어요';
+    if(st === 'done') return role === 'leader' ? '고객 확인을 기다리고 있어요 · ' + autoConfirmLeftText(o) : '반장님이 작업을 마쳤어요 · 이용 확인하고 완료해 주세요 · ' + autoConfirmLeftText(o);
+    if(st === 'confirmed') return '확인 완료 · ' + (settleStatusOf(o) === '정산 완료' ? '정산 완료' : '정산 대기 중');
+    return '';
+  }
+  function mpvHTML(list, idx){
+    var it = list[idx];
+    var id = it.id, role = it.role;
+    var o = it.o || orderOf(id) || {};
+    var r = it.r || srvRow(id) || {};
+    var st = it.st;
+    var stage = mpvItemStage(it);
+    var times = mpvStepTimes(it);
+    var steps = MPV_STEPS.map(function(name, i){
+      var cls = i < stage ? 'done' : (i === stage ? 'now' : '');
+      return '<li class="mpv-step ' + cls + '" data-mpvstep="' + i + '" data-pv-skip><i></i><b>' + name + '</b><span>' + (times[i] ? hm(times[i]) : '') + '</span></li>';
+    }).join('');
+    var cancels = (st === 'cancelled');
+    var actHTML = '';
+    if(cancels){
+      actHTML = '';
+    } else if(role === 'leader' && MPV_ACT[stage]){
+      actHTML = '<button type="button" class="mpv-act" data-mpvact="' + MPV_ACT[stage][0] + '" data-mpvid="' + esc(id) + '">' + MPV_ACT[stage][1] + '</button>';
+    } else if(role === 'customer' && st === 'done'){
+      actHTML = '<button type="button" class="mpv-act" data-mpvreview="' + esc(id) + '">✅ 이용 확인하고 완료</button>';
+    }
+    var locHTML = (role === 'leader' && stage >= 1 && stage <= 4)
+      ? '<button type="button" class="mpv-loc" data-mpvgps="' + esc(id) + '">📍 내 동네 한 줄 보내기<small>' + (MPV_PHASE[stage] || '이동 중') + ' · 좌표는 보내지 않아요</small></button>'
+      : '';
+    var when = o.slot || (r.date ? [r.date, r.time].filter(Boolean).join(' ') : '');
+    var ldr = o.leader || r.leader || '';
+    return '<div class="mpv-card" data-mpvid="' + esc(id) + '" data-mpvrole="' + role + '" data-mpvstage="' + stage + '">' +
+      '<div class="mpv-meta"><span class="mpv-role ' + role + '">' + (role === 'leader' ? '내가 맡은 미션' : '내가 맡긴 요청') + '</span>' +
+        '<span class="mpv-no">' + esc(orderNo(id)) + '</span></div>' +
+      '<h3 class="mpv-task">' + esc(it.task) + '</h3>' +
+      '<p class="mpv-sub">' + esc(o.area || r.area || '와부읍') + (when ? ' · ' + esc(when) : '') + (ldr ? ' · 반장 ' + esc(ldr) : '') + '</p>' +
+      mpvPayBar(o, r, st) +
+      '<ol class="mpv-steps" aria-label="진행 단계">' + steps + '</ol>' +
+      '<p class="mpv-note">' + esc(mpvStageNote(st, role, o, r)) + '</p>' +
+      (actHTML ? '<div class="mpv-actions">' + actHTML + '</div>' : '') +
+      '<div class="mpv-tools">' +
+        '<button type="button" class="mpv-chat" data-chatopen="' + esc(id) + '" data-chatrole="' + role + '">💬 ' + (role === 'leader' ? '고객님과 대화' : '반장님과 대화') + chatBadgeHTML(id, role) + '</button>' +
+        locHTML + '</div>' +
+      '<p class="mpv-fine"><span class="cico i-lock" aria-hidden="true"></span> 위치 공유는 버튼을 누를 때 한 번만 · 기기 안에서 가까운 동네 이름만 골라 보내요(실시간 추적·좌표 전송 없음)</p>' +
+      '</div>';
+  }
+  function mpvPaint(){
+    var panel = document.getElementById('panel-my');
+    var box = document.getElementById('mpvBody');
+    var el = document.getElementById('mpv');
+    if(!panel || !box || !el) return;
+    var list = mpvActiveList();
+    var key = list.map(function(x){ return x.id; }).join(',');
+    if(list.length && key !== MPV.lastKey) MPV.view = 'progress';   /* 새 진행 미션이 생기면 자동으로 진행 화면 */
+    MPV.lastKey = key;
+    var show = list.length > 0 && MPV.view === 'progress';
+    panel.classList.toggle('mpv-on', show);
+    el.hidden = !show;
+    var jump = document.getElementById('mpvJump'), rib = document.getElementById('mpvRibbon');
+    if(jump) jump.hidden = !(list.length && !show);
+    if(rib){
+      rib.hidden = !(list.length && !show);
+      var rt = document.getElementById('mpvRibT');
+      if(rt && list.length){
+        var st0 = mpvItemStage(list[0]);
+        rt.textContent = '📍 ' + list[0].task + ' · ' + (MPV_PHASE[st0] || '진행 중') + (list.length > 1 ? ' 외 ' + (list.length - 1) + '건' : '');
+      }
+    }
+    if(!show) return;
+    var idx = 0;
+    for(var i = 0; i < list.length; i++){ if(list[i].id === MPV.pick){ idx = i; break; } }
+    MPV.pick = list[idx].id;
+    var picker = document.getElementById('mpvPick');
+    if(picker){
+      picker.hidden = list.length < 2;
+      picker.innerHTML = list.length < 2 ? '' :
+        '<button type="button" data-mpvpick="prev" aria-label="이전 미션">◀</button><b>' + (idx + 1) + ' / ' + list.length + '</b>' +
+        '<button type="button" data-mpvpick="next" aria-label="다음 미션">▶</button>';
+    }
+    box.innerHTML = mpvHTML(list, idx);
+    try{ shareLoad(MPV.pick, false); }catch(e){}
+  }
+  function mpvView(v){
+    MPV.view = (v === 'map') ? 'map' : 'progress';
+    mpvPaint();
+    if(MPV.view === 'map'){
+      setTimeout(function(){ try{ mapHeal('mpv'); if(window.WBSyncMapCredit) window.WBSyncMapCredit(); }catch(e){} }, 60);
+    } else {
+      try{ if(MPV.pick) shareLoad(MPV.pick, false); }catch(e){}
+    }
+  }
+  function mpvPickStep(dir){
+    var list = mpvActiveList();
+    if(list.length < 2) return;
+    var i = 0;
+    for(var k = 0; k < list.length; k++){ if(list[k].id === MPV.pick){ i = k; break; } }
+    i = (dir === 'prev') ? (i - 1 + list.length) % list.length : (i + 1) % list.length;
+    MPV.pick = list[i].id;
+    mpvPaint();
+  }
+  /* 단계 버튼 — 서버(진행 보드와 같은 API)가 '바로 다음 한 칸'만 받습니다. */
+  function mpvDoAct(act, id){
+    if(!id || !act) return;
+    if(!(ME.owner || ME.approved)){ toast('반장 승인 뒤에 단계 버튼을 누를 수 있어요'); return; }
+    sharePost(id, { kind: 'action', action: act });
+  }
+  function mpvAfterStage(id, res){
+    try{
+      if(res && res.ok && res.changed_status){
+        var ns = SRV_TO_ST[res.changed_status] || '';
+        var cur = statusOf(id);
+        if(ns && ST_ORDER.indexOf(ns) > ST_ORDER.indexOf(cur)) set('wb.status.' + id, ns);
+      }
+    }catch(e){}
+    try{
+      var o = orderOf(id);
+      if(o && res && res.ok){
+        function p(v){ var x = v ? Date.parse(String(v)) : 0; return (x && isFinite(x)) ? x : 0; }
+        var patch = {};
+        if(p(res.accepted_at) && !Number(o.acceptedAt || 0)) patch.acceptedAt = p(res.accepted_at);
+        if(p(res.departed_at) && !Number(o.startedAt || 0)) patch.startedAt = p(res.departed_at);
+        if(p(res.arrived_at) && !Number(o.arrivedAt || 0)) patch.arrivedAt = p(res.arrived_at);
+        if(p(res.started_at) && !Number(o.workAt || 0)) patch.workAt = p(res.started_at);
+        if(p(res.done_at) && !Number(o.doneAt || 0)) patch.doneAt = p(res.done_at);
+        if(Object.keys(patch).length) setOrderField(id, patch);
+      }
+    }catch(e){}
+    try{ refreshServer(true); }catch(e){}
+    try{ renderFeed(); }catch(e){}
+    try{ mpvPaint(); }catch(e){}
+  }
+  /* 1회 위치 공유(B안) — 좌표는 기기 안에서만 쓰고, 가까운 동네 이름(short) + 지금 단계 문구 한 줄만 대화로 보냅니다. */
+  function mpvShareLoc(id){
+    if(!id || MPV.geo) return;
+    var it = null;
+    mpvActiveList().forEach(function(x){ if(x.id === id) it = x; });
+    var phase = MPV_PHASE[it ? mpvItemStage(it) : 2] || '이동 중';
+    MPV.geo = id;
+    function send(short, src){
+      var msg = '📍 ' + short + ' 인근 · ' + phase;
+      srvPostP('orders/' + encodeURIComponent(id) + '/messages', { body: msg }).then(function(r){
+        MPV.geo = '';
+        if(r && r.ok && r.data && r.data.ok){
+          toast(src === 'base' ? (msg + ' · 선택하신 내 동네 기준으로 보냈어요') : (msg + ' · 1:1 대화로 보냈어요'));
+          try{ if(CHAT.roles[id] || CHAT.id === id) chatLoad(id, false); }catch(e){}
+        } else {
+          toast((r && r.data && r.data.message) || '위치 한 줄을 보내지 못했어요 · 잠시 뒤 다시 시도해 주세요');
+        }
+        try{ mpvPaint(); }catch(e){}
+      }, function(){ MPV.geo = ''; toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도해 주세요'); });
+    }
+    var baseShort = (ZONE_BY[(baseOf() || {}).id] || ZONE_BY.deokso).short;
+    if(!navigator.geolocation){ send(baseShort, 'base'); return; }
+    toast('📍 현재 위치를 한 번만 확인하고 있어요…');
+    var done = false;
+    var timer = setTimeout(function(){ if(done) return; done = true; send(baseShort, 'base'); }, 8000);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      if(done) return; done = true; clearTimeout(timer);
+      var la = Number(pos.coords.latitude), ln = Number(pos.coords.longitude);
+      send((isFinite(la) && isFinite(ln)) ? nearestZone(la, ln).short : baseShort, 'gps');
+    }, function(){ if(done) return; done = true; clearTimeout(timer); send(baseShort, 'base'); },
+    { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 });
+  }
+  function mpvOpenReview(id){
+    MPV.view = 'map';
+    myOpen[id] = true;
+    try{ renderMyMissions(); }catch(e){}
+    mpvPaint();
+    setTimeout(function(){
+      try{ if(!sheetWide() && SHEET_STATE !== 'full') sheetSnap('full', true); }catch(e){}
+      var inp = document.getElementById('revIn_' + id);
+      if(inp){ try{ inp.scrollIntoView({ behavior:'smooth', block:'center' }); inp.focus(); }catch(e){} }
+    }, 160);
+    toast('이용 확인 칸으로 이동했어요 · 별점·만족도를 고르고 완료를 눌러 주세요');
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var v = t.closest('[data-mpvview]');
+    if(v){ mpvView(v.getAttribute('data-mpvview')); return; }
+    var pick = t.closest('[data-mpvpick]');
+    if(pick){ mpvPickStep(pick.getAttribute('data-mpvpick')); return; }
+    var act = t.closest('[data-mpvact]');
+    if(act){ mpvDoAct(act.getAttribute('data-mpvact'), act.getAttribute('data-mpvid')); return; }
+    var gps = t.closest('[data-mpvgps]');
+    if(gps){ mpvShareLoc(gps.getAttribute('data-mpvgps')); return; }
+    var rev = t.closest('[data-mpvreview]');
+    if(rev){ mpvOpenReview(rev.getAttribute('data-mpvreview')); return; }
+  });
 
   /* 보드에 지금 그려진 카드만 6초마다 최신으로(숨은 화면은 건너뜁니다). */
   setInterval(function(){
@@ -23923,12 +24352,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return !!(row && row.auto_confirmed);
   }
 
-  /* 진행 안심 바 — 접수 → 배정 → 이동 → 도착 → 완료 (지금 단계 강조) */
+  /* 진행 안심 바 — 접수 완료 → 반장 배정 → 출발 중 → 현장 도착 → 작업 중 → 작업 완료 → 정산/확인 (지도 진행 화면과 같은 7단계 이름) */
   function safeBarHTML(o, st){
     if(st === 'cancelled') return '';
-    var steps = ['접수', '배정', '이동', '도착', '완료'];
-    var idx = { 'new': 0, 'accepted': 1, 'moving': 2, 'arrived': 3, 'done': 4, 'confirmed': 4 }[st];
-    if(idx == null) idx = 0;
+    var steps = MPV_STEPS;
+    var idx = mpvStageOf(o, srvRow(o.id), st);
+    if(idx == null || idx < 0) idx = 0;
     var h = '<div class="safe-bar" role="img" aria-label="진행 단계: ' + steps.slice(0, idx + 1).join(', ') + '">' + steps.map(function(s, i){
       return '<span class="sb-st' + (i <= idx ? ' on' : '') + '"><i></i>' + s + '</span>';
     }).join('') + '</div>';
@@ -23995,7 +24424,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         var tot = workTotalMin(o), left = workLeftSec(o);
         primary = '<span class="mym-mini" data-wkclock="' + esc(o.id) + '">' + clockText(tot == null ? Math.round((Date.now() - at) / 1000) : left) + '</span>';
       } else {
-        primary = '<button type="button" class="mym-main" data-wkstart="' + esc(o.id) + '">▶️ 작업 시작</button>';
+        /* 🛠️ 2026-12-23 — '▶️ 작업 시작'은 반장님 전용 동작(고객이 누르면 서버 403)이었어요. 고객 카드의 핵심 버튼은 진행 화면 보기로 바꿉니다. */
+        primary = '<button type="button" class="mym-main" data-mpvopen="' + esc(o.id) + '">📍 진행 보기</button>';
       }
     }
     /* 🗑️ 2026-12-21 완료·취소 미션 카드 — 상세를 열지 않아도 보이는 자리에 회색 보조 [내역 삭제] 버튼 */
@@ -24358,6 +24788,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     box.innerHTML = h;
     bindExtDrums();
     shareSync();
+    try{ mpvPaint(); }catch(e){}
   }
 
   /* 15분이 지나면 카드를 강조 배지로 바꾸고, 금액 올리기 안내를 펼칩니다(1분마다 확인). */
@@ -24478,6 +24909,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           (window.CSS && CSS.escape ? CSS.escape(bid) : bid) + '"]');
         if(card){ try{ card.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(err){} }
       }, 80);
+      return;
+    }
+    var mpvOpenBtn = t.closest('[data-mpvopen]');
+    if(mpvOpenBtn){
+      MPV.pick = mpvOpenBtn.getAttribute('data-mpvopen') || '';
+      MPV.view = 'progress';
+      try{ mpvPaint(); }catch(err){}
       return;
     }
     var mRevBtn = t.closest('[data-myreview]');
@@ -29673,7 +30111,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-110952";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-133231";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
