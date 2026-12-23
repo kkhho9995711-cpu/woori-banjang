@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-202448">
+<meta name="wb-version" content="20261223-233435">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -3991,15 +3991,31 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
 .ms-area{ margin:6px 0 0; font-size:12.5px; color:var(--muted); word-break:keep-all; }
 .ms-lic{ margin:5px 0 0; font-size:12px; color:var(--ink-2); word-break:keep-all; }
 .ms-price{
-  margin:9px 0 0; padding:9px 11px; border-radius:12px;
+  margin:9px 0 0; padding:0; border-radius:12px; overflow:hidden;
   background:var(--paper-2); border:1px dashed var(--line);
   font-size:14px; font-weight:800; color:var(--ink);
   font-variant-numeric:tabular-nums; letter-spacing:-.01em; word-break:keep-all;
 }
-.ms-price span{
-  display:block; margin-bottom:2px;
+.ms-price > span{
+  display:block; padding:9px 12px 7px;
   font-size:10.5px; font-weight:900; color:var(--muted); letter-spacing:.04em;
 }
+/* 🧾 2026-12-23 — 대표 정찰가 표형 리스트: 1줄 1품목(왼쪽 품목명 · 오른쪽 가격 우측 정렬) · 줄 사이 점선 */
+.ms-price-rows{ list-style:none; margin:0; padding:0 12px 4px; }
+.ms-price-rows li{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:8px 0; border-top:1px dashed var(--line);
+}
+.ms-price-n{
+  flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800; line-height:1.4;
+  color:var(--ink-2); word-break:keep-all;
+}
+.ms-price-v{
+  flex:0 0 auto; margin-left:auto; text-align:right; font-style:normal;
+  font-size:13.5px; font-weight:900; line-height:1.4; letter-spacing:-.01em;
+  color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.ms-price-line{ margin:0; padding:0 12px 10px; font-size:14px; font-weight:800; line-height:1.45; color:var(--ink); }
 .ms-intro{ margin:8px 0 0; font-size:13px; line-height:1.5; color:var(--ink-2); word-break:keep-all; }
 .ms-hours{ margin:6px 0 0; font-size:12px; color:var(--muted); word-break:keep-all; }
 .ms-foot{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:11px; }
@@ -6558,32 +6574,6 @@ html.big-font .consent3-h{font-size:16px}
 .ms-first{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--green-soft);border:1px solid rgba(47,107,79,.3);font-size:11px;font-weight:800;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .msd-firstline{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--green-soft);border:1px solid rgba(47,107,79,.35);font-size:12px;font-weight:800;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .msd-firstq{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--muted);word-break:keep-all}
-/* 🧹 1호 한빛 카드 겉면 다이어트 — 공감 일러스트 3컷 · 소개 · 정찰가 · 버튼 2개 (2026-12-17 관호님 1안 확정) */
-.ms-card-simple{padding-bottom:12px}
-.ms-face{display:block;color:inherit;text-decoration:none}
-.ms-face:active{opacity:.72}
-/* 🖼 공감 일러스트 3컷 — 둥근 모서리·여백 있는 3칸 스트립(글자·얼굴 잘림 없이 4:3 그대로) */
-.ms-empathy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
-.ms-empathy img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:var(--paper-2)}
-/* 🎞 2026-12-18 관호님 지시 — 1호 카드 겉면 3칸 정적 그림 자리에 '미니 영상 + 👆 눌러 보세요' */
-.ms-empathy-v{position:relative;display:block;margin:10px 0 0;border-radius:13px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);box-shadow:0 2px 10px rgba(20,40,30,.10)}
-.ms-empathy-v video{display:block;width:100%;height:160px;object-fit:cover;background:var(--paper-2)}
-.ms-empathy-tip{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px;background:linear-gradient(180deg,rgba(10,26,20,0) 0%,rgba(10,26,20,.78) 38%,rgba(10,26,20,.92) 100%);color:#fff;font-size:13px;font-weight:900;letter-spacing:-.01em;text-align:center;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none;animation:msTap 2.2s ease-in-out infinite}
-@keyframes msTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.ms-empathy-tip{animation:none}}
-@media (max-width:370px){.ms-empathy-v video{height:150px}.ms-empathy-tip{font-size:11.5px;padding:8px}}
-/* 🔊 2026-12-18 관호님 지시 — 카드 미니 영상 소리 켜기/끄기(자동재생은 무음, 누르면 소리) */
-.ms-vsound{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:7px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:rgba(10,26,20,.74);color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.ms-vsound.on{background:#fff;border-color:#fff;color:var(--green)}
-.ms-vsound:active{transform:scale(.96)}
-@media (max-width:370px){.ms-vsound{min-height:34px;padding:6px 9px;font-size:11px}}
-.ms-intro-1{margin:7px 0 0;font-size:12px;font-weight:800;line-height:1.5;color:var(--ink-2);word-break:keep-all}
-.ms-acts-2{grid-template-columns:1fr;gap:7px;margin-top:10px}
-.ms-acts-2 .ms-open,.ms-acts-2 .ms-book2{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:46px;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:900;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all}
-.ms-acts-2 .ms-open{border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2)}
-.ms-acts-2 .ms-open .ms-open-s{font-size:11px;font-weight:700;color:var(--muted)}
-.ms-book2{border:1.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
-.ms-book2.off{border-color:var(--line);background:var(--paper);color:var(--muted)}
 /* 예약·연결 창 안 — 첫 연결 안내 아래 상세(사진·가격표·위치)로 가는 작은 길 (겉면 버튼은 2개만) */
 .msb-detail{display:block;width:100%;margin:10px 0 0;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:11.5px;font-weight:900;text-align:center;cursor:pointer;word-break:keep-all}
 /* ⑥ 정찰가 예약 — 부품 준비 2칩 */
@@ -6799,7 +6789,7 @@ svg.cico{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex:no
 .svm-item > i .cico{ width:20px; height:20px; }
 .svm-item.on > i{ background:#FFE3CC; color:#B8470B; }
 .micro-note .cico{ width:15px; height:15px; color:#D9621A; }
-.msd-pricefold .cico, .ms-merged .cico, .ms-card .cico, .msd-body .cico{ flex:none; }
+.msd-pricefold .cico, .ms-card .cico, .msd-body .cico{ flex:none; }
 
 .dash{ background:linear-gradient(150deg,#16263F 0%,#1E3A5F 58%,#2F6B4F 100%); box-shadow:0 14px 30px -24px rgba(22,38,63,.9); }
 .dash-k{ color:#C9D8EA; }
@@ -7947,9 +7937,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
         <button type="button" class="ms-fchip" data-ms="기타·전문" aria-pressed="false">기타·전문</button>
       </div>
 
-      <!-- 📖 1호 한빛철물마트 가이드 보기 — HTML에 직접 적어 둔 정적 링크(2026-12-18).
-           피클 앱 화면(WebView)은 새 창(target=_blank)을 띄우지 못해 '가이드 보기'가 열리지 않았습니다.
-           이 링크는 스크립트가 카드를 그린 뒤 1호 카드의 버튼 자리로 옮겨 갑니다(hbGuidePlace). -->
+      <!-- 🏆 마스터 반장 카드 목록 — 2026-12-23 1안: 1호 한빛·2호 창업공간·3·4호 모두 같은 공통 시그니처 카드 틀(msCard) -->
       <div class="ms-list" id="masterList" aria-live="polite"></div>
       <p class="ms-fine">※ 마스터 반장 카드는 대표자가 사업자등록·자격증을 확인해 게시한 지역 업체 정보이며, <b>예시</b> 배지 카드는 실제 업체가 등록되기 전 보여 드리는 예시입니다. 업체의 <b>사업자등록번호·대표자·사업장 주소</b>와 사진·표준 가격표·길찾기는 카드의 <b>‘상세 보기’</b>에서 확인할 수 있어요. <b>첫 연결은 우리동네반장이 도와드리고</b>, 연결 뒤의 견적·시공·결제·A/S는 사장님과 직접 진행하시면 됩니다.</p>
 
@@ -26828,27 +26816,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 📖 1호 한빛철물마트 스토리·28품목 — 우리동네반장 웹의 홍보관(master-guide.html).
      앱은 외부 인터넷을 쓰지 않으므로 이 링크만 브라우저로 넘깁니다(손님이 확인 후 열림). */
   var MS_STORY = { 'ms-hanbit01': 'https://wooribanjang.kr/master-guide.html' };
-  /* 📖 2026-12-18 — '가이드 보기'가 폰에서 안 열린 원인은 새 창(target=_blank)이었습니다.
-     피클 앱 화면(WebView)은 새 창을 띄우지 못해 누르면 아무 일도 일어나지 않습니다.
-     그래서 ①https 링크에서 새 창 속성을 모두 걷어내고(같은 창 이동 = 확인 뒤 브라우저로 열림)
-     ②1호 카드의 '가이드 보기'는 아래 HTML에 직접 적어 둔 정적 링크(#hb-guide-link)를 그 자리로 옮겨 씁니다. */
   var HB_GUIDE_ID = 'ms-hanbit01';
-  var HB_GUIDE_NODE = null;
-  function hbGuideNode(){
-    if(!HB_GUIDE_NODE) HB_GUIDE_NODE = document.getElementById('hb-guide-link');
-    return HB_GUIDE_NODE;
-  }
-  /* 카드를 다시 그린 뒤 — 정적 가이드 링크를 1호 카드의 첫 버튼 자리로 옮겨 둡니다.
-     카드가 없으면(다른 업종 필터·검색) 링크는 목록 위에 그대로 남습니다. */
-  function hbGuidePlace(box){
-    var n = hbGuideNode();
-    if(!n || !box) return;
-    var acts = box.querySelector('[data-mscard="' + HB_GUIDE_ID + '"] .ms-acts-2');
-    /* 1호 카드가 안 보이면(다른 업종 필터·검색·아직 목록을 못 받은 때) 목록 끝에 그대로 붙여 둡니다.
-       링크가 화면에서 사라지지 않게 — 카드가 돌아오면 다시 버튼 자리로 옮겨집니다. */
-    if(acts) acts.insertBefore(n, acts.firstChild);
-    else box.appendChild(n);
-  }
+  /* 🏆 2026-12-23 관호님 확정(1안) — 1호 한빛도 2호 창업공간과 같은 공통 시그니처 카드 틀(msCard) 하나로 그립니다.
+     예전 1호 전용 간이 카드 틀(HB_GUIDE_ID 분기 · 정적 가이드 링크 옮기기)은 걷어냈습니다.
+     그래서 3호·4호 시그니처 마스터가 등록돼도 자동으로 같은 공통 틀로 보입니다. */
   function msStoryUrl(m){
     if(!m || m.is_sample) return '';
     /* 전용 가이드 페이지는 시그니처 브랜드관(premium)만 — 기본 명함 등재(basic)에는 없습니다. */
@@ -26872,27 +26843,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      · 연결(고객 동의) 뒤의 견적·시공·결제·A/S는 사장님과 직접 진행하시면 됩니다.
      · 1호 한빛철물마트의 개인 휴대폰·매장 직통·팩스·메일은 서버(_master_public)에서도 내보내지 않습니다. */
   var MS_LINK_LINE = '첫 연결은 아래 [예약·연결 신청]으로 접수하시면 우리동네반장이 문자로 내용을 전달해 예비견적을 안내해 드리며, 연결 후에는 사장님과 직접 편하게 진행하시면 됩니다.';
-  /* 한 줄 소개 — 카드 겉면에는 긴 소개 대신 이 한 줄만(2026-12-17 관호님 확정). */
-  var MS_SHORT_INTRO = { 'ms-hanbit01': '전기·수도·도어·기타 28품목 정찰가 출장·수리' };
-  function msShortIntro(m){ return (m && MS_SHORT_INTRO[String(m.id || '')]) || ''; }
-  /* 🖼 공감 일러스트 3컷 — 손님이 실제로 부르는 순간(싱크대·수전 / 도어락 / 조명)을 그린 그림.
-     가게 실사·명함·오타 전단 사진 대신 카드 겉면과 상세 맨 위에 이 3장만 씁니다(2026-12-17 관호님 1안).
-     앱은 외부 인터넷을 쓰지 않으므로 사진은 미니앱 폴더(일반폰 웹은 web/site/) 안의 같은 이름 파일입니다. */
-  /* 2026-12-23 — 1호 한빛도 2호 창업공간처럼 시그니처 브랜드관 사진 10장 세트(대표 카드·정찰가·실사 예시·공감 3컷·
-     품목 카드·진행 순서·도구 예시). 카드 겉면 미니 영상 포스터는 사진 1번(대표 시그니처 카드)을 씁니다. */
+  /* 🖼 상세 갤러리 이름표 — 1호 한빛은 예전 공감 일러스트 3컷 이름표를 쓸 수 있게 남겨 둡니다(현재 MS_EMPATHY 는 빈 값이라 '매장 사진'). */
   var MS_EMPATHY = {};
-  /* 🎞 2026-12-18 관호님 지시 — 1호 카드 겉면은 3칸 정적 그림 대신 '미니 영상 미리보기'.
-     한빛 가이드(master-guide.html)의 6초 히어로 영상을 카드 크기로 다시 인코딩한 300KB 안팎 파일입니다
-     (미니앱 폴더 · 일반폰 웹 사이트 루트에 같은 이름으로 올라갑니다 · 소리 없음 · 자동재생·반복). */
-  var MS_EMPATHY_VIDEO = { 'ms-hanbit01': (window.WB_HERO_MINI || 'hanbit_hero_mini.mp4') };
   var MS_EMPATHY_ALT = ['싱크대 아래 수전에서 물이 새는 밤', '도어락이 안 열려 손을 대 본 현관', '형광등이 나가 어두운 거실'];
-  function msEmpathy(m){
-    var id = String((m && m.id) || '');
-    if(MS_EMPATHY[id]) return MS_EMPATHY[id].slice(0, 3);
-    /* 아직 전용 그림이 없는 업체 — 올린 사진이 있으면 그 3장으로 대신합니다. */
-    var ph = Array.isArray(m && m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
-    return ph.slice(0, 3);
-  }
   /* 첫 연결만 우리동네반장이 맡는 업체 — 서버가 내려주는 first_connect 또는 업체 id 로 판단합니다.
      (개인 번호는 이 페이지에 글자로도 남기지 않습니다 — 공개 웹 소스가 그대로 보이기 때문입니다.) */
   var MS_FIRST_ONLY_IDS = { 'ms-hanbit01': 1 };
@@ -26939,6 +26892,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function msVideoTitle(m){
     return MS_VIDEO_EMPATHY[String((m && m.id) || '')] ? '10초 공감 영상' : '15초 소개 영상';
   }
+  /* 카드 초록 영상 버튼 문구 — 창업공간의 '15초 소개 영상'과 같은 결로 '10초 소개 영상' (2026-12-23 관호님 1안). */
+  function msVideoBtnTitle(m){
+    return MS_VIDEO_EMPATHY[String((m && m.id) || '')] ? '10초 소개 영상' : msVideoTitle(m);
+  }
   function msVideoSrc(m){
     var id = String((m && m.id) || '');
     if(MS_VIDEO_EMPATHY[id]) return (typeof window !== 'undefined' && window.WB_HERO_MINI) || 'hanbit_hero_mini.mp4';
@@ -26982,91 +26939,60 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     msById[key] = m;
     var tier = msTierOf(m);
     var no = parseInt(m.master_no || 0, 10) || 0;
-    /* 🧹 2026-12-17 관호님 확정("이런 이미지는 전면수정입니다 · 소개만 겉면 안내") —
-       1호 한빛 카드 겉면은 이름·뱃지·위치·한 줄 소개·대표 정찰가·버튼 2개만.
-       잘린 명함·오타 전단·실사 사진 3장은 겉면에서 빠지고, 자세한 안내는 홍보관(28품목)으로 넘깁니다. */
-    /* 🏆 1호 한빛(28품목 철물)만 겉면을 간이형(미니 영상·28품목 가이드 버튼)으로 그립니다.
-       2호 창업공간처럼 첫 연결만 우리동네반장이 맡는 다른 업체는 일반 카드 + [예약·연결 신청] 버튼으로 보여 줍니다. */
-    var simple = (String(m.id || '') === HB_GUIDE_ID);
+    /* 🏆 2026-12-23 관호님 확정(1안) — 1호 한빛철물마트도 2호 창업공간과 100% 같은 공통 시그니처 카드 틀로 그립니다.
+       사진 3장 미리보기 · 한 줄 소개 · 대표 정찰가 · 초록 영상 버튼 · 상세 보기/예약·연결 신청 2버튼 · 연결 안내.
+       업체별로 따로 그리던 분기는 없앴습니다(3호·4호 시그니처 마스터도 자동으로 같은 틀). */
     var badges = '';
     if(no > 0) badges += '<span class="ms-hall"><span class="cico i-trophy" aria-hidden="true"></span> ' + no + '호 마스터</span>';
     /* 🏷 내부 광고 상품명(기본 명함 등재/시그니처 브랜드관)은 카드에서 감추고, 가게 주특기 3가지를 보여 줍니다. */
     badges += msSpecsHTML(m);
     badges += '<span class="ms-cat">' + cat + '</span>' +
       (ex ? '<span class="ms-ex">예시</span>' : '<span class="ms-ok"><span class="cico i-check" aria-hidden="true"></span> 사업자·자격증 확인</span>');
-    var lic = (!ex && m.license_info && !simple) ? '<p class="ms-lic"><span class="cico i-idcard" aria-hidden="true"></span> ' + esc(m.license_info) + '</p>' : '';
-    /* 2026-12-18 — 기본 명함 등재(basic·미정)는 사진 최대 1장(명함형), 시그니처 브랜드관(premium)은 최대 8장. 1호는 공감 일러스트 3컷. */
+    var lic = (!ex && m.license_info) ? '<p class="ms-lic"><span class="cico i-idcard" aria-hidden="true"></span> ' + esc(m.license_info) + '</p>' : '';
+    /* 2026-12-18 — 기본 명함 등재(basic·미정)는 사진 최대 1장(명함형), 시그니처 브랜드관(premium)은 최대 8장(카드 겉면 3장 미리보기). */
     var pref = (tier === 'premium');
     var phMax = pref ? 3 : 1;
     var ph = Array.isArray(m.photos) ? m.photos.filter(function(u){ return !!u; }).map(msPhotoPublic) : [];
     var shots = '';
-    if(!ex && !simple && ph.length){
+    if(!ex && ph.length){
       shots = '<div class="ms-photos' + (phMax === 1 ? ' ms-photos-1' : '') + '" role="group" aria-label="' + esc(m.biz_name || '매장') + ' 사진 ' + Math.min(ph.length, phMax) + '장">' +
         ph.slice(0, phMax).map(function(u, i){
           return '<img src="' + esc(u) + '" alt="' + esc((m.biz_name || '매장') + ' 사진 ' + (i + 1)) + '" loading="lazy" decoding="async">';
         }).join('') + '</div>';
     }
-    var introLine = simple
-      ? '<p class="ms-intro ms-intro-1">' + esc(msShortIntro(m) || m.price_summary || '') + '</p>'
-      : ((m.intro) ? '<p class="ms-intro">' + esc(m.intro) + '</p>' : '');
-    /* 대표 정찰가 1줄 — 기본 명함 등재·시그니처 브랜드관 공통(기본 명함 등재는 1줄까지, 시그니처 브랜드관은 정찰가표까지). */
-    var price = m.price_summary
-      ? '<div class="ms-price"><span>대표 정찰가</span>' + esc(m.price_summary) + '</div>' : '';
+    var introLine = (m.intro) ? '<p class="ms-intro">' + esc(m.intro) + '</p>' : '';
+    /* 🧾 대표 정찰가 — 확인된 price_table 품목이 있으면 1줄 1품목 표형 리스트(2026-12-23 관호님 "가격표도 깔끔하게 정돈"),
+       없으면 기존처럼 price_summary 한 줄. 기본 명함 등재·시그니처 브랜드관 공통. */
+    var priceRows = (Array.isArray(m.price_table) ? m.price_table : []).filter(function(r){
+      return r && (String(r.item || '').trim() || String(r.price || '').trim());
+    });
+    var price = '';
+    if(priceRows.length || m.price_summary){
+      var priceBody = priceRows.length
+        ? '<ul class="ms-price-rows" role="list">' + priceRows.map(function(r){
+            return '<li><b class="ms-price-n">' + esc(String(r.item || '').trim()) + '</b> ' +
+              '<em class="ms-price-v">' + esc(String(r.price || '').trim()) + '</em></li>';
+          }).join('') + '</ul>'
+        : '<p class="ms-price-line">' + esc(m.price_summary || '') + '</p>';
+      price = '<div class="ms-price"><span>대표 정찰가</span>' + priceBody + '</div>';
+    }
     var vsrc = msVideoSrc(m);
-    var vtitle = msVideoTitle(m);
-    /* 영상은 시그니처 브랜드관(premium)만. */
-    var vplay = (vsrc && !simple && pref)
-      ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' ' + esc(vtitle) + ' 재생">▶ ' + esc(vtitle) + ' 바로 보기</button>'
+    var vbtnTitle = msVideoBtnTitle(m);
+    /* 영상은 시그니처 브랜드관(premium)만 — 누르면 상세가 열리며 그 영상이 바로 재생됩니다. */
+    var vplay = (vsrc && pref)
+      ? '<button type="button" class="ms-vplay" data-msvideo="' + esc(key) + '" aria-label="' + esc(m.biz_name || '업체') + ' ' + esc(vbtnTitle) + ' 재생">▶ ' + esc(vbtnTitle) + ' 바로 보기</button>'
       : '';
     var foot = ex ? '<span class="ms-call off">예시 카드</span>' : msContactFoot(m, 'ms-call');
     /* 💴 전용 정찰가 바로 예약 — 시그니처 브랜드관(premium)만. */
-    var bookBtn = (!ex && m.fixed_booking && !simple && pref && !msFirstOnly(m))
+    var bookBtn = (!ex && m.fixed_booking && pref && !msFirstOnly(m))
       ? '<button type="button" class="msb-open" data-msbookopen="' + esc(key) + '" aria-label="' + esc((m.fixed_booking.label || '전용 정찰가') + ' 예약') + '">💴 ' + esc(m.fixed_booking.label || '전용 정찰가') + ' 바로 예약 →</button>'
       : '';
-    if(simple){
-      /* 🔗 버튼은 2개만 — ①가이드 보기(28품목·스토리) ②우리동네반장으로 예약·연결
-         첫 연결 안내·상세(사진·가격표·위치)는 겉면에서 걷어내고 예약/연결 창 안으로 넣습니다. */
-      var gName = String(m.biz_name || '').replace(/\s*(점|지점)$/, '') || '한빛철물마트';
-      var gUrl = msStoryUrl(m) || 'https://wooribanjang.kr/master-guide.html';
-      /* 2026-12-18 지시 — 두 버튼을 하나로: 28품목 가이드 + 예약·연결. 누르면 상세(영상·접힌 28품목 정찰가) → 예약 흐름 */
-      var mergedBtn = '<button type="button" class="ms-book2 ms-merged" data-msdetail="' + esc(key) + '" data-msplay="1"' +
-        ' aria-label="' + esc(gName + ' 28품목 가이드 · 예약·연결') + '"><span class="cico i-book" aria-hidden="true"></span> 28품목 가이드 · 예약·연결</button>';
-      var empUrls = msEmpathy(m);
-      var empVid = MS_EMPATHY_VIDEO[String(key)] || '';
-      var empStrip = empVid
-        ? '<div class="ms-empathy ms-empathy-v">' +
-            '<video src="' + esc(empVid) + '" poster="' + esc(empUrls[0] || 'hanbit_empathy_1.jpg') + '"' +
-              ' autoplay muted loop playsinline preload="auto" webkit-playsinline disablepictureinpicture' +
-              ' aria-hidden="true" tabindex="-1"></video>' +
-            '<span class="ms-empathy-tip"><span class="cico i-play" aria-hidden="true"></span> 눌러 보세요 · 28품목·정찰가 가이드</span>' +
-            '<button type="button" class="ms-vsound" data-msvsound="1" aria-pressed="false" aria-label="영상 소리 켜기"><span class="cico i-speaker" aria-hidden="true"></span> 소리 켜기</button>' +
-          '</div>'
-        : (empUrls.length
-          ? '<div class="ms-empathy" role="group" aria-label="' + esc((m.biz_name || '한빛철물마트') + ' 자주 부르는 집수리 — 싱크대·수전, 도어락, 조명') + '">' +
-            empUrls.slice(0, 3).map(function(u, i){
-              return '<img src="' + esc(u) + '" alt="' + esc(MS_EMPATHY_ALT[i] || '') + '" loading="lazy" decoding="async">';
-            }).join('') + '</div>'
-          : '');
-      return '<article class="ms-card ms-card-simple' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mscard="' + esc(key) + '" data-mstier="' + esc(tier) + '">' +
-          /* 🖐 2026-12-17 관호님 확정 — 카드(이름·뱃지·위치·소개·일러스트·정찰가)를 터치해도 가이드(세부내역·28품목·스토리)로.
-             예약 버튼은 이 링크 밖에 두어 누를 때 예약 창이 그대로 열립니다(이벤트 분리). */
-          '<a class="ms-face" href="' + esc(gUrl) + '" data-msdetail="' + esc(key) + '" data-msplay="1"' +
-            ' aria-label="' + esc(gName + ' 세부내역·28품목·스토리 보기') + '">' +
-            '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
-              (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
-            '<div class="ms-badges">' + badges + '</div>' +
-            '<p class="ms-area"><span class="cico i-pin" aria-hidden="true"></span> ' + esc(String(m.area || '남양주시').replace(/\s*\([^)]*\)\s*$/, '')) + '</p>' +
-            introLine + empStrip +
-          '</a>' +
-          '<div class="ms-acts ms-acts-2">' + mergedBtn + '</div>' +
-        '</article>';
-    }
-    return '<article class="ms-card' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mstier="' + esc(tier) + '">' +
+    return '<article class="ms-card' + (ex ? ' ex' : '') + (tier ? ' tier-' + tier : '') + '" data-mscard="' + esc(key) + '" data-mstier="' + esc(tier) + '">' +
         '<div class="ms-top"><h4 class="ms-name">' + esc(m.biz_name || '상호 미정') + '</h4>' +
           (ex ? '' : '<span class="ms-stamp" aria-label="대표자 확인 완료">확인</span>') + '</div>' +
         '<div class="ms-badges">' + badges + '</div>' +
-        '<p class="ms-area"><span class="cico i-pin" aria-hidden="true"></span> ' + esc(m.area || '남양주시') + '</p>' +
-        lic + shots + introLine + price + vplay + bookBtn + msStoryLink(m) +
+        '<p class="ms-area"><span class="cico i-pin" aria-hidden="true"></span> ' + esc(String(m.area || '남양주시').replace(/\s*\([^)]*\)\s*$/, '')) + '</p>' +
+        lic + shots + introLine + price + vplay + bookBtn +
         '<div class="ms-acts">' +
           '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
             '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
@@ -27086,8 +27012,6 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function renderMasters(){
     var box = $('#masterList');
     if(!box) return;
-    /* 📖 정적 '가이드 보기' 링크를 그리기 전에 불잡아 둡니다 — 아래 innerHTML 로는 지워지지 않게. */
-    hbGuideNode();
     var rows = msMix(msSource().concat(MS_SAMPLE));
     var list = rows.filter(function(m){ return MS_FILTER === '전체' || m.category === MS_FILTER; })
                    .filter(function(m){ return msMatch(m, msQuery); });
@@ -27104,40 +27028,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<span>다른 말로 검색하거나, 위 스마트 도우미의 미션 주기로 직접 요청해 보세요.</span></div>'
         : '<div class="ms-empty"><b>' + esc(MS_FILTER) + ' 마스터 반장 업체를 준비 중이에요</b>' +
           '<span>입점 신청이 승인되면 이 자리에 바로 게시됩니다.</span></div>';
-      /* 📖 목록이 비어도 정적 '가이드 보기' 링크는 잃지 않습니다(아래에 붙여 둡니다). */
-      var gn = hbGuideNode();
-      if(gn) box.appendChild(gn);
       return;
     }
     var head = realN
       ? '<p class="ms-count">대표자가 확인한 업체 <b>' + realN + '곳</b>' +
         (list.length > realN ? ' · 예시 카드' : '') + '</p>' : '';
     box.innerHTML = head + list.map(msCard).join('');
-    hbGuidePlace(box);
   }
 
   (function bindMasters(){
     var list = $('#masterList');
     if(list) list.addEventListener('click', function(e){
-      /* 🔊 2026-12-18 관호님 지시 — 카드 미니 영상 소리 켜기/끄기.
-         카드 겉면 전체가 가이드 링크라서, 소리 버튼을 누를 때 링크까지 같이 열리지 않게 막습니다. */
-      var sb = e.target && e.target.closest ? e.target.closest('[data-msvsound]') : null;
-      if(sb){
-        e.preventDefault(); e.stopPropagation();
-        var vv = sb.parentNode ? sb.parentNode.querySelector('video') : null;
-        if(vv){
-          var wantSound = !!vv.muted;          /* 지금 무음이면 → 소리 켜기 */
-          vv.muted = !wantSound;
-          vv.volume = 1;
-          if(wantSound && vv.play){ try{ var pr = vv.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(err){} }
-          sb.classList.toggle('on', wantSound);
-          sb.textContent = wantSound ? '🔇 소리 끄기' : '🔊 소리 켜기';
-          sb.setAttribute('aria-pressed', wantSound ? 'true' : 'false');
-          sb.setAttribute('aria-label', wantSound ? '영상 소리 끄기' : '영상 소리 켜기');
-        }
-        return;
-      }
-      /* ▶ 15초 소개 영상 — 상세 페이지를 열면서 바로 재생 */
+      /* ▶ 영상 버튼 — 상세 페이지를 열면서 바로 재생 */
       var vb = e.target && e.target.closest ? e.target.closest('[data-msvideo]') : null;
       if(vb){ msdOpen(msById[vb.getAttribute('data-msvideo')], true); return; }
       /* 💴 한빛철물마트 전용 정찰가 — 카드에서 바로 예약 창 열기 */
@@ -30619,7 +30521,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-202448";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-233435";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
