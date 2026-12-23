@@ -43,8 +43,43 @@
   var S_BIG = 1.2;
   var bigBtn = $('#bigFontBtn');
 
+  /* 📱 2026-12-23 — Android WebView textZoom(당근 인앱 웹뷰 등 시스템 글씨 크기 120~140%) 방어.
+     실제 글자 높이를 100px 기준으로 재어 배율(R)을 알아내고, R>1.05 이면
+     --pv-s(큰글씨 배율)를 1/R 로 낮춰 글자가 상자 밖으로 튀어나오지 않게 합니다. */
+  var TZ = 1;
+  var TZ_IN_CSS = false;
+
   function isBig() { return html.classList.contains('big-font'); }
-  function currentS() { return isBig() ? S_BIG : 1; }
+  function designS() { return isBig() ? S_BIG : 1; }
+  function currentS() { return designS() / TZ; }
+
+  function detectTextZoom() {
+    try {
+      if (!document.body) return { r: 1, inCss: false };
+      var p = document.createElement('span');
+      p.setAttribute('aria-hidden', 'true');
+      p.setAttribute('data-pv-skip', '');
+      p.textContent = '가';
+      p.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap;padding:0;margin:0;';
+      document.body.appendChild(p);
+      var h = p.getBoundingClientRect().height || p.offsetHeight || 0;
+      var cs = parseFloat(getComputedStyle(p).fontSize) || 100;
+      document.body.removeChild(p);
+      var r = h / 100;
+      if (!isFinite(r) || r <= 0) r = 1;
+      return { r: (r > 1.05 ? r : 1), inCss: (cs / 100) > 1.05 };
+    } catch (e) { return { r: 1, inCss: false }; }
+  }
+
+  /* --pv-s · --tz 를 html 인라인 변수로 심는다 (큰글씨 토글·배율 감지 때마다 다시 계산) */
+  function syncVars() {
+    var s = Math.round(currentS() * 10000) / 10000;
+    html.style.setProperty('--pv-s', String(s));
+    if (TZ > 1.05) {
+      html.classList.add('tz-fix');
+      html.style.setProperty('--tz', String(Math.round((1 / TZ) * 10000) / 10000));
+    }
+  }
 
   function setBig(on, silent) {
     on = !!on;
@@ -56,6 +91,7 @@
       bigBtn.title = on ? '글씨 크게 보기 켜짐 — 눌러서 끄기' : '글씨 크게 보기 켜기';
     }
     try { localStorage.setItem(BIG_KEY, on ? '1' : '0'); } catch (e) {}
+    syncVars();
     measureNav();
     if (!silent) toast(on ? '글씨를 한 단계 더 크게 했어요' : '기본 글씨로 돌아왔어요');
   }
@@ -126,12 +162,13 @@
     for (var i = 0; i < list.length; i++) if (isCandidate(list[i])) els.push(list[i]);
     if (!els.length) return;
 
-    var S = currentS();
+    var S = designS();
     var plan = [];
     for (var j = 0; j < els.length; j++) {
       var fs = parseFloat(getComputedStyle(els[j]).fontSize);
       if (!fs || !isFinite(fs)) continue;
-      var base = fs / S;
+      /* WebView 배율이 computed font-size 에도 반영되는 기기(TZ_IN_CSS)면 그 배율을 먼저 나눠 원래 설계값을 구합니다. */
+      var base = fs / S / ((TZ_IN_CSS && TZ > 1.05) ? TZ : 1);
       var target = Math.round(mapSize(base) * 100) / 100;
       plan.push([els[j], target]);
     }
@@ -612,6 +649,12 @@
     window.addEventListener('resize', function () { measureTools(); measureNav(); });
     window.addEventListener('load', function () { measureTools(); measureNav(); });
 
+    /* 📱 WebView forced textZoom 감지 → --pv-s/--tz 보정 (큰글씨 설정보다 먼저) */
+    var tz = detectTextZoom();
+    TZ = tz.r; TZ_IN_CSS = tz.inCss;
+    if (TZ > 1.05) html.classList.add('tz-fix');
+    syncVars();
+
     /* 저장된 큰글씨 설정 */
     var saved = '0';
     try { saved = localStorage.getItem(BIG_KEY) || '0'; } catch (e) {}
@@ -628,6 +671,9 @@
       toast: toast,
       measureNav: measureNav,
       measureTools: measureTools,
+      textZoom: function () { return TZ; },
+      detectTextZoom: detectTextZoom,
+      syncVars: syncVars,
       kbShrunk: kbShrunk,
       kbPaint: kbPaint,
       scaleNow: function () { scaleRoot(document.body); },

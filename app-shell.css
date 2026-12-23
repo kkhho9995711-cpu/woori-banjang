@@ -10,7 +10,7 @@
      · 하늘·초록 새 배너(banner_v2.webp) · 4×4 16칸 1줄 라벨 + 균일 비율(1:1.11) · 가격은 그리드 위 한 줄 알약
    ================================================================== */
 :root{
-  --pv-s:1; --pv-nav-h:70px; --toast-top:78px;
+  --pv-s:1; --tz:1; --pv-nav-h:70px; --toast-top:78px;
   --ws-bg:#F8FAFC; --ws-paper:#FFFFFF; --ws-ink:#16263F; --ws-ink2:#34475F;
   --ws-muted:#5C6E85; --ws-orange:#EE7A2E; --ws-orange-deep:#B8470B;
   --ws-blue:#2563EB; --ws-blue-deep:#1D4ED8; --ws-blue-banner:#1D68FF;
@@ -175,7 +175,7 @@ body{
   gap:6px; margin:10px 0 4px;
 }
 .cat{
-  position:relative; min-width:0; min-height:0;
+  position:relative; min-width:0; min-height:0; overflow:hidden;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:2px; padding:6px 0 5px; border:0; border-radius:18px;
   background:#FFEEE0; color:#172033; text-align:center; cursor:pointer;
@@ -203,8 +203,9 @@ body{
 .cat-name{
   display:block; min-height:0; margin-top:2px; padding:0;
   font-family:var(--font-body,'Pretendard','Apple SD Gothic Neo',sans-serif); font-weight:700;
-  font-size:calc(17px * var(--pv-s)); letter-spacing:-.07em; line-height:1.15;
+  font-size:clamp(10px, calc(17px * var(--pv-s)), 26px); letter-spacing:-.07em; line-height:1.15;
   color:#172033; white-space:nowrap; word-break:keep-all;
+  max-width:100%; overflow:hidden; text-overflow:ellipsis;
 }
 .cat-price{
   font-size:calc(12px * var(--pv-s)); font-weight:800; letter-spacing:-.01em;
@@ -528,3 +529,46 @@ html.wb-swiping #panel-my.wb-sw-peer .socar-stage{
 html.wb-swiping .wb-sheet.wb-sw-peer-sheet{
   display:flex !important; bottom:var(--pv-nav-live,70px);
 }
+
+
+/* ==================================================================
+   📱 Android WebView textZoom(당근 등 인앱 웹뷰의 시스템 글씨 크기) 강제 확대 방어 — 2026-12-23
+   · html/body 에 -webkit-text-size-adjust · text-size-adjust 100% 를 못박습니다.
+   · app-shell.js 가 로드 때 100px 기준 글자 높이를 재어 배율(R>1.05)을 감지하면
+     html.tz-fix 클래스 + --tz(=1/R) 를 심고, --pv-s 도 (기본/큰글씨 배율)/R 로 낮춥니다.
+   · data-pv-skip 이라 자동 스케일러를 건너뛰는 머리말·하단 탭바 글씨는
+     아래 tz-fix 규칙 + clamp() 로 배율이 걸려도 원래 크기 안쪽에 머물게 하고,
+     머리말 제목은 min-width:0·nowrap·ellipsis 로 단추와 절대 겹치지 않게 합니다.
+   ================================================================== */
+html, body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+.topbar .brand-txt{ min-width:0; overflow:hidden; white-space:nowrap; }
+.topbar .brand h1{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.topbar .brand p{ max-width:100%; }
+.brand-tools .adm-lbl{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+html.tz-fix .topbar .brand h1{ font-size: clamp(11px, calc(21px * var(--tz)), 24px); }
+html.tz-fix .topbar .brand p{ font-size: clamp(8px, calc(11px * var(--tz)), 12px); }
+html.tz-fix .brand-tools .adm-btn .adm-lbl{ font-size: clamp(8.5px, calc(12px * var(--tz)), 13px); }
+@media (max-width:380px){
+  html.tz-fix .topbar .brand h1{ font-size: clamp(10px, calc(19px * var(--tz)), 22px); }
+  html.tz-fix .topbar .brand p{ font-size: clamp(7.5px, calc(10px * var(--tz)), 11px); }
+  html.tz-fix .brand-tools .adm-btn .adm-lbl{ font-size: clamp(8px, calc(11px * var(--tz)), 12px); }
+}
+html.tz-fix .topbar[data-tools="3"] .brand h1{ font-size: clamp(10px, calc(17.5px * var(--tz)), 20px); }
+html.tz-fix .topbar[data-tools="3"] .brand p{ font-size: clamp(7.5px, calc(10px * var(--tz)), 11px); }
+html.tz-fix .topbar[data-tools="3"] .brand-tools .adm-btn .adm-lbl{ font-size: clamp(8px, calc(10.5px * var(--tz)), 12px); }
+@media (max-width:370px){
+  html.tz-fix .topbar[data-tools="3"] .brand h1{ font-size: clamp(9px, calc(15.5px * var(--tz)), 18px); }
+  html.tz-fix .topbar[data-tools="3"] .brand p{ font-size: clamp(7px, calc(9.8px * var(--tz)), 11px); }
+  html.tz-fix .topbar[data-tools="3"] .brand-tools .adm-btn .adm-lbl{ font-size: clamp(7.5px, calc(10px * var(--tz)), 11px); }
+}
+html.tz-fix .topbar[data-tools="4"] .brand h1{ font-size: clamp(10px, calc(16px * var(--tz)), 18px); }
+html.tz-fix .topbar[data-tools="4"] .brand p{ font-size: clamp(7.5px, calc(10px * var(--tz)), 11px); }
+html.tz-fix .topbar[data-tools="4"] .brand-tools .adm-btn .adm-lbl{ font-size: clamp(8px, calc(10px * var(--tz)), 11px); }
+html.tz-fix .switch button, html.tz-fix .switch .sw-txt{ font-size: clamp(11px, calc(15px * var(--tz)), 17px); }
+html.tz-fix.big-font .switch button, html.tz-fix.big-font .switch .sw-txt{ font-size: clamp(12px, calc(16.5px * var(--tz)), 19px); }
+@media (max-width:380px){
+  html.tz-fix .switch button, html.tz-fix .switch .sw-txt{ font-size: clamp(10px, calc(14.5px * var(--tz)), 16px); }
+  html.tz-fix.big-font .switch button, html.tz-fix.big-font .switch .sw-txt{ font-size: clamp(11px, calc(16px * var(--tz)), 18px); }
+}
+html.tz-fix .cat-name{ letter-spacing:-.085em; }
+html.tz-fix .app{ padding-bottom: calc(112px + env(safe-area-inset-bottom,0px)); }

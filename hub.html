@@ -34,11 +34,11 @@
     --shadow:0 2px 6px rgba(22,36,56,.07), 0 12px 26px -18px rgba(22,36,56,.4);
   }
   *{box-sizing:border-box}
-  html,body{margin:0; padding:0}
+  html,body{margin:0; padding:0; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
   body{
     background:var(--paper); color:var(--ink); font-family:var(--font);
     font-size:17px; line-height:1.5;
-    -webkit-text-size-adjust:100%; word-break:keep-all;
+    -webkit-text-size-adjust:100%; text-size-adjust:100%; word-break:keep-all;
     padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
   }
   a{color:inherit; text-decoration:none}
@@ -48,9 +48,10 @@
   /* ---------- 머리 ---------- */
   header{padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
   .brand{display:flex; align-items:center; gap:11px}
-  .brand img{width:46px; height:46px; border-radius:13px; background:#fff; border:1px solid var(--line)}
-  .brand b{display:block; font-size:20px; letter-spacing:-.03em; line-height:1.2}
-  .brand span{display:block; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:-.01em; margin-top:2px}
+  .brand > div{min-width:0; overflow:hidden}
+  .brand img{width:46px; height:46px; border-radius:13px; background:#fff; border:1px solid var(--line); flex:0 0 auto}
+  .brand b{display:block; font-size:clamp(13px, calc(20px * var(--tz,1)), 20px); letter-spacing:-.03em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand span{display:block; font-size:clamp(9px, calc(13px * var(--tz,1)), 13px); font-weight:700; color:var(--muted); letter-spacing:-.01em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
   /* ---------- 신뢰 한 줄 ---------- */
   .trustline{
@@ -245,8 +246,8 @@
   }
   body{ background-color:var(--paper); background-image:none; color:var(--ink); }
   .brand img{ width:42px; height:42px; border-radius:12px; border:0; background:transparent; box-shadow:none; }
-  .brand b{ font-family:var(--font); font-weight:800; font-size:21px; letter-spacing:-.035em; color:#16263F; }
-  .brand span{ font-size:11.5px; font-weight:600; color:#5C6E85; letter-spacing:-.015em; }
+  .brand b{ font-family:var(--font); font-weight:800; font-size:clamp(14px, calc(21px * var(--tz,1)), 21px); letter-spacing:-.035em; color:#16263F; }
+  .brand span{ font-size:clamp(9px, calc(11.5px * var(--tz,1)), 11.5px); font-weight:600; color:#5C6E85; letter-spacing:-.015em; }
   .trustline{ background:#EEF4FB; border:1px solid #CBD8E8; color:#2C405A; }
   .trustline .tl2{ color:#5C6E85; }
   .trustline .tk{ background:#2F6B4F; }
@@ -671,6 +672,46 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ==================================================================
+   📱 Android WebView textZoom(당근 인앱 웹뷰 등 시스템 글씨 크기 120~140%) 강제 확대 방어 — 2026-12-23
+   · 100px 기준 글자 높이를 재어 배율 R>1.05 를 감지하면 html.tz-fix · --tz(=1/R) 를 심고,
+     모든 글자 크기를 계산된 크기의 1/R 로 되돌려 배율이 없을 때와 같은 배치로 보이게 합니다.
+   · CSS html/body 의 -webkit-text-size-adjust:100% · text-size-adjust:100% 와 함께 이중으로 막습니다.
+   ================================================================== */
+(function(){
+  function fix(){
+    try{
+      var html=document.documentElement, body=document.body;
+      if(!body) return;
+      var p=document.createElement('span');
+      p.setAttribute('aria-hidden','true'); p.textContent='가';
+      p.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap;padding:0;margin:0;';
+      body.appendChild(p);
+      var h=p.getBoundingClientRect().height||p.offsetHeight||0;
+      var pcs=parseFloat(getComputedStyle(p).fontSize)||100;
+      p.parentNode.removeChild(p);
+      var r=h/100;
+      if(!isFinite(r)||r<=1.05) return;
+      var inCss=(pcs/100)>1.05;   /* 배율이 computed font-size 에도 반영되는 기기인지 */
+      html.classList.add('tz-fix');
+      html.style.setProperty('--tz', String(Math.round((1/r)*10000)/10000));
+      var els=[body].concat(Array.prototype.slice.call(body.querySelectorAll('*')));
+      var snap=[], i, el, tag;
+      for(i=0;i<els.length;i++){
+        el=els[i]; tag=(el.tagName||'');
+        if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT'||tag==='LINK'||tag==='META') continue;
+        var fs=parseFloat(getComputedStyle(el).fontSize);
+        if(fs>0 && isFinite(fs)) snap.push([el,fs]);
+      }
+      for(i=0;i<snap.length;i++){
+        var t=Math.round((snap[i][1]/(inCss?r:1))*100)/100;
+        snap[i][0].style.fontSize='calc('+t+'px * var(--tz))';
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+})();
 (function(){
   'use strict';
   var toastEl = document.getElementById('toast');
