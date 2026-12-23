@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-233435">
+<meta name="wb-version" content="20261223-235028">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -4000,6 +4000,27 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
   display:block; padding:9px 12px 7px;
   font-size:10.5px; font-weight:900; color:var(--muted); letter-spacing:.04em;
 }
+/* 🧾 2026-12-23 — 대표 정찰가 접기/펼치기(기본 닫힘 <details>): 요약 헤더 '대표 정찰가 · 4종 (30,000원~)' + '보기 ▾' / 펼치면 '접기 ▴' + 1줄 1품목 표형 리스트.
+   ※ summary 는 data-pv-skip(자동 글씨 확대 제외) + --pv-s 로만 큰글씨 1.2배 → 360·390 에서 한 줄 유지 · 터치 높이 46px */
+.ms-price-fold > summary.ms-price-sum{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  min-height:46px; padding:8px 12px; cursor:pointer; list-style:none;
+  white-space:nowrap; -webkit-tap-highlight-color:transparent;
+}
+.ms-price-fold > summary.ms-price-sum::-webkit-details-marker{ display:none; }
+.ms-price-fold > summary.ms-price-sum::marker{ content:''; }
+.ms-price-fold > summary.ms-price-sum:focus-visible{ outline:2px solid var(--green); outline-offset:-3px; border-radius:12px; }
+.ms-price-fold > summary.ms-price-sum:active{ background:rgba(47,107,79,.06); }
+.ms-pf-lab{ flex:0 0 auto; font-size:calc(12.5px * var(--pv-s)); font-weight:900; letter-spacing:-.02em; color:var(--ink); }
+.ms-pf-meta{ flex:0 0 auto; font-size:calc(12.5px * var(--pv-s)); font-weight:800; letter-spacing:-.02em; color:var(--ink-2); }
+.ms-pf-from{ font-style:normal; font-weight:900; color:var(--green); }
+.ms-pf-tg{ flex:0 0 auto; margin-left:auto; font-size:calc(12px * var(--pv-s)); font-weight:900; color:var(--green); letter-spacing:-.02em; }
+.ms-price-fold .pf-close{ display:none; }
+.ms-price-fold[open] .pf-open{ display:none; }
+.ms-price-fold[open] .pf-close{ display:inline; }
+.ms-price-fold[open] > summary.ms-price-sum{ padding-bottom:6px; }
+/* 앱으로 펼쳤을 때: 펼침 몸통 배경을 살짝 밝게 */
+.ms-price-fold[open] > .ms-price-rows{ background:var(--paper); }
 /* 🧾 2026-12-23 — 대표 정찰가 표형 리스트: 1줄 1품목(왼쪽 품목명 · 오른쪽 가격 우측 정렬) · 줄 사이 점선 */
 .ms-price-rows{ list-style:none; margin:0; padding:0 12px 4px; }
 .ms-price-rows li{
@@ -5208,11 +5229,17 @@ html.big-font .bizfoot .pagefoot{font-size:10px}
 .ms-acts{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:6px;margin-top:9px}
 .ms-card .ms-acts .ms-call{margin-left:0;flex:0 0 auto;white-space:nowrap;min-width:0}
 .ms-open{
-  flex:1 1 auto; min-width:0; text-align:center; white-space:normal; line-height:1.25;
+  flex:1 1 auto; min-width:0; text-align:center; white-space:nowrap; line-height:1.22;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
   border:1px solid var(--line);background:var(--paper-2);cursor:pointer;
-  border-radius:10px;padding:9px 10px;min-height:42px;font-size:12px;font-weight:900;color:var(--ink-2);
+  border-radius:10px;padding:8px 6px;min-height:44px;font-size:12px;font-weight:900;color:var(--ink-2);
 }
-.ms-open-s{display:block;margin-top:1px;font-size:10px;font-weight:800;color:var(--muted)}
+/* 2026-12-23 — 아래 작은 줄은 한 글자씩 끊기지 않게 nowrap + 자동 확대 제외(--pv-s 로만 큰글씨 배율) */
+.ms-open-s{display:block;margin-top:2px;font-size:calc(10px * var(--pv-s));font-weight:800;line-height:1.15;color:var(--muted);white-space:nowrap}
+/* 좁은 화면 + 큰글씨: 왼쪽 버튼이 '상세 / 보기'로 쪼개지지 않도록 두 버튼을 위아래로 */
+@media (max-width:374px){
+  html.big-font .ms-acts{ grid-template-columns:1fr; }
+}
 .ms-open:active{transform:scale(.985)}
 .ms-open:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ms-more{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
@@ -26968,13 +26995,29 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     });
     var price = '';
     if(priceRows.length || m.price_summary){
-      var priceBody = priceRows.length
-        ? '<ul class="ms-price-rows" role="list">' + priceRows.map(function(r){
+      if(priceRows.length){
+        /* 🧾 2026-12-23 관호님 "가격표는 접었다 폈다 하시죠" — 대표 정찰가는 기본 닫힘.
+           닫힌 요약 한 줄: '대표 정찰가 · 4종 (30,000원~)' + '보기 ▾' / 펼치면 '접기 ▴' + 1줄 1품목 표형 리스트. */
+        var priceNums = [];
+        priceRows.forEach(function(r){
+          var n = parseInt(String(r.price || '').replace(/[^0-9]/g, ''), 10) || 0;
+          if(n > 0) priceNums.push(n);
+        });
+        var priceMin = priceNums.length ? Math.min.apply(null, priceNums) : 0;
+        var priceBody = '<ul class="ms-price-rows" role="list">' + priceRows.map(function(r){
             return '<li><b class="ms-price-n">' + esc(String(r.item || '').trim()) + '</b> ' +
               '<em class="ms-price-v">' + esc(String(r.price || '').trim()) + '</em></li>';
-          }).join('') + '</ul>'
-        : '<p class="ms-price-line">' + esc(m.price_summary || '') + '</p>';
-      price = '<div class="ms-price"><span>대표 정찰가</span>' + priceBody + '</div>';
+          }).join('') + '</ul>';
+        price = '<details class="ms-price ms-price-fold" data-mspricefold="1">' +
+          '<summary class="ms-price-sum" data-pv-skip aria-expanded="false">' +
+            '<span class="ms-pf-lab">대표 정찰가</span>' +
+            '<span class="ms-pf-meta"> · ' + priceRows.length + '종' +
+              (priceMin ? ' <b class="ms-pf-from">(' + esc(won(priceMin)) + '원~)</b>' : '') + '</span>' +
+            '<span class="ms-pf-tg" aria-hidden="true"><span class="pf-open">보기 ▾</span><span class="pf-close">접기 ▴</span></span>' +
+          '</summary>' + priceBody + '</details>';
+      } else {
+        price = '<div class="ms-price"><span>대표 정찰가</span><p class="ms-price-line">' + esc(m.price_summary || '') + '</p></div>';
+      }
     }
     var vsrc = msVideoSrc(m);
     var vbtnTitle = msVideoBtnTitle(m);
@@ -26995,7 +27038,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         lic + shots + introLine + price + vplay + bookBtn +
         '<div class="ms-acts">' +
           '<button type="button" class="ms-open" data-msdetail="' + esc(key) + '" aria-haspopup="dialog">' +
-            '상세 보기 <span class="ms-open-s">(사진·가격표·위치)</span></button>' +
+            '상세 보기 <span class="ms-open-s" data-pv-skip>사진·가격표·위치</span></button>' +
           foot +
         '</div>' +
         msCsLine(m) +
@@ -27033,11 +27076,30 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var head = realN
       ? '<p class="ms-count">대표자가 확인한 업체 <b>' + realN + '곳</b>' +
         (list.length > realN ? ' · 예시 카드' : '') + '</p>' : '';
+    /* 🧾 2026-12-23 — 10초 서버 새로고침·화면 회전(setMode)으로 카드를 다시 그려도
+       펼쳐 둔 '대표 정찰가'는 그대로 펼쳐 둡니다(읽는 중에 저절로 닫히지 않게). */
+    var openPrice = {};
+    $$('#masterList .ms-price-fold[open]').forEach(function(d){
+      var cc = d.closest ? d.closest('[data-mscard]') : null;
+      if(cc) openPrice[cc.getAttribute('data-mscard')] = 1;
+    });
     box.innerHTML = head + list.map(msCard).join('');
+    Object.keys(openPrice).forEach(function(k){
+      var cc = box.querySelector('[data-mscard="' + k.replace(/"/g, '\\"') + '"] .ms-price-fold');
+      if(cc){ cc.open = true; var ss = cc.querySelector('summary.ms-price-sum'); if(ss) ss.setAttribute('aria-expanded', 'true'); }
+    });
   }
 
   (function bindMasters(){
     var list = $('#masterList');
+    /* 🧾 2026-12-23 — 대표 정찰가 접기/펼치기(<details>) 상태를 summary 의 aria-expanded 와 맞춥니다. */
+    if(list) list.addEventListener('toggle', function(e){
+      var d = e.target;
+      if(d && d.tagName === 'DETAILS' && d.classList && d.classList.contains('ms-price-fold')){
+        var s = d.querySelector('summary.ms-price-sum');
+        if(s) s.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+      }
+    }, true);
     if(list) list.addEventListener('click', function(e){
       /* ▶ 영상 버튼 — 상세 페이지를 열면서 바로 재생 */
       var vb = e.target && e.target.closest ? e.target.closest('[data-msvideo]') : null;
@@ -30521,7 +30583,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-233435";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-235028";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
