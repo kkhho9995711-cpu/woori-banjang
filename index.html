@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-142204">
+<meta name="wb-version" content="20261223-160130">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -6833,11 +6833,48 @@ button .cico, a .cico{ vertical-align:-.18em; }
 .i-play{--ci:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m10%208.6%205.4%203.4-5.4%203.4z%22%2F%3E%3C%2Fsvg%3E");}
 .i-stamp{--ci:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203.5h6v4l-1.3%202.5h-3.4L9%207.5z%22%2F%3E%3Cpath%20d%3D%22M5%2014.5h14v5H5zM7%2014.5c0-2.5%202.2-4.5%205-4.5s5%202%205%204.5%22%2F%3E%3C%2Fsvg%3E");}
 
+/* 🔑 2026-12-23 반장별 개인 전용 접속 링크(?k=) — 운영 탭 발급 상자 · 개인 입장 코드 · 입장 안내 배너 */
+.lgk-box{margin-top:9px;padding:10px 11px;border:1px solid rgba(184,71,11,.38);border-radius:12px;background:rgba(184,71,11,.05)}
+.lgk-state{font-size:12.5px;line-height:1.45;font-weight:800;color:var(--ink);word-break:keep-all}
+.lgk-state b{color:var(--green)}
+.lgk-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lgk-b{flex:1 1 auto;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(184,71,11,.5);background:#fff;color:var(--green);font-size:13px;font-weight:900;line-height:1.25;cursor:pointer;word-break:keep-all}
+.lgk-b:active{transform:scale(.97)}
+.lgk-b.re{background:var(--green);color:#fff;border-color:var(--green)}
+.lgk-b.ghost{color:var(--muted);border-color:var(--line)}
+.lgk-note{margin:7px 1px 0;font-size:11.5px;line-height:1.45;color:#8A4A22;font-weight:800;word-break:keep-all}
+.lgk-issued{margin-top:8px;padding:9px 10px;border-radius:10px;background:#fff;border:1px dashed rgba(184,71,11,.55)}
+.lgk-url{display:block;width:100%;box-sizing:border-box;font-size:12.5px;line-height:1.4;font-weight:700;color:var(--ink);word-break:break-all;background:rgba(184,71,11,.06);border:0;border-radius:8px;padding:8px}
+.lgk-once{margin:6px 1px 0;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.kbx{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.kbx > summary{min-height:46px;padding:11px 13px;cursor:pointer;font-size:13.5px;font-weight:900;color:var(--ink);word-break:keep-all}
+.kbx[open] > summary{border-bottom:1px solid var(--line)}
+.kbx-body{padding:11px 13px 13px}
+.kbx-s{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.kbx-row{display:flex;gap:6px;align-items:stretch}
+.kbx-row .inp{flex:1;min-width:0;min-height:46px}
+.kbx-btn{flex:0 0 auto;min-width:74px;min-height:46px;padding:8px 14px;border-radius:10px;border:0;background:var(--green);color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+.kbnote{position:fixed;left:0;right:0;top:0;z-index:9999;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#FFF8E6;border-bottom:2px solid #E0A33B;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.kbnote[hidden]{display:none}
+.kbnote-t{margin:0;font-size:14px;line-height:1.5;font-weight:800;color:var(--ink);word-break:keep-all}
+.kbnote-code{display:flex;align-items:center;gap:6px;margin-top:8px}
+.kbnote-code[hidden]{display:none}
+.kbnote-code code{flex:1;min-width:0;font-size:12.5px;font-weight:700;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.kbnote-btns{display:flex;gap:6px;margin-top:8px}
+.kbnote-btns button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:900;color:var(--ink);cursor:pointer}
 </style>
 <link rel="stylesheet" href="app-shell.css">
 <link rel="stylesheet" href="pwa-install.css">
 </head>
 <body>
+<div id="kbNote" class="kbnote" role="alert" hidden>
+  <p class="kbnote-t" id="kbNoteText"></p>
+  <div class="kbnote-code" id="kbNoteCodeWrap" hidden><code id="kbNoteCode"></code></div>
+  <div class="kbnote-btns">
+    <button type="button" id="kbNoteCopy" hidden>📋 코드 복사</button>
+    <button type="button" id="kbNoteClose">확인</button>
+  </div>
+</div>
 <div class="app">
 
   <header class="topbar" data-pv-skip>
@@ -12731,7 +12768,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var st = sanctionOf(L);
       return [L.id, L.status, L.name || '', L.nickname || '', L.phone || '', L.admin_note || '',
         L.avatar || '', L.avatar_photo ? 1 : 0, L.avatar_ref || '', L.verified_face ? 1 : 0,
-        L.cats || '', L.linked ? 1 : 0, L.created_at || '',
+        L.cats || '', L.linked ? 1 : 0, L.created_at || '', L.access_link ? 1 : 0, L.access_link_at || '',
         'st' + Number(st.stage || 0), st.until || '', st.penalty || 0, L.claimed_n || 0].join('~');
     }).join('|');
   }
@@ -12799,6 +12836,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         (src ? '<p class="lgr-hint"><span class="cico i-memo" aria-hidden="true"></span> 원본 메모 · ' + esc(src) + '</p>' : '') +
         '<div class="ibx-chips">' + leaderChipsHTML(L) + '</div>' +
         sanctionBoxHTML(L) +
+        lgkBoxHTML(L) +
         '<button type="button" class="ibx-av-btn ghost" data-lglink="' + esc(L.id) + '" style="margin-top:7px">' +
           '<span class="cico i-phone" aria-hidden="true"></span> 이 지원서를 내 기기와 연결</button>' +
         '<p class="lgr-hint">' + (L.linked ? '지금 어느 기기와 연결돼 있어요.' : '연결된 기기가 없어 그 폰에서 신청서가 다시 보일 수 있어요.') +
@@ -12997,6 +13035,212 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       toast((r && r.data && r.data.error) || '기기 연결을 저장하지 못했어요');
     }, function(){ toast('서버에 연결되지 않았어요'); });
+  }
+
+  /* ============ 🔑 반장별 개인 전용 접속 링크(?k=토큰) — 2026-12-23 관호님 C안 ============
+     · 대표자가 운영 탭 → ✅ 승인된 반장 명단 → 반장 상세의 [🔗 개인 링크 발급/복사] 로 1명당 1개를 만듭니다.
+     · 링크: https://wooribanjang.kr/?k=<토큰> · 서버에는 SHA-256 해시만 저장하고 원문은 발급 응답 1회만 보여 줍니다.
+     · [↻ 재발급] 은 이전 링크를 즉시 끊고 새 링크를 · [폐기] 는 링크를 바로 없앱니다.
+     · 반장님이 링크로 들어오면(주소 ?k= 또는 [개인 입장 코드]에 붙여넣기) api/leader/token-login 으로 확인하고
+       이 기기를 그 반장님 화면으로 연결합니다. 주소창의 ?k= 는 읽는 즉시 history.replaceState 로 지웁니다. */
+  var KENTRY = false;
+  var LGK = { busy: '', last: null };
+
+  function lgkParseToken(s){
+    var t = String(s || '').trim();
+    var m = t.match(/[?&#]k=([A-Za-z0-9_\-]{20,80})/);
+    if(m) return m[1];
+    return t.replace(/[^A-Za-z0-9_\-]/g, '');
+  }
+
+  /* 운영 탭 승인 명단 → 반장 상세의 개인 링크 상자 */
+  function lgkBoxHTML(L){
+    if(!L || L.status !== '승인') return '';
+    var on = !!L.access_link;
+    var h = '<div class="lgk-box">' +
+      '<div class="lgk-state">🔗 개인 전용 입장 링크 · ' + (on
+        ? '<b>발급됨</b>' + (L.access_link_at ? ' · ' + esc(srvStamp(L.access_link_at)) : '')
+        : '<b>아직 없음</b>') + '</div>' +
+      '<div class="lgk-btns">' +
+        '<button type="button" class="lgk-b' + (on ? ' re' : '') + '" data-lgkissue="' + esc(L.id) + '"' + (on ? ' data-lgkre="1"' : '') + '>' +
+          (on ? '↻ 재발급' : '🔗 개인 링크 발급/복사') + '</button>' +
+        (on ? '<button type="button" class="lgk-b ghost" data-lgkrevoke="' + esc(L.id) + '">폐기</button>' : '') +
+      '</div>' +
+      '<p class="lgk-note">※ 본인 전용 링크예요. 단톡방·카페에 올리지 말고 1:1 문자로만 보내세요</p>';
+    if(LGK.last && LGK.last.id === L.id){
+      h += '<div class="lgk-issued">' +
+        '<code class="lgk-url" id="lgkUrl">' + esc(LGK.last.url) + '</code>' +
+        '<div class="lgk-btns">' +
+          '<button type="button" class="lgk-b re" data-lgkcopy="url">📋 링크 복사</button>' +
+          '<button type="button" class="lgk-b" data-lgkcopy="sms">📋 문자 문구 복사</button>' +
+        '</div>' +
+        '<p class="lgk-once">지금 화면에만 보여요 · 닫거나 새로고침하면 다시 볼 수 없으니 지금 1:1 문자로 보내 주세요. 잃어버렸으면 [↻ 재발급]을 누르면 돼요.</p>' +
+      '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function issueLeaderLink(id, btn, action){
+    if(!id || LGK.busy) return;
+    LGK.busy = id;
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/access-link', { action: action || 'issue' }).then(function(r){
+      LGK.busy = '';
+      if(r && r.ok && r.data && r.data.url){
+        if(r.data.leader){ SRV.leaders = (SRV.leaders || []).map(function(x){ return (x && x.id === id) ? r.data.leader : x; }); }
+        LGK.last = { id: id, url: r.data.url, sms: r.data.sms || r.data.message || r.data.url, at: Date.now() };
+        LGR.sig = null; LGR.armK = '';
+        renderInbox();
+        toast('🔗 개인 전용 링크를 만들었어요 · 지금 한 번만 보여요');
+        return;
+      }
+      toast((r && r.data && r.data.error) || '개인 링크를 발급하지 못했어요');
+    }, function(){ LGK.busy = ''; toast('서버에 연결되지 않았어요'); });
+  }
+
+  function revokeLeaderLink(id, btn){
+    if(!id) return;
+    if(LGR.armK !== id){
+      LGR.armK = id;
+      if(btn) btn.textContent = '한 번 더 누르면 폐기돼요';
+      toast('한 번 더 누르면 이 반장님의 개인 링크가 바로 끊겨요');
+      return;
+    }
+    LGR.armK = '';
+    srvPostP('admin/leaders/' + encodeURIComponent(id) + '/access-link', { action: 'revoke' }).then(function(r){
+      if(r && r.ok && r.data && r.data.ok){
+        if(r.data.leader){ SRV.leaders = (SRV.leaders || []).map(function(x){ return (x && x.id === id) ? r.data.leader : x; }); }
+        if(LGK.last && LGK.last.id === id) LGK.last = null;
+        LGR.sig = null;
+        renderInbox();
+        toast('개인 링크를 폐기했어요 · 이전 링크는 이제 열리지 않아요');
+        return;
+      }
+      toast((r && r.data && r.data.error) || '개인 링크를 폐기하지 못했어요');
+    }, function(){ toast('서버에 연결되지 않았어요'); });
+  }
+
+  function lgkCopy(kind){
+    var L = LGK.last;
+    if(!L) return;
+    var txt = (kind === 'sms') ? L.sms : L.url;
+    if(writeClipboard(txt)){
+      toast(kind === 'sms' ? '문자 문구를 복사했어요 · 1:1 문자에 붙여넣기 하세요' : '링크를 복사했어요 · 1:1 문자로만 보내 주세요');
+      return;
+    }
+    openCopySheet(kind === 'sms' ? '개인 전용 링크 · 문자 문구' : '개인 전용 입장 링크', txt);
+  }
+
+  /* 상단 안내 배너 — 무효 링크(401) · 공개 웹에서 링크를 연 경우 · 서버 오류 */
+  function kbNotice(html, opt){
+    var box = document.getElementById('kbNote');
+    if(!box){ toast(String(html).replace(/<[^>]*>/g, ' ')); return; }
+    var tx = document.getElementById('kbNoteText');
+    if(tx) tx.innerHTML = html;
+    var cw = document.getElementById('kbNoteCodeWrap'), cc = document.getElementById('kbNoteCode');
+    var cp = document.getElementById('kbNoteCopy');
+    var code = (opt && opt.code) ? String(opt.code) : '';
+    if(cw && cc){ cw.hidden = !code; cc.textContent = code; }
+    if(cp) cp.hidden = !code;
+    box.hidden = false;
+    try{ wbBackSync(); }catch(e){}
+  }
+  function kbNoticeHide(){
+    var box = document.getElementById('kbNote');
+    if(box) box.hidden = true;
+    try{ wbBackSync(); }catch(e){}
+  }
+  (function bindKbNote(){
+    var c = document.getElementById('kbNoteClose'), cp = document.getElementById('kbNoteCopy');
+    if(c) c.addEventListener('click', kbNoticeHide);
+    if(cp) cp.addEventListener('click', function(){
+      var cc = document.getElementById('kbNoteCode');
+      var code = cc ? String(cc.textContent || '') : '';
+      if(!code) return;
+      if(writeClipboard(code)) toast('코드를 복사했어요 · 피클 앱 [미션 도전하기]의 개인 입장 코드 칸에 붙여넣기 하세요');
+      else openCopySheet('개인 입장 코드', code);
+    });
+  })();
+
+  /* 미션 도전하기(반장 탭) 맨 위 — 문자로 받은 개인 입장 코드를 넣는 칸(접힘 기본) */
+  function kbGateHTML(){
+    if(offlinePage()) return '';
+    return '<details class="kbx" id="kbGate">' +
+      '<summary>🔑 대표님이 보내 드린 개인 입장 코드가 있나요?</summary>' +
+      '<div class="kbx-body">' +
+        '<p class="kbx-s">문자로 받은 링크 주소를 그대로 붙여 넣거나 코드만 넣어 주세요 · 본인 전용이라 다른 분과 섞이지 않아요.</p>' +
+        '<div class="kbx-row">' +
+          '<input id="kbCode" class="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="문자 링크 붙여넣기 또는 코드" aria-label="개인 입장 코드">' +
+          '<button type="button" class="kbx-btn" id="kbGo">입장</button>' +
+        '</div>' +
+      '</div>' +
+    '</details>';
+  }
+  function kbGateGo(){
+    var el = document.getElementById('kbCode');
+    var v = el ? String(el.value || '').trim() : '';
+    if(!v){ toast('문자로 받은 개인 링크나 코드를 넣어 주세요'); if(el && el.focus) el.focus(); return; }
+    kDoTokenLogin(v);
+  }
+
+  /* 주소 ?k=토큰 — 읽는 즉시 주소창에서 지우고 서버에 확인합니다. */
+  function kbootTokenLogin(){
+    var tok = '';
+    try{
+      var q = new URLSearchParams(String(location.search || '').replace(/^\?/, ''));
+      tok = String(q.get('k') || '').trim();
+    }catch(e){ tok = ''; }
+    if(!tok){
+      var m = String(location.hash || '').match(/(?:^#|[#&])k=([A-Za-z0-9_\-]{20,80})/);
+      if(m) tok = m[1];
+    }
+    if(!tok) return false;
+    KENTRY = true;
+    try{
+      var keep = String(location.search || '').replace(/^\?/, '').split('&').filter(function(kv){
+        return kv && kv.split('=')[0] !== 'k';
+      });
+      history.replaceState(history.state || null, '', location.pathname + (keep.length ? ('?' + keep.join('&')) : '') + location.hash);
+    }catch(e){}
+    if(offlinePage()){
+      /* 공개 웹은 백엔드가 없어 확인할 수 없으니, 피클 앱에서 코드를 넣도록 안내만 합니다(성공을 흉내 내지 않음). */
+      kbNotice('🔑 <b>개인 전용 입장 링크</b>예요 · 피클 앱 ‘우리동네반장’의 <b>미션 도전하기</b>에서 개인 입장 코드 칸에 아래 코드를 넣으면 본인 반장 화면으로 바로 들어가요.', { code: tok });
+      return true;
+    }
+    kDoTokenLogin(tok);
+    return true;
+  }
+
+  function kDoTokenLogin(raw){
+    var code = lgkParseToken(raw);
+    if(!code){ kbNotice('개인 입장 코드를 확인해 주세요 · 문자로 받은 링크 전체 또는 코드만 붙여 넣어 주세요'); return; }
+    srvPostP('leader/token-login', { k: code }).then(function(r){
+      if(r && r.ok && r.data && r.data.ok && r.data.session){
+        var s = r.data.session;
+        try{ sessionStorage.setItem('wb.leaderSession', JSON.stringify({ leader_id: s.leader_id || '', nickname: s.nickname || '', at: Date.now() })); }catch(e){}
+        /* 이 기기에 남아 있던 다른 지원서 기록은 지우고, 서버가 확인한 본인 반장으로 채웁니다. */
+        try{ del('wb.leader'); }catch(e){}
+        set('wb.leader', { status: 'approved', nickname: s.nickname || '', area: s.area || '', cats: s.cats || '',
+          avatar: s.avatar || '', avatarPhoto: !!s.avatar_photo, verified: !!s.verified_face,
+          fromServer: true, approvedTs: Date.now() });
+        ME.known = true; ME.approved = true;
+        try{ renderLeaderGate(); }catch(e){}
+        try{ setMode('leader'); }catch(e){}
+        try{ renderFeed(); }catch(e){}
+        toast('🔑 본인 전용 링크로 입장했어요 · ' + (s.nickname || '반장') + '님 화면입니다');
+        var tries = 0;
+        (function syncMe(){
+          if(meBusy && tries++ < 8){ setTimeout(syncMe, 250); return; }
+          meAt = 0;
+          try{ loadMe(true); }catch(e){}
+          try{ refreshServer(true); }catch(e){}
+        })();
+        return;
+      }
+      kbNotice('유효하지 않거나 재발급된 링크예요.<br>대표님께 새 링크를 요청해 주세요.');
+      try{ toast('유효하지 않거나 재발급된 링크예요 · 대표님께 새 링크를 요청해 주세요'); }catch(e){}
+    }, function(){
+      kbNotice('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도해 주세요');
+    });
   }
 
   function renderInbox(){
@@ -13373,6 +13617,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       /* 한줄평 저장 · 이 지원서를 내 기기와 연결 · 검색어 지우기 */
       if((b = t.closest('[data-lgnote]'))){ saveLeaderNote(b.getAttribute('data-lgnote'), b); return; }
       if((b = t.closest('[data-lglink]'))){ linkLeaderDevice(b.getAttribute('data-lglink'), b); return; }
+      /* 🔑 개인 전용 접속 링크 — 발급/재발급 · 폐기 · 복사 */
+      if((b = t.closest('[data-lgkissue]'))){ issueLeaderLink(b.getAttribute('data-lgkissue'), b, b.getAttribute('data-lgkre') ? 'reissue' : 'issue'); return; }
+      if((b = t.closest('[data-lgkrevoke]'))){ revokeLeaderLink(b.getAttribute('data-lgkrevoke'), b); return; }
+      if((b = t.closest('[data-lgkcopy]'))){ lgkCopy(b.getAttribute('data-lgkcopy')); return; }
       if(t.closest('#lgrQClear')){
         LGR.q = '';
         var qi = $('#lgrQ'); if(qi){ qi.value = ''; try{ qi.focus(); }catch(e){} }
@@ -21707,6 +21955,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(q && q.get('go')) go = String(q.get('go')).toLowerCase();
     if(!go && h && h.get('go')) go = String(h.get('go')).toLowerCase();
     var hash = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    if(KENTRY) return true;
     if(noticeRefRoute()) return true;
     return go === 'leader' || go === 'master' || hash === 'leader' || hash === 'master';
   }
@@ -21770,6 +22019,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   }
   /* 반장용 — '미션 도전하기' 탭을 처음 열 때 한 번 (?ref= 추천 링크 진입은 배너·토스트로 대신) */
   function noticeMaybeLeader(){
+    if(KENTRY) return;   /* 🔑 개인 링크(?k=)로 들어온 반장에게는 공지 팝업을 겹쳐 띄우지 않습니다 */
     if(noticeRefRoute()) return;
     if(noticeDone.leader || noticeOff('leader')) return;
     noticeOpen('leader');
@@ -25696,7 +25946,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }, 5000);
       return;
     }
-    gate.innerHTML = L ? paintGatePending(L) : paintGateEmpty();
+    gate.innerHTML = kbGateHTML() + (L ? paintGatePending(L) : paintGateEmpty());
     /* ⚙️ 운영 기준(주특기 최대 개수)이 첫 화면보다 늦게 도착해도 칸 수를 바로 맞춥니다. */
     try{ apCatsBuild(); }catch(e){}
   }
@@ -25858,6 +26108,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
       return;
     }
+    if(t.closest('#kbGo')){ kbGateGo(); return; }
     if(t.closest('#apNickCheck')){ checkNickname(); return; }
     if(t.closest('#apCancel')){
       /* 서버에 먼저 알려 대기 중인 번호를 풀고, 그 뒤에 기기 값을 지웁니다. */
@@ -25870,6 +26121,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(!leaderApplyGate()) return;
       submitApplication();
     }
+  });
+
+  $('#leaderGate').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target && e.target.id === 'kbCode'){ e.preventDefault(); kbGateGo(); }
   });
 
   /* 🙌 주특기 칸을 고치면 실시간 카운터(0/3 → 1/3)를 바로 맞춥니다. */
@@ -29797,6 +30052,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   savedMode = 'customer';
   /* 한 단계가 실패해도 나머지 화면(특히 지도)까지 멈추지 않도록 단계별로 감쌉니다. */
   function bootStep(name, fn){ try{ fn(); }catch(err){ mapFail('boot:' + name, err); } }
+  bootStep('token', function(){ kbootTokenLogin(); });   /* 🔑 반장 개인 링크(?k=) 자동 입장 */
   bootStep('data', function(){
     if(window.initialData){
       srvIngest(window.initialData);
@@ -30118,7 +30374,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-142204";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-160130";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
