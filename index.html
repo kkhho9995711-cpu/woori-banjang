@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-004504">
+<meta name="wb-version" content="20261223-095358">
 <meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -2806,7 +2806,7 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
   background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:2px;
 }
 .lgr{
-  margin:0 0 12px;border:1px solid var(--line);border-radius:18px;
+  margin:8px 0 0;border:1.5px solid var(--line);border-radius:16px;
   background:var(--paper);box-shadow:var(--shadow);overflow:hidden;
 }
 .lgr > .lgr-head{
@@ -3430,8 +3430,8 @@ body{ font-size:16px; line-height:1.62; }
 
 /* ---------- ⚙️ 운영 기준 직접 수정 (터치 설정) ---------- */
 .op-card{
-  margin:0 0 14px; padding:15px 14px 13px; border-radius:18px; background:var(--paper);
-  border:1.5px solid rgba(47,107,79,.35); box-shadow:var(--shadow);
+  margin:8px 0 0; padding:15px 14px 13px; border-radius:16px; background:var(--paper);
+  border:1.5px solid var(--line); box-shadow:var(--shadow);
 }
 .op-head{ display:flex; gap:10px; align-items:flex-start; margin:0 0 4px; }
 .op-ico{
@@ -3443,7 +3443,7 @@ body{ font-size:16px; line-height:1.62; }
 /* 접힌 채로도 지금 기준이 보이는 한 줄 머리 — 누르면 펼쳐지고 다시 누르면 접힙니다. */
 .op-fold{ padding:0; overflow:hidden; }
 .op-fold > summary.op-head{
-  display:flex; gap:10px; align-items:center; margin:0; padding:12px 13px;
+  display:flex; gap:10px; align-items:center; margin:0; padding:9px 11px;
   min-height:56px; cursor:pointer; list-style:none;
 }
 .op-fold > summary.op-head::-webkit-details-marker{ display:none; }
@@ -3527,6 +3527,48 @@ body{ font-size:16px; line-height:1.62; }
 .op-save:active{ transform:scale(.99); }
 .op-save[disabled]{ opacity:.55; }
 .op-note{ margin:9px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); word-break:keep-all; }
+
+/* ---------- 🛠️ 운영 탭 접기·펼치기 카드 (2026-12-23 — 관호님 "운영도 접었다 펼치게") ---------- */
+.adm-fold-bar{ display:flex; align-items:center; gap:6px; margin:8px 0 0; }
+.adm-fold-all{ flex:1 1 0; min-width:0; min-height:44px; padding:0 10px; border-radius:999px; border:1.5px solid rgba(47,107,79,.45); background:var(--paper); color:var(--green); font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
+.adm-fold-note{ margin:0 1px 6px; font-size:11px; line-height:1.4; font-weight:800; color:var(--muted); word-break:keep-all; }
+.adm-fold-all:active{ transform:scale(.97); }
+.adm-fold{ margin:8px 0 0; border:1.5px solid var(--line); border-radius:16px; background:var(--paper); box-shadow:var(--shadow); overflow:hidden; }
+.adm-fold > summary.adm-fold-sum{ list-style:none; display:flex; align-items:center; gap:9px; width:100%; margin:0; padding:9px 11px; min-height:56px; cursor:pointer; background:linear-gradient(90deg,rgba(232,145,90,.10),var(--paper-2)); -webkit-tap-highlight-color:transparent; }
+.adm-fold > summary.adm-fold-sum::-webkit-details-marker{ display:none; }
+.adm-fold > summary.adm-fold-sum:active{ filter:brightness(.98); }
+.adm-fold[open] > summary.adm-fold-sum{ border-bottom:1px solid var(--line); }
+.adm-fold-ico{ flex:0 0 auto; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:var(--green-soft); border:1px solid rgba(47,107,79,.28); color:var(--green); }
+.adm-fold-ico .cico{ width:19px; height:19px; }
+.adm-fold-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; text-align:left; }
+.adm-fold-t{ font-family:var(--font-display); font-size:15.5px; line-height:1.3; font-weight:900; color:var(--ink); letter-spacing:-.02em; word-break:keep-all; }
+.adm-fold-s{ font-size:11px; line-height:1.35; font-weight:700; color:var(--muted); word-break:keep-all; }
+.adm-fold-b{ flex:0 0 auto; font-size:11.5px; font-weight:900; line-height:1.3; color:var(--muted); background:var(--paper-2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.adm-fold-b.on{ color:var(--green); background:var(--green-soft); border-color:rgba(47,107,79,.4); }
+.adm-fold-arrow{ flex:0 0 auto; width:22px; height:22px; display:grid; place-items:center; font-size:13px; line-height:1; color:var(--green); transition:transform .18s; }
+.adm-fold[open] > summary .adm-fold-arrow{ transform:rotate(90deg); }
+.adm-fold-body{ min-width:0; }
+.adm-fold-pad{ padding:12px 13px 14px; }
+.adm-fold-body > .ibx, .adm-fold-body > .wl-adm, .adm-fold-body > .gadm{ margin:0; border:0; border-radius:0; box-shadow:none; background:transparent; }
+.adm-fold-body > .ibx{ padding:12px 13px 13px; }
+.adm-fold-body > .ibx::before{ display:none; }
+.adm-fold-body > .wl-adm{ padding:12px 13px 12px; }
+.adm-fold-body > .gadm{ padding:12px 13px 13px; }
+.adm-fold-body .ibx-head h3, .adm-fold-body .wl-adm-h h3, .adm-fold-body .gadm-h h3{ display:none; }
+.adm-fold-body .wl-adm-h, .adm-fold-body .gadm-h{ justify-content:flex-end; }
+@media (prefers-color-scheme: dark){
+  .adm-fold > summary.adm-fold-sum{ background:linear-gradient(90deg,rgba(232,145,90,.16),var(--paper-2)); }
+}
+/* 기존 접힘 카드(승인 명단·반려 지원서·운영 기준·마스터 직접 등록)도 같은 모양·같은 화살표로 통일 */
+details.lgr, details.op-fold, details.fold-master{ margin:8px 0 0; border:1.5px solid var(--line); border-radius:16px; }
+details.lgr > summary.lgr-head, details.op-fold > summary.op-head, details.fold-master > summary.fold-sum{ align-items:center; min-height:56px; padding:9px 11px; background:linear-gradient(90deg,rgba(232,145,90,.10),var(--paper-2)); }
+details.lgr > summary.lgr-head .lgr-mark, details.op-fold > summary.op-head .op-mark, details.fold-master > summary.fold-sum .fold-mark{ order:9; margin:0 0 0 auto; font-size:13px; color:var(--green); }
+details.fold-master > summary.fold-sum .fold-txt{ flex:1 1 auto; }
+details.lgr.lgr-rej .lgr-ttl{ font-size:15.5px; }
+@media (prefers-color-scheme: dark){
+  details.lgr > summary.lgr-head, details.op-fold > summary.op-head, details.fold-master > summary.fold-sum{ background:linear-gradient(90deg,rgba(232,145,90,.16),var(--paper-2)); }
+  details.lgr.lgr-rej > summary.lgr-head{ background:linear-gradient(90deg,rgba(232,145,90,.2),var(--paper-2)); }
+}
 
 /* ---------- 📢 상단 한 줄 공지 ---------- */
 .wb-notice{
@@ -7849,76 +7891,29 @@ button .cico, a .cico{ vertical-align:-.18em; }
       <!-- 🔔 반장 미선택 · 15분 푸쉬업 — 운영에서도 같은 카드로 바로 보입니다. -->
       <div class="pushbar" id="pushBarAdmin" role="status" aria-live="polite" hidden></div>
 
-      <!-- 🗺️ 수도권 오픈 알림 대기열 — 2026-12-17 관호님 지시. GET api/waitlist (대표자 전용) -->
-      <section class="wl-adm" id="wlAdmin" aria-label="수도권 오픈 알림 대기열">
-        <div class="wl-adm-h">
-          <h3><span class="cico i-map" aria-hidden="true"></span> 수도권 오픈 알림 대기열</h3>
-          <button type="button" class="ibx-refresh" id="wlAdminRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
-        </div>
-        <p class="wl-adm-sum" id="wlAdmSum">불러오는 중…</p>
-        <div class="wl-adm-zones" id="wlAdmZones"></div>
-        <div class="wl-adm-recent-t">최근 신청 내역</div>
-        <div class="wl-adm-recent" id="wlAdmRecent"></div>
-      </section>
-
-      <!-- 💡 6천원 행사 고객 제안 모아보기 — 2026-12-20 #28080 (대표자 전용 · GET api/admin/micro-suggestions) -->
-      <section class="wl-adm" id="msugAdmin" aria-label="6천원 행사 고객 제안 모아보기">
-        <div class="wl-adm-h">
-          <h3><span class="cico i-bulb" aria-hidden="true"></span> 6천원 행사 고객 제안 모아보기</h3>
-          <button type="button" class="ibx-refresh" id="msugRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
-        </div>
-        <p class="wl-adm-sum" id="msugSum">제안을 불러오고 있어요…</p>
-        <div class="wl-adm-zones" id="msugGroups"></div>
-        <div class="wl-adm-recent-t">최근 제안</div>
-        <div class="wl-adm-recent" id="msugRecent"></div>
-      </section>
-
-      <!-- §03-B 🎁 지인 선물 쿠폰 (대표자 사비) — 대표자 전용 -->
-      <section class="gadm" id="giftAdmin" aria-label="지인 선물 쿠폰 대표자 사비">
-        <div class="gadm-h">
-          <h3><span class="cico i-gift" aria-hidden="true"></span> 지인 선물 쿠폰 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 사비 · 1회용 · 전 분야(일반 미션 포함)</em></h3>
-          <button type="button" class="ibx-refresh" id="giftAdminRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
-        </div>
-        <p class="gadm-sum" id="giftSumTop">불러오는 중…</p>
-        <div class="gadm-amt" id="giftAmtBtns" role="group" aria-label="선물 쿠폰 금액 선택">
-          <button type="button" data-gamt="10000" class="on">1만</button>
-          <button type="button" data-gamt="20000">2만</button>
-          <button type="button" data-gamt="30000">3만</button>
-          <button type="button" data-gamt="40000">4만</button>
-          <button type="button" data-gamt="50000">5만</button>
-        </div>
-        <input id="giftAmtCustom" class="inp gadm-inp" type="number" inputmode="numeric" min="1000" max="50000" step="1000" placeholder="직접 입력 (1,000~50,000원) · 비워 두면 위 금액">
-        <input id="giftMemo" class="inp gadm-inp" type="text" maxlength="120" autocomplete="off" placeholder="대상자 메모 (대표자만 보여요) · 예: 덕소 101동 김사장님 · 12/20 인사">
-        <button type="button" class="gadm-go" id="giftIssue">쿠폰 코드 발급</button>
-        <div class="gadm-res" id="giftResult" hidden></div>
-        <div class="gadm-list" id="giftList"></div>
-      </section>
-
-      <!-- 💳 2026-12-19 — 페이앱 결제 연동 점검 (대표자 전용) · 1,000원 실결제 → 전액/부분 취소 -->
-      <section class="gadm" id="payappAdmin" aria-label="페이앱 결제 연동 점검">
-        <div class="gadm-h">
-          <h3><span class="cico i-card" aria-hidden="true"></span> 페이앱 결제 연동 점검 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 전용 · 1,000원 실결제 → 전액/부분 취소</em></h3>
-          <button type="button" class="ibx-refresh" id="payappRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
-        </div>
-        <p class="gadm-sum" id="payappCfgTxt">페이앱 연동 상태를 확인하고 있어요…</p>
-        <p class="ibx-sub"><b>1,000원 테스트 결제 만들기</b>를 누르면 페이앱 결제 페이지가 만들어져요(누르는 것만으로는 돈이 나가지 않아요). 결제 페이지에서 직접 결제한 뒤 <b>상태 확인</b> · <b>전액 취소</b> · <b>부분 취소</b>로 연동을 점검합니다.</p>
-        <div class="sheet-acts">
-          <button type="button" class="gadm-go" id="payappReqBtn">1,000원 테스트 결제 만들기</button>
-        </div>
-        <div class="gadm-res" id="payappRes" hidden></div>
-        <div class="sheet-acts">
-          <button type="button" class="gadm-go" id="payappStatusBtn"><span class="cico i-refresh" aria-hidden="true"></span> 상태 확인</button>
-          <button type="button" class="gadm-go" id="payappFullBtn"><span class="cico i-money" aria-hidden="true"></span> 전액 취소</button>
-          <button type="button" class="gadm-go" id="payappPartBtn"><span class="cico i-tools" aria-hidden="true"></span> 부분 취소(100원 환불)</button>
-        </div>
-      </section>
-
+      <!-- 🚨 고객·반장 긴급 요청 — 있을 때만 맨 위에 바로 보입니다(접지 않음). -->
       <!-- 🚨 2026-12-16 — 고객·반장 긴급 요청을 접수함과 섞지 않고 최상단에 별도 박스로 분리 -->
       <section class="urgent-box" id="urgentBox" hidden aria-label="긴급 요청 (고객·반장)">
         <div class="urgent-h"><span class="urgent-t"><span class="cico i-siren" aria-hidden="true"></span> 긴급 요청 (고객·반장)</span><b id="urgentN">0</b></div>
         <div class="urgent-list" id="urgentList"></div>
       </section>
 
+      <!-- 🛠️ 2026-12-23 — 운영 메뉴 접기·펼치기 (관호님 "운영도 접었다 펼치게 하시구 보기편하게") -->
+      <div class="adm-fold-bar" id="admFoldBar" role="group" aria-label="운영 메뉴 펼치기와 접기">
+        <button type="button" class="adm-fold-all" id="admFoldAllOpen">모두 펼치기</button>
+        <button type="button" class="adm-fold-all" id="admFoldAllClose">모두 접기</button>
+      </div>
+
+      <details class="adm-fold" id="foldInbox">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-mail" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">실시간 접수함</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeInbox">확인 중…</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
       <!-- 📬 실시간 접수함 (백엔드 저장) -->
       <section class="ibx" id="inbox" aria-label="실시간 접수함">
         <div class="ibx-head">
@@ -7953,6 +7948,39 @@ button .cico, a .cico{ vertical-align:-.18em; }
           <div id="ibxCs"></div>
         </div>
       </section>
+        </div>
+      </details>
+
+      <details class="adm-fold" id="foldAdmin">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-clipboard" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">신청서 확인</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeAdmin">0건</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+        <div class="adm-fold-pad">
+        <div class="dash">
+          <div>
+            <div class="dash-k">승인 대기 신청</div>
+            <div class="dash-v"><span id="adminCount">0</span><small>건</small></div>
+          </div>
+          <div class="dash-fee">
+            반장 등록 <span class="fee-big">승인제</span>
+            신분증·계좌 확인 후 승인
+          </div>
+        </div>
+
+        <p class="sec-sub">신분증과 정산계좌 예금주가 같은지 확인한 뒤 승인해 주세요. 승인 전에는 배정·수락이 막혀 있습니다.</p>
+
+        <div id="adminList"></div>
+
+        <p class="footnote"><span>범죄경력조회서 등 추가 서류는 요구하지 않습니다.</span></p>
+        </div>
+        </div>
+      </details>
 
       <!-- ✅ 승인된 반장 명단 (2026-12-15) — 승인 대기함과 분리. 평소엔 접힌 아코디언이고,
            펼치면 이름·닉네임 검색 + 간략 카드(캐릭터·이름(닉네임)·폰번호·한줄평)가 나옵니다.
@@ -7993,110 +8021,41 @@ button .cico, a .cico{ vertical-align:-.18em; }
         </div>
       </details>
 
-      <div class="pat" aria-hidden="true">대표자 확인 · 반장 등록 승인</div>
-
-      <div class="dash">
-        <div>
-          <div class="dash-k">승인 대기 신청</div>
-          <div class="dash-v"><span id="adminCount">0</span><small>건</small></div>
-        </div>
-        <div class="dash-fee">
-          반장 등록 <span class="fee-big">승인제</span>
-          신분증·계좌 확인 후 승인
-        </div>
-      </div>
-
-      <!-- ⚙️ 운영 기준 직접 수정(터치 설정) — 기본은 '접힘'. 한 줄 머리를 누르면 펼쳐지고 다시 누르면 접힙니다.
-           (늘 펼쳐 두면 운영 화면이 길어져 신청서 확인이 밀리므로, 지금 기준은 머리 한 줄에만 요약해 둡니다.) -->
-      <details class="op-card op-fold" id="opsPolicyCard" aria-label="운영 기준 직접 수정">
-        <summary class="op-head" id="opsPolicyHead">
-          <span class="op-mark" aria-hidden="true">▸</span>
-          <span class="op-ico" aria-hidden="true"><span class="cico i-gear" aria-hidden="true"></span></span>
-          <span class="op-h">
-            <span class="op-ttl">운영 기준 직접 수정 <em>터치 설정</em></span>
-            <span class="op-s" id="opSum">주특기 3개 · 1인1가입 켜짐</span>
+      <details class="adm-fold" id="foldSettle">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-money" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">정산 관리</span>
           </span>
+          <b class="adm-fold-b" id="settleN">0건</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
         </summary>
-        <div class="op-body">
-          <p class="op-sub">바꾸고 <b>[저장 후 바로 적용]</b>을 누르면 <b>반장 등록 화면·고객 공지</b>가 모든 기기에서 지금 바로 바뀝니다.</p>
-
-        <div class="op-row">
-          <span class="op-lbl">주특기 최대 개수<em>반장이 고를 수 있는 분야 수 (1~5개)</em></span>
-          <div class="op-step">
-            <button type="button" class="op-step-b" id="opCatMinus" aria-label="주특기 최대 개수 줄이기">−</button>
-            <b class="op-step-v" id="opCatVal" aria-live="polite">3</b>
-            <button type="button" class="op-step-b" id="opCatPlus" aria-label="주특기 최대 개수 늘리기">＋</button>
-          </div>
+        <div class="adm-fold-body">
+        <div class="adm-fold-pad">
+        <p class="sec-sub">고객 확인(완료 확인)이 끝난 미션의 <b>이용 시간 · 총 금액 · 수수료(15%) · 실수령</b>을 확인하고 <b>정산 완료</b>를 누르세요. 누르면 반장님 화면의 정산 상태가 바로 <b>정산 완료</b>로 바뀝니다.</p>
+        <p class="pick-hint" id="pgFeeGuide"><span class="cico i-card" aria-hidden="true"></span> 페이앱 실제 수수료(회사 부담) — 신용카드·간편결제 <b>4.0%(부가세 포함 4.4%)</b> · 계좌이체 2.3% · 내통장결제 2.0%<br>카드 4.4% 기준 회사 순이익(오픈 수수료 10%·쿠폰 없음): <b>6,000원 결제 336원</b>(반장 5건 면제 적용 시 −264원) · <b>9,900원 결제 554원</b></p>
+        <div id="settleList" aria-live="polite"></div>
         </div>
-
-        <div class="op-row">
-          <span class="op-lbl">닉네임 최소 글자수</span>
-          <div class="op-step">
-            <button type="button" class="op-step-b" id="opNickMinMinus" aria-label="닉네임 최소 글자수 줄이기">−</button>
-            <b class="op-step-v" id="opNickMinVal" aria-live="polite">2</b>
-            <button type="button" class="op-step-b" id="opNickMinPlus" aria-label="닉네임 최소 글자수 늘리기">＋</button>
-          </div>
-        </div>
-
-        <div class="op-row">
-          <span class="op-lbl">닉네임 최대 글자수</span>
-          <div class="op-step">
-            <button type="button" class="op-step-b" id="opNickMaxMinus" aria-label="닉네임 최대 글자수 줄이기">−</button>
-            <b class="op-step-v" id="opNickMaxVal" aria-live="polite">8</b>
-            <button type="button" class="op-step-b" id="opNickMaxPlus" aria-label="닉네임 최대 글자수 늘리기">＋</button>
-          </div>
-        </div>
-
-        <div class="op-row">
-          <span class="op-lbl">휴대폰 1인 1가입 중복 차단<em>같은 번호로 두 번 가입하지 못하게</em></span>
-          <button type="button" class="op-sw" id="opPhoneSw" role="switch" aria-checked="true">
-            <i aria-hidden="true"></i><span id="opPhoneSwT">켜짐</span>
-          </button>
-        </div>
-
-        <div class="op-row col">
-          <span class="op-lbl">추가 금칙어<em>닉네임에 쓰지 못하게 할 말 · 누르면 지워집니다</em></span>
-          <div class="op-word-add">
-            <input id="opWordInp" class="inp" type="text" maxlength="12" autocomplete="off" placeholder="예: 바가지" aria-label="추가할 금칙어">
-            <button type="button" class="op-word-btn" id="opWordAdd">추가</button>
-          </div>
-          <div class="op-words" id="opWords"></div>
-        </div>
-
-        <div class="op-row col">
-          <span class="op-lbl">상단 한 줄 공지<em>비우면 고객 화면에서 사라집니다</em></span>
-          <input id="opNotice" class="inp" type="text" maxlength="80" autocomplete="off" placeholder="예: 12/20(토) 오전 미션은 마감했어요">
-        </div>
-
-        <p class="op-state" id="opState" aria-live="polite">운영 기준을 불러오고 있어요…</p>
-        <button type="button" class="op-save" id="opSave">저장 후 바로 적용</button>
-        <p class="op-note">기준표(<b>qa/requirements_registry.json</b>)의 기본값과 달라지면 <b>‘기본값과 다름’</b>으로 표시됩니다. 기존 접수·주문·지원서 값은 건드리지 않아요.</p>
         </div>
       </details>
 
-      <div class="sec-head"><span class="sec-no">01</span><h3><span class="cico i-clipboard" aria-hidden="true"></span> 신청서 확인</h3></div>
-      <p class="sec-sub">신분증과 정산계좌 예금주가 같은지 확인한 뒤 승인해 주세요. 승인 전에는 배정·수락이 막혀 있습니다.</p>
+      <details class="adm-fold" id="foldMaster">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-trophy" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">마스터 반장 관리</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeMaster">0곳</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+        <div class="adm-fold-pad">
+        <p class="sec-sub">입점 신청을 확인해 <b>승인·게시</b>하거나 <b>숨김</b>할 수 있어요. 승인 즉시 <span class="cico i-trophy" aria-hidden="true"></span> 마스터 반장 탭에 게시되고, 대기 중인 신청서는 고객에게 보이지 않습니다. 카톡·사진으로 받은 가격표는 아래 ‘마스터 반장 직접 등록’으로 바로 올려 주세요.</p>
 
-      <div id="adminList"></div>
-
-      <p class="footnote"><span>범죄경력조회서 등 추가 서류는 요구하지 않습니다.</span></p>
-
-      <!-- 💰 정산 관리 (2026-12-16 1안) — 고객 확인이 끝난 미션의 이용 시간·금액·수수료·실수령을
-           한 줄로 보고 [정산 완료]를 누르면 반장 화면의 정산 상태가 '정산 완료'로 바뀝니다. -->
-      <div class="sec-head"><span class="sec-no">01·B</span><h3><span class="cico i-money" aria-hidden="true"></span> 정산 관리</h3><b class="ibx-n" id="settleN" style="margin-left:auto">0건</b></div>
-      <p class="sec-sub">고객 확인(완료 확인)이 끝난 미션의 <b>이용 시간 · 총 금액 · 수수료(15%) · 실수령</b>을 확인하고 <b>정산 완료</b>를 누르세요. 누르면 반장님 화면의 정산 상태가 바로 <b>정산 완료</b>로 바뀝니다.</p>
-      <p class="pick-hint" id="pgFeeGuide"><span class="cico i-card" aria-hidden="true"></span> 페이앱 실제 수수료(회사 부담) — 신용카드·간편결제 <b>4.0%(부가세 포함 4.4%)</b> · 계좌이체 2.3% · 내통장결제 2.0%<br>카드 4.4% 기준 회사 순이익(오픈 수수료 10%·쿠폰 없음): <b>6,000원 결제 336원</b>(반장 5건 면제 적용 시 −264원) · <b>9,900원 결제 554원</b></p>
-      <div id="settleList" aria-live="polite"></div>
-
-      <div class="sec-head"><span class="sec-no">02</span><h3><span class="cico i-trophy" aria-hidden="true"></span> 마스터 반장 관리</h3></div>
-      <p class="sec-sub">입점 신청을 확인해 <b>승인·게시</b>하거나 <b>숨김</b>할 수 있어요. 승인 즉시 <span class="cico i-trophy" aria-hidden="true"></span> 마스터 반장 탭에 게시되고, 대기 중인 신청서는 고객에게 보이지 않습니다. 카톡·사진으로 받은 가격표는 아래 ‘마스터 반장 직접 등록’으로 바로 올려 주세요.</p>
-
-      <div id="masterQueue" class="mq-list" aria-live="polite"></div>
-
-      <!-- 📲 마스터 예약 목록 & 1초 문자 보내기 — 2026-12-19 대표 확정 A안(고객 연락처·상세 동·호수·현관 비번 비공개) -->
-      <div class="sec-head" id="mbookHead"><span class="sec-no">02·B</span><h3><span class="cico i-phone" aria-hidden="true"></span> 마스터 예약 목록 &amp; 1초 문자 보내기</h3><b class="ibx-n" id="mbookCount" style="margin-left:auto;white-space:nowrap">0건</b></div>
-      <p class="sec-sub">고객이 마스터 정찰가로 접수한 예약이에요. <b><span class="cico i-phone" aria-hidden="true"></span> 마스터에게 1초 문자 보내기</b>를 누르면 고객 연락처·상세 동·호수·현관 비밀번호를 뺀 의뢰 요약 문자창이 열려요.</p>
-      <div id="mbookAdmin" class="mbk-list" aria-live="polite"></div>
+        <div id="masterQueue" class="mq-list" aria-live="polite"></div>
+        </div>
+        </div>
+      </details>
 
       <details class="fold fold-master" id="masterAddFold">
         <summary class="fold-sum">
@@ -8243,6 +8202,207 @@ button .cico, a .cico{ vertical-align:-.18em; }
           <button type="button" class="btn-call" id="mAddSubmit">바로 게시하기</button>
         </div>
       </details>
+
+      <details class="adm-fold" id="foldMbook">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-phone" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">마스터 예약 목록</span>
+          </span>
+          <b class="adm-fold-b" id="mbookCount">0건</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+        <div class="adm-fold-pad">
+        <!-- 📲 마스터 예약 목록 & 1초 문자 보내기 — 2026-12-19 대표 확정 A안(고객 연락처·상세 동·호수·현관 비번 비공개) -->
+        <p class="sec-sub">고객이 마스터 정찰가로 접수한 예약이에요. <b><span class="cico i-phone" aria-hidden="true"></span> 마스터에게 1초 문자 보내기</b>를 누르면 고객 연락처·상세 동·호수·현관 비밀번호를 뺀 의뢰 요약 문자창이 열려요.</p>
+        <div id="mbookAdmin" class="mbk-list" aria-live="polite"></div>
+        </div>
+        </div>
+      </details>
+
+      <!-- ⚙️ 운영 기준 직접 수정(터치 설정) — 기본은 '접힘'. 한 줄 머리를 누르면 펼쳐지고 다시 누르면 접힙니다.
+           (늘 펼쳐 두면 운영 화면이 길어져 신청서 확인이 밀리므로, 지금 기준은 머리 한 줄에만 요약해 둡니다.) -->
+      <details class="op-card op-fold" id="opsPolicyCard" aria-label="운영 기준 직접 수정">
+        <summary class="op-head" id="opsPolicyHead">
+          <span class="op-mark" aria-hidden="true">▸</span>
+          <span class="op-ico" aria-hidden="true"><span class="cico i-gear" aria-hidden="true"></span></span>
+          <span class="op-h">
+            <span class="op-ttl">운영 기준 직접 수정 <em>터치 설정</em></span>
+            <span class="op-s" id="opSum">주특기 3개 · 1인1가입 켜짐</span>
+          </span>
+        </summary>
+        <div class="op-body">
+          <p class="op-sub">바꾸고 <b>[저장 후 바로 적용]</b>을 누르면 <b>반장 등록 화면·고객 공지</b>가 모든 기기에서 지금 바로 바뀝니다.</p>
+
+        <div class="op-row">
+          <span class="op-lbl">주특기 최대 개수<em>반장이 고를 수 있는 분야 수 (1~5개)</em></span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opCatMinus" aria-label="주특기 최대 개수 줄이기">−</button>
+            <b class="op-step-v" id="opCatVal" aria-live="polite">3</b>
+            <button type="button" class="op-step-b" id="opCatPlus" aria-label="주특기 최대 개수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">닉네임 최소 글자수</span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opNickMinMinus" aria-label="닉네임 최소 글자수 줄이기">−</button>
+            <b class="op-step-v" id="opNickMinVal" aria-live="polite">2</b>
+            <button type="button" class="op-step-b" id="opNickMinPlus" aria-label="닉네임 최소 글자수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">닉네임 최대 글자수</span>
+          <div class="op-step">
+            <button type="button" class="op-step-b" id="opNickMaxMinus" aria-label="닉네임 최대 글자수 줄이기">−</button>
+            <b class="op-step-v" id="opNickMaxVal" aria-live="polite">8</b>
+            <button type="button" class="op-step-b" id="opNickMaxPlus" aria-label="닉네임 최대 글자수 늘리기">＋</button>
+          </div>
+        </div>
+
+        <div class="op-row">
+          <span class="op-lbl">휴대폰 1인 1가입 중복 차단<em>같은 번호로 두 번 가입하지 못하게</em></span>
+          <button type="button" class="op-sw" id="opPhoneSw" role="switch" aria-checked="true">
+            <i aria-hidden="true"></i><span id="opPhoneSwT">켜짐</span>
+          </button>
+        </div>
+
+        <div class="op-row col">
+          <span class="op-lbl">추가 금칙어<em>닉네임에 쓰지 못하게 할 말 · 누르면 지워집니다</em></span>
+          <div class="op-word-add">
+            <input id="opWordInp" class="inp" type="text" maxlength="12" autocomplete="off" placeholder="예: 바가지" aria-label="추가할 금칙어">
+            <button type="button" class="op-word-btn" id="opWordAdd">추가</button>
+          </div>
+          <div class="op-words" id="opWords"></div>
+        </div>
+
+        <div class="op-row col">
+          <span class="op-lbl">상단 한 줄 공지<em>비우면 고객 화면에서 사라집니다</em></span>
+          <input id="opNotice" class="inp" type="text" maxlength="80" autocomplete="off" placeholder="예: 12/20(토) 오전 미션은 마감했어요">
+        </div>
+
+        <p class="op-state" id="opState" aria-live="polite">운영 기준을 불러오고 있어요…</p>
+        <button type="button" class="op-save" id="opSave">저장 후 바로 적용</button>
+        <p class="op-note">기준표(<b>qa/requirements_registry.json</b>)의 기본값과 달라지면 <b>‘기본값과 다름’</b>으로 표시됩니다. 기존 접수·주문·지원서 값은 건드리지 않아요.</p>
+        </div>
+      </details>
+
+      <details class="adm-fold" id="foldWl">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-map" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">오픈 알림 대기열</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeWl">확인 중…</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+      <!-- 🗺️ 수도권 오픈 알림 대기열 — 2026-12-17 관호님 지시. GET api/waitlist (대표자 전용) -->
+      <section class="wl-adm" id="wlAdmin" aria-label="수도권 오픈 알림 대기열">
+        <div class="wl-adm-h">
+          <h3><span class="cico i-map" aria-hidden="true"></span> 수도권 오픈 알림 대기열</h3>
+          <button type="button" class="ibx-refresh" id="wlAdminRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
+        </div>
+        <p class="wl-adm-sum" id="wlAdmSum">불러오는 중…</p>
+        <div class="wl-adm-zones" id="wlAdmZones"></div>
+        <div class="wl-adm-recent-t">최근 신청 내역</div>
+        <div class="wl-adm-recent" id="wlAdmRecent"></div>
+      </section>
+        </div>
+      </details>
+
+      <details class="adm-fold" id="foldMsug">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-bulb" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">6천원 행사 제안</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeMsug">확인 중…</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+      <!-- 💡 6천원 행사 고객 제안 모아보기 — 2026-12-20 #28080 (대표자 전용 · GET api/admin/micro-suggestions) -->
+      <section class="wl-adm" id="msugAdmin" aria-label="6천원 행사 고객 제안 모아보기">
+        <div class="wl-adm-h">
+          <h3><span class="cico i-bulb" aria-hidden="true"></span> 6천원 행사 고객 제안 모아보기</h3>
+          <button type="button" class="ibx-refresh" id="msugRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
+        </div>
+        <p class="wl-adm-sum" id="msugSum">제안을 불러오고 있어요…</p>
+        <div class="wl-adm-zones" id="msugGroups"></div>
+        <div class="wl-adm-recent-t">최근 제안</div>
+        <div class="wl-adm-recent" id="msugRecent"></div>
+      </section>
+        </div>
+      </details>
+
+      <details class="adm-fold" id="foldGift">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-gift" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">지인 선물 쿠폰</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgeGift">확인 중…</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+      <!-- §03-B 🎁 지인 선물 쿠폰 (대표자 사비) — 대표자 전용 -->
+      <section class="gadm" id="giftAdmin" aria-label="지인 선물 쿠폰 대표자 사비">
+        <p class="adm-fold-note">대표자 사비 · 1회용 · 전 분야(일반 미션 포함)</p>
+        <div class="gadm-h">
+          <h3><span class="cico i-gift" aria-hidden="true"></span> 지인 선물 쿠폰 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 사비 · 1회용 · 전 분야(일반 미션 포함)</em></h3>
+          <button type="button" class="ibx-refresh" id="giftAdminRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
+        </div>
+        <p class="gadm-sum" id="giftSumTop">불러오는 중…</p>
+        <div class="gadm-amt" id="giftAmtBtns" role="group" aria-label="선물 쿠폰 금액 선택">
+          <button type="button" data-gamt="10000" class="on">1만</button>
+          <button type="button" data-gamt="20000">2만</button>
+          <button type="button" data-gamt="30000">3만</button>
+          <button type="button" data-gamt="40000">4만</button>
+          <button type="button" data-gamt="50000">5만</button>
+        </div>
+        <input id="giftAmtCustom" class="inp gadm-inp" type="number" inputmode="numeric" min="1000" max="50000" step="1000" placeholder="직접 입력 (1,000~50,000원) · 비워 두면 위 금액">
+        <input id="giftMemo" class="inp gadm-inp" type="text" maxlength="120" autocomplete="off" placeholder="대상자 메모 (대표자만 보여요) · 예: 덕소 101동 김사장님 · 12/20 인사">
+        <button type="button" class="gadm-go" id="giftIssue">쿠폰 코드 발급</button>
+        <div class="gadm-res" id="giftResult" hidden></div>
+        <div class="gadm-list" id="giftList"></div>
+      </section>
+        </div>
+      </details>
+
+      <details class="adm-fold" id="foldPayapp">
+        <summary class="adm-fold-sum">
+          <span class="adm-fold-ico" aria-hidden="true"><span class="cico i-card" aria-hidden="true"></span></span>
+          <span class="adm-fold-tx">
+            <span class="adm-fold-t">페이앱 결제 점검</span>
+          </span>
+          <b class="adm-fold-b" id="admBadgePayapp">확인 중…</b>
+          <span class="adm-fold-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="adm-fold-body">
+      <!-- 💳 2026-12-19 — 페이앱 결제 연동 점검 (대표자 전용) · 1,000원 실결제 → 전액/부분 취소 -->
+      <section class="gadm" id="payappAdmin" aria-label="페이앱 결제 연동 점검">
+        <p class="adm-fold-note">대표자 전용 · 1,000원 실결제 → 전액/부분 취소</p>
+        <div class="gadm-h">
+          <h3><span class="cico i-card" aria-hidden="true"></span> 페이앱 결제 연동 점검 <em style="font-style:normal;font-size:11px;color:var(--muted)">대표자 전용 · 1,000원 실결제 → 전액/부분 취소</em></h3>
+          <button type="button" class="ibx-refresh" id="payappRefresh"><span class="cico i-refresh" aria-hidden="true"></span> 새로고침</button>
+        </div>
+        <p class="gadm-sum" id="payappCfgTxt">페이앱 연동 상태를 확인하고 있어요…</p>
+        <p class="ibx-sub"><b>1,000원 테스트 결제 만들기</b>를 누르면 페이앱 결제 페이지가 만들어져요(누르는 것만으로는 돈이 나가지 않아요). 결제 페이지에서 직접 결제한 뒤 <b>상태 확인</b> · <b>전액 취소</b> · <b>부분 취소</b>로 연동을 점검합니다.</p>
+        <div class="sheet-acts">
+          <button type="button" class="gadm-go" id="payappReqBtn">1,000원 테스트 결제 만들기</button>
+        </div>
+        <div class="gadm-res" id="payappRes" hidden></div>
+        <div class="sheet-acts">
+          <button type="button" class="gadm-go" id="payappStatusBtn"><span class="cico i-refresh" aria-hidden="true"></span> 상태 확인</button>
+          <button type="button" class="gadm-go" id="payappFullBtn"><span class="cico i-money" aria-hidden="true"></span> 전액 취소</button>
+          <button type="button" class="gadm-go" id="payappPartBtn"><span class="cico i-tools" aria-hidden="true"></span> 부분 취소(100원 환불)</button>
+        </div>
+      </section>
+        </div>
+      </details>
+
       </div><!-- /adminBody -->
 
     </section>
@@ -11618,6 +11778,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(go){
       var where = go.getAttribute('data-pushgo');
       var t = (where === 'admin') ? $('#inbox') : ($('#feedBaseWrap') || $('#feed'));
+      if(where === 'admin'){ var fiAdm = document.getElementById('foldInbox'); if(fiAdm) fiAdm.open = true; }
       if(t){ try{ t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e2){} }
       return;
     }
@@ -12741,6 +12902,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ['#ibxOrderN', '#ibxLeaderN', '#ibxClaimN', '#ibxCsN'].forEach(function(sel){
         var n = $(sel); if(n) n.textContent = '0';
       });
+      admSetBadge('admBadgeInbox', '0건', false);
       return;
     }
 
@@ -12859,6 +13021,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           }).join('')
         : '';
     }
+
+    /* 🛠️ 2026-12-23 — 운영 접힘 카드 배지: 지금 할 일(미배정 미션·승인 대기 지원서·미판정 신고·열린 CS) 합계 */
+    try{
+      var nUn = (SRV.adminOrders || []).filter(function(o){ return o && String(o.status || '모집 중') === '모집 중' && !String(o.leader || '').trim(); }).length;
+      var nTodo = nUn + pendingLeaders.length +
+        (SRV.claims || []).filter(function(x){ return x && !x.decision; }).length +
+        (SRV.cs || []).filter(function(x){ return x && (x.status || '접수') === '접수'; }).length;
+      admSetBadge('admBadgeInbox', nTodo ? ('할 일 ' + nTodo + '건') : '0건', nTodo > 0);
+    }catch(e){}
 
     var dot = $('#ibxDot');
     if(dot && !SRV.tried) paintServer(false);
@@ -20773,6 +20944,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var s = GIFT.summary;
       sum.innerHTML = '발급 <b>' + Number(s.issued || 0) + '건</b> · 사용 완료 <b>' + Number(s.used || 0) + '건</b> · 대표자 부담 누적 <b>' + boxWon(s.used_amount || 0) + '</b>' +
         '<br><em>미사용 ' + boxWon(s.unused_amount || 0) + ' · 실질 부담(사용분, 페이앱 카드수수료 4.4% 절감 가정) ' + boxWon(s.real_burden || 0) + '</em>';
+      admSetBadge('admBadgeGift', '발급 ' + Number(s.issued || 0) + '건', false);
     }
     if(!list) return;
     if(!GIFT.list.length){ list.innerHTML = '<p class="bx-empty">아직 발급한 선물 쿠폰이 없어요 · 위에서 금액과 대상자 메모를 넣고 발급해 보세요</p>'; return; }
@@ -20873,6 +21045,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
         ? esc(MSUG.err)
         : ('모인 제안 <b>' + MSUG.total + '건</b> · 같은 요청 <b>' + MSUG.groups.length + '가지</b> — 많이 요청된 순서로 보여요');
     }
+    admSetBadge('admBadgeMsug', MSUG.err ? '다시 확인' : (MSUG.total ? ('제안 ' + MSUG.total + '건') : '0건'), !MSUG.err && MSUG.total > 0);
     if(gb){
       if(!MSUG.groups.length){ gb.innerHTML = '<p class="bx-empty">아직 도착한 제안이 없어요 · 고객이 <span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사 11번에 남기면 여기에 모여요</p>'; }
       else gb.innerHTML = MSUG.groups.map(function(g, i){
@@ -20900,6 +21073,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ct.textContent = cfg && cfg.ready
         ? ('페이앱 연동 준비됨 · 판매자 ' + (cfg.userid || '') + ' · 최소 결제 1,000원')
         : '페이앱 연동이 아직 준비되지 않았어요 (연동 KEY·VALUE·결제 KEY 필요)';
+      admSetBadge('admBadgePayapp', (cfg && cfg.ready) ? '준비됨' : '설정 필요', !(cfg && cfg.ready));
     }
     var box = $('#payappRes');
     if(!box) return;
@@ -21201,9 +21375,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function paintWaitlist(){
     var d = WLADM.data, sum = $('#wlAdmSum'), zbox = $('#wlAdmZones'), rbox = $('#wlAdmRecent');
     if(!sum || !zbox || !rbox) return;
-    if(!d){ sum.textContent = '불러오는 중…'; zbox.innerHTML = ''; rbox.innerHTML = ''; return; }
+    if(!d){ sum.textContent = '불러오는 중…'; zbox.innerHTML = ''; rbox.innerHTML = ''; admSetBadge('admBadgeWl', '확인 중…', false); return; }
     sum.innerHTML = '누적 <b>' + (d.total || 0) + '명</b> · 대기 <b>' + (d.waiting || 0) + '명</b> · 최근 7일 <b>' +
       (d.new7 || 0) + '</b> · 반장 의향 <b>' + (d.captain || 0) + '</b> · 오픈 기준 <b>' + (d.target || 50) + '명</b>';
+    admSetBadge('admBadgeWl', (d.total || 0) ? ('누적 ' + (d.total || 0) + '명') : '0명', Number(d.waiting || 0) > 0);
     var zs = d.zones || [], tgt = d.target || 50;
     zbox.innerHTML = zs.length ? zs.slice(0, 20).map(function(z, i){
       var p = Math.min(100, Math.round((z.count / tgt) * 100));
@@ -25300,7 +25475,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function renderSettle(){
     var box = $('#settleList'), cnt = $('#settleN');
     if(!box) return;
-    if(!SRV.admin){ box.innerHTML = ''; if(cnt) cnt.textContent = '0건'; return; }
+    if(!SRV.admin){ box.innerHTML = ''; if(cnt){ cnt.textContent = '0건'; cnt.classList.remove('on'); } return; }
     var rows = (SRV.adminOrders || []).filter(function(o){
       if(!o) return false;
       var st = String(o.status || '');
@@ -25314,7 +25489,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
     });
     var wait = rows.filter(function(o){ return String(o.settle_status || '') !== '정산 완료'; }).length;
-    if(cnt) cnt.textContent = (wait ? wait + '건 대기 · ' : '') + rows.length + '건';
+    if(cnt){ cnt.textContent = wait ? ('대기 ' + wait + '건') : (rows.length + '건'); cnt.classList.toggle('on', wait > 0); }
     if(!rows.length){
       box.innerHTML = '<div class="ibx-empty">아직 정산할 미션이 없어요.<br>고객이 완료를 확인하면 여기에 쌓입니다.</div>';
       return;
@@ -25382,6 +25557,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!box) return;
     var L = leaderOf();
     if(cnt) cnt.textContent = (L && L.status === 'pending') ? '1' : '0';
+    admSetBadge('admBadgeAdmin', (L && L.status === 'pending') ? '승인 대기 1건' : (L ? '승인됨' : '0건'), !!(L && L.status === 'pending'));
     if(!L){
       box.innerHTML = '<div class="adcard ad-empty">아직 등록 신청이 없어요.<br>미션 도전하기 화면에서 신청서를 먼저 받아 주세요.</div>';
       return;
@@ -26799,9 +26975,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function renderMasterBookings(){
     var box = $('#mbookAdmin'), cnt = $('#mbookCount');
     if(!box) return;
-    if(!SRV.admin){ box.innerHTML = ''; if(cnt) cnt.textContent = '0건'; return; }
+    if(!SRV.admin){ box.innerHTML = ''; if(cnt){ cnt.textContent = '0건'; cnt.classList.remove('on'); } return; }
     var rows = SRV.masterBookings || [];
-    if(cnt) cnt.textContent = rows.length + '건';
+    if(cnt){ cnt.textContent = rows.length + '건'; cnt.classList.toggle('on', rows.length > 0); }
     if(!rows.length){
       box.innerHTML = '<div class="mq-empty"><b>아직 마스터 예약이 없어요</b>' +
         '<span>고객이 마스터 정찰가로 예약하면 여기에 접수번호·동네·희망 일시가 쌓여요.</span></div>';
@@ -26843,8 +27019,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     renderMasterBookings();
     var box = $('#masterQueue');
     if(!box) return;
-    if(!SRV.admin){ box.innerHTML = ''; return; }
+    if(!SRV.admin){ box.innerHTML = ''; admSetBadge('admBadgeMaster', '0곳', false); return; }
     var rows = SRV.mastersAdmin || [];
+    (function(){
+      var pend = rows.filter(function(m){ return m && (m.status || 'pending') === 'pending'; }).length;
+      var show = rows.filter(function(m){ return m && m.status === 'approved'; }).length;
+      admSetBadge('admBadgeMaster', pend ? ('승인 대기 ' + pend + '건') : (rows.length ? (show + '곳 게시 중') : '0곳'), pend > 0);
+    })();
     if(!rows.length){
       box.innerHTML = '<div class="mq-empty"><b>아직 마스터 반장 입점 신청이 없어요</b>' +
         '<span>신청이 들어오면 여기에서 승인·게시하거나 숨길 수 있어요.</span></div>';
@@ -29095,6 +29276,29 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   document.addEventListener('visibilitychange', function(){
     if(!document.hidden){ refreshServer(true); loadPolicy(true); if(SRV.admin) loadAdmin(true); wkPaint(); }
   });
+
+  /* 🛠️ 2026-12-23 — 운영 탭 접기·펼치기: 접힘 카드 배지 문구·강조 + 모두 펼치기/모두 접기 */
+  function admSetBadge(id, text, hot){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.textContent = text;
+    if(el.classList) el.classList.toggle('on', !!hot);
+  }
+  (function bindAdmFolds(){
+    function allFolds(){
+      return Array.prototype.slice.call(document.querySelectorAll('#adminBody details.adm-fold, #adminBody details.lgr, #adminBody details.op-fold, #adminBody details.fold-master'));
+    }
+    var allOpen = document.getElementById('admFoldAllOpen');
+    var allClose = document.getElementById('admFoldAllClose');
+    if(allOpen) allOpen.addEventListener('click', function(){
+      allFolds().forEach(function(d){ d.open = true; });
+      toast('운영 메뉴를 모두 펼쳤어요');
+    });
+    if(allClose) allClose.addEventListener('click', function(){
+      allFolds().forEach(function(d){ d.open = false; });
+      toast('운영 메뉴를 모두 접었어요');
+    });
+  })();
 })();
 </script>
 
@@ -29347,7 +29551,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-004504";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-095358";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
