@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261223-200509">
-<meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·당일 정산.">
+<meta name="wb-version" content="20261223-202448">
+<meta name="description" content="와부읍 생활 심부름 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 6,000원 초간단 10가지 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원, 동료 소개 3건 면제, 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
 <meta property="og:description" content="1월 초 오픈 예정 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
@@ -2406,6 +2406,14 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
 .ap-consent.adult input{accent-color:var(--seal)}
 .ap-consent.adult.on{border-color:var(--seal);background:rgba(180,67,47,.12);color:var(--seal)}
 .ap-consent.adult b{font-weight:900;letter-spacing:.02em}
+/* 🛡️ 2026-12-23 — 반장 지원서 보험 미가입 3항목 개별 체크(큰글씨) */
+.ap-consent.ap-consent3{margin-top:8px;padding:11px 12px;border:1.5px solid rgba(232,145,90,.55);
+  border-radius:12px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.45;min-height:44px}
+.ap-consent.ap-consent3 input{width:22px;height:22px}
+.ap-consent.ap-consent3 b{display:block;font-size:13.5px;font-weight:900;color:var(--ink)}
+.ap-consent.ap-consent3 i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.ap-consent.ap-consent3.on{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.ap-consent.ap-consent3.on i{color:var(--ink-2)}
 .adult-notice{
   display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:11px 12px;
   border-radius:13px;background:rgba(180,67,47,.07);border:1.5px solid rgba(180,67,47,.34);
@@ -6427,6 +6435,56 @@ html.big-font .step-next-hint{font-size:14px}
   background:var(--paper);font-size:11px;font-weight:800;color:var(--ink-2)}
 .ag-btns .cta-legal.strong{border-color:rgba(47,107,79,.45);color:var(--green);background:var(--green-soft)}
 
+/* ---------- 🛡️ 2026-12-23 — 보험 미가입 동의 3항목 개별 체크(큰글씨 · 3개 모두 체크해야 접수) ---------- */
+.consent3{margin:10px 0 0;padding:10px 11px;border:1.5px solid rgba(232,145,90,.55);border-radius:14px;
+  background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.consent3-h{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.35}
+.consent3-h em{font-style:normal;font-size:12px;font-weight:800;color:#8E2F21;margin-left:auto;white-space:nowrap}
+.consent3-i{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--paper);font-size:14px;line-height:1.45;font-weight:800;color:var(--ink);
+  cursor:pointer;word-break:keep-all;min-height:44px}
+.consent3-i input{flex:0 0 auto;width:24px;height:24px;margin:1px 0 0;accent-color:var(--green);cursor:pointer}
+.consent3-i b{display:block;font-size:14.5px;font-weight:900;color:var(--ink)}
+.consent3-i i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.45}
+.consent3-i.on{border-color:var(--green);background:var(--green-soft)}
+.consent3-i.on i{color:var(--ink-2)}
+html.big-font .consent3-i{font-size:16.5px}
+html.big-font .consent3-i b{font-size:17px}
+html.big-font .consent3-i i{font-size:14px}
+html.big-font .consent3-i input{width:28px;height:28px}
+html.big-font .consent3-h{font-size:16px}
+@media (prefers-color-scheme:dark){
+  .consent3{background:rgba(232,145,90,.10)}
+  .consent3-i{background:rgba(255,255,255,.04)}
+  .consent3-i.on{background:rgba(111,199,158,.14)}
+}
+/* ---------- 🟠 고위험·고가품 작업 경고(주황색 인라인) — 보험 미가입 기간 사전 확인 ---------- */
+.hirisk-card{margin:9px 0 0;padding:11px 13px;border:1.5px solid #E08A2E;border-radius:14px;
+  background:#FFF4E5;color:#7A4300;font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all}
+.hirisk-card[hidden]{display:none}
+.hirisk-card b{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:900;color:#8A3C00}
+.hirisk-card em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#9A5A12;margin-top:4px}
+.hirisk-k{display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border-radius:999px;background:#FFE2BF;
+  border:1px solid #E9B271;font-size:12px;font-weight:900;color:#7A4300}
+@media (prefers-color-scheme:dark){
+  .hirisk-card{background:rgba(232,145,90,.16);border-color:#D89A4A;color:#F5D6AE}
+  .hirisk-card b{color:#FFE3BF}
+  .hirisk-card em{color:#F5D6AE}
+  .hirisk-k{background:rgba(232,145,90,.28);color:#FFE3BF}
+}
+/* ---------- 🔒 분쟁 잠금(DISPUTE_HOLD) 배지 — 운영 탭 정산 관리 ---------- */
+.ibx-badge.dispute{color:#8A3C00;background:#FFF1DC;border-color:#E08A2E}
+.ibx-dispute{margin:7px 0 0;padding:8px 10px;border:1.5px solid #E08A2E;border-radius:11px;
+  background:#FFF4E5;color:#7A4300;font-size:12px;font-weight:800;line-height:1.5;word-break:keep-all}
+.ibx-dispute b{font-weight:900;color:#8A3C00}
+.ibx-doc-ok-btn.dispute-off{border-color:#E08A2E;color:#8A3C00;background:#FFF1DC}
+@media (prefers-color-scheme:dark){
+  .ibx-badge.dispute{color:#FFE3BF;background:rgba(232,145,90,.24);border-color:#D89A4A}
+  .ibx-dispute{background:rgba(232,145,90,.14);border-color:#D89A4A;color:#F5D6AE}
+  .ibx-dispute b{color:#FFE3BF}
+  .ibx-doc-ok-btn.dispute-off{background:rgba(232,145,90,.2);color:#FFE3BF;border-color:#D89A4A}
+}
+
 /* ---------- 7단계 · 결제 예정 한 줄 ---------- */
 .call-sum{display:flex;align-items:baseline;gap:8px;margin:12px 2px 0;
   padding:10px 0 0;border-top:1px dashed var(--line)}
@@ -7048,6 +7106,8 @@ button .cico, a .cico{ vertical-align:-.18em; }
              무슨 일인지 바로 적습니다. (짧은 예시 placeholder만) -->
         <section class="st" id="stepDo" aria-labelledby="stepDoT" hidden>
           <h4 class="st-h" id="stepDoT"><span class="st-n">1단계</span>무슨 일을 도와드릴까요?</h4>
+          <!-- 🟠 2026-12-23 — 고위험·고가품 키워드 인라인 경고(주황색 · 접수 차단 아님) -->
+          <div class="hirisk-card" id="hiRiskWarn" data-hirisk="1" role="status" aria-live="polite" hidden></div>
           <div id="surveySlot" class="survey-wrap" hidden></div>
           <div class="etc-first" id="etcFirst" hidden></div>
           <!-- 📷 현장 사진 올리기 — '무슨 일' 입력칸 바로 아래 (2026-12-18) -->
@@ -7361,6 +7421,22 @@ button .cico, a .cico{ vertical-align:-.18em; }
               <i class="ag-i"><span class="cico i-lock" aria-hidden="true"></span> 개인정보 수집·이용 및 <b>국외 이전</b>(Google LLC · 미국) · 취소·환불 기준</i>
             </span>
           </label>
+          <!-- 🛡️ 2026-12-23 — 보험 미가입 3항목 개별 체크(큰글씨 · 3개 모두 체크해야 접수) -->
+          <div class="consent3" id="consent3">
+            <div class="consent3-h"><span class="cico i-shield" aria-hidden="true"></span> 보험 미가입 기간 — 꼭 확인해 주세요 <em>3개 모두 체크</em></div>
+            <label class="consent3-i" id="consentUninsuredWrap">
+              <input type="checkbox" id="consentUninsured" data-consent="insurance_uninsured">
+              <span><b>보험 미가입 기간 인지</b><i>가사 외 분야·시범 기간에는 배상보험이 적용되지 않아요</i></span>
+            </label>
+            <label class="consent3-i" id="consentDisclaimerWrap">
+              <input type="checkbox" id="consentDisclaimer" data-consent="platform_disclaimer">
+              <span><b>파손·상해 시 플랫폼 면책 범위 확인</b><i>우리동네반장은 중개 당사자이며 직접 배상 주체가 아니에요</i></span>
+            </label>
+            <label class="consent3-i" id="consentHighRiskWrap">
+              <input type="checkbox" id="consentHighRisk" data-consent="high_risk_excluded">
+              <span><b>고위험·고가품 작업 제외 확인</b><i>높은 곳 작업·고압 전기·귀금속/골동품 운반은 맡을 수 없어요</i></span>
+            </label>
+          </div>
           <div class="ag-btns">
             <button type="button" class="cta-legal strong" data-legal="noticeSheet"><span class="cico i-doc" aria-hidden="true"></span> 약관·보험 안내 전문 보기</button>
             <button type="button" class="cta-legal" data-legal="refundSheet">취소·환불 규정</button>
@@ -7388,6 +7464,8 @@ button .cico, a .cico{ vertical-align:-.18em; }
           </div>
           <p class="cta-note">예약 확정 시 <b>주문 금액 전액 선결제</b> · <b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함) 일반 미션 2,970원 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30% · 공제금은 반장 출동 정산) · <b><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사는 도착 후 취소 불가</b> · 작업 착수 후 30분 단위 실사용 공제 · 높은 곳 작업/전기배선/가스 제외</p>
           <div class="guard-card" id="guardWarn" role="alert" hidden></div>
+          <!-- 🟠 2026-12-23 — 고위험·고가품 키워드 인라인 경고(주황색 · 접수 차단 아님) -->
+          <div class="hirisk-card" id="hiRiskWarn2" data-hirisk="1" role="status" aria-live="polite" hidden></div>
           <!-- 📷 청소·수리·심부름에서 빠진 필수 항목을 신청 버튼 바로 위에서 알려 줍니다 -->
           <p class="cta-note spec-cta" id="specCta" hidden aria-live="polite"></p>
           <button type="button" class="btn-call" id="submit">반장 부르기</button>
@@ -8747,7 +8825,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
       </div>
       <div class="notice-item">
         <p class="notice-h"><span class="cico i-sparkle" aria-hidden="true"></span> 와부읍 1기 오픈 특전 (1/31까지 · 추후 재공고)</p>
-        <p class="notice-t">가입비·광고비·월회비 0원, 오픈 수수료 10%에 <b>당일 정산</b>으로 부담 없이 시작하세요.</p>
+        <p class="notice-t">가입비·광고비·월회비 0원, 오픈 수수료 10%에 <b>완료 후 24시간 뒤(익일) 정산</b>으로 부담 없이 시작하세요.</p>
       </div>
       <div class="notice-item">
         <p class="notice-h"><span class="cico i-money" aria-hidden="true"></span> 현장 도착 후 취소·노쇼도 출동 정산!</p>
@@ -9073,7 +9151,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
       </ul>
 
       <h4>2. 완료·정산 안내</h4>
-      <p>고객이 완료를 확인하시면 그 즉시 당일 정산합니다. 확인하지 않으시면 완료 통지 후 24시간이 지나 정산합니다. 이의가 있으시면 정산 전에 고객센터로 알려 주세요.</p>
+      <p>고객이 완료를 확인하셔도 완료 후 24시간이 지나 다음 날(익일) 정산하며, 완료를 확인하지 않으시면 완료 통지 후 24시간이 지나 자동 확정된 뒤 다음 날(익일) 정산합니다. 이의가 있으시면 정산 전에 고객센터로 알려 주세요.</p>
 
       <h4>3. 일정 변경</h4>
       <ul>
@@ -9468,7 +9546,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
       <span class="ap-doc-ar" aria-hidden="true">▼</span>
     </button>
     <div class="ap-doc-body" id="apDocContractBody" hidden>
-      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>도착 전 100% 환불</span><span>현장 도착 후 취소 2,970원 공제 · 잔액 환불</span><span><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사 도착 후 취소 불가</span><span>완료 확인 즉시 당일 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>6단계 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
+      <div class="ap-doc-sum"><span>수수료 15% · 1기 오픈 10%</span><span>3.3% 원천징수</span><span>전액 선결제</span><span>도착 전 100% 환불</span><span>현장 도착 후 취소 2,970원 공제 · 잔액 환불</span><span><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사 도착 후 취소 불가</span><span>완료 후 24시간 뒤(익일) 정산</span><span>출장비 없음</span><span>만 19세 이상 성인 전용</span><span>6단계 승급 · 1기 30명 특혜</span><span>품질 조정 1일/7일/30일/해지</span><span>시범 기간 배상보험 미적용</span></div>
 
       <p class="ap-doc-p"><b>[계약서] 와부읍 1기 반장님 위촉 및 정산 약정서</b></p>
       <p class="ap-doc-p">우리동네반장(이하 “갑”)과 남양주시 와부읍 1기 반장으로 위촉되는 자(이하 “을”)는, 을이 갑의 플랫폼에서 가정·생활 밀착 미션을 수행하고 그 대가를 정산받는 데 필요한 사항을 아래와 같이 약정한다.</p>
@@ -9537,7 +9615,7 @@ button .cico, a .cico{ vertical-align:-.18em; }
       <ol class="ap-doc-ol num">
         <li>고객 결제금은 계좌이체 또는 카드결제 링크로 갑이 수납한다. 을은 고객에게서 미션 대금을 직접 받지 않는다.</li>
         <li>갑은 수수료와 사업소득 원천징수(3.3%)를 공제한 금액을 을의 정산계좌로 입금한다.</li>
-        <li><b>정산은 미션 완료 확인(고객 완료 확인 또는 완료 후 24시간 경과) 즉시 당일 정산</b>으로 한다. 은행 점검·영업시간 외·주말/공휴일 건은 익영업일에 정산하며, 정산 대상은 고객이 완료를 확인한 미션이다.</li>
+        <li><b>정산은 완료 후 24시간 뒤(익일) 정산</b>으로 한다(고객 완료 확인 또는 완료 후 24시간 경과로 완료가 확정된 미션이 대상). 은행 점검·영업시간 외·주말/공휴일 건은 익영업일에 정산하며, 정산 대상은 고객이 완료를 확인한 미션이다.</li>
         <li>갑은 정산 내역을 앱 또는 정산서로 제공하고, 공제 전 금액과 수수료·원천징수 공제 내역을 함께 표시한다.</li>
         <li>정산계좌 변경은 을이 서면 또는 앱을 통해 갑에 통지한 때부터 적용한다.</li>
         <li>갑의 수수료율 변경이 있는 경우 30일 전에 앱 또는 문자로 안내한다.</li>
@@ -12097,6 +12175,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       equipment_note: o.equipmentNote || '',
       neighbor_ok: o.neighborOk ? 1 : 0,
       insurance_ok: o.insOk ? 1 : 0,
+      /* 🛡️ 2026-12-23 — 보험 미가입 동의 3항목 개별 boolean(서버 consent_records.consent_items_json 저장) */
+      consent_items: (o.consentItems && typeof o.consentItems === 'object') ? {
+        insurance_uninsured: !!o.consentItems.insurance_uninsured,
+        platform_disclaimer: !!o.consentItems.platform_disclaimer,
+        high_risk_excluded: !!o.consentItems.high_risk_excluded
+      } : undefined,
       /* 📷 사진 · 기본 정보(부피·엘리베이터·수량) — 반장님이 수락 전에 보는 값 */
       photos: Array.isArray(o.photoList) ? o.photoList.slice(0, 4) : [],
       photo_n: Number(o.photos || 0) || (Array.isArray(o.photoList) ? o.photoList.length : 0),
@@ -12248,6 +12332,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       agreed_contract: !!(L.agree && L.agree.contract),
       agreed_privacy: !!(L.agree && L.agree.privacy),
       agreed_at: L.agreedAt ? new Date(Number(L.agreedAt)).toISOString() : '',
+      /* 🛡️ 2026-12-23 — 보험 미가입 동의 3항목 개별 boolean (서버 consent_items_json 저장) */
+      consent_items: (L.consentItems && typeof L.consentItems === 'object') ? {
+        insurance_uninsured: !!L.consentItems.insurance_uninsured,
+        platform_disclaimer: !!L.consentItems.platform_disclaimer,
+        high_risk_excluded: !!L.consentItems.high_risk_excluded
+      } : undefined,
       status: '접수',
       created_at: L.ts ? new Date(Number(L.ts)).toISOString() : '',
       /* 🪪 고객에게 보일 캐릭터 프로필(프리셋 키) — 서버가 그대로 저장합니다. */
@@ -13598,6 +13688,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if((b = t.closest('[data-ost]'))){ changeOrderStatus(b.getAttribute('data-oid'), b.getAttribute('data-ost'), b); return; }
       if((b = t.closest('[data-doccheck]'))){ ibxDocCheck(b.getAttribute('data-doccheck'), b); return; }
       if((b = t.closest('[data-settledo]'))){ settleDo(b.getAttribute('data-settledo'), b); return; }
+      if((b = t.closest('[data-disputeoff]'))){ disputeRelease(b.getAttribute('data-disputeoff'), b); return; }
       if((b = t.closest('[data-lrst]'))){ changeLeaderStatus(b.getAttribute('data-lrid'), b.getAttribute('data-lrst'), b); return; }
       /* 🛡️ 사후 안심 센터 신고 판정 — 유효 클레임 확정 / 무혐의(기각) */
       if((b = t.closest('[data-claimok]'))){ decideClaim(b.getAttribute('data-claimok'), 'valid', b); return; }
@@ -19160,7 +19251,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '</div>';
     var foot = paid
       ? '<p class="st-foot ok"><span class="cico i-check" aria-hidden="true"></span> 대표자가 정산을 마쳤어요' + (Number((m && m.settleAt) || 0) ? ' · ' + kdate(new Date(Number(m.settleAt))) : '') + '</p>'
-      : (done ? '<p class="st-foot"><span class="cico i-clock" aria-hidden="true"></span> 대표자가 정산을 처리하면 <b>정산 완료</b>로 바뀝니다(완료 확인 즉시 당일 정산).</p>'
+      : (done ? '<p class="st-foot"><span class="cico i-clock" aria-hidden="true"></span> 대표자가 정산을 처리하면 <b>정산 완료</b>로 바뀝니다(완료 후 24시간 뒤(익일) 정산).</p>'
               : '<p class="st-foot">고객이 이용 시간·금액을 확인하면 정산이 시작됩니다.</p>');
     return head + body + checks + foot;
   }
@@ -20022,6 +20113,69 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     return r;
   }
 
+  /* ================= 🟠 고위험·고가품 작업 키워드 경고 (2026-12-23) =================
+     서버(wb_security.HIGH_RISK_KEYWORDS)와 같은 목록 · 공백·대소문자 무시.
+     접수를 막지 않고 주황색 인라인 경고 + 대표님 사전 확인 안내를 띄우고,
+     서버 주문 생성 시 high_risk_detected / high_risk_keywords 로 기록됩니다. */
+  var HIGH_RISK_WORDS = ['고소작업', '사다리 3m', '옥상 외벽', '고압 전기', '분전반', '가스 배관',
+    '귀금속', '금괴', '골동품', '미술품', '고가 시계', '현금 운반', '수표', '외창 청소', '실외기 외벽'];
+  var HIGH_RISK_MSG = '보험 미가입 기간에는 고위험·고가품 작업은 접수할 수 없거나 대표님 사전 확인이 필요해요';
+  function highRiskHits(text){
+    var n = String(text == null ? '' : text).toLowerCase().replace(/\s+/g, '');
+    if(!n) return [];
+    var out = [];
+    for(var i = 0; i < HIGH_RISK_WORDS.length; i++){
+      var k = String(HIGH_RISK_WORDS[i]).toLowerCase().replace(/\s+/g, '');
+      if(k && n.indexOf(k) >= 0 && out.indexOf(HIGH_RISK_WORDS[i]) < 0) out.push(HIGH_RISK_WORDS[i]);
+    }
+    return out;
+  }
+  function highRiskHTML(hits){
+    return '<b><span class="cico i-alert" aria-hidden="true"></span> 고위험·고가품 작업일 수 있어요</b>' +
+      '<span>' + esc(HIGH_RISK_MSG) + '</span>' +
+      '<em>감지된 단어: ' + hits.map(function(k){ return '<span class="hirisk-k">' + esc(k) + '</span>'; }).join('') + '</em>';
+  }
+  function hiRiskWatch(text){
+    var hits = highRiskHits(text);
+    var boxes = document.querySelectorAll('[data-hirisk]');
+    for(var i = 0; i < boxes.length; i++){
+      var b = boxes[i];
+      if(!hits.length){ b.hidden = true; b.innerHTML = ''; b.removeAttribute('data-on'); continue; }
+      b.hidden = false;
+      var sig = hits.join('|');
+      if(b.getAttribute('data-on') === sig) continue;
+      b.setAttribute('data-on', sig);
+      b.innerHTML = highRiskHTML(hits);
+    }
+    return hits;
+  }
+  function clearHiRisk(){
+    var boxes = document.querySelectorAll('[data-hirisk]');
+    for(var i = 0; i < boxes.length; i++){ boxes[i].hidden = true; boxes[i].innerHTML = ''; boxes[i].removeAttribute('data-on'); }
+  }
+
+  /* ================= 🛡️ 보험 미가입 동의 3항목(큰글씨 개별 체크) — 2026-12-23 =================
+     3개 모두 체크해야 접수 · 서버에는 consent_items 객체로 보내 consent_records.consent_items_json 에 저장됩니다. */
+  var CONSENT_IDS = ['consentUninsured', 'consentDisclaimer', 'consentHighRisk'];
+  function consentItemsNow(){
+    var q = function(id){ var el = document.getElementById(id); return !!(el && el.checked); };
+    return { insurance_uninsured: q('consentUninsured'), platform_disclaimer: q('consentDisclaimer'),
+             high_risk_excluded: q('consentHighRisk') };
+  }
+  function focusConsent(id){
+    var el = document.getElementById(id); if(!el) return;
+    try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+    try{ el.focus(); }catch(e){}
+  }
+  function resetConsent3(){
+    for(var i = 0; i < CONSENT_IDS.length; i++){
+      var el = document.getElementById(CONSENT_IDS[i]); if(!el) continue;
+      el.checked = false;
+      var w = el.closest ? el.closest('.consent3-i') : null;
+      if(w) w.classList.remove('on');
+    }
+  }
+
   /* 사후 문제(파손·환불·클레임·A/S·불만)는 새 주문이 아니라 ‘사후 안심 센터’로 보냅니다. */
   var CLAIM_KEYS = ['파손', '깨져', '깨졌', '망가', '환불', '클레임', '불만', '배상', '분쟁', '노쇼', '안왔', '안와', 'a/s', 'as문의'];
   function isClaimQuery(text){
@@ -20214,6 +20368,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(agAll && agAll.focus) agAll.focus();
       return;
     }
+    /* 🛡️ 2026-12-23 — 보험 미가입 3항목 개별 체크(큰글씨 · 3개 모두 체크해야 접수) */
+    var consentNow = consentItemsNow();
+    if(!consentNow.insurance_uninsured){
+      toast('① 보험 미가입 기간 인지에 체크해 주세요'); focusConsent('consentUninsured'); return;
+    }
+    if(!consentNow.platform_disclaimer){
+      toast('② 파손·상해 시 플랫폼 면책 범위 확인에 체크해 주세요'); focusConsent('consentDisclaimer'); return;
+    }
+    if(!consentNow.high_risk_excluded){
+      toast('③ 고위험·고가품 작업 제외 확인에 체크해 주세요'); focusConsent('consentHighRisk'); return;
+    }
     /* 📞 연락처는 2026-12-18 관호님 지시로 선택사항 — 비워 두어도 접수됩니다.
        (적었다면 올바른 번호인지만 확인합니다) */
     var phoneVal = String($('#phone').value || '').trim();
@@ -20241,6 +20406,11 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       try{ $('#guardWarn').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
       return;
     }
+    /* 🟠 고위험·고가품 키워드 — 막지 않고 주황색 인라인 경고(대표님 사전 확인 안내) */
+    hiRiskWatch([etcTask, curSubCustom, quickTitle,
+      ($('#qTitle') ? String($('#qTitle').value || '') : ''),
+      ($('#memo') ? String($('#memo').value || '') : ''),
+      ($('#detail') ? String($('#detail').value || '') : '')].join(' '));
     var detail = wbDetailClean($('#detail').value || '');
     var phone = ($('#phone').value || '').replace(/[\s-]/g, '');
     var memo = ($('#memo').value || '').trim();
@@ -20306,6 +20476,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       neighborOk: true,
       /* 🛡️ 시범 기간 배상보험 미적용 안내 확인(필수) — 접수 전 체크 */
       insOk: true,
+      /* 🛡️ 2026-12-23 — 보험 미가입 동의 3항목 개별 boolean (서버 consent_items_json 으로 저장) */
+      consentItems: consentNow,
       /* 협의(negotiated)는 새 화면에 없습니다 — 과거 주문만 그대로 읽습니다. */
       negotiated: false,
       load: workLoad,
@@ -20399,6 +20571,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     $('#phone').value = '';
     $('#memo').value = '';
     if($('#agreeAll')) $('#agreeAll').checked = false;
+    resetConsent3();
     clearEq();
     clearPreviews();
     photos = [];
@@ -21918,7 +22091,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '주변에 함께할 반장님·이웃을 소개해 주시면 일반 미션 3건 수수료 면제 혜택을 따로 얹어 드려요.',
     '',
     '🎉 와부읍 1기 오픈 특전 (1/31까지 · 추후 재공고)',
-    '가입비·광고비·월회비 0원, 오픈 수수료 10%에 당일 정산으로 부담 없이 시작하세요.',
+    '가입비·광고비·월회비 0원, 오픈 수수료 10%에 완료 후 24시간 뒤(익일) 정산으로 부담 없이 시작하세요.',
     '',
     '💸 현장 도착 후 취소(노쇼 포함) 시 일반 미션은 30분 기본단위 9,900원의 30%(2,970원) 공제금에서 수수료·원천징수(3.3%)를 뺀 금액을, ⚡ 6천원 행사는 도착 후 취소 불가로 결제 금액 전액을 반장 출동 정산으로 지급해요.',
     '',
@@ -22434,18 +22607,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 🚫 금지 작업 실시간 감시 — 직접 미션주기 작업 내용 / 상세 메모 / 세부 작업 3곳
      (설문·기타 화면은 다시 그려지므로 문서 단위로 받습니다) */
   (function bindGuardWatch(){
-    var WATCH = ['etcTask', 'memo', 'detail', 'subCustom'];
+    var WATCH = ['etcTask', 'memo', 'detail', 'subCustom', 'qTitle'];
     function readAll(){
-      var et = $('#etcTask'), sc = $('#subCustom');
+      var et = $('#etcTask'), sc = $('#subCustom'), qt = $('#qTitle');
       return [(et ? String(et.value || '') : etcTask),
-        (sc ? String(sc.value || '') : curSubCustom), quickTitle,
+        (sc ? String(sc.value || '') : curSubCustom), (qt ? String(qt.value || '') : quickTitle),
         ($('#memo') ? String($('#memo').value || '') : ''),
         ($('#detail') ? String($('#detail').value || '') : '')].join(' ');
     }
     document.addEventListener('input', function(e){
       var t = e.target;
       if(!t || !t.id) return;
-      if(WATCH.indexOf(t.id) >= 0){ guardWatch(readAll()); return; }
+      if(WATCH.indexOf(t.id) >= 0){ guardWatch(readAll()); hiRiskWatch(readAll()); return; }
       if(t.id === 'phone'){
         var d = String(t.value || '').replace(/[^0-9]/g, '');
         if(d.length >= 9 && phoneOk(t.value)) phoneErr(false);
@@ -22453,7 +22626,13 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     }, true);
     document.addEventListener('change', function(e){
       var t = e.target;
-      if(t && t.id === 'phone' && String(t.value || '').trim() && !phoneOk(t.value)) phoneErr(true);
+      if(!t || !t.id) return;
+      if(CONSENT_IDS.indexOf(t.id) >= 0){
+        var w = t.closest ? t.closest('.consent3-i') : null;
+        if(w) w.classList.toggle('on', !!t.checked);
+        return;
+      }
+      if(t.id === 'phone' && String(t.value || '').trim() && !phoneOk(t.value)) phoneErr(true);
     }, true);
   })();
 
@@ -22657,7 +22836,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       ['취소·환불', st === 'cancelled'
         ? (won(o.cancelAmount || 0) + '원 환불 예정 (' + (o.cancelRate || 0) + '%)')
         : '도착 전 100% 환불 · 도착 후 일반 2,970원 공제 · 6천원 행사 도착 후 취소 불가 · 착수 후 30분 단위 공제'],
-      ['정산 기준', '반장 정산은 확인 완료 즉시 처리 · 고객 부담 없음'],
+      ['정산 기준', '반장 정산은 완료 후 24시간 뒤(익일) 정산 · 고객 부담 없음'],
       ['결제 금액 합계', won(paid) + '원']
     ];
     var box = $('#rcRows');
@@ -25784,6 +25963,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   function apConsent(id, text){
     return '<label class="ap-consent" id="' + id + 'Wrap"><input type="checkbox" id="' + id + '"><span>' + text + '</span></label>';
   }
+  /* 🛡️ 2026-12-23 — 보험 미가입 3항목 개별 체크(큰글씨 · data-consent 키는 고객 주문과 동일) */
+  function apConsent3(id, key, text){
+    return apConsent(id, text)
+      .replace('class="ap-consent"', 'class="ap-consent ap-consent3"')
+      .replace('<input type="checkbox"', '<input type="checkbox" data-consent="' + key + '"');
+  }
+  function leaderConsentItemsNow(){
+    var q = function(id){ var el = document.getElementById(id); return !!(el && el.checked); };
+    return { insurance_uninsured: q('apConsentIns'), platform_disclaimer: q('apConsentDisc'),
+             high_risk_excluded: q('apConsentRisk') };
+  }
   /* 약정서·개인정보 동의서 전문은 <template>에 두고, 신청서를 그릴 때 끼워 넣습니다. */
   function docTpl(id){
     var t = document.getElementById(id);
@@ -25864,13 +26054,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div id="apAgreeWrap">' + apConsent('apAgreeAll',
             '<b>[필수]</b> 위촉·정산 약정서(제7조 시범 기간 배상보험 미적용·반장 직접 배상 포함) · ' +
             '개인정보 수집·이용(국외 이전 포함) · 성인·무범죄 서약을 <b>모두 확인하고 동의</b>합니다') + '</div>' +
+          '<div id="apConsent3">' +
+            apConsent3('apConsentIns', 'insurance_uninsured', '<b>[필수] 보험 미가입 기간 인지</b><i>가사 외 분야·시범 기간에는 배상보험이 적용되지 않아요</i>') +
+            apConsent3('apConsentDisc', 'platform_disclaimer', '<b>[필수] 파손·상해 시 플랫폼 면책 범위 확인</b><i>회사는 중개 당사자이며 직접 배상 주체가 아니에요</i>') +
+            apConsent3('apConsentRisk', 'high_risk_excluded', '<b>[필수] 고위험·고가품 작업 제외 확인</b><i>높은 곳 작업·고압 전기·귀금속/골동품 운반은 맡지 않아요</i>') +
+          '</div>' +
           '<button type="button" class="ap-doc-open" id="apDocOpen" aria-expanded="false" aria-controls="apDocWrap">' +
             '<span class="cico i-doc" aria-hidden="true"></span> 위촉약정·개인정보·보험 안내 전문 보기</button>' +
           '<div class="ap-doc-wrap" id="apDocWrap" hidden>' +
             docTpl('tplApContract') +
             docTpl('tplApPrivacy') +
           '</div>' +
-          '<p class="ap-note">성인 확인과 약정 동의(1칸)를 체크해야 접수됩니다.<br>' +
+          '<p class="ap-note">성인 확인 · 약정 동의(1칸) · 보험 미가입 3항목을 모두 체크해야 접수됩니다.<br>' +
             '<b>시범 기간(1기)에는 플랫폼 단체 배상보험이 없어, 미션 중 본인 과실로 생긴 대물·대인 피해는 반장님이 직접 배상</b>합니다(약정서 제7조).<br>' +
             '신분증·계좌 실명 일치 확인 후 대표자 승인 → 활동 시작. 범죄경력조회서 같은 추가 서류는 요구하지 않고, 본인 서약으로 갈음합니다.</p>' +
         '</div>' +
@@ -25993,6 +26188,23 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       var c1 = document.getElementById('apAgreeAll'); if(c1){ try{ c1.scrollIntoView({ block:'center' }); }catch(e){} c1.focus(); }
       return;
     }
+    /* 🛡️ 2026-12-23 — 보험 미가입 3항목 개별 체크(큰글씨 · 3개 모두 체크해야 접수) */
+    var leaderConsent = leaderConsentItemsNow();
+    if(!leaderConsent.insurance_uninsured){
+      toast('[필수] 보험 미가입 기간 인지에 체크해 주세요');
+      var lc0 = document.getElementById('apConsentIns'); if(lc0){ try{ lc0.scrollIntoView({ block:'center' }); }catch(e){} lc0.focus(); }
+      return;
+    }
+    if(!leaderConsent.platform_disclaimer){
+      toast('[필수] 파손·상해 시 플랫폼 면책 범위 확인에 체크해 주세요');
+      var lc1 = document.getElementById('apConsentDisc'); if(lc1){ try{ lc1.scrollIntoView({ block:'center' }); }catch(e){} lc1.focus(); }
+      return;
+    }
+    if(!leaderConsent.high_risk_excluded){
+      toast('[필수] 고위험·고가품 작업 제외 확인에 체크해 주세요');
+      var lc2 = document.getElementById('apConsentRisk'); if(lc2){ try{ lc2.scrollIntoView({ block:'center' }); }catch(e){} lc2.focus(); }
+      return;
+    }
     var cats = apCatsNow().join(', ');
     var nickname = apNickNow();
     var bizEl = document.getElementById('apBiz');
@@ -26022,6 +26234,8 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       agree: { contract: true, privacy: true, declare: true },
       agreedAt: Date.now(),
       adult: true,
+      /* 🛡️ 2026-12-23 — 보험 미가입 동의 3항목 개별 boolean (서버 consent_items_json 저장) */
+      consentItems: leaderConsent,
       chk: { id: false, bank: false, phone: false, area: false, agree: false },
       ts: Date.now(),
       approvedTs: 0
@@ -26179,7 +26393,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       if(bw) bw.classList.toggle('on', !!t.checked);
       return;
     }
-    ['apAdult', 'apAgreeAll'].forEach(function(id){
+    ['apAdult', 'apAgreeAll', 'apConsentIns', 'apConsentDisc', 'apConsentRisk'].forEach(function(id){
       if(t.id === id){
         var el = document.getElementById(id + 'Wrap');
         if(el) el.classList.toggle('on', !!t.checked);
@@ -26196,18 +26410,24 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     if(!SRV.admin){ box.innerHTML = ''; if(cnt){ cnt.textContent = '0건'; cnt.classList.remove('on'); } return; }
     var rows = (SRV.adminOrders || []).filter(function(o){
       if(!o) return false;
+      /* 🔒 2026-12-23 — 분쟁 잠금(DISPUTE_HOLD) 건은 상태와 무관하게 항상 목록 맨 위에 보입니다 */
+      if(o.dispute_hold) return true;
       var st = String(o.status || '');
       if(st === 'confirmed') return true;
       /* 2026-12-19 — 현장 도착 후 취소(노쇼 포함): 일반 2,970원 · ⚡ 6천원 행사 전액 공제금에서 나온 반장 출동 정산 */
       return st === '취소됨' && o.cancel_settle && Number(o.cancel_settle.net || 0) > 0;
     }).sort(function(a, b){
+      /* 🔒 분쟁 잠금 건을 맨 먼저 */
+      var ha = a.dispute_hold ? 0 : 1, hb = b.dispute_hold ? 0 : 1;
+      if(ha !== hb) return ha - hb;
       var pa = String(a.settle_status || '') === '정산 완료' ? 1 : 0;
       var pb = String(b.settle_status || '') === '정산 완료' ? 1 : 0;
       if(pa !== pb) return pa - pb;
       return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
     });
-    var wait = rows.filter(function(o){ return String(o.settle_status || '') !== '정산 완료'; }).length;
-    if(cnt){ cnt.textContent = wait ? ('대기 ' + wait + '건') : (rows.length + '건'); cnt.classList.toggle('on', wait > 0); }
+    var wait = rows.filter(function(o){ return o.dispute_hold || String(o.settle_status || '') !== '정산 완료'; }).length;
+    var lockN = rows.filter(function(o){ return !!o.dispute_hold; }).length;
+    if(cnt){ cnt.textContent = wait ? ((lockN ? '🔒 ' + lockN + ' · ' : '') + '대기 ' + wait + '건') : (rows.length + '건'); cnt.classList.toggle('on', wait > 0); }
     if(!rows.length){
       box.innerHTML = '<div class="ibx-empty">아직 정산할 미션이 없어요.<br>고객이 완료를 확인하면 여기에 쌓입니다.</div>';
       return;
@@ -26235,17 +26455,21 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="st-row net"><span><b>회사 순이익(카드 기준)</b></span><b>' + won(Number((s && s.company_net_card) || 0)) + '원</b></div>';
       return '<div class="ibx-card' + (paid ? ' closed' : ' fresh') + '">' +
         '<div class="ibx-top">' +
+          (o.dispute_hold ? '<span class="ibx-badge dispute">🔒 분쟁 잠금 · DISPUTE_HOLD</span>' : '') +
           '<span class="ibx-badge' + (paid ? ' ok' : '') + '">' + (paid ? '✅ 정산 완료' : (isCnl ? '🚫 현장 도착 후 취소 · 출동 정산 대기' : '⏳ 정산 대기')) + '</span>' +
           '<span class="ibx-time">' + esc(srvStamp(isCnl ? (o.cancelled_at || o.updated_at) : (o.confirmed_at || o.updated_at))) + '</span>' +
         '</div>' +
         '<span class="ibx-t">' + esc(o.title || o.category || '미션') + (o.leader ? ' · ' + esc(o.leader) : '') + (isCnl ? ' · 현장 도착 후 취소(노쇼 포함)' : '') + '</span>' +
+        (o.dispute_hold ? '<p class="ibx-dispute"><b>분쟁 잠금 중 — 정산·출금·24시간 자동 확정 차단</b><br>사유: ' + esc(o.dispute_hold_reason || '사유 미기재') + ' · ' + esc(srvStamp(o.dispute_hold_at || '')) + (o.dispute_hold_by ? ' · ' + esc(o.dispute_hold_by) : '') + '</p>' : '') +
         '<div class="st" style="margin-top:8px">' +
           '<div class="st-body">' + bodyRows + '</div>' +
         '</div>' +
         (chk.length ? '<p class="ibx-li" style="margin-top:7px"><span class="cico i-person" aria-hidden="true"></span> 반장 체크 · ' + esc(chk.join(' · ')) + '</p>' : '') +
-        (paid
-          ? '<p class="ibx-doc-ok"><span class="cico i-check" aria-hidden="true"></span> 정산 완료' + (o.settle_at ? ' · ' + esc(srvStamp(o.settle_at)) : '') + '</p>'
-          : '<button type="button" class="ibx-doc-ok-btn" data-settledo="' + esc(o.id) + '">💰 정산 완료 처리 (' + won(netNow) + '원)</button>') +
+        (o.dispute_hold
+          ? '<button type="button" class="ibx-doc-ok-btn dispute-off" data-disputeoff="' + esc(o.id) + '">🔓 분쟁 잠금 해제</button>'
+          : (paid
+            ? '<p class="ibx-doc-ok"><span class="cico i-check" aria-hidden="true"></span> 정산 완료' + (o.settle_at ? ' · ' + esc(srvStamp(o.settle_at)) : '') + '</p>'
+            : '<button type="button" class="ibx-doc-ok-btn" data-settledo="' + esc(o.id) + '">💰 정산 완료 처리 (' + won(netNow) + '원)</button>')) +
         '</div>';
     }).join('');
   }
@@ -26266,6 +26490,25 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       }
     }, function(){
       if(btn){ btn.disabled = false; btn.textContent = '💰 정산 완료 처리'; }
+      toast('서버에 연결되지 않았어요');
+    });
+  }
+
+  /* 🔒 분쟁 잠금 해제 — 대표자 확인 후 해제해야만 정산을 진행할 수 있습니다. */
+  function disputeRelease(id, btn){
+    if(!id) return;
+    if(btn){ btn.disabled = true; btn.textContent = '해제 중…'; }
+    srvPostP('admin/orders/' + encodeURIComponent(id) + '/dispute-hold',
+             { action: 'release', reason: '대표자 확인 후 분쟁 잠금 해제' }).then(function(r){
+      if(r && r.ok && r.data && r.data.ok){
+        toast('🔓 분쟁 잠금을 해제했어요 · 이제 정산할 수 있어요');
+        loadAdmin(true, true);
+        return;
+      }
+      if(btn){ btn.disabled = false; btn.textContent = '🔓 분쟁 잠금 해제'; }
+      toast((r && r.data && r.data.error) || '분쟁 잠금을 해제하지 못했어요');
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = '🔓 분쟁 잠금 해제'; }
       toast('서버에 연결되지 않았어요');
     });
   }
@@ -29458,6 +29701,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var p = $('#phone'); if(p) p.value = '';
     var m = $('#memo'); if(m) m.value = '';
     var ag = $('#agreeAll'); if(ag) ag.checked = false;
+    try{ resetConsent3(); }catch(e){}
     try{ clearEq(); }catch(e){}
     try{ clearPreviews(); }catch(e){}
     photos = []; photoList = [];
@@ -29828,6 +30072,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       setVal('#eqMemo', eqMemo);
       setVal('#addrInput', ADDR.text || '');
       var ag = $('#agreeAll'); if(ag) ag.checked = false;      /* 약정 동의는 다시 확인받습니다 */
+      try{ resetConsent3(); }catch(e){}
       var npc = $('#noPhotoOk'); if(npc) npc.checked = !!noPhotoOk;
 
       paintPick();
@@ -30374,7 +30619,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261223-200509";</script>
+<script>window.__WB_BUILD_VERSION = "20261223-202448";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
