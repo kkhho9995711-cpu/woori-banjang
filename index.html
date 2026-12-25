@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261225-103253">
+<meta name="wb-version" content="20261225-124800">
 <meta name="description" content="비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 생활 도움 15개 분야 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰. 반장은 숨겨 둔 재능으로 활동 — 초간단 5건 수수료 0원 · 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -2168,6 +2168,37 @@ a.pay-act.payapp-go{display:block;text-align:center;text-decoration:none;box-siz
   margin:12px 0 0; padding:9px 11px; border-radius:11px;
   background:var(--paper-2); border:1px solid var(--line);
   font-size:12px; line-height:1.5; color:var(--muted); word-break:keep-all;
+}
+.notice-lead{ margin:0; font-size:13.5px; line-height:1.6; color:var(--ink-2); word-break:keep-all; }
+.notice-ul{ margin:13px 0 0; padding:0; list-style:none; display:grid; gap:7px; }
+.notice-ul li{ margin:0; font-size:13.5px; line-height:1.5; color:var(--ink-2); word-break:keep-all; }
+.notice-go{
+  margin:13px 0 0; padding:9px 12px 4px; border-radius:12px;
+  background:var(--green-soft); border:1px solid var(--line);
+  font-size:12.5px; font-weight:900; line-height:1.4; color:var(--ink-2); word-break:keep-all;
+}
+.notice-go a{
+  display:flex; align-items:center; min-height:44px; margin-top:2px;
+  font-size:13px; font-weight:900; color:var(--green);
+  text-decoration:underline; text-underline-offset:3px;
+  overflow-wrap:anywhere; word-break:break-all;
+}
+.notice-go a:focus-visible{ outline:2.5px solid var(--green); outline-offset:2px; border-radius:6px; }
+/* 2026-12-25 — 짧은 화면(360×740 등 · 높이 780px 이하)에서 고객 공지가 스크롤 없이 한 화면에 다 들어오도록 압축.
+   (앱 껍데기 자동 글씨 확대가 작은 글씨를 17~18px로 키우므로, 그 크기에서도 다 보이게 여백·줄간격을 줄입니다.) */
+@media (max-height: 780px){
+  .notice-wrap{ padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .notice-card{ max-height:calc(100dvh - 16px); padding:14px 14px 12px; }
+  .notice-kicker{ margin-bottom:6px; }
+  .notice-list{ margin-top:10px; }
+  .notice-lead{ font-size:12.9px; line-height:1.45; }
+  .notice-ul{ margin-top:10px; gap:5px; }
+  .notice-ul li{ font-size:12.9px; line-height:1.4; }
+  .notice-go{ margin-top:10px; padding:6px 10px 2px; font-size:12px; }
+  .notice-go a{ font-size:12.5px; }
+  .notice-acts{ margin-top:10px; gap:6px; }
+  .notice-main{ min-height:48px; }
+  .notice-sub button{ min-height:44px; }
 }
 .notice-copybox{ flex:0 0 auto; margin:12px 0 0; }
 .notice-copybox[hidden]{ display:none; }
@@ -8788,29 +8819,26 @@ button .cico, a .cico{ vertical-align:-.18em; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ══════════ 📢 오픈 공지 팝업 2종 (2026-12-18 관호님 승인 · 초안 그대로) ══════════
-     ① 고객용 — '미션 주기' 첫 화면(처음 접속 시 1회) · ② 반장용 — '미션 도전하기' 탭을 처음 열 때
+<!-- ══════════ 📢 오픈 공지 팝업 2종 ══════════
+     ① 고객용 — '미션 주기' 첫 화면(처음 접속 시 1회) · 2026-12-25 대표님 확정 「알림 · 공지용」 문구로 교체(저장 키 v2)
+     ② 반장용 — '미션 도전하기' 탭을 처음 열 때(2026-12-18 승인 문구)
      · '안 보기'를 누르면 그 기기에서 다시 뜨지 않습니다(고객용·반장용 저장 키가 따로).
      · '닫기'는 이번 방문에서만 감춥니다. -->
 <div class="notice-wrap" id="noticeCust" hidden>
   <div class="notice-bd" data-notice-bd="cust"></div>
   <div class="notice-card" role="dialog" aria-modal="true" aria-labelledby="noticeCustT" tabindex="-1">
-    <span class="notice-kicker" aria-hidden="true"><span class="cico i-megaphone" aria-hidden="true"></span> 와부읍 1기 오픈 소식</span>
-    <h2 id="noticeCustT">비싼 견적보다, 동네 숨은 고수</h2>
+    <span class="notice-kicker" aria-hidden="true"><span class="cico i-megaphone" aria-hidden="true"></span> 우리동네반장</span>
+    <h2 id="noticeCustT">알림 · 공지</h2>
     <div class="notice-list">
-      <div class="notice-item">
-        <p class="notice-h"><span class="cico i-bolt" aria-hidden="true"></span> 바쁠 땐 6,000원 초간단!</p>
-        <p class="notice-t">세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 도움은 <b>6,000원 정액</b>. 큰 업체 견적 대신 동네 반장이 가볍게 해결해 드려요.</p>
-      </div>
-      <div class="notice-item">
-        <p class="notice-h"><span class="cico i-person" aria-hidden="true"></span> 이웃에게 소개하면 6,000원 쿠폰!</p>
-        <p class="notice-t">지인에게 우리동네반장을 소개하면 친구의 선물함에 <b>6,000원 쿠폰</b>이 담겨요. 이 쿠폰은 <b><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사 첫 주문 전용</b>(0원 무료 체험 · 1인 1회 한정)이고 일반 미션에는 적용되지 않아요. 친구의 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 <b>1인 1회 한정</b>으로 받아요.</p>
-      </div>
-      <div class="notice-item">
-        <p class="notice-h"><span class="cico i-money" aria-hidden="true"></span> 취소·환불 안내</p>
-        <p class="notice-t"><b>도착 전 100% 환불</b> · <b>현장 도착 후 취소(노쇼 포함)</b>는 일반 미션 <b>2,970원만 공제 후 전액 환불</b>(30분 기본단위 9,900원의 30%) · <b><span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사는 도착 후 취소 불가(환불 0원)</b> · 작업 착수 후에는 30분 단위 실사용 금액만 공제하고 환불해요.</p>
-      </div>
-      <p class="notice-fine">※ <span class="cico i-bolt" aria-hidden="true"></span> 6천원 행사 첫 주문에 지인 소개 쿠폰 적용 시 0원으로 이용 가능 · 1인 1회 한정 · 일반 미션(30분 9,900원~)은 미적용</p>
+      <p class="notice-lead">안녕하세요, 와부읍(덕소) 생활 도움 서비스 우리동네반장입니다.<br>꼭 비싼 견적을 부를 만큼이 아닌 일상 속 작은 수리·생활 도움을 동네 숨은 고수(동네 반장)에게 합리적으로 맡기실 수 있게 준비하고 있습니다.</p>
+      <ul class="notice-ul">
+        <li>· 1월 1일 오픈 준비 중</li>
+        <li>· 오픈 기념 6,000원 행사: 10분 · 10가지 중 1개 · 도착 후 취소 불가</li>
+        <li>· 일반 요청: 30분 9,900원부터 (미리 정한 가격)</li>
+        <li>· 전화번호 공개 없이 신청, 가입 후 개별 문자 안내</li>
+        <li>· 부자재·현장 상태가 필요한 작업은 사전 협의 후 진행</li>
+      </ul>
+      <p class="notice-go">자세한 내용·고객용 영상 보기<a href="https://wooribanjang.kr/hub.html?v=6">https://wooribanjang.kr/hub.html?v=6</a></p>
     </div>
     <p class="notice-copybox" id="noticeCustBox" hidden>
       <label for="noticeCustCopy">아래 문구를 길게 눌러 전체 선택 → 복사해 주세요</label>
@@ -22076,7 +22104,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ==================================================================
      📢 오픈 공지 팝업 2종 — 고객용(미션 주기 첫 화면) · 반장용(미션 도전하기 탭)
-     2026-12-18 관호님 승인(초안 그대로).
+     2026-12-18 관호님 승인 → 2026-12-25 고객용은 「알림 · 공지용」 확정 문구로 교체(반장용은 그대로).
      · 고객용: 처음 접속할 때 1회. ?go=leader / ?go=master 로 바로 들어온 경우는 띄우지 않습니다.
      · 반장용: '미션 도전하기' 탭을 처음 열 때(또는 ?go=leader 진입 시) 1회. 고객용과 저장 키가 따로입니다.
      · '안 보기' = 이 기기에서 다시 안 뜸(localStorage) · '닫기' = 이번 방문에서만 안 뜸(sessionStorage)
@@ -22084,19 +22112,19 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      ================================================================== */
   var NOTICE_SHARE_BASE = 'https://wooribanjang.kr';
   var NOTICE_CUST_TEXT = [
-    '비싼 견적보다, 동네 숨은 고수',
+    '[우리동네반장] 알림 · 공지용',
     '',
-    '⚡ 바쁠 땐 6,000원 초간단!',
-    '세탁소·종량제·음식물·번호표 등 꼭 필요한 10가지 생활 도움은 6,000원 정액. 큰 업체 견적 대신 동네 반장이 가볍게 해결해 드려요.',
+    '안녕하세요, 와부읍(덕소) 생활 도움 서비스 우리동네반장입니다.',
+    '꼭 비싼 견적을 부를 만큼이 아닌 일상 속 작은 수리·생활 도움을 동네 숨은 고수(동네 반장)에게 합리적으로 맡기실 수 있게 준비하고 있습니다.',
     '',
-    '🤝 이웃에게 소개하면 6,000원 쿠폰!',
-    '지인에게 우리동네반장을 소개하면 친구의 선물함에 6,000원 쿠폰이 담겨요. 이 쿠폰은 ⚡ 6천원 행사 첫 주문 전용(0원 무료 체험 · 1인 1회 한정)이고 일반 미션에는 적용되지 않아요. 친구 첫 미션이 완료 확정되면 나도 6,000원 쿠폰(반장은 면제권)을 1인 1회 한정으로 받아요.',
-    '(쿠폰은 1주문 1장 · ⚡ 6천원 행사 전용 · 0원 무료 체험 · 유효 60일)',
+    '· 1월 1일 오픈 준비 중',
+    '· 오픈 기념 6,000원 행사: 10분 · 10가지 중 1개 · 도착 후 취소 불가',
+    '· 일반 요청: 30분 9,900원부터 (미리 정한 가격)',
+    '· 전화번호 공개 없이 신청, 가입 후 개별 문자 안내',
+    '· 부자재·현장 상태가 필요한 작업은 사전 협의 후 진행',
     '',
-    '💸 취소·환불 안내',
-    '도착 전 100% 환불 · 현장 도착 후 취소(노쇼 포함)는 일반 미션 2,970원만 공제 후 전액 환불(30분 기본단위 9,900원의 30%) · ⚡ 6천원 행사는 도착 후 취소 불가(환불 0원) · 작업 착수 후에는 30분 단위 실사용 금액만 공제하고 환불해요.',
-    '',
-    '👉 ' + NOTICE_SHARE_BASE
+    '자세한 내용·고객용 영상 보기',
+    'https://wooribanjang.kr/hub.html?v=6'
   ].join('\n');
   var NOTICE_LEADER_TEXT = [
     '덕소에서 숨겨 둔 재능을 펼쳐 보세요 — 처음 5건 수수료 0원!',
@@ -22115,7 +22143,9 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     '👉 ' + NOTICE_SHARE_BASE + '/?go=leader'
   ].join('\n');
   var NOTICE_CFG = {
-    cust:   { id:'noticeCust',   hideKey:'wb_notice_cust_v1_hide',   skipKey:'wb_notice_cust_v1_skip',
+    /* 2026-12-25 — 고객 공지 문구를 「알림 · 공지용」으로 전면 교체하며 저장 키를 v2 로 올림:
+       예전 v1 공지를 '안 보기'한 기기에서도 새 공지를 한 번은 보게 합니다. */
+    cust:   { id:'noticeCust',   hideKey:'wb_notice_cust_v2_hide',   skipKey:'wb_notice_cust_v2_skip',
               title:'우리동네반장 · 와부읍', text:NOTICE_CUST_TEXT },
     leader: { id:'noticeLeader', hideKey:'wb_notice_leader_v1_hide', skipKey:'wb_notice_leader_v1_skip',
               title:'우리동네반장 1기 · 반장 모집', text:NOTICE_LEADER_TEXT }
@@ -30585,7 +30615,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261225-103253";</script>
+<script>window.__WB_BUILD_VERSION = "20261225-124800";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
