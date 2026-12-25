@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="와부읍 생활 도움 15개 분야 + ⚡ 6천원 행사(4×4 16칸). 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰(⚡ 6천원 행사 0원 무료 체험 · 6천원 행사 전용). 반장은 초간단 5건 수수료 0원 · 동료 소개 3건 면제 · 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
+<meta name="description" content="비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 생활 도움 15개 분야 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰. 반장은 숨겨 둔 재능으로 활동 — 초간단 5건 수수료 0원 · 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <title>우리동네반장 · 와부읍 | 6,000원 초간단 · 지인 소개 6,000원 쿠폰</title>
 <link rel="canonical" href="https://wooribanjang.kr/">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
-<meta property="og:description" content="1월 초 오픈 예정 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
+<meta property="og:description" content="1월 1일 오픈 준비 중 · 비싼 견적보다 동네 숨은 고수 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wooribanjang.kr/hub.html">
 <meta property="og:image" content="https://wooribanjang.kr/og-image.png?v=card6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="우리동네반장 · 와부읍 덕소 — 1월 초 오픈 예정. 동네 반장이 도와드려요. 30분 9,900원부터 · 10분 간단 일 6,000원 행사.">
+<meta property="og:image:alt" content="우리동네반장 · 와부읍 덕소 — 1월 1일 오픈 준비 중. 비싼 견적보다 동네 숨은 고수, 동네 반장. 30분 9,900원부터 · 10분 간단 일 6,000원 행사.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="우리동네반장 · 와부읍 덕소">
-<meta name="twitter:description" content="1월 초 오픈 예정 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
+<meta name="twitter:description" content="1월 1일 오픈 준비 중 · 비싼 견적보다 동네 숨은 고수 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
 <meta name="twitter:image" content="https://wooribanjang.kr/og-image.png?v=card6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.png">
@@ -448,6 +448,12 @@
   }
   .hero-tab:active{ transform:scale(.98); }
   .hero-tab:focus-visible{ outline:3px solid #16263F; outline-offset:2px; }
+  /* 2026-12-25 — 탭 아래 핵심 철학 한 줄(고객: 비싼 견적보다 동네 숨은 고수 / 반장: 숨겨 둔 재능) */
+  .hero-phil{
+    margin:9px 2px 0; text-align:center; font-size:16.5px; font-weight:900;
+    color:#1B4B3B; letter-spacing:-.035em; line-height:1.35; word-break:keep-all;
+  }
+  .hero-phil b{ color:#C25511; font-weight:900; }
 
   .hero-car[hidden]{ display:none; }
   .hero-stage{ position:relative; margin:8px 0 0; }
@@ -566,23 +572,24 @@
       <button type="button" class="hero-tab on" id="hubTabCust" data-group="customer" aria-pressed="true">고객용 3편</button>
       <button type="button" class="hero-tab" id="hubTabLeader" data-group="leader" aria-pressed="false">반장용 3편</button>
     </div>
+    <p class="hero-phil" id="hubPhil">비싼 견적보다, 동네 숨은 고수(동네 반장)</p>
 
-    <!-- 고객용 3편 (기본 선택) — 2026-12-23 관호님 지시: 유리창 청소 → 장보기·생활 도움 → 와이파이·폰 안내 -->
+    <!-- 고객용 3편 (기본 선택) — 2026-12-25 관호님 지시(1단계): 화장실 실리콘 교체 → 유리창 청소 → 세탁소 왕복 -->
     <!--   (농사·늦가을 배추 뽑기 ep01 은 겨울에 계절이 안 맞아 첫 화면에서 뺐습니다) -->
     <div class="hero-car" id="hubCarCust" data-group="customer" role="group" aria-roledescription="carousel" aria-label="고객용 홍보영상 3편">
       <div class="hero-stage">
         <div class="hero-track" id="hubTrackCust" role="group" aria-label="고객용 3편 — 옆으로 넘겨 보세요">
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 유리창 청소">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 화장실 실리콘 교체">
+            <span class="hero-badge">01편 · 화장실 실리콘 교체</span>
+            <video id="hubHeroVideo" controls playsinline preload="metadata" poster="videos/silicone_15s.jpg" src="videos/silicone_15s.mp4" width="1080" height="1920" aria-label="우리동네반장 15초 — 화장실 세면대 실리콘 교체 · 고치고·설치"></video>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 유리창 청소">
             <span class="hero-badge">02편 · 유리창 청소</span>
-            <video id="hubHeroVideo" controls playsinline preload="metadata" poster="videos/ep02.jpg" src="videos/ep02.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 2편 — 유리창 청소 · 집안일·청소"></video>
+            <video id="hubHeroVideo2" controls playsinline preload="metadata" poster="videos/ep02.jpg" src="videos/ep02.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 2편 — 유리창 청소 · 집안일·청소"></video>
           </div>
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 장보기·생활 도움">
-            <span class="hero-badge">03편 · 장보기·생활 도움</span>
-            <video id="hubHeroVideo2" controls playsinline preload="metadata" poster="videos/ep03.jpg" src="videos/ep03.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 3편 — 장보기·생활 도움"></video>
-          </div>
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 · 와이파이·폰 안내">
-            <span class="hero-badge">05편 · 와이파이·폰 안내</span>
-            <video id="hubHeroVideo5" controls playsinline preload="metadata" poster="videos/ep05.jpg" src="videos/ep05.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 5편 — 와이파이·폰 안내 · 스마트폰·인터넷 도움"></video>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 · 세탁소 왕복">
+            <span class="hero-badge">03편 · 세탁소 왕복</span>
+            <video id="hubHeroVideo3" controls playsinline preload="metadata" poster="videos/laundry_15s.jpg" src="videos/laundry_15s.mp4" width="1080" height="1920" aria-label="우리동네반장 15초 — 세탁소 맡기고 찾아오기 · 빨래·세탁"></video>
           </div>
         </div>
         <button type="button" class="hero-arrow hero-prev" id="hubPrevCust" aria-label="이전 영상" aria-controls="hubTrackCust">‹</button>
@@ -626,12 +633,12 @@
     </div>
 
     <ul class="hero-keys" id="hubHeroKeys">
-      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-bolt"></span></span><span><b>6천원 행사(10가지 6,000원)</b></span></li>
-      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-money"></span></span><span><b>30분 9,900원부터</b></span></li>
+      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-star"></span></span><span><b>비싼 견적보다 동네 숨은 고수(동네 반장)</b></span></li>
+      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-bolt"></span></span><span><b>6천원 행사(10가지 6,000원) · 30분 9,900원부터</b></span></li>
       <li><span class="hk-ico" aria-hidden="true"><span class="cico i-gift"></span></span><span><b>지인 소개 시 6,000원 무료 체험 쿠폰</b></span></li>
     </ul>
-    <a class="hero-cta" id="hubStartBtn" href="./"><span id="hubStartTx">우리동네반장 바로 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
-    <p class="hero-note" id="hubCtaNote"><span class="cico i-chat" aria-hidden="true"></span><span id="hubCtaNoteTx">신청 후 담당자가 확인하고 개별 문자로 안내드려요 (전화 안내 없음)</span></p>
+    <a class="hero-cta" id="hubStartBtn" href="./"><span id="hubStartTx">비싼 견적보다 동네 반장, 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
+    <p class="hero-note" id="hubCtaNote"><span class="cico i-chat" aria-hidden="true"></span><span id="hubCtaNoteTx">신청 후 동네 반장님이 확인하고 개별 문자로 안내드려요 (전화 안내 없음)</span></p>
   </section>
 
   <!-- 📍 다른 동네 오픈 알림 신청 — 사는 동네가 와부읍이 아니면 대기열로 -->
@@ -646,7 +653,7 @@
   </div>
 
   <div class="pk">
-    <button type="button" class="pk-t" id="pkToggle" aria-expanded="false" aria-controls="pkBox">피클 앱이 있으신가요? (초대받은 반장·파트너용)</button>
+    <button type="button" class="pk-t" id="pkToggle" aria-expanded="false" aria-controls="pkBox">피클 앱이 있으신가요? (반장·파트너용)</button>
     <div class="pk-box" id="pkBox" hidden>
       <b>일반 손님은 위에서 웹으로 신청</b>하시면 됩니다.<br>
       피클 앱 초대를 받은 반장·파트너만 앱 화면으로 열 수 있어요.
@@ -805,21 +812,24 @@
   var tabs = [].slice.call(root.querySelectorAll('.hero-tab'));
   var cars = [].slice.call(root.querySelectorAll('.hero-car'));
   var keysUl = document.getElementById('hubHeroKeys');
+  var philEl = document.getElementById('hubPhil');
   var cta = document.getElementById('hubStartBtn');
   var ctaTx = document.getElementById('hubStartTx');
   var ctaNoteTx = document.getElementById('hubCtaNoteTx');
 
   var GROUPS = {
     customer: {
-      keys: ['6천원 행사(10가지 6,000원)', '30분 9,900원부터', '지인 소개 시 6,000원 무료 체험 쿠폰'],
-      icons: ['i-bolt', 'i-money', 'i-gift'],
-      cta: '우리동네반장 바로 시작하기',
+      phil: '비싼 견적보다, 동네 숨은 고수(동네 반장)',
+      keys: ['비싼 견적보다 동네 숨은 고수(동네 반장)', '6천원 행사(10가지 6,000원) · 30분 9,900원부터', '지인 소개 시 6,000원 무료 체험 쿠폰'],
+      icons: ['i-star', 'i-bolt', 'i-gift'],
+      cta: '비싼 견적보다 동네 반장, 시작하기',
       href: './',
-      note: '신청 후 담당자가 확인하고 개별 문자로 안내드려요 (전화 안내 없음)'
+      note: '신청 후 동네 반장님이 확인하고 개별 문자로 안내드려요 (전화 안내 없음)'
     },
     leader: {
-      keys: ['초간단 5건 수수료 0원', '동료 소개 시 3건 수수료 면제', '오픈 수수료 10% · 완료 후 24시간 뒤(익일) 정산'],
-      icons: ['i-bolt', 'i-gift', 'i-money'],
+      phil: '숨겨 둔 재능을 발휘하는 동네 고수 — 덕소 반장으로 함께하기',
+      keys: ['숨겨 둔 재능을 발휘하는 동네 고수, 덕소 반장', '초간단 5건 수수료 0원 · 동료 소개 시 3건 수수료 면제', '오픈 수수료 10% · 완료 후 24시간 뒤(익일) 정산'],
+      icons: ['i-star', 'i-gift', 'i-money'],
       cta: '덕소에서 반장으로 함께하기',
       href: './?go=leader',
       note: '가입(사전 지원) 후 대표자가 확인하고 개별 문자로 안내드려요'
@@ -884,6 +894,7 @@
   function applyGroup(group){
     var g = GROUPS[group];
     if (!g) return;
+    if (philEl && g.phil) philEl.textContent = g.phil;
     if (keysUl) {
       var lis = [].slice.call(keysUl.children);
       for (var k = 0; k < lis.length && k < 3; k++) {

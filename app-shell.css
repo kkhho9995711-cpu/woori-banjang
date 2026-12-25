@@ -304,6 +304,12 @@ html.big-font .cat-hot .cat-name{ white-space:normal; }
 .sec-head h3{ font-family:var(--font-body,'Pretendard',sans-serif); font-weight:800; font-size:calc(19px * var(--pv-s)); letter-spacing:-.03em; color:#172033; }
 .sec-no{ display:none; }
 .sec-sub{ margin:0 2px 8px; font-size:calc(13px * var(--pv-s)); color:var(--ws-muted); }
+/* 2026-12-25 — 고객 핵심 철학 한 줄(비싼 견적보다, 동네 숨은 고수) */
+.phil-strip{
+  margin:0 2px 9px; text-align:center; font-family:var(--font-body,'Pretendard',sans-serif);
+  font-size:calc(14px * var(--pv-s)); font-weight:800; letter-spacing:-.035em;
+  color:#1B4B3B; line-height:1.4; word-break:keep-all;
+}
 
 /* ---------- ⚡ 오픈 기념 6천원 행사 배너 (2026-12-22 v2 최종 시안 — 하늘·초록 새 일러스트 + 좌측 글자 / 우하단 흰색 6,000원 알약) ----------
    일러스트는 같은 폴더의 banner_v2.webp (1074×348, 28KB) — 네트워크 호출 없음. */
