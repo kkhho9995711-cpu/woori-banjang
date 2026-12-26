@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="1월 중 오픈 예정 · 비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 덕소 생활 도움 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개 시 6,000원 무료 체험 쿠폰. 반장은 숨겨 둔 재능으로 활동 — 초간단 5건 수수료 0원 · 오픈 수수료 10% · 완료 후 24시간 뒤(익일) 정산.">
+<meta name="description" content="1월 중 오픈 예정 · 비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 덕소 생활 도움 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개 시 6,000원 무료 체험 쿠폰. 반장은 1시간 기본 실수령 약 16,400원+α(예시) · 가입비 없음 · 익일 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <title>우리동네반장 · 와부읍 덕소 | 1월 중 오픈 예정 · 비싼 견적보다 동네 숨은 고수</title>
 <link rel="canonical" href="https://wooribanjang.kr/">
@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="1월 중 오픈 예정 · 비싼 견적보다 동네 숨은 고수 · 30분 9,900원부터 · 10분 간단 일 6,000원 행사">
 <meta name="twitter:image" content="https://wooribanjang.kr/og-image.png?v=card6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="logo.png?v=20261226">
-<link rel="apple-touch-icon" href="icon-192.png?v=20261226">
+<link rel="icon" href="logo.png?v=20261227">
+<link rel="apple-touch-icon" href="icon-192.png?v=20261227">
 <style>
   /* 65세 이상 손님 기준 — 큰 글씨·큰 버튼 (research 8-3) */
   :root{
@@ -427,7 +427,7 @@
   footer{ border-top-color:#E3EAF2; }
 
 
-  /* ===== 2026-12-21 초간단 1안 — 고객용 3편 · 반장용 3편 탭 + 가로 스와이프 캐러셀 + 핵심 3줄 + 주 CTA ===== */
+  /* ===== 2026-12-21 초간단 1안 — 고객용 3편 · 반장용 탭 + 가로 스와이프 캐러셀(고객용) · 반장용 단일 15초 영상 + 핵심 3줄 + 주 CTA ===== */
   /* 2026-12-22 — 노안·어르신도 한눈에 누르게 가입/반장 탭 바를 키움(58px·18px·활성 탭 오렌지 밑줄)
      + 주 CTA(66px·20.5px) · CTA 아래 '가입 후 개별 문자 안내' 한 줄 */
   .hubhero{ margin:10px 0 0; }
@@ -494,6 +494,16 @@
   .hero-dot::before{ content:""; display:block; width:8px; height:8px; border-radius:50%; background:#C9D3E0; transition:width .18s, background .18s; }
   .hero-dot.on::before{ width:20px; border-radius:5px; background:#E2701A; }
   .hero-count{ margin-left:4px; font-size:13px; font-weight:800; color:#5C6E85; letter-spacing:-.02em; white-space:nowrap; }
+  /* 2026-12-27 — 반장용 단일 15초 영상: 검은 레터박스 없이 9:16 세로 비율 그대로, 밝은 크림 톤 카드로 가운데 정렬 */
+  .hero-car-single .hero-stage{ display:flex; justify-content:center; margin:8px 0 0; }
+  .hero-single{
+    position:relative; aspect-ratio:9 / 16; height:min(44vh, 390px); max-width:100%;
+    border-radius:20px; overflow:hidden; background:#F3EEDD;
+    border:1px solid #E7E0CE;
+    box-shadow:0 12px 26px -14px rgba(22,38,63,.5), 0 2px 8px rgba(17,24,39,.06);
+  }
+  .hero-single video{ display:block; width:100%; height:100%; object-fit:contain; background:transparent; }
+  .hero-note.legal .cico{ display:none; }
 
   .hero-keys{
     list-style:none; margin:8px 0 0; padding:10px 13px;
@@ -566,11 +576,11 @@
     </div>
   </header>
 
-  <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 3편 탭 + 가로 스와이프 영상 캐러셀 + 핵심 3줄 + 주 CTA ===== -->
+  <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 15초 영상 + 핵심 3줄 + 주 CTA ===== -->
   <section class="hubhero" id="hubHero" aria-label="우리동네반장 홍보영상과 핵심 혜택">
-    <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 고객용 3편 · 반장용 3편">
+    <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 고객용 3편 · 반장용">
       <button type="button" class="hero-tab on" id="hubTabCust" data-group="customer" aria-pressed="true">고객용 3편</button>
-      <button type="button" class="hero-tab" id="hubTabLeader" data-group="leader" aria-pressed="false">반장용 3편</button>
+      <button type="button" class="hero-tab" id="hubTabLeader" data-group="leader" aria-pressed="false">반장용</button>
     </div>
     <p class="hero-phil" id="hubPhil">비싼 견적보다, 동네 숨은 고수(동네 반장)</p>
 
@@ -603,32 +613,13 @@
       </div>
     </div>
 
-    <!-- 반장용 3편 (탭을 누르면 표시) — 2026-12-22 겨울·덕소역/도심역 생활 공감 순: 가구 이동·조립 → 숙제 보조 → 반려·화분 돌봄 -->
-    <!--   (가을 오후 배경 산책·배드민턴 ep08 은 겨울에 계절이 안 맞아 첫 화면에서 뺐습니다) -->
-    <div class="hero-car" id="hubCarLeader" data-group="leader" role="group" aria-roledescription="carousel" aria-label="반장용 홍보영상 3편" hidden>
+    <!-- 반장용 (탭을 누르면 표시) — 2026-12-27 관호님 지시: 수익 중심 15초 반장 모집 영상 1편으로 전면 교체 (옛 손님용 ep06·07·09 내림) -->
+    <div class="hero-car hero-car-single" id="hubCarLeader" data-group="leader" role="group" aria-label="반장 수익 안내 15초 영상" hidden>
       <div class="hero-stage">
-        <div class="hero-track" id="hubTrackLeader" role="group" aria-label="반장용 3편 — 옆으로 넘겨 보세요">
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 가구 이동·조립">
-            <span class="hero-badge">06편 · 가구 이동·조립</span>
-            <video id="hubHeroVideo6" controls playsinline preload="metadata" poster="videos/ep06.jpg" src="videos/ep06.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 6편 — 가구 이동·조립 · 조립·간단 수리"></video>
-          </div>
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 숙제 보조">
-            <span class="hero-badge">07편 · 숙제 보조</span>
-            <video id="hubHeroVideo7" controls playsinline preload="metadata" poster="videos/ep07.jpg" src="videos/ep07.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 7편 — 숙제 보조 · 자녀학습·등하원"></video>
-          </div>
-          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 · 반려·화분 돌봄">
-            <span class="hero-badge">09편 · 반려·화분 돌봄</span>
-            <video id="hubHeroVideo9" controls playsinline preload="metadata" poster="videos/ep09.jpg" src="videos/ep09.mp4" width="1080" height="1920" aria-label="우리동네반장 애니메이션 9편 — 반려·화분 돌봄 · 반려·화분·돌봄"></video>
-          </div>
+        <div class="hero-single">
+          <span class="hero-badge">반장 수익 안내 · 15초</span>
+          <video id="hubHeroVideoLeader" controls playsinline preload="metadata" poster="videos/banjang_recruit_15s.jpg?v=20261227" src="videos/banjang_recruit_15s.mp4?v=20261227" width="1080" height="1920" aria-label="우리동네반장 15초 — 반장 수익 안내 · 1건 약 16,400원 + α(예시) · 상한 없이 하는 만큼 · 1기 사전 모집"></video>
         </div>
-        <button type="button" class="hero-arrow hero-prev" id="hubPrevLeader" aria-label="이전 영상" aria-controls="hubTrackLeader">‹</button>
-        <button type="button" class="hero-arrow hero-next" id="hubNextLeader" aria-label="다음 영상" aria-controls="hubTrackLeader">›</button>
-      </div>
-      <div class="hero-dots" id="hubDotsLeader">
-        <button type="button" class="hero-dot on" data-slide="0" aria-label="반장용 1번째 영상 보기" aria-current="true"></button>
-        <button type="button" class="hero-dot" data-slide="1" aria-label="반장용 2번째 영상 보기"></button>
-        <button type="button" class="hero-dot" data-slide="2" aria-label="반장용 3번째 영상 보기"></button>
-        <span class="hero-count" aria-live="polite">1 / 3 · 옆으로 넘겨 보세요</span>
       </div>
     </div>
 
@@ -800,11 +791,11 @@
   });
 })();
 
-/* 🎬 첫 화면 — 고객용 3편 · 반장용 3편 전환 탭 + 가로 스와이프 캐러셀 (2026-12-21 초간단 1안)
-   · 탭을 누르면: 재생 중인 영상 모두 pause() → 해당 3편 캐러셀 표시 → 1번째 슬라이드로 초기화
-                 → 핵심 3줄·주 CTA 문구/링크도 대상에 맞게 전환
-   · 옆으로 스와이프하거나 ‹ › 화살표·점을 누르면 슬라이드가 넘어가고, 넘어간 뒤 활성 번호를 갱신하며
-     이전 슬라이드 영상은 pause() */
+/* 🎬 첫 화면 — 고객용 3편 · 반장용 전환 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 15초 영상 (2026-12-21 초간단 1안 → 12-27 반장용 교체)
+   · 탭을 누르면: 재생 중인 영상 모두 pause() → 해당 영역 표시(고객용 3편 캐러셀 / 반장용 단일 영상)
+                 → 고객용은 1번째 슬라이드로 초기화 → 핵심 3줄·주 CTA 문구/링크도 대상에 맞게 전환
+   · 고객용에서 옆으로 스와이프하거나 ‹ › 화살표·점을 누르면 슬라이드가 넘어가고, 넘어간 뒤 활성 번호를 갱신하며
+     이전 슬라이드 영상은 pause() (반장용 단일 영상은 화살표·점 없음) */
 (function(){
   'use strict';
   var root = document.getElementById('hubHero');
@@ -827,12 +818,12 @@
       note: '신청 후 동네 반장님이 확인하고 개별 문자로 안내드려요 (전화 안내 없음)'
     },
     leader: {
-      phil: '숨겨 둔 재능을 발휘하는 동네 고수 — 덕소 반장으로 함께하기',
-      keys: ['숨겨 둔 재능을 발휘하는 동네 고수, 덕소 반장', '초간단 5건 수수료 0원 · 동료 소개 시 3건 수수료 면제', '오픈 수수료 10% · 완료 후 24시간 뒤(익일) 정산'],
-      icons: ['i-star', 'i-gift', 'i-money'],
-      cta: '덕소에서 반장으로 함께하기',
+      phil: '이렇게 돈을 벌어갑니다 — 1시간 기본 실수령 약 16,400원 + α',
+      keys: ['1시간 기본 실수령 약 16,400원 + α (최저임금 약 1.6배)', '월 33만 ~ 약 237만 원 (예시) · 능력껏, 수입 상한 없음', '가입비·월정액 없음 · 우대 10%(~27.1.31) · 익일 정산'],
+      icons: ['i-money', 'i-star', 'i-gift'],
+      cta: '내 동네에서 반장 시작하기',
       href: './?go=leader',
-      note: '가입(사전 지원) 후 대표자가 확인하고 개별 문자로 안내드려요'
+      note: '※ 우대 10%(~27.1.31) · 정규 15% · 3.3% 원천징수 후 · 매칭 시 발생 · 예시 계산(보장 아님) · 1월 중 오픈 예정'
     }
   };
   var idx = { customer: 0, leader: 0 };
@@ -908,6 +899,8 @@
     if (ctaTx) ctaTx.textContent = g.cta;
     if (cta) cta.classList.toggle('leader', group === 'leader');
     if (ctaNoteTx) ctaNoteTx.textContent = g.note;
+    var noteEl = document.getElementById('hubCtaNote');
+    if (noteEl) noteEl.classList.toggle('legal', group === 'leader');   /* 반장용 고지는 법무 고지라 말풍선 아이콘 숨김 */
   }
   function selectTab(group){
     if (!GROUPS[group]) return;
