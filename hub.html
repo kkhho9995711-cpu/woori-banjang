@@ -427,7 +427,7 @@
   footer{ border-top-color:#E3EAF2; }
 
 
-  /* ===== 2026-12-21 초간단 1안 — 고객용 3편 · 반장용 탭 + 가로 스와이프 캐러셀(고객용) · 반장용 단일 15초 영상 + 핵심 3줄 + 주 CTA ===== */
+  /* ===== 2026-12-21 초간단 1안 — 고객용 3편 · 반장용 탭 + 가로 스와이프 캐러셀(고객용) · 반장용 단일 20초 영상 + 핵심 3줄 + 주 CTA ===== */
   /* 2026-12-22 — 노안·어르신도 한눈에 누르게 가입/반장 탭 바를 키움(58px·18px·활성 탭 오렌지 밑줄)
      + 주 CTA(66px·20.5px) · CTA 아래 '가입 후 개별 문자 안내' 한 줄 */
   .hubhero{ margin:10px 0 0; }
@@ -494,15 +494,19 @@
   .hero-dot::before{ content:""; display:block; width:8px; height:8px; border-radius:50%; background:#C9D3E0; transition:width .18s, background .18s; }
   .hero-dot.on::before{ width:20px; border-radius:5px; background:#E2701A; }
   .hero-count{ margin-left:4px; font-size:13px; font-weight:800; color:#5C6E85; letter-spacing:-.02em; white-space:nowrap; }
-  /* 2026-12-27 — 반장용 단일 15초 영상: 검은 레터박스 없이 9:16 세로 비율 그대로, 밝은 크림 톤 카드로 가운데 정렬 */
+  /* 2026-12-27 — 반장용 단일 20초 영상: 검은 레터박스 없이 9:16 세로 비율 그대로 가운데 정렬
+     · 새 20초 영상은 위쪽에 문구가 꽉 차 있어(잠깐! · 우리동네반장) 배지를 영상 위에 겹치면 글자를 가립니다.
+       그래서 반장용 배지는 영상 위에 겹치지 않게 카드 바로 아래 캡션으로 내렸습니다(겹침 0).
+     · 캡션 자리(약 30px)만큼 카드 높이를 1.5vh 줄여, '내 동네에서 반장 시작하기' CTA가 390×844 첫 화면 안에 그대로 보입니다. */
   .hero-car-single .hero-stage{ display:flex; justify-content:center; margin:8px 0 0; }
   .hero-single{
-    position:relative; aspect-ratio:9 / 16; height:min(44vh, 390px); max-width:100%;
+    position:relative; aspect-ratio:9 / 16; height:min(41.5vh, 368px); max-width:100%;
     border-radius:20px; overflow:hidden; background:#F3EEDD;
     border:1px solid #E7E0CE;
     box-shadow:0 12px 26px -14px rgba(22,38,63,.5), 0 2px 8px rgba(17,24,39,.06);
   }
   .hero-single video{ display:block; width:100%; height:100%; object-fit:contain; background:transparent; }
+  .hero-car-single .hero-badge{ position:static; display:table; margin:6px auto 0; padding:4px 11px; background:#16263F; }
   .hero-note.legal .cico{ display:none; }
 
   .hero-keys{
@@ -576,7 +580,7 @@
     </div>
   </header>
 
-  <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 15초 영상 + 핵심 3줄 + 주 CTA ===== -->
+  <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 20초 영상 + 핵심 3줄 + 주 CTA ===== -->
   <section class="hubhero" id="hubHero" aria-label="우리동네반장 홍보영상과 핵심 혜택">
     <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 반장용 · 고객용 3편">
       <button type="button" class="hero-tab on" id="hubTabLeader" data-group="leader" aria-pressed="true">반장용</button>
@@ -613,14 +617,15 @@
       </div>
     </div>
 
-    <!-- 반장용 (기본 첫 탭 — 2026-12-27 관호님 지시: 허브에 들어오면 반장용이 먼저) — 수익 중심 15초 반장 모집 영상 1편 (옛 손님용 ep06·07·09 내림) -->
-    <div class="hero-car hero-car-single" id="hubCarLeader" data-group="leader" role="group" aria-label="반장 수익 안내 15초 영상">
+    <!-- 반장용 (기본 첫 탭 — 2026-12-27 관호님 지시: 허브에 들어오면 반장용이 먼저) — 수익 중심 20초 애니스케치 숏폼 1편 (옛 손님용 ep06·07·09 내림)
+         · 배지는 영상 위에 겹치지 않게 카드 아래 캡션(.hero-badge-leader)으로 분리 — 새 20초 영상은 위쪽에 문구가 꽉 참 -->
+    <div class="hero-car hero-car-single" id="hubCarLeader" data-group="leader" role="group" aria-label="반장 수익 안내 20초 영상">
       <div class="hero-stage">
         <div class="hero-single">
-          <span class="hero-badge">반장 수익 안내 · 15초</span>
-          <video id="hubHeroVideoLeader" controls playsinline preload="metadata" poster="videos/banjang_recruit_15s.jpg?v=20261227" src="videos/banjang_recruit_15s.mp4?v=20261227" width="1080" height="1920" aria-label="우리동네반장 15초 — 반장 수익 안내 · 1건 약 16,400원 + α(예시) · 상한 없이 하는 만큼 · 1기 사전 모집"></video>
+          <video id="hubHeroVideoLeader" controls playsinline preload="metadata" poster="videos/banjang_recruit_20s.jpg?v=20261227" src="videos/banjang_recruit_20s.mp4?v=20261227" width="1080" height="1920" aria-label="우리동네반장 20초 — 반장 수익 안내 · 1시간 기본 실수령 16,400원 + α(예시) · 최저임금 약 1.6배 · 가입비 없음 · 익일 정산 · 1월 중 오픈 예정"></video>
         </div>
       </div>
+      <span class="hero-badge hero-badge-leader">반장 수익 안내 · 20초</span>
     </div>
 
     <ul class="hero-keys" id="hubHeroKeys">
@@ -791,7 +796,7 @@
   });
 })();
 
-/* 🎬 첫 화면 — 고객용 3편 · 반장용 전환 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 15초 영상 (2026-12-21 초간단 1안 → 12-27 반장용 교체)
+/* 🎬 첫 화면 — 고객용 3편 · 반장용 전환 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 20초 영상 (2026-12-21 초간단 1안 → 12-27 반장용 교체)
    · 탭을 누르면: 재생 중인 영상 모두 pause() → 해당 영역 표시(고객용 3편 캐러셀 / 반장용 단일 영상)
                  → 고객용은 1번째 슬라이드로 초기화 → 핵심 3줄·주 CTA 문구/링크도 대상에 맞게 전환
    · 고객용에서 옆으로 스와이프하거나 ‹ › 화살표·점을 누르면 슬라이드가 넘어가고, 넘어간 뒤 활성 번호를 갱신하며
