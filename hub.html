@@ -578,15 +578,15 @@
 
   <!-- ===== 🎬 첫 화면 (2026-12-21 초간단 1안) — 고객용 3편 · 반장용 탭 + 고객용 가로 스와이프 캐러셀 · 반장용 단일 15초 영상 + 핵심 3줄 + 주 CTA ===== -->
   <section class="hubhero" id="hubHero" aria-label="우리동네반장 홍보영상과 핵심 혜택">
-    <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 고객용 3편 · 반장용">
-      <button type="button" class="hero-tab on" id="hubTabCust" data-group="customer" aria-pressed="true">고객용 3편</button>
-      <button type="button" class="hero-tab" id="hubTabLeader" data-group="leader" aria-pressed="false">반장용</button>
+    <div class="hero-tabs" role="group" aria-label="영상 대상 선택 — 반장용 · 고객용 3편">
+      <button type="button" class="hero-tab on" id="hubTabLeader" data-group="leader" aria-pressed="true">반장용</button>
+      <button type="button" class="hero-tab" id="hubTabCust" data-group="customer" aria-pressed="false">고객용 3편</button>
     </div>
-    <p class="hero-phil" id="hubPhil">비싼 견적보다, 동네 숨은 고수(동네 반장)</p>
+    <p class="hero-phil" id="hubPhil">이렇게 돈을 벌어갑니다 — 1시간 기본 실수령 약 16,400원 + α</p>
 
-    <!-- 고객용 3편 (기본 선택) — 2026-12-25 관호님 지시(1단계): 화장실 실리콘 교체 → 유리창 청소 → 세탁소 왕복 -->
+    <!-- 고객용 3편 (탭을 누르거나 ?tab=customer 로 들어오면 표시) — 2026-12-25 관호님 지시(1단계): 화장실 실리콘 교체 → 유리창 청소 → 세탁소 왕복 -->
     <!--   (농사·늦가을 배추 뽑기 ep01 은 겨울에 계절이 안 맞아 첫 화면에서 뺐습니다) -->
-    <div class="hero-car" id="hubCarCust" data-group="customer" role="group" aria-roledescription="carousel" aria-label="고객용 홍보영상 3편">
+    <div class="hero-car" id="hubCarCust" data-group="customer" role="group" aria-roledescription="carousel" aria-label="고객용 홍보영상 3편" hidden>
       <div class="hero-stage">
         <div class="hero-track" id="hubTrackCust" role="group" aria-label="고객용 3편 — 옆으로 넘겨 보세요">
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 화장실 실리콘 교체">
@@ -613,8 +613,8 @@
       </div>
     </div>
 
-    <!-- 반장용 (탭을 누르면 표시) — 2026-12-27 관호님 지시: 수익 중심 15초 반장 모집 영상 1편으로 전면 교체 (옛 손님용 ep06·07·09 내림) -->
-    <div class="hero-car hero-car-single" id="hubCarLeader" data-group="leader" role="group" aria-label="반장 수익 안내 15초 영상" hidden>
+    <!-- 반장용 (기본 첫 탭 — 2026-12-27 관호님 지시: 허브에 들어오면 반장용이 먼저) — 수익 중심 15초 반장 모집 영상 1편 (옛 손님용 ep06·07·09 내림) -->
+    <div class="hero-car hero-car-single" id="hubCarLeader" data-group="leader" role="group" aria-label="반장 수익 안내 15초 영상">
       <div class="hero-stage">
         <div class="hero-single">
           <span class="hero-badge">반장 수익 안내 · 15초</span>
@@ -624,12 +624,12 @@
     </div>
 
     <ul class="hero-keys" id="hubHeroKeys">
-      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-star"></span></span><span><b>비싼 견적보다 동네 숨은 고수(동네 반장)</b></span></li>
-      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-bolt"></span></span><span><b>6천원 행사(10가지 6,000원) · 30분 9,900원부터</b></span></li>
-      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-gift"></span></span><span><b>지인 소개 시 6,000원 무료 체험 쿠폰</b></span></li>
+      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-money"></span></span><span><b>1시간 기본 실수령 약 16,400원 + α (최저임금 약 1.6배)</b></span></li>
+      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-star"></span></span><span><b>월 33만 ~ 약 237만 원 (예시) · 능력껏, 수입 상한 없음</b></span></li>
+      <li><span class="hk-ico" aria-hidden="true"><span class="cico i-gift"></span></span><span><b>가입비·월정액 없음 · 우대 10%(~27.1.31) · 익일 정산</b></span></li>
     </ul>
-    <a class="hero-cta" id="hubStartBtn" href="./"><span id="hubStartTx">비싼 견적보다 동네 반장, 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
-    <p class="hero-note" id="hubCtaNote"><span class="cico i-chat" aria-hidden="true"></span><span id="hubCtaNoteTx">신청 후 동네 반장님이 확인하고 개별 문자로 안내드려요 (전화 안내 없음)</span></p>
+    <a class="hero-cta leader" id="hubStartBtn" href="./?go=leader"><span id="hubStartTx">내 동네에서 반장 시작하기</span><span class="arw" aria-hidden="true">→</span></a>
+    <p class="hero-note legal" id="hubCtaNote"><span class="cico i-chat" aria-hidden="true"></span><span id="hubCtaNoteTx">※ 우대 10%(~27.1.31) · 정규 15% · 3.3% 원천징수 후 · 매칭 시 발생 · 예시 계산(보장 아님) · 1월 중 오픈 예정</span></p>
   </section>
 
   <!-- 📍 다른 동네 오픈 알림 신청 — 사는 동네가 와부읍이 아니면 대기열로 -->
@@ -951,7 +951,13 @@
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ selectTab(t.getAttribute('data-group')); });
   });
-  applyGroup('customer');
+  /* 2026-12-27 관호님 지시 — 허브 기본 첫 탭은 '반장용'(leader). 쿼리가 없으면 반장용, ?tab=customer 면 고객용 3편, ?tab=leader 도 반장용. */
+  var initGroup = 'leader';
+  try {
+    var tabQ = new URLSearchParams(location.search).get('tab');
+    if (tabQ === 'customer' || tabQ === 'leader') initGroup = tabQ;
+  } catch (e) {}
+  selectTab(initGroup);
 })();
 </script>
 
