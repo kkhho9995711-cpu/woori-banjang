@@ -79,6 +79,38 @@
   .tab[aria-selected="true"]{ background:var(--green); color:#fff; border-color:transparent; }
   @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{ color:#10241A; } }
   .tabs-note{ margin:0 4px 10px; font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.5; }
+  /* ── 📝 문자 문구 버전 (2차 발송 최신·추천 / 1차 기존) ── */
+  .verbox{
+    margin:0 0 10px; padding:11px 12px 12px; border-radius:16px;
+    background:var(--paper-2); border:1.5px solid var(--line);
+  }
+  .ver-h{ margin:0 0 7px; font-size:13.5px; font-weight:900; color:var(--ink-2); letter-spacing:-.01em; line-height:1.4; }
+  .vtabs{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .vtab{
+    min-height:58px; padding:6px 5px; border-radius:14px; border:2px solid var(--line);
+    background:var(--paper); color:var(--ink-2); font-weight:900; cursor:pointer; line-height:1.2;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  .vtab .vt-1{ font-size:16px; letter-spacing:-.02em; }
+  .vtab .vt-2{ font-size:11.5px; font-weight:800; opacity:.9; }
+  .vtab[aria-selected="true"]{ background:var(--green); color:#fff; border-color:var(--green); }
+  @media (prefers-color-scheme: dark){ .vtab[aria-selected="true"]{ color:#10241A; } }
+  .adsw{
+    display:flex; align-items:flex-start; gap:9px; margin:9px 0 0; padding:9px 10px;
+    border-radius:13px; border:1.5px solid var(--amber-line); background:var(--amber); cursor:pointer;
+  }
+  .adsw input{ flex:0 0 auto; width:24px; height:24px; margin:1px 0 0; accent-color:var(--green); }
+  .adsw-t{ display:block; font-size:14px; font-weight:900; color:#5B451A; line-height:1.4; letter-spacing:-.01em; }
+  .adsw-s{ display:block; margin-top:2px; font-size:12px; font-weight:700; color:#6A5524; line-height:1.45; }
+  @media (prefers-color-scheme: dark){ .adsw-t{ color:#F1D9A0; } .adsw-s{ color:#D9C48E; } }
+  .ver-note{ margin:9px 2px 0; font-size:12.5px; font-weight:800; color:var(--muted); line-height:1.5; }
+  .verprev{ margin:9px 0 0; border-radius:13px; border:1.5px solid var(--line); background:var(--paper); }
+  .verprev summary{ padding:12px; font-size:14px; font-weight:900; color:var(--ink-2); cursor:pointer; list-style:none; line-height:1.4; }
+  .verprev summary::-webkit-details-marker{ display:none; }
+  .verprev summary::after{ content:'▾'; float:right; }
+  .verprev[open] summary::after{ content:'▴'; }
+  .verprev-body{ margin:0; padding:0 12px 10px; font-family:inherit; font-size:13.5px; font-weight:700; line-height:1.55; white-space:pre-wrap; word-break:break-all; color:var(--ink); }
+  .verprev-copy{ width:calc(100% - 24px); margin:0 12px 12px; min-height:46px; }
   /* ── 발송판 상단 탭 (마스터 63곳 / 요양센터 39곳) ── */
   .maintabs{
     position:sticky; top:0; z-index:8; display:flex; gap:7px; padding:8px 0 9px; margin:0 0 6px;
@@ -246,6 +278,24 @@
   </div>
   <p class="tabs-note">[📲 문자 보내기]를 누르면 폰 문자 앱에 <b>번호와 문구가 미리 채워집니다</b> → 전송 버튼만 누르세요.<br>한 번에 많이 보내면 통신사 차단을 받을 수 있어요 · 하루 20~30건 이내로 나눠 보내 주세요.<br>야간(21~08시)에는 보내지 마세요 · 명함 주신 분 등 연락처를 아는 경우에만 보내 주세요.</p>
 
+  <div class="verbox" id="verbox">
+    <p class="ver-h">📝 지금 보낼 문자 문구 — 마스터 63곳 모두 이 문구로 나가요</p>
+    <div class="vtabs" id="vtabs" role="tablist" aria-label="문자 문구 버전 고르기">
+      <button type="button" class="vtab" role="tab" data-ver="v2" aria-selected="true" aria-label="2차 발송 (최신 · 추천)"><span class="vt-1">🆕 2차 발송</span><span class="vt-2">(최신 · 추천)</span></button>
+      <button type="button" class="vtab" role="tab" data-ver="v1" aria-selected="false" aria-label="1차 (기존)"><span class="vt-1">1차</span><span class="vt-2">(기존)</span></button>
+    </div>
+    <label class="adsw" id="adsw" for="adSwitch">
+      <input type="checkbox" id="adSwitch" checked>
+      <span><span class="adsw-t">📢 단체 발송용 (광고) · 무료수신거부 문구 붙이기</span><span class="adsw-s">여러 곳에 한꺼번에 보낼 땐 켜 두세요 · 명함 주고받은 곳에 1:1로 보낼 땐 끄셔도 돼요</span></span>
+    </label>
+    <p class="ver-note" id="verNote" hidden>1차 문구에는 (광고) · 무료수신거부가 이미 들어 있어요.</p>
+    <details class="verprev" id="verprev">
+      <summary>👀 지금 나갈 문자 문구 미리보기 <span id="verLen"></span></summary>
+      <pre class="verprev-body" id="verBody"></pre>
+      <button type="button" class="act copy verprev-copy" id="verCopy">📋 지금 문구 복사</button>
+    </details>
+  </div>
+
   <div id="list" aria-live="polite"></div>
   <p class="foot-note">※ 발송 완료 표시는 이 브라우저(폰)에만 저장됩니다. 폰을 바꾸거나 인터넷 기록을 지우면 초기화됩니다.<br>※ 문자 문구는 그대로 보내지 마시고, 사장님 이름만 확인해 보내 주세요.</p>
   </section>
@@ -294,6 +344,11 @@
   var TPL = {
     visited: "(광고) [덕소 전용 앱 · 1월 중 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 지난번 명함 주셨던 권관호 대표입니다.\n덕소 주민을 위한 동네 앱 오픈 전에, 동네 숨은 고수 사장님의 실력을 먼저 소개해 드리고 싶어 15초 소개 영상과 안내 링크 보내드립니다.\n가게 매장 홍보 영상 제작도 함께 준비해 드립니다.\n\n▼ 소개 영상 보기 · 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=6\n※ 문자에서 보안 확인 창이 뜨면 공식 안내 페이지이니 [확인] 누르시면 안전하게 열려요.\n\n편하실 때 영상 한번 보시고 궁금한 점 있으시면 편하게 답장 주세요!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711",
     'new': "(광고) [덕소 전용 앱 · 1월 중 오픈 예정] 우리동네반장\n안녕하세요, 사장님. 와부읍·덕소에서 동네 숨은 고수 사장님의 실력을 주민께 먼저 소개하는 '우리동네반장' 권관호입니다.\n오픈 전 업종별로 실력 있는 소수 업체만 먼저 소개해 드립니다.\n가게 매장 홍보 영상 제작도 함께 준비해 드립니다.\n\n▼ 15초 소개 영상 보기 · 입점 신청하기\nhttps://wooribanjang.kr/master-apply.html?v=6\n※ 문자에서 보안 확인 창이 뜨면 공식 안내 페이지이니 [확인] 누르시면 안전하게 열려요.\n\n편하실 때 영상 한번 보시고 관심 있으시면 답장 부탁드립니다!\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711"
+  };
+  /* 🆕 2차 발송 문구 (2026-12-28 최신) — ad = 단체 발송용((광고)·무료수신거부 포함) / plain = 1:1 안내용 */
+  var TPL_V2 = {
+    ad: "(광고) 안녕하세요, 덕소·와부 동네 플랫폼 [우리동네반장]입니다.\n\n현재 당근마켓 광고와 지역 카페에 반장 모집 공고를 본격적으로 내보내며 1월 중 오픈을 준비 중입니다.\n\n우리 가게는 어떻게 소개받고 매출로 이어질까요?\n1) 동네 손님이 생활 도움(수리·설치·시공 등)을 요청합니다.\n2) 현장 반장이 직접 해결하기 어려운 전문 작업이나 자재가 필요할 때,\n3) 우리 가게를 ‘동네 대표 마스터’로 바로 연결해 드립니다.\n\n광고비를 따로 크게 쓰지 않아도, 동네에서 실제 일감이 생길 때마다 가게가 먼저 노출되는 구조입니다. (입점 조건은 정식 계약 시 상세 안내)\n\n▼ 새로 업데이트된 20초 홍보 영상·화면 보기\nhttps://wooribanjang.kr/hub.html?v=leader3\n\n▼ 마스터 입점 문의·신청 (3분 소요)\nhttps://wooribanjang.kr/master-apply.html?v=6\n\n궁금한 점은 이 문자로 편하게 회신 주세요.\n(1호 마스터: 한빛철물마트 · 덕소 대표 입점 완료)\n문의: 010-7932-5711\n무료수신거부: 010-7932-5711",
+    plain: "안녕하세요, 덕소·와부 동네 플랫폼 [우리동네반장]입니다.\n\n현재 당근마켓 광고와 지역 카페에 반장 모집 공고를 본격적으로 내보내며 1월 중 오픈을 준비 중입니다.\n\n우리 가게는 어떻게 소개받고 매출로 이어질까요?\n1) 동네 손님이 생활 도움(수리·설치·시공 등)을 요청합니다.\n2) 현장 반장이 직접 해결하기 어려운 전문 작업이나 자재가 필요할 때,\n3) 우리 가게를 ‘동네 대표 마스터’로 바로 연결해 드립니다.\n\n광고비를 따로 크게 쓰지 않아도, 동네에서 실제 일감이 생길 때마다 가게가 먼저 노출되는 구조입니다. (입점 조건은 정식 계약 시 상세 안내)\n\n▼ 새로 업데이트된 20초 홍보 영상·화면 보기\nhttps://wooribanjang.kr/hub.html?v=leader3\n\n▼ 마스터 입점 문의·신청 (3분 소요)\nhttps://wooribanjang.kr/master-apply.html?v=6\n\n궁금한 점은 이 문자로 편하게 회신 주세요.\n(1호 마스터: 한빛철물마트 · 덕소 대표 입점 완료)"
   };
   var DATA = [
 {
@@ -2036,6 +2091,30 @@
   }
 
   var CUR_TAB = 'all';
+  var VER = 'v2';     /* 'v2' = 2차 발송(최신 · 추천 · 기본) / 'v1' = 1차(기존) */
+  var AD_ON = true;   /* 2차 단체 발송용 (광고) + 무료수신거부 문구 붙이기 (기본 켜짐) */
+  function bodyFor(it){
+    if (VER === 'v1') return TPL[it && it.visited ? 'visited' : 'new'];
+    return AD_ON ? TPL_V2.ad : TPL_V2.plain;
+  }
+  function modeLabel(it){
+    if (VER === 'v1') return it.visited ? '기존 방문 3곳 문구' : '신규 업체 문구';
+    return '2차 문구 · ' + (AD_ON ? '단체 발송형 (광고·수신거부 포함)' : '1:1 안내형 (광고 표시 없음)');
+  }
+  function paintVer(){
+    var vt = document.querySelectorAll('.vtab');
+    for (var i = 0; i < vt.length; i++){
+      vt[i].setAttribute('aria-selected', vt[i].getAttribute('data-ver') === VER ? 'true' : 'false');
+    }
+    var sw = $('adSwitch'), lab = $('adsw'), note = $('verNote');
+    if (sw) sw.checked = !!AD_ON;
+    if (lab) lab.hidden = (VER !== 'v2');
+    if (note) note.hidden = (VER !== 'v1');
+    var body = bodyFor({ visited: false });
+    var bodyEl = $('verBody'), lenEl = $('verLen');
+    if (bodyEl) bodyEl.textContent = (VER === 'v1' ? '※ 1차 · 신규 60곳 문구 (방문 3곳은 명함 인사 문구로 따로 나가요)\n\n' : '') + body;
+    if (lenEl) lenEl.textContent = '· ' + body.length + '자';
+  }
   function tabFilter(it, sent){
     if (CUR_TAB === 'all') return true;
     if (CUR_TAB === 'unsent') return !(Number(sent[it.phone] || 0) > 0);
@@ -2058,7 +2137,7 @@
     }
   }
   function smsHref(it){
-    return 'sms:' + it.digits + '?body=' + encodeURIComponent(TPL[it.visited ? 'visited' : 'new']);
+    return 'sms:' + it.digits + '?body=' + encodeURIComponent(bodyFor(it));
   }
   function cardHTML(it, sent){
     var isSent = Number(sent[it.phone] || 0) > 0;
@@ -2069,7 +2148,7 @@
         '<span class="badge r' + it.round + '">' + rlab + '</span>' +
       '</div>' +
       '<p class="card-ph">' + esc(it.phone) + '</p>' +
-      '<p class="card-sub">' + esc(it.no) + '번 · ' + (it.visited ? '기존 방문 3곳 문구' : '신규 업체 문구') + (isSent ? ' · ✅ 발송 완료' : '') + '</p>' +
+      '<p class="card-sub">' + esc(it.no) + '번 · ' + esc(modeLabel(it)) + (isSent ? ' · ✅ 발송 완료' : '') + '</p>' +
       '<div class="acts">' +
         '<a class="act sms" href="' + esc(smsHref(it)) + '" aria-label="' + esc(it.name + ' ' + it.phone + ' 문자 보내기') + '">📲 문자 보내기</a>' +
         '<button type="button" class="act copy" data-copy="' + esc(it.phone) + '">📋 문구 복사</button>' +
@@ -2080,6 +2159,7 @@
   function render(){
     var sent = loadSent();
     paintCounter(sent);
+    paintVer();
     var list = $('list');
     if (!list) return;
     var rows = DATA.filter(function(it){ return tabFilter(it, sent); });
@@ -2334,6 +2414,19 @@
       setMainTab(mt.getAttribute('data-main') || 'master');
       return;
     }
+    var vb = t.closest('.vtab');
+    if (vb){
+      var nv = vb.getAttribute('data-ver') || 'v2';
+      if (nv !== VER){ VER = nv; render(); }
+      return;
+    }
+    var vc = t.closest('#verCopy');
+    if (vc){
+      var vbody = bodyFor({ visited: false });
+      if (writeClipboard(vbody)) toast('📋 ' + (VER === 'v1' ? '1차' : '2차') + ' 문구를 복사했어요 · 문자·카톡에 붙여넣기 하세요');
+      else toast('복사가 막혀 있어요 · [📲 문자 보내기]로 문자창을 열어 주세요');
+      return;
+    }
     var ct = t.closest('.ctab');
     if (ct){
       CARE_TAB = ct.getAttribute('data-ctab') || 'all';
@@ -2368,8 +2461,8 @@
     if (cp){
       var ce = findEntry(cp.getAttribute('data-copy') || '');
       if (!ce) return;
-      var body = TPL[ce.visited ? 'visited' : 'new'];
-      if (writeClipboard(body)) toast('📋 ' + ce.name + ' 문구를 복사했어요 · 카톡·문자에 붙여넣기 하세요');
+      var body = bodyFor(ce);
+      if (writeClipboard(body)) toast('📋 ' + ce.name + ' ' + (VER === 'v1' ? '1차' : '2차') + ' 문구를 복사했어요 · 카톡·문자에 붙여넣기 하세요');
       else toast('복사가 막혀 있어요 · [📲 문자 보내기]로 문자창을 열어 주세요');
       return;
     }
@@ -2389,6 +2482,13 @@
       e.preventDefault(); submitPin();
     }
   });
+  var adSw = $('adSwitch');
+  if (adSw){
+    adSw.addEventListener('change', function(){
+      AD_ON = !!adSw.checked;
+      render();
+    });
+  }
   var pinEl = $('pin');
   if (pinEl){
     pinEl.addEventListener('input', function(){
