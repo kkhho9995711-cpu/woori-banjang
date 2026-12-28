@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261228-203715">
+<meta name="wb-version" content="20261228-213859">
 <meta name="description" content="비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 생활 도움 15개 분야 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰. 반장은 숨겨 둔 재능으로 활동 — 초간단 5건 수수료 0원 · 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -19135,10 +19135,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
      '상세 보기 ▾'에 진행 단계 · 주소·연락처 · 준비물 · 사진 인증 · 고객 신뢰 평가가 들어갑니다. */
   /* 🎟 추천 쿠폰 안내 — 목록·상세 어느 순서에서도 같은 문구 */
   function couponHTML(m, set, st){
+    /* 🎟 쿠폰 할인은 회사 100% 부담 — 반장 정산은 할인 전 정가 기준 그대로(내 정산에서 차감 없음). */
+    var cs = settleInfoOf(m) || {};
+    var netWon = Number(cs.net || 0);
     return '<div class="m-coupon"><b><span class="cico i-ticket" aria-hidden="true"></span> 추천 쿠폰 ' + won(set.coupon) + '원 적용 주문</b>' +
-      '<span>결제 ' + won(set.price) + '원 → ' + won(set.net) + '원 · 회사 ' + won(set.share) + '원 / 반장 ' + won(set.share) + '원 부담</span>' +
+      '<span>고객 결제 ' + won(set.net) + '원 (할인 전 정가 ' + won(set.price) + '원 − 쿠폰 ' + won(set.coupon) + '원)</span>' +
+      '<span>쿠폰 할인은 회사 100% 부담 · 반장 정산은 할인 전 정가 ' + won(set.price) + '원 기준' +
+        (netWon ? ' (실수령 예정 ' + won(netWon) + '원)' : '') + '</span>' +
       (m.referrer ? '<span>추천인: ' + esc(m.referrer) + '</span>' : '') +
-      (st === 'new' ? '<span>수락하면 내 정산에서 반장 부담분이 차감됩니다.</span>' : '') +
+      (st === 'new' ? '<span>수락해도 내 정산에서 차감되지 않아요.</span>' : '') +
       '</div>';
   }
 
@@ -19240,6 +19245,15 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* ============ 💰 완료 · 정산 (2026-12-16 1안) ============
      고객과 반장이 **같은 시간·같은 금액**을 보고, 반장은 수수료·실수령 예정액·정산 상태까지
      한 화면에서 확인합니다. 숫자는 서버(settle)가 계산해 내려 준 값을 우선 씁니다. */
+  /* 💸 정산율 — 한국시간(KST) 완료일 기준: ~2027-01-31 우대 90%(수수료 10%) · 2027-02-01~ 정규 85%(수수료 15%).
+     서버(app.py FEE_PROMO_UNTIL)와 같은 기준입니다. */
+  var FEE_PROMO_UNTIL = '2027-01-31';
+  function kstDayOf(ts){
+    var t = Number(ts || 0) || Date.now();
+    var d = new Date(t + 9 * 3600000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function feeRateOf(ts){ return kstDayOf(ts) <= FEE_PROMO_UNTIL ? 10 : 15; }
   function settleInfoOf(m){
     var id = (m && m.id) || '';
     var row = srvRow(id) || {};
@@ -19248,17 +19262,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     /* 기기에서 방금 적용한 면제가 아직 서버 응답(이전 settle)에 없으면, 같은 식의 기기 계산으로 먼저 보여 줍니다. */
     var localEx = (typeof passKindOf === 'function') ? passKindOf(m) : '';
     if(s && typeof s === 'object' && s.gross != null && !(localEx && !serverEx)) return s;
-    /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — 1기 오픈 10%, 원천징수 3.3%.
+    /* 기기만 있을 때(공개 웹·오프라인)의 같은 계산 — KST 완료일 기준 우대 10% / 정규 15%, 원천징수 3.3%.
        🎫 면제가 적용된 미션은 수수료 0%(그 미션 종류에 맞는 면제 1종만 — 중복·합산 불가). */
     var price = Number((m && m.price) || 0) + Number((extOfOrder(m) || {}).price || 0) + Number(boostOf(m) || 0);
     var coupon = Math.min(Number((m && m.coupon) || 0), Math.max(0, price));
     var gross = Math.max(0, price - coupon);
     var paybase = Math.max(0, price);   /* 🎟 반장 정산은 할인 전 정가 기준(쿠폰은 회사/대표자 부담) */
     var pk = passKindOf(m);
-    var fee = pk ? 0 : Math.round(paybase * 0.1);
+    var fr = feeRateOf(doneAtOf(m) || 0);
+    var fee = pk ? 0 : Math.round(paybase * fr / 100);
     var wh = Math.round(Math.max(0, paybase - fee) * 0.033);
-    return { price: price, coupon: coupon, gross: gross, paybase: paybase, fee_rate: pk ? 0 : 10, fee_rate_base: 15,
-             promo: true, fee: fee, withholding: wh, net: Math.max(0, paybase - fee - wh),
+    return { price: price, coupon: coupon, gross: gross, paybase: paybase, fee_rate: pk ? 0 : fr, fee_rate_base: 15,
+             promo: fr === 10, fee: fee, withholding: wh, net: Math.max(0, paybase - fee - wh),
              fee_exempt: pk, used_minutes: usedMinOf(m), status: '' };
   }
   function usedMinOf(m){
@@ -19304,15 +19319,18 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<span class="st-t"><span class="cico i-money" aria-hidden="true"></span> ' + (done ? '정산 내역' : '완료 금액') + '</span>' +
       '<span class="st-badge' + (paid ? ' paid' : (done ? ' wait' : '')) + '">' +
         (paid ? '✅ 정산 완료' : (done ? '⏳ 정산 대기' : '고객 확인 대기')) + '</span></div>';
+    var hasCou = Number(s.coupon) > 0;
     var body = '<div class="st-body">' +
       settleRowHTML('⏱ 이용 시간', esc(hmLabel(usedMinOf(m)))) +
+      (hasCou ? settleRowHTML('🏷 할인 전 정가', won(s.paybase) + '원') : '') +
       settleRowHTML('💳 고객 결제 총액', won(s.gross) + '원') +
-      (Number(s.coupon) ? settleRowHTML('🎟 쿠폰', '−' + won(s.coupon) + '원') : '') +
+      (hasCou ? settleRowHTML('🎟 쿠폰 할인 <em>회사 100% 부담</em>', '−' + won(s.coupon) + '원') : '') +
       settleRowHTML('🏷 수수료 ' + (exTxt ? '<em>' + exTxt + '</em>'
         : ((s.fee_rate_base || 15) + '%' + (pct !== Number(s.fee_rate_base || 15) ? ' <em>(1기 오픈 ' + pct + '% 적용)</em>' : ''))),
         '−' + won(s.fee) + '원', 'fee') +
       settleRowHTML('🏛 원천징수 3.3%', '−' + won(s.withholding) + '원', 'fee') +
       settleRowHTML('<b>실수령 ' + (paid ? '금액' : '예정') + '</b>', '<b>' + won(s.net) + '원</b>', 'net') +
+      (hasCou ? '<p class="st-note">쿠폰 할인은 회사가 100% 부담해요 · 반장 정산은 할인 전 정가 ' + won(s.paybase) + '원 기준으로 계산합니다.</p>' : '') +
       '</div>';
     if(compact) return head + body;
     var checks = '<div class="st-checks">' +
@@ -21054,6 +21072,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     var kind = passKindOf(m);
     var pass = kind !== '';
     var base = Math.round(price * 0.9);
+    if(feeRateOf(doneAtOf(m) || 0) === 15) base = Math.round(price * 0.85);   /* 2027-02-01~ KST 정규 85% */
     var pay = Math.max(0, pass ? price : base);
     return { price: price, coupon: cou, net: net, base: base, share: share, pass: pass, passKind: kind, pay: pay };
   }
@@ -23874,9 +23893,10 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="st-body">' +
             '<div class="st-row"><span>⏱ 실제 이용 시간</span><b>' + esc(hmLabel(used)) +
               (plan && plan !== used ? ' <em>(예약 ' + esc(hmLabel(plan)) + ')</em>' : '') + '</b></div>' +
-            '<div class="st-row"><span><span class="cico i-card" aria-hidden="true"></span> 결제 총액</span><b>' + won(s.gross) + '원</b></div>' +
-            (Number(s.coupon) ? '<div class="st-row"><span><span class="cico i-ticket" aria-hidden="true"></span> 쿠폰</span><b>−' + won(s.coupon) + '원</b></div>' : '') +
-            '<div class="st-row net"><span><span class="cico i-check" aria-hidden="true"></span> 정산 확정 금액</span><b>' + won(s.gross) + '원</b></div>' +
+            '<div class="st-row"><span><span class="cico i-card" aria-hidden="true"></span> 고객 결제 확정액</span><b>' + won(s.gross) + '원</b></div>' +
+            (Number(s.coupon) ? '<div class="st-row"><span><span class="cico i-ticket" aria-hidden="true"></span> 쿠폰 할인 <em>(회사 100% 부담)</em></span><b>−' + won(s.coupon) + '원</b></div>' +
+              '<div class="st-row"><span>🏷 할인 전 정가</span><b>' + won(s.paybase) + '원</b></div>' : '') +
+            '<div class="st-row net"><span><span class="cico i-check" aria-hidden="true"></span> 반장 실수령 예정액</span><b>' + won(s.net) + '원</b></div>' +
           '</div>' +
         '</div>' +
         '<div class="cf-note"><b>완료 내용</b>' +
@@ -24509,7 +24529,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
       '<div class="bst-calc"><span class="bst-add" data-bstadd="' + esc(id) + '">' + (add ? '+' + won(add) + '원' : '금액을 골라 주세요') + '</span>' +
         '<span class="bst-total" data-bsttotal="' + esc(id) + '">' + (add ? '올리면 ' + won(after) + '원' : '') + '</span></div>' +
       '<button type="button" class="bst-go" data-bstgo="' + esc(id) + '">' + (add ? '＋' + won(add) + '원 올려서 다시 부르기' : '올릴 금액을 골라 주세요') + '</button>' +
-      '<p class="bst-note">올린 금액은 결제·반장 정산에 그대로 반영돼요. <b>배정 전에 취소하면 인상된 총액 그대로 100% 전액 환불</b>되고, 시스템이 임의로 올리는 일은 없어요.</p>';
+      '<p class="bst-note">올린 금액은 결제에 그대로 반영되고, 반장 정산에도 같은 정산율(우대 90% · 2027-02-01부터 정규 85%)과 3.3% 원천징수를 적용해 반영돼요. <b>배정 전에 취소하면 인상된 총액 그대로 100% 전액 환불</b>되고, 시스템이 임의로 올리는 일은 없어요.</p>';
   }
 
   function boostBlockHTML(o){
@@ -26520,14 +26540,17 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
           '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number(cs.withholding || 0)) + '원</b></div>' +
           '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(netNow) + '원</b></div>'
         : '<div class="st-row"><span>⏱ 이용 시간</span><b>' + esc(hmLabel(Number(o.used_minutes || (s && s.used_minutes) || 0))) + '</b></div>' +
-          '<div class="st-row"><span><span class="cico i-card" aria-hidden="true"></span> 고객 결제 총액</span><b>' + won(Number((s && s.gross) || o.price || 0)) + '원</b></div>' +
+          (Number(s && s.coupon) ? '<div class="st-row"><span>🏷 할인 전 정가</span><b>' + won(Number(s.paybase || 0)) + '원</b></div>' : '') +
+          '<div class="st-row"><span><span class="cico i-card" aria-hidden="true"></span> 고객 결제 총액</span><b>' + won((s && s.gross != null) ? Number(s.gross) : Number(o.price || 0)) + '원</b></div>' +
+          (Number(s && s.coupon) ? '<div class="st-row fee"><span>🎟 쿠폰 할인 <em>회사 100% 부담</em></span><b>−' + won(Number(s.coupon || 0)) + '원</b></div>' : '') +
           '<div class="st-row fee"><span>🏷 수수료 ' + Number((s && s.fee_rate_base) || 15) + '%' +
             (Number((s && s.fee_rate) || 10) !== Number((s && s.fee_rate_base) || 15) ? ' <em>(1기 오픈 ' + Number(s.fee_rate) + '% 적용)</em>' : '') +
             '</span><b>−' + won(Number((s && s.fee) || 0)) + '원</b></div>' +
           '<div class="st-row fee"><span>🏛 원천징수 3.3%</span><b>−' + won(Number((s && s.withholding) || 0)) + '원</b></div>' +
           '<div class="st-row net"><span><b>반장 실수령</b></span><b>' + won(netNow) + '원</b></div>' +
-          '<div class="st-row fee"><span><span class="cico i-card" aria-hidden="true"></span> 결제수수료 ' + Number((s && s.pg_rate_card) || 4.4) + '% (회사 부담)</span><b>−' + won(Number((s && s.pg_fee_card) || 0)) + '원</b></div>' +
-          '<div class="st-row net"><span><b>회사 순이익(카드 기준)</b></span><b>' + won(Number((s && s.company_net_card) || 0)) + '원</b></div>';
+          '<div class="st-row fee"><span><span class="cico i-card" aria-hidden="true"></span> 결제수수료 미확정 <em>PG 계약 전 · 예상 0.4%~3.2%</em></span><b>−' + won(Number((s && s.pg_fee_low) || 0)) + '~' + won(Number((s && s.pg_fee_high) || 0)) + '원</b></div>' +
+          '<div class="st-row fee"><span>🏛 부가세 10% <em>일반과세 · 매출세액</em></span><b>−' + won(Number((s && s.sales_vat) || 0)) + '원</b></div>' +
+          '<div class="st-row net"><span><b>회사 순이익(예상)</b></span><b>' + won(Number((s && s.company_net_low) || 0)) + '~' + won(Number((s && s.company_net_high) || 0)) + '원</b></div>';
       return '<div class="ibx-card' + (paid ? ' closed' : ' fresh') + '">' +
         '<div class="ibx-top">' +
           (o.dispute_hold ? '<span class="ibx-badge dispute">🔒 분쟁 잠금 · DISPUTE_HOLD</span>' : '') +
@@ -30650,7 +30673,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261228-203715";</script>
+<script>window.__WB_BUILD_VERSION = "20261228-213859";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
