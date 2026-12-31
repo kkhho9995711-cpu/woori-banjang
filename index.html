@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="wb-version" content="20261230-120323">
+<meta name="wb-version" content="20261231-200647">
 <meta name="description" content="비싼 견적보다, 동네 숨은 고수(동네 반장). 와부읍 생활 도움 15개 분야 · ⚡ 6천원 행사(10가지 6,000원) · 30분 9,900원부터 · 지인 소개하면 6,000원 쿠폰. 반장은 숨겨 둔 재능으로 활동 — 초간단 5건 수수료 0원 · 오픈 수수료 10%·완료 후 24시간 뒤(익일) 정산.">
 <meta name="theme-color" content="#F8FAFC">
 <meta property="og:title" content="우리동네반장 · 와부읍 덕소">
@@ -2138,7 +2138,7 @@ a.pay-act.wbgpay-go{display:block;text-align:center;text-decoration:none;box-siz
 .notice-card{
   position:relative; z-index:1; display:flex; flex-direction:column;
   width:100%; max-width:430px; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
-  padding:20px 17px 16px; border-radius:20px; overflow:hidden;
+  padding:16px 15px 14px; border-radius:20px; overflow:hidden;
   background:var(--paper); color:var(--ink);
   box-shadow:0 26px 60px -26px rgba(8,14,20,.75);
   animation:noticeUp .24s cubic-bezier(.3,1,.5,1);
@@ -2157,27 +2157,28 @@ a.pay-act.wbgpay-go{display:block;text-align:center;text-decoration:none;box-siz
 }
 .notice-list{
   flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch; margin:14px 0 0;
+  -webkit-overflow-scrolling:touch; margin:11px 0 0;
 }
 .notice-item{ margin:0 0 13px; }
 .notice-item:last-child{ margin-bottom:0; }
-.notice-sec{ margin:12px 0 0; }
-.notice-sec + .notice-ul{ margin-top:5px; }
-.notice-ul + .notice-sec{ margin-top:13px; }
-.notice-list .notice-fine{ margin-top:11px; }
-.notice-h{ margin:0 0 4px; font-size:15px; font-weight:900; line-height:1.4; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; }
+.notice-sec{ margin:10px 0 0; }
+.notice-lead + .notice-sec{ margin-top:9px; }
+.notice-sec + .notice-ul{ margin-top:4px; }
+.notice-ul + .notice-sec{ margin-top:10px; }
+.notice-list .notice-fine{ margin-top:9px; }
+.notice-h{ margin:0 0 4px; font-size:14.5px; font-weight:900; line-height:1.35; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; }
 .notice-t{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
 .notice-t b{ color:var(--ink); font-weight:900; }
 .notice-fine{
-  margin:12px 0 0; padding:9px 11px; border-radius:11px;
+  margin:9px 0 0; padding:8px 10px; border-radius:11px;
   background:var(--paper-2); border:1px solid var(--line);
-  font-size:12.5px; line-height:1.48; color:var(--muted); word-break:keep-all;
+  font-size:12px; line-height:1.42; color:var(--muted); word-break:keep-all;
 }
-.notice-lead{ margin:0; font-size:14.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; }
-.notice-ul{ margin:13px 0 0; padding:0; list-style:none; display:grid; gap:7px; }
-.notice-ul li{ margin:0; font-size:14.5px; line-height:1.48; color:var(--ink-2); word-break:keep-all; }
+.notice-lead{ margin:0; font-size:14px; line-height:1.42; color:var(--ink-2); word-break:keep-all; }
+.notice-ul{ margin:9px 0 0; padding:0; list-style:none; display:grid; gap:5px; }
+.notice-ul li{ margin:0; font-size:14px; line-height:1.42; color:var(--ink-2); word-break:keep-all; }
 .notice-go{
-  margin:13px 0 0; padding:9px 12px 4px; border-radius:12px;
+  margin:10px 0 0; padding:7px 10px 2px; border-radius:12px;
   background:var(--green-soft); border:1px solid var(--line);
   font-size:13px; font-weight:900; line-height:1.4; color:var(--ink-2); word-break:keep-all;
 }
@@ -2188,25 +2189,6 @@ a.pay-act.wbgpay-go{display:block;text-align:center;text-decoration:none;box-siz
   overflow-wrap:anywhere; word-break:break-all;
 }
 .notice-go a:focus-visible{ outline:2.5px solid var(--green); outline-offset:2px; border-radius:6px; }
-/* 2026-12-25 — 짧은 화면(360×740 등 · 높이 780px 이하)에서 고객 공지가 스크롤 없이 한 화면에 다 들어오도록 압축.
-   (앱 껍데기 자동 글씨 확대가 작은 글씨를 17~18px로 키우므로, 그 크기에서도 다 보이게 여백·줄간격을 줄입니다.) */
-@media (max-height: 780px){
-  .notice-wrap{ padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
-  .notice-card{ max-height:calc(100dvh - 16px); padding:14px 14px 12px; }
-  .notice-kicker{ margin-bottom:6px; }
-  .notice-list{ margin-top:10px; }
-  .notice-lead{ font-size:13.6px; line-height:1.42; }
-  .notice-sec{ margin-top:8px; }
-  .notice-ul + .notice-sec{ margin-top:9px; }
-  .notice-list .notice-fine{ margin-top:8px; padding:7px 9px; }
-  .notice-ul{ margin-top:10px; gap:5px; }
-  .notice-ul li{ font-size:13.6px; line-height:1.38; }
-  .notice-go{ margin-top:10px; padding:6px 10px 2px; font-size:12.5px; }
-  .notice-go a{ font-size:13px; }
-  .notice-acts{ margin-top:10px; gap:6px; }
-  .notice-main{ min-height:48px; }
-  .notice-sub button{ min-height:44px; }
-}
 .notice-copybox{ flex:0 0 auto; margin:12px 0 0; }
 .notice-copybox[hidden]{ display:none; }
 .notice-copybox label{ display:block; margin:0 0 5px; font-size:12px; font-weight:900; color:var(--ink-2); }
@@ -2236,6 +2218,29 @@ html.big-font .notice-card .notice-h{ font-size:18px; }
 html.big-font .notice-card .notice-go{ font-size:15.6px; }
 html.big-font .notice-card .notice-go a{ font-size:16.2px; }
 html.big-font .notice-card .notice-fine{ font-size:15px; }
+
+/* 2026-12-25 — 짧은 화면(360×740 등 · 높이 780px 이하)에서 고객 공지가 스크롤 없이 한 화면에 다 들어오도록 압축.
+   2026-12-31 — 새해 인사 · 결제시스템 안내 한 칸이 늘어난 공지도 스크롤 없이 들어오도록 여백·줄간격·글씨를 한 번 더 줄임. */
+@media (max-height: 780px){
+  .notice-wrap{ padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .notice-card{ max-height:calc(100dvh - 16px); padding:12px 13px 10px; }
+  .notice-kicker{ margin-bottom:6px; }
+  .notice-list{ margin-top:8px; }
+  .notice-lead{ font-size:13.6px; line-height:1.36; }
+  .notice-h{ font-size:14px; line-height:1.3; }
+  .notice-sec{ margin-top:8px; }
+  .notice-lead + .notice-sec{ margin-top:6px; }
+  .notice-ul + .notice-sec{ margin-top:8px; }
+  .notice-sec + .notice-ul{ margin-top:3px; }
+  .notice-list .notice-fine{ margin-top:7px; padding:6px 8px; font-size:11.6px; line-height:1.36; }
+  .notice-ul{ margin-top:8px; gap:4px; }
+  .notice-ul li{ font-size:13.6px; line-height:1.36; }
+  .notice-go{ margin-top:8px; padding:5px 9px 1px; font-size:12px; }
+  .notice-go a{ font-size:12.5px; }
+  .notice-acts{ margin-top:8px; gap:5px; }
+  .notice-main{ min-height:46px; }
+  .notice-sub button{ min-height:44px; }
+}
 
 /* ---------- bottom sheets ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -8841,25 +8846,30 @@ button .cico, a .cico{ vertical-align:-.18em; }
 <!-- ══════════ 📢 통합 공지 팝업 2종 (고객·반장 같은 본문) ══════════
      ① 고객용 — '미션 주기' 첫 화면(처음 접속 시 1회)
      ② 반장용 — '미션 도전하기' 탭을 처음 열 때
-     · 2026-12-25 대표님 확정 「통합 공지」 원문 그대로 (고객·반장 구분 없이 동일 본문 · 저장 키 v4/v3)
+     · 2026-12-31 대표님 확정 「새해 · 1월 중순 오픈 · 결제시스템 안내」 공지 원문 그대로 (고객·반장 구분 없이 동일 본문 · 저장 키 v5/v4)
      · '안 보기'를 누르면 그 기기에서 다시 뜨지 않습니다(고객용·반장용 저장 키가 따로).
      · '닫기'는 이번 방문에서만 감춥니다. -->
 <div class="notice-wrap" id="noticeCust" hidden>
   <div class="notice-bd" data-notice-bd="cust"></div>
   <div class="notice-card" data-pv-skip role="dialog" aria-modal="true" aria-labelledby="noticeCustT" tabindex="-1">
     <span class="notice-kicker" aria-hidden="true"><span class="cico i-megaphone" aria-hidden="true"></span> 공지</span>
-    <h2 id="noticeCustT">[우리동네반장] 덕소 · 1월 중 오픈 예정</h2>
+    <h2 id="noticeCustT">[우리동네반장] 덕소 · 1월 중순 오픈 예정</h2>
     <div class="notice-list">
-      <p class="notice-lead">우리 동네의 숨은 고수가 주인공입니다.</p>
+      <p class="notice-lead">새해 복 많이 받으세요!<br>2027년, 우리 동네의 숨은 고수가 주인공입니다.</p>
+      <p class="notice-h notice-sec">[오픈 · 결제시스템 안내]</p>
+      <ul class="notice-ul">
+        <li>• 고객님과 반장님 모두 안심하고 쓰실 수 있도록, 안전한 카드결제 시스템 심사·연동을 진행 중입니다.</li>
+        <li>• 정식 오픈은 1월 중순 예정입니다. (사전 신청은 지금도 가능)</li>
+      </ul>
       <p class="notice-h notice-sec">[재능 나누실 분 · 1기 30명]</p>
       <ul class="notice-ul">
-        <li>• 단순 대행이 아니라,<br>  당신의 손재주와 생활 노하우가 동네를 살립니다.</li>
+        <li>• 당신의 손재주와 생활 노하우가 동네를 살립니다.</li>
         <li>• 숨겨 둔 재능을 당당하게 발휘하세요 (유상 활동)</li>
         <li>• 가입비 0원 · 수수료 10% · 익일 정산</li>
       </ul>
       <p class="notice-h notice-sec">[도움 필요한 분]</p>
       <ul class="notice-ul">
-        <li>• 혼자 하기엔 막막하고, 업체 부르기엔 부담되는 그 일.<br>  이제 동네 숨은 고수에게 편하게 맡기세요.</li>
+        <li>• 혼자 하기 막막하고 업체 부르기 부담되는 일, 동네 숨은 고수에게 편하게 맡기세요.</li>
         <li>• 비싼 견적 대신, 미리 정한 합리적 가격</li>
         <li>• 6,000원 행사 / 일반 30분 9,900원부터</li>
       </ul>
@@ -8884,18 +8894,23 @@ button .cico, a .cico{ vertical-align:-.18em; }
   <div class="notice-bd" data-notice-bd="leader"></div>
   <div class="notice-card" data-pv-skip role="dialog" aria-modal="true" aria-labelledby="noticeLeaderT" tabindex="-1">
     <span class="notice-kicker" aria-hidden="true"><span class="cico i-tools" aria-hidden="true"></span> 공지</span>
-    <h2 id="noticeLeaderT">[우리동네반장] 덕소 · 1월 중 오픈 예정</h2>
+    <h2 id="noticeLeaderT">[우리동네반장] 덕소 · 1월 중순 오픈 예정</h2>
     <div class="notice-list">
-      <p class="notice-lead">우리 동네의 숨은 고수가 주인공입니다.</p>
+      <p class="notice-lead">새해 복 많이 받으세요!<br>2027년, 우리 동네의 숨은 고수가 주인공입니다.</p>
+      <p class="notice-h notice-sec">[오픈 · 결제시스템 안내]</p>
+      <ul class="notice-ul">
+        <li>• 고객님과 반장님 모두 안심하고 쓰실 수 있도록, 안전한 카드결제 시스템 심사·연동을 진행 중입니다.</li>
+        <li>• 정식 오픈은 1월 중순 예정입니다. (사전 신청은 지금도 가능)</li>
+      </ul>
       <p class="notice-h notice-sec">[재능 나누실 분 · 1기 30명]</p>
       <ul class="notice-ul">
-        <li>• 단순 대행이 아니라,<br>  당신의 손재주와 생활 노하우가 동네를 살립니다.</li>
+        <li>• 당신의 손재주와 생활 노하우가 동네를 살립니다.</li>
         <li>• 숨겨 둔 재능을 당당하게 발휘하세요 (유상 활동)</li>
         <li>• 가입비 0원 · 수수료 10% · 익일 정산</li>
       </ul>
       <p class="notice-h notice-sec">[도움 필요한 분]</p>
       <ul class="notice-ul">
-        <li>• 혼자 하기엔 막막하고, 업체 부르기엔 부담되는 그 일.<br>  이제 동네 숨은 고수에게 편하게 맡기세요.</li>
+        <li>• 혼자 하기 막막하고 업체 부르기 부담되는 일, 동네 숨은 고수에게 편하게 맡기세요.</li>
         <li>• 비싼 견적 대신, 미리 정한 합리적 가격</li>
         <li>• 6,000원 행사 / 일반 30분 9,900원부터</li>
       </ul>
@@ -22157,28 +22172,32 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
 
   /* ==================================================================
      📢 오픈 공지 팝업 2종 — 고객용(미션 주기 첫 화면) · 반장용(미션 도전하기 탭)
-     2026-12-18 관호님 승인 → 2026-12-25 고객·반장 같은 「통합 공지」 확정 원문으로 교체(저장 키 고객 v4 · 반장 v3 · 오픈일 '1월 중 오픈 예정').
+     2026-12-18 관호님 승인 → 2026-12-25 고객·반장 같은 「통합 공지」 확정 원문으로 교체(저장 키 고객 v4 · 반장 v3 · 오픈일 '1월 중 오픈 예정') → 2026-12-31 대표님 확정 「새해 · 1월 중순 오픈 · 결제시스템 안내」 원문으로 교체(저장 키 고객 v5 · 반장 v4 · 오픈일 '1월 중순 오픈 예정').
      · 고객용: 처음 접속할 때 1회. ?go=leader / ?go=master 로 바로 들어온 경우는 띄우지 않습니다.
      · 반장용: '미션 도전하기' 탭을 처음 열 때(또는 ?go=leader 진입 시) 1회. 고객용과 저장 키가 따로입니다.
      · '안 보기' = 이 기기에서 다시 안 뜸(localStorage) · '닫기' = 이번 방문에서만 안 뜸(sessionStorage)
      · 공유 = navigator.share → 안 되면 클립보드 → 그것도 안 되면 글자를 직접 골라 복사
      ================================================================== */
   /* 2026-12-25 — 고객·반장 구분 없이 같은 「통합 공지」 원문을 씁니다(대표님 확정).
+     2026-12-31 — 대표님이 고르신 「새해 · 1월 중순 오픈 · 결제시스템 안내」 원문 그대로.
      공유(복사) 문구도 팝업 본문과 글자까지 같게 맞춥니다. */
   var NOTICE_CUST_TEXT = [
-    '[우리동네반장] 덕소 · 1월 중 오픈 예정',
+    '[우리동네반장] 덕소 · 1월 중순 오픈 예정',
     '',
-    '우리 동네의 숨은 고수가 주인공입니다.',
+    '새해 복 많이 받으세요!',
+    '2027년, 우리 동네의 숨은 고수가 주인공입니다.',
+    '',
+    '[오픈 · 결제시스템 안내]',
+    '• 고객님과 반장님 모두 안심하고 쓰실 수 있도록, 안전한 카드결제 시스템 심사·연동을 진행 중입니다.',
+    '• 정식 오픈은 1월 중순 예정입니다. (사전 신청은 지금도 가능)',
     '',
     '[재능 나누실 분 · 1기 30명]',
-    '• 단순 대행이 아니라,',
-    '  당신의 손재주와 생활 노하우가 동네를 살립니다.',
+    '• 당신의 손재주와 생활 노하우가 동네를 살립니다.',
     '• 숨겨 둔 재능을 당당하게 발휘하세요 (유상 활동)',
     '• 가입비 0원 · 수수료 10% · 익일 정산',
     '',
     '[도움 필요한 분]',
-    '• 혼자 하기엔 막막하고, 업체 부르기엔 부담되는 그 일.',
-    '  이제 동네 숨은 고수에게 편하게 맡기세요.',
+    '• 혼자 하기 막막하고 업체 부르기 부담되는 일, 동네 숨은 고수에게 편하게 맡기세요.',
     '• 비싼 견적 대신, 미리 정한 합리적 가격',
     '• 6,000원 행사 / 일반 30분 9,900원부터',
     '',
@@ -22191,12 +22210,12 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
   /* 2026-12-27 — 반장 공지 공유 문구: 고객 공지와 같은 본문, 링크 줄만 반장용(기본 반장용 탭) 주소. */
   var NOTICE_LEADER_TEXT = NOTICE_CUST_TEXT.replace('https://wooribanjang.kr/hub.html?tab=customer&v=leader3', 'https://wooribanjang.kr/hub.html?v=leader3');
   var NOTICE_CFG = {
-    /* 2026-12-25 — 통합 공지 + 오픈일 문구를 '1월 중 오픈 예정'으로 바꾸며 저장 키를 올림(고객 v3→v4 · 반장 v2→v3):
+    /* 2026-12-31 — 새 공지(새해 인사 · 1월 중순 오픈 · 결제시스템 안내)로 바꾸며 저장 키를 올림(고객 v4→v5 · 반장 v3→v4):
        예전 공지를 '안 보기'한 기기에서도 바뀐 공지를 한 번은 보게 합니다. */
-    cust:   { id:'noticeCust',   hideKey:'wb_notice_cust_v4_hide',   skipKey:'wb_notice_cust_v4_skip',
+    cust:   { id:'noticeCust',   hideKey:'wb_notice_cust_v5_hide',   skipKey:'wb_notice_cust_v5_skip',
               title:'우리동네반장 · 와부읍', text:NOTICE_CUST_TEXT },
-    leader: { id:'noticeLeader', hideKey:'wb_notice_leader_v3_hide', skipKey:'wb_notice_leader_v3_skip',
-              title:'우리동네반장 1기 · 1월 중 오픈 예정', text:NOTICE_LEADER_TEXT }
+    leader: { id:'noticeLeader', hideKey:'wb_notice_leader_v4_hide', skipKey:'wb_notice_leader_v4_skip',
+              title:'우리동네반장 1기 · 1월 중순 오픈 예정', text:NOTICE_LEADER_TEXT }
   };
   var noticeDone = {};
 
@@ -30675,7 +30694,7 @@ window.WBDONG={"c":[["강변해태아파트",["강변해태"],37.577208,127.2193
     <button type="button" class="pv-sheet-ok" id="pvGuideOk">확인</button>
   </div>
 </div>
-<script>window.__WB_BUILD_VERSION = "20261230-120323";</script>
+<script>window.__WB_BUILD_VERSION = "20261231-200647";</script>
 <script src="pwa-install.js"></script>
 <style>
 @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
